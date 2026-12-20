@@ -1,0 +1,134 @@
+{
+  "description": "Эталонные векторы для формулы расчёта очков (AGENTS.md раздел 4, дефолтные параметры MVP)",
+  "params": {
+    "maxPoints": 1000,
+    "perfectRadiusKm": 150,
+    "zeroRadiusKm": 5000,
+    "k": 300,
+    "minTimeFactor": 0.5
+  },
+  "timeLimitMs": 7000,
+  "vectors": [
+    {
+      "name": "Идеальное попадание d=0км мгновенно t=0мс",
+      "distanceKm": 0,
+      "elapsedMs": 0,
+      "expected": {
+        "distScore": 1,
+        "timeScore": 1,
+        "points": 1000
+      }
+    },
+    {
+      "name": "Граница идеального радиуса d=150км мгновенно t=0мс",
+      "distanceKm": 150,
+      "elapsedMs": 0,
+      "expected": {
+        "distScore": 1,
+        "timeScore": 1,
+        "points": 1000
+      }
+    },
+    {
+      "name": "Граница идеального радиуса d=150км на половине времени t=3500мс",
+      "distanceKm": 150,
+      "elapsedMs": 3500,
+      "expected": {
+        "distScore": 1,
+        "timeScore": 0.75,
+        "points": 750
+      }
+    },
+    {
+      "name": "Граница идеального радиуса d=150км в конце времени t=7000мс",
+      "distanceKm": 150,
+      "elapsedMs": 7000,
+      "expected": {
+        "distScore": 1,
+        "timeScore": 0.5,
+        "points": 500
+      }
+    },
+    {
+      "name": "Промежуточное расстояние d=450км (ln(2)/ln(1+4850/300)) мгновенно t=0мс",
+      "distanceKm": 450,
+      "elapsedMs": 0,
+      "expected": {
+        "distScore": 0.7561890213992266,
+        "timeScore": 1,
+        "points": 756
+      }
+    },
+    {
+      "name": "Промежуточное расстояние d=450км на половине времени t=3500мс",
+      "distanceKm": 450,
+      "elapsedMs": 3500,
+      "expected": {
+        "distScore": 0.7561890213992266,
+        "timeScore": 0.75,
+        "points": 567
+      }
+    },
+    {
+      "name": "Промежуточное расстояние d=1000км мгновенно t=0мс",
+      "distanceKm": 1000,
+      "elapsedMs": 0,
+      "expected": {
+        "distScore": 0.5273481696796386,
+        "timeScore": 1,
+        "points": 527
+      }
+    },
+    {
+      "name": "Промежуточное расстояние d=1000км при t=2800мс (timeScore=0.8)",
+      "distanceKm": 1000,
+      "elapsedMs": 2800,
+      "expected": {
+        "distScore": 0.5273481696796386,
+        "timeScore": 0.8,
+        "points": 422
+      }
+    },
+    {
+      "name": "Промежуточное расстояние d=2500км при t=1400мс (timeScore=0.9)",
+      "distanceKm": 2500,
+      "elapsedMs": 1400,
+      "expected": {
+        "distScore": 0.23371234557268739,
+        "timeScore": 0.9,
+        "points": 210
+      }
+    },
+    {
+      "name": "Граница нулевого радиуса d=5000км мгновенно t=0мс",
+      "distanceKm": 5000,
+      "elapsedMs": 0,
+      "expected": {
+        "distScore": 0,
+        "timeScore": 1,
+        "points": 0
+      }
+    },
+    {
+      "name": "За пределами нулевого радиуса d=8000км при t=2000мс",
+      "distanceKm": 8000,
+      "elapsedMs": 2000,
+      "expected": {
+        "distScore": 0,
+        "timeScore": 0.8571428571428572,
+        "points": 0
+      }
+    },
+    {
+      "name": "Таймаут / нет ответа (tap = null)",
+      "distanceKm": null,
+      "elapsedMs": 7000,
+      "expected": {
+        "distanceKm": null,
+        "distScore": 0,
+        "timeScore": 0,
+        "points": 0
+      }
+    }
+  ]
+}

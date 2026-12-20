@@ -1,0 +1,33 @@
+[
+  {
+    "id": "capitals",
+    "title": {
+      "en": "World Capitals",
+      "ru": "Столицы мира"
+    },
+    "description": {
+      "en": "Find capitals of sovereign states on a borderless world map",
+      "ru": "Найди столицы независимых государств на карте мира без границ"
+    },
+    "difficulty": "normal",
+    "source": {
+      "dataset": "capitals",
+      "filter": {
+        "kinds": [
+          "capital"
+        ]
+      }
+    },
+    "questionCount": 12,
+    "timeLimitMs": 7000,
+    "pauseBetweenQuestionsMs": 1800,
+    "order": "random",
+    "scoring": {
+      "maxPoints": 1000,
+      "perfectRadiusKm": 150,
+      "zeroRadiusKm": 5000,
+      "k": 300,
+      "minTimeFactor": 0.5
+    }
+  }
+]

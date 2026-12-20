@@ -1,0 +1,118 @@
+{
+  "app": {
+    "title": "Geo Quiz",
+    "subtitle": "Borderless Geography Blitz",
+    "tagline": "Find the capital on a borderless world map in 7 seconds"
+  },
+  "menu": {
+    "quickPlay": "Quick Play",
+    "chooseTheme": "Choose Theme",
+    "leaderboard": "Leaderboard",
+    "settings": "Settings",
+    "pvpBattle": "PvP Battle (Soon)",
+    "pvpSoonBadge": "Soon"
+  },
+  "chooseTheme": {
+    "title": "Select Mode",
+    "subtitle": "Choose a round theme and difficulty",
+    "selectRound": "Round Theme",
+    "difficulty": "Difficulty",
+    "difficultyEasy": "Easy",
+    "difficultyNormal": "Normal",
+    "difficultyHard": "Hard",
+    "questionsCount": "Questions: {count}",
+    "timePerQuestion": "{sec}s per question",
+    "secondsShort": "s",
+    "startRound": "Start Round",
+    "backToMenu": "Main Menu"
+  },
+  "game": {
+    "questionProgress": "Question {current} of {total}",
+    "questionLabel": "Question",
+    "ofLabel": "of",
+    "timerLabel": "Time",
+    "secondsUnit": "s",
+    "findCapital": "Find the capital",
+    "countryHint": "Country: {country}",
+    "pointsEarned": "+{points} pts",
+    "pointsUnit": "pts",
+    "distanceKm": "{km} km",
+    "distanceUnit": "km",
+    "elapsedTime": "{sec}s",
+    "timeout": "Time is up!",
+    "perfectHit": "Bullseye!",
+    "nextQuestion": "Next",
+    "finishRound": "See Results",
+    "autoNextHint": "Next question…",
+    "quitGame": "Main Menu"
+  },
+  "result": {
+    "title": "Round Summary",
+    "totalScore": "Total Score",
+    "outOf": "out of {max}",
+    "accuracy": "Accuracy",
+    "avgDistance": "Average Distance",
+    "avgTime": "Average Time",
+    "bestQuestion": "Best Answer",
+    "breakdownTitle": "Question Breakdown",
+    "noAnswer": "No answer",
+    "share": "Share Result",
+    "shareCopied": "Result text copied to clipboard!",
+    "shareTemplate": "Geo Quiz ({title}): {score}/{max} pts! Avg distance: {avgKm} km.",
+    "playAgain": "Play Again",
+    "otherMode": "Other Mode",
+    "backToMenu": "Main Menu"
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "filterAll": "All",
+    "filterByTheme": "By Theme",
+    "filterByDifficulty": "By Difficulty",
+    "colRank": "Rank",
+    "colPlayer": "Player",
+    "colScore": "Score",
+    "colAvgKm": "Avg. km",
+    "colAvgTime": "Time",
+    "colDate": "Date",
+    "localBadge": "Local",
+    "emptyState": "No results yet. Play your first round to appear on the leaderboard!",
+    "backToMenu": "Main Menu"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Interface Language",
+    "languageRu": "Русский",
+    "languageEn": "English",
+    "theme": "Appearance Theme",
+    "themeDark": "Dark",
+    "themeLight": "Light",
+    "nickname": "Player Nickname",
+    "nicknamePlaceholder": "Enter your nickname",
+    "mapPalette": "Map Palette",
+    "palettes": {
+      "midnight": "Midnight",
+      "emerald": "Emerald",
+      "amber": "Amber",
+      "paper": "Paper Atlas",
+      "arctic": "Arctic"
+    },
+    "mapProjection": "Map Projection",
+    "projections": {
+      "naturalEarth1": "Natural Earth",
+      "equirectangular": "Equirectangular",
+      "robinson": "Robinson"
+    },
+    "resetData": "Reset Data",
+    "resetConfirm": "Local round history and leaderboard have been cleared",
+    "backToMenu": "Main Menu"
+  },
+  "rotateHint": {
+    "title": "Rotate Your Phone",
+    "message": "Rotate your phone to landscape so the whole world map fits on screen"
+  },
+  "pvp": {
+    "title": "PvP Battle",
+    "comingSoon": "Real-time duels with other players are coming in a future update!",
+    "backToMenu": "Main Menu"
+  }
+}

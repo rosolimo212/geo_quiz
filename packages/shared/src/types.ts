@@ -1,0 +1,178 @@
+// Базовые типы и контракты модулей проекта geo_quiz.
+// Любой модуль можно заменить по этим интерфейсам.
+
+export type Locale = 'ru' | 'en';
+
+export interface LocalizedText {
+  en: string;
+  ru?: string;
+}
+
+export interface GeoPoint {
+  lat: number;
+  lon: number;
+}
+
+export interface Px {
+  x: number;
+  y: number;
+}
+
+export type TargetKind = 'capital' | 'city' | 'landmark' | 'stadium' | 'battle';
+
+export type TargetTier = 1 | 2 | 3;
+
+export interface Target {
+  id: string;
+  kind: TargetKind;
+  name: LocalizedText;
+  hint?: LocalizedText;
+  point: GeoPoint;
+  tier: TargetTier;
+  countryCode: string;
+  countryName: LocalizedText;
+  continent?: string;
+}
+
+export interface ScoringParams {
+  maxPoints: number;
+  perfectRadiusKm: number;
+  zeroRadiusKm: number;
+  k: number;
+  minTimeFactor: number;
+}
+
+export type Difficulty = 'easy' | 'normal' | 'hard';
+
+export interface RoundSourceFilter {
+  kinds?: TargetKind[];
+  tiers?: TargetTier[];
+  continents?: string[];
+}
+
+export interface RoundConfig {
+  id: string;
+  title: LocalizedText;
+  description?: LocalizedText;
+  difficulty: Difficulty;
+  source: {
+    dataset: string;
+    filter?: RoundSourceFilter;
+  };
+  questionCount: number;
+  timeLimitMs: number;
+  pauseBetweenQuestionsMs?: number;
+  order: 'random' | 'fixed';
+  scoring: ScoringParams;
+}
+
+export interface Question {
+  index: number;
+  targetId: string;
+  prompt: LocalizedText;
+  hint?: LocalizedText;
+  point: GeoPoint;
+  timeLimitMs: number;
+}
+
+export interface RoundPlan {
+  roundId: string;
+  seed: string;
+  configId: string;
+  title: LocalizedText;
+  difficulty: Difficulty;
+  scoring: ScoringParams;
+  questions: Question[];
+}
+
+export interface Answer {
+  questionIndex: number;
+  tap: GeoPoint | null;
+  elapsedMs: number;
+}
+
+export interface QuestionResult {
+  questionIndex: number;
+  targetId: string;
+  prompt: LocalizedText;
+  hint?: LocalizedText;
+  targetPoint: GeoPoint;
+  tap: GeoPoint | null;
+  elapsedMs: number;
+  distanceKm: number | null;
+  distScore: number;
+  timeScore: number;
+  points: number;
+}
+
+export interface RoundResult {
+  roundId: string;
+  configId: string;
+  seed: string;
+  total: number;
+  maxPossible: number;
+  results: QuestionResult[];
+  completedAt: string;
+}
+
+export type ProjectionName = 'naturalEarth1' | 'equirectangular' | 'robinson';
+
+export type MapPaletteName = 'midnight' | 'emerald' | 'amber' | 'paper' | 'arctic';
+
+export type ThemeMode = 'dark' | 'light';
+
+export interface MapStyle {
+  projection: ProjectionName;
+  palette: MapPaletteName;
+}
+
+export interface UserSettings {
+  locale: Locale;
+  theme: ThemeMode;
+  nickname: string;
+  playerId: string;
+  mapStyle: MapStyle;
+}
+
+export interface LeaderboardEntry {
+  id: string;
+  roundId: string;
+  playerId: string;
+  nickname: string;
+  configId: string;
+  difficulty: Difficulty;
+  total: number;
+  maxPossible: number;
+  avgDistanceKm: number;
+  avgElapsedMs: number;
+  completedAt: string;
+  isLocal: boolean;
+}
+
+export interface LeaderboardFilter {
+  configId?: string;
+  difficulty?: Difficulty;
+  limit?: number;
+}
+
+export interface TelemetryEvent {
+  type:
+    | 'round_started'
+    | 'question_answered'
+    | 'question_timeout'
+    | 'round_completed'
+    | 'settings_changed'
+    | 'share_clicked';
+  timestamp: string;
+  playerId: string;
+  payload: Record<string, unknown>;
+}
+
+// Контракт клиента игры (в MVP — LocalGameClient в localStorage; позже — HttpGameClient)
+export interface GameClient {
+  createRound(configId?: string, seed?: string): Promise<RoundPlan>;
+  submitAnswers(roundId: string, answers: Answer[], nickname: string): Promise<RoundResult>;
+  leaderboard(filter?: LeaderboardFilter): Promise<LeaderboardEntry[]>;
+  logEvent(event: Omit<TelemetryEvent, 'timestamp'>): Promise<void>;
+  getConfigs(): Promise<RoundConfig[]>;
+}

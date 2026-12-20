@@ -1,0 +1,118 @@
+{
+  "app": {
+    "title": "Geo Quiz",
+    "subtitle": "Географический блиц без границ",
+    "tagline": "Найди столицу на слепой карте мира за 7 секунд"
+  },
+  "menu": {
+    "quickPlay": "Быстрая игра",
+    "chooseTheme": "Выбрать тему",
+    "leaderboard": "Таблица лидеров",
+    "settings": "Настройки",
+    "pvpBattle": "PvP Баттл (Скоро)",
+    "pvpSoonBadge": "Скоро"
+  },
+  "chooseTheme": {
+    "title": "Выбор режима",
+    "subtitle": "Выберите тему раунда и сложность",
+    "selectRound": "Тема раунда",
+    "difficulty": "Сложность",
+    "difficultyEasy": "Легко",
+    "difficultyNormal": "Нормально",
+    "difficultyHard": "Сложно",
+    "questionsCount": "Вопросов: {count}",
+    "timePerQuestion": "{sec} с на ответ",
+    "secondsShort": "с",
+    "startRound": "Начать раунд",
+    "backToMenu": "В меню"
+  },
+  "game": {
+    "questionProgress": "Вопрос {current} из {total}",
+    "questionLabel": "Вопрос",
+    "ofLabel": "из",
+    "timerLabel": "Время",
+    "secondsUnit": "с",
+    "findCapital": "Найди столицу",
+    "countryHint": "Страна: {country}",
+    "pointsEarned": "+{points} очк.",
+    "pointsUnit": "очк.",
+    "distanceKm": "{km} км",
+    "distanceUnit": "км",
+    "elapsedTime": "{sec} с",
+    "timeout": "Время вышло!",
+    "perfectHit": "Точно в цель!",
+    "nextQuestion": "Далее",
+    "finishRound": "К итогам",
+    "autoNextHint": "Автопереход…",
+    "quitGame": "В меню"
+  },
+  "result": {
+    "title": "Итог раунда",
+    "totalScore": "Итоговый счёт",
+    "outOf": "из {max}",
+    "accuracy": "Точность",
+    "avgDistance": "Среднее расстояние",
+    "avgTime": "Среднее время",
+    "bestQuestion": "Лучший ответ",
+    "breakdownTitle": "Результаты по вопросам",
+    "noAnswer": "Нет ответа",
+    "share": "Поделиться",
+    "shareCopied": "Текст результата скопирован в буфер обмена!",
+    "shareTemplate": "Geo Quiz ({title}): {score} из {max} очков! Средний промах: {avgKm} км.",
+    "playAgain": "Сыграть ещё раз",
+    "otherMode": "Другой режим",
+    "backToMenu": "В меню"
+  },
+  "leaderboard": {
+    "title": "Таблица лидеров",
+    "filterAll": "Все",
+    "filterByTheme": "По теме",
+    "filterByDifficulty": "По сложности",
+    "colRank": "Место",
+    "colPlayer": "Игрок",
+    "colScore": "Очки",
+    "colAvgKm": "Сред. км",
+    "colAvgTime": "Время",
+    "colDate": "Дата",
+    "localBadge": "Локальный",
+    "emptyState": "Пока нет результатов. Сыграйте первый раунд, чтобы попасть в таблицу лидеров!",
+    "backToMenu": "В меню"
+  },
+  "settings": {
+    "title": "Настройки",
+    "language": "Язык интерфейса",
+    "languageRu": "Русский",
+    "languageEn": "English",
+    "theme": "Тема оформления",
+    "themeDark": "Тёмная",
+    "themeLight": "Светлая",
+    "nickname": "Никнейм игрока",
+    "nicknamePlaceholder": "Введите ваш ник",
+    "mapPalette": "Палитра карты",
+    "palettes": {
+      "midnight": "Полуночная",
+      "emerald": "Изумрудная",
+      "amber": "Янтарная",
+      "paper": "Бумажный атлас",
+      "arctic": "Арктическая"
+    },
+    "mapProjection": "Проекция карты",
+    "projections": {
+      "naturalEarth1": "Natural Earth",
+      "equirectangular": "Равнопромежуточная",
+      "robinson": "Робинсона"
+    },
+    "resetData": "Сброс данных",
+    "resetConfirm": "Локальная история раундов и таблица лидеров очищены",
+    "backToMenu": "В меню"
+  },
+  "rotateHint": {
+    "title": "Поверните телефон",
+    "message": "Поверните телефон горизонтально, чтобы карта мира поместилась целиком"
+  },
+  "pvp": {
+    "title": "PvP Баттл",
+    "comingSoon": "Дуэли с другими игроками в реальном времени появятся в следующем обновлении!",
+    "backToMenu": "В меню"
+  }
+}

@@ -1,0 +1,311 @@
+// Игровой экран (GameScreen): компактный HUD 44px + карта во весь остаток экрана без скролла.
+
+import type { I18nDictionary } from '@geo/content';
+import {
+  localize,
+  scoreQuestion,
+  type Answer,
+  type GeoPoint,
+  type QuestionResult,
+  type RoundPlan,
+  type UserSettings,
+} from '@geo/shared';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { formatText } from '../i18n-format.js';
+import { updateGeoRuntimeState } from '../invariants.js';
+import { WorldMap } from '../map/WorldMap.js';
+import { localGameClient } from '../services/local-game-client.js';
+
+const AUTO_NEXT_DELAY_MS = 1800;
+const TIMER_TICK_MS = 100;
+
+export interface GameScreenProps {
+  dict: I18nDictionary;
+  settings: UserSettings;
+  plan: RoundPlan;
+  onFinishRound: (answers: Answer[]) => void;
+  onQuitToMenu: () => void;
+}
+
+export function GameScreen({
+  dict,
+  settings,
+  plan,
+  onFinishRound,
+  onQuitToMenu,
+}: GameScreenProps) {
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [answers, setAnswers] = useState<Answer[]>([]);
+  const [currentScore, setCurrentScore] = useState<number>(0);
+  const [answeredResult, setAnsweredResult] = useState<QuestionResult | null>(null);
+
+  const currentQuestion = plan.questions[currentIndex] ?? plan.questions[0]!;
+  const timeLimitMs = currentQuestion.timeLimitMs;
+
+  const [remainingMs, setRemainingMs] = useState<number>(timeLimitMs);
+
+  const questionStartRef = useRef<number>(Date.now());
+  const isAnsweredRef = useRef<boolean>(false);
+  const answersRef = useRef<Answer[]>(answers);
+  answersRef.current = answers;
+
+  // Синхронизируем глобальное состояние инвариантов window.__geo
+  useEffect(() => {
+    updateGeoRuntimeState({
+      screen: 'game',
+      roundId: plan.roundId,
+      difficulty: plan.difficulty,
+      questionIndex: currentIndex,
+      questionCount: plan.questions.length,
+      score: currentScore,
+      remainingMs,
+      isQuestionAnswered: answeredResult !== null,
+    });
+  }, [
+    plan.roundId,
+    plan.difficulty,
+    plan.questions.length,
+    currentIndex,
+    currentScore,
+    remainingMs,
+    answeredResult,
+  ]);
+
+  // Переход к следующему вопросу или завершению раунда
+  const handleAdvanceQuestion = useCallback(() => {
+    const nextIdx = currentIndex + 1;
+    if (nextIdx >= plan.questions.length) {
+      onFinishRound(answersRef.current);
+      return;
+    }
+
+    const nextQuestion = plan.questions[nextIdx]!;
+    isAnsweredRef.current = false;
+    questionStartRef.current = Date.now();
+    setAnsweredResult(null);
+    setRemainingMs(nextQuestion.timeLimitMs);
+    setCurrentIndex(nextIdx);
+  }, [currentIndex, onFinishRound, plan.questions]);
+
+  // Фиксация таймаута по текущему вопросу
+  const handleTimeout = useCallback(() => {
+    if (isAnsweredRef.current) return;
+    isAnsweredRef.current = true;
+
+    const timeoutAnswer: Answer = {
+      questionIndex: currentQuestion.index,
+      tap: null,
+      elapsedMs: timeLimitMs,
+    };
+
+    const result = scoreQuestion(currentQuestion, timeoutAnswer, plan.scoring);
+    const updatedAnswers = [...answersRef.current, timeoutAnswer];
+    answersRef.current = updatedAnswers;
+    setAnswers(updatedAnswers);
+    setRemainingMs(0);
+    setAnsweredResult(result);
+
+    void localGameClient.logEvent({
+      type: 'question_timeout',
+      playerId: settings.playerId,
+      payload: {
+        roundId: plan.roundId,
+        questionIndex: currentQuestion.index,
+        targetId: currentQuestion.targetId,
+        timeLimitMs,
+      },
+    });
+  }, [currentQuestion, plan.roundId, plan.scoring, settings.playerId, timeLimitMs]);
+
+  // Обратный отсчёт времени активного вопроса
+  useEffect(() => {
+    if (answeredResult !== null) {
+      return;
+    }
+
+    questionStartRef.current = Date.now();
+    setRemainingMs(timeLimitMs);
+
+    const intervalId = window.setInterval(() => {
+      if (isAnsweredRef.current) return;
+      const elapsed = Math.max(0, Date.now() - questionStartRef.current);
+      const nextRemaining = Math.max(0, timeLimitMs - elapsed);
+      setRemainingMs(nextRemaining);
+      if (nextRemaining <= 0) {
+        window.clearInterval(intervalId);
+        handleTimeout();
+      }
+    }, TIMER_TICK_MS);
+
+    return () => {
+      window.clearInterval(intervalId);
+    };
+  }, [currentIndex, answeredResult, timeLimitMs, handleTimeout]);
+
+  // Автопереход к следующему вопросу через ~1.8 с после ответа или таймаута
+  useEffect(() => {
+    if (answeredResult === null) {
+      return;
+    }
+
+    const timerId = window.setTimeout(() => {
+      handleAdvanceQuestion();
+    }, AUTO_NEXT_DELAY_MS);
+
+    return () => {
+      window.clearTimeout(timerId);
+    };
+  }, [answeredResult, handleAdvanceQuestion]);
+
+  // Обработка клика/тапа по карте
+  const handleMapTap = useCallback(
+    (geo: GeoPoint) => {
+      if (isAnsweredRef.current || answeredResult !== null) {
+        return;
+      }
+      isAnsweredRef.current = true;
+
+      const rawElapsed = Math.max(0, Date.now() - questionStartRef.current);
+      const elapsedMs = Math.min(timeLimitMs, rawElapsed);
+      const remaining = Math.max(0, timeLimitMs - elapsedMs);
+
+      const answer: Answer = {
+        questionIndex: currentQuestion.index,
+        tap: geo,
+        elapsedMs,
+      };
+
+      const result = scoreQuestion(currentQuestion, answer, plan.scoring);
+      const updatedAnswers = [...answersRef.current, answer];
+      answersRef.current = updatedAnswers;
+
+      setAnswers(updatedAnswers);
+      setRemainingMs(remaining);
+      setCurrentScore((prev) => prev + result.points);
+      setAnsweredResult(result);
+
+      void localGameClient.logEvent({
+        type: 'question_answered',
+        playerId: settings.playerId,
+        payload: {
+          roundId: plan.roundId,
+          questionIndex: currentQuestion.index,
+          targetId: currentQuestion.targetId,
+          tap: geo,
+          elapsedMs,
+          distanceKm: result.distanceKm,
+          points: result.points,
+        },
+      });
+    },
+    [answeredResult, currentQuestion, plan.roundId, plan.scoring, settings.playerId, timeLimitMs],
+  );
+
+  const progressText = formatText(dict.game.questionProgress, {
+    current: currentIndex + 1,
+    total: plan.questions.length,
+  });
+  const promptText = localize(currentQuestion.prompt, settings.locale);
+  const countryName = localize(currentQuestion.hint, settings.locale);
+  const hintText = formatText(dict.game.countryHint, { country: countryName });
+
+  const remainingSecText = (Math.max(0, remainingMs) / 1000).toFixed(1);
+  const timerText = formatText(dict.game.elapsedTime, { sec: remainingSecText });
+  const timerPercent =
+    timeLimitMs > 0 ? Math.max(0, Math.min(100, (remainingMs / timeLimitMs) * 100)) : 0;
+
+  const isLastQuestion = currentIndex >= plan.questions.length - 1;
+
+  const markers = answeredResult
+    ? {
+        tap: answeredResult.tap,
+        target: currentQuestion.point,
+        showLine: answeredResult.tap !== null,
+      }
+    : undefined;
+
+  return (
+    <div data-testid="screen-game" className="game-screen">
+      <header className="game-hud">
+        <div className="game-hud-left">
+          <span data-testid="game-progress" className="game-progress-badge">
+            {progressText}
+          </span>
+        </div>
+
+        <div className="game-hud-center">
+          <span data-testid="game-prompt" className="game-prompt-text">
+            {promptText}
+          </span>
+          <span data-testid="game-hint" className="game-hint-text">
+            {hintText}
+          </span>
+        </div>
+
+        <div className="game-hud-right">
+          <span
+            data-testid="game-timer"
+            data-value={Math.max(0, Math.round(remainingMs))}
+            className="game-timer-pill"
+          >
+            {timerText}
+          </span>
+          <span
+            data-testid="game-score"
+            data-value={currentScore}
+            className="game-score-pill"
+          >
+            {currentScore} {dict.game.pointsUnit}
+          </span>
+          <button
+            type="button"
+            data-testid="btn-quit-game"
+            className="btn btn-sm"
+            onClick={onQuitToMenu}
+          >
+            {dict.game.quitGame}
+          </button>
+        </div>
+
+        <div className="game-timer-bar-track">
+          <div
+            className="game-timer-bar-fill"
+            style={{ width: `${timerPercent.toFixed(1)}%` }}
+          />
+        </div>
+      </header>
+
+      <div className="game-map-stage">
+        <WorldMap
+          style={settings.mapStyle}
+          markers={markers}
+          interactive={answeredResult === null}
+          onMapTap={handleMapTap}
+        />
+
+        {answeredResult !== null && (
+          <div data-testid="question-feedback" className="question-feedback-overlay">
+            <span className="feedback-points">
+              {formatText(dict.game.pointsEarned, { points: answeredResult.points })}
+            </span>
+            <span className="feedback-meta">
+              {answeredResult.tap === null || answeredResult.distanceKm === null
+                ? dict.game.timeout
+                : formatText(dict.game.distanceKm, {
+                    km: Math.round(answeredResult.distanceKm),
+                  })}
+            </span>
+            <button
+              type="button"
+              data-testid="next-question-btn"
+              className="btn btn-primary btn-sm"
+              onClick={handleAdvanceQuestion}
+            >
+              {isLastQuestion ? dict.game.finishRound : dict.game.nextQuestion}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
