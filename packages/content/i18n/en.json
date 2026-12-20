@@ -1,8 +1,8 @@
 {
   "app": {
-    "title": "Geo Quiz",
-    "subtitle": "Borderless Geography Blitz",
-    "tagline": "Find the capital on a borderless world map in 7 seconds"
+    "title": "GeoDarts",
+    "subtitle": "Throw a dart at the map",
+    "tagline": "Tap where it is on a borderless map — closer and faster scores more"
   },
   "menu": {
     "quickPlay": "Quick Play",
@@ -13,15 +13,22 @@
     "pvpSoonBadge": "Soon"
   },
   "chooseTheme": {
-    "title": "Select Mode",
-    "subtitle": "Choose a round theme and difficulty",
+    "title": "Choose a Theme",
+    "subtitle": "Pick a theme and difficulty",
     "selectRound": "Round Theme",
+    "regions": {
+      "world": "World",
+      "europe": "Europe",
+      "uefa": "Wider Europe"
+    },
+    "notEnoughTargets": "Not enough questions",
     "difficulty": "Difficulty",
     "difficultyEasy": "Easy",
     "difficultyNormal": "Normal",
     "difficultyHard": "Hard",
     "questionsCount": "Questions: {count}",
     "timePerQuestion": "{sec}s per question",
+    "maxPointsPerQuestion": "Up to {pts} pts/question",
     "secondsShort": "s",
     "startRound": "Start Round",
     "backToMenu": "Main Menu"
@@ -32,15 +39,24 @@
     "ofLabel": "of",
     "timerLabel": "Time",
     "secondsUnit": "s",
-    "findCapital": "Find the capital",
-    "countryHint": "Country: {country}",
+    "defaultTask": "Find it on the map",
+    "answerLabel": "Answer",
     "pointsEarned": "+{points} pts",
     "pointsUnit": "pts",
+    "distanceLabel": "Distance to target",
     "distanceKm": "{km} km",
     "distanceUnit": "km",
     "elapsedTime": "{sec}s",
     "timeout": "Time is up!",
     "perfectHit": "Bullseye!",
+    "grades": {
+      "perfect": "Bullseye!",
+      "excellent": "Magnificent!",
+      "good": "Not bad!",
+      "fair": "Could be better",
+      "poor": "Way off",
+      "timeout": "Time is up!"
+    },
     "nextQuestion": "Next",
     "finishRound": "See Results",
     "autoNextHint": "Next question…",
@@ -48,17 +64,36 @@
   },
   "result": {
     "title": "Round Summary",
+    "themeLabel": "Theme",
+    "difficultyLabel": "Difficulty",
     "totalScore": "Total Score",
     "outOf": "out of {max}",
+    "scorePercent": "{pct}% of maximum",
+    "roundGradeLabel": "Round Rating",
+    "roundGrades": {
+      "excellent": "Magnificent! You are a true geography master!",
+      "good": "Not bad! Solid performance!",
+      "fair": "Could be better — keep practicing",
+      "poor": "Tough round — give it another shot!"
+    },
+    "mapTitle": "Your answers on the map",
+    "mapLegendTap": "Your tap",
+    "mapLegendTarget": "Target",
     "accuracy": "Accuracy",
     "avgDistance": "Average Distance",
     "avgTime": "Average Time",
     "bestQuestion": "Best Answer",
-    "breakdownTitle": "Question Breakdown",
+    "breakdownTitle": "Question Breakdown Table",
+    "colNum": "#",
+    "colTarget": "Question",
+    "colAnswer": "Answer",
+    "colDistance": "Distance",
+    "colGrade": "Rating",
+    "colPoints": "Points",
     "noAnswer": "No answer",
     "share": "Share Result",
     "shareCopied": "Result text copied to clipboard!",
-    "shareTemplate": "Geo Quiz ({title}): {score}/{max} pts! Avg distance: {avgKm} km.",
+    "shareTemplate": "GeoDarts ({title}): {score}/{max} pts ({pct}%, {grade})! Avg distance: {avgKm} km.",
     "playAgain": "Play Again",
     "otherMode": "Other Mode",
     "backToMenu": "Main Menu"
@@ -66,10 +101,13 @@
   "leaderboard": {
     "title": "Leaderboard",
     "filterAll": "All",
-    "filterByTheme": "By Theme",
-    "filterByDifficulty": "By Difficulty",
+    "filterByTheme": "Theme",
+    "filterByDifficulty": "Difficulty",
     "colRank": "Rank",
     "colPlayer": "Player",
+    "colTheme": "Theme",
+    "colDifficulty": "Difficulty",
+    "colPercent": "% of Max",
     "colScore": "Score",
     "colAvgKm": "Avg. km",
     "colAvgTime": "Time",
@@ -108,7 +146,7 @@
   },
   "rotateHint": {
     "title": "Rotate Your Phone",
-    "message": "Rotate your phone to landscape so the whole world map fits on screen"
+    "message": "Rotate your phone to landscape so the whole map fits on screen"
   },
   "pvp": {
     "title": "PvP Battle",

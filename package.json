@@ -13,6 +13,7 @@
     "dev": "npm --workspace @geo/web run dev",
     "build": "npm --workspace @geo/content run build && npm --workspace @geo/web run build",
     "build:content": "npm --workspace @geo/content run build",
+    "fetch:wikidata": "tsx packages/content/scripts/fetch-wikidata.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test --grep-invert @monkey",

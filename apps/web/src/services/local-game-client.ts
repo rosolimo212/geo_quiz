@@ -1,9 +1,15 @@
 // Клиентская реализация GameClient поверх localStorage (D14).
 // Генерация раундов и подсчёт очков используют чистые функции из @geo/shared.
+// Цели для каждой темы (пака, D24) приходят через внедряемую зависимость targetsFor.
 
-import { capitals, getRoundConfig, roundConfigs } from '@geo/content';
+import { packTargets, roundConfigs } from '@geo/content';
 import {
+  DIFFICULTY_TIME_LIMIT_MS,
+  applyDifficultyToScoring,
+  computeScorePercentage,
   createRoundPlan,
+  filterTargets,
+  isPointInRegion,
   scoreRound,
   type Answer,
   type Difficulty,
@@ -13,6 +19,7 @@ import {
   type RoundConfig,
   type RoundPlan,
   type RoundResult,
+  type Target,
   type TelemetryEvent,
 } from '@geo/shared';
 import {
@@ -50,17 +57,17 @@ function generateId(prefix: string): string {
 }
 
 function adaptConfigForDifficulty(base: RoundConfig, difficultyOverride?: Difficulty): RoundConfig {
-  if (!difficultyOverride) {
-    return base;
-  }
-
+  const effectiveDifficulty: Difficulty = difficultyOverride ?? base.difficulty;
+  const scaledScoring = applyDifficultyToScoring(base.scoring, effectiveDifficulty);
+  const timeLimitMs = DIFFICULTY_TIME_LIMIT_MS[effectiveDifficulty] ?? base.timeLimitMs;
   const baseFilter = base.source.filter ? { ...base.source.filter } : {};
 
-  if (difficultyOverride === 'easy') {
+  if (effectiveDifficulty === 'easy') {
     return {
       ...base,
       difficulty: 'easy',
-      timeLimitMs: 10000,
+      timeLimitMs,
+      scoring: scaledScoring,
       source: {
         ...base.source,
         filter: {
@@ -71,11 +78,12 @@ function adaptConfigForDifficulty(base: RoundConfig, difficultyOverride?: Diffic
     };
   }
 
-  if (difficultyOverride === 'hard') {
+  if (effectiveDifficulty === 'hard') {
     return {
       ...base,
       difficulty: 'hard',
-      timeLimitMs: 5000,
+      timeLimitMs,
+      scoring: scaledScoring,
       source: {
         ...base.source,
         filter: {
@@ -86,12 +94,13 @@ function adaptConfigForDifficulty(base: RoundConfig, difficultyOverride?: Diffic
     };
   }
 
-  // 'normal' — базовый MVP-режим (все столицы, 7000 мс, 12 вопросов)
+  // 'normal' — базовый MVP-режим (все столицы, 7000 мс, 12 вопросов, x1.0 очков)
   const { tiers: _ignoredTiers, ...restFilter } = baseFilter;
   return {
     ...base,
     difficulty: 'normal',
-    timeLimitMs: 7000,
+    timeLimitMs,
+    scoring: scaledScoring,
     source: {
       ...base.source,
       filter: restFilter,
@@ -148,11 +157,63 @@ function isValidTelemetryEvent(raw: unknown): raw is TelemetryEvent {
   );
 }
 
+export type TargetsForConfig = (configId: string) => readonly Target[];
+
+export interface LocalGameClientDeps {
+  targetsFor?: TargetsForConfig;
+  configs?: readonly RoundConfig[];
+}
+
+// Цели пака из @geo/content; у неизвестного пака целей нет (тема будет неактивной)
+export const defaultTargetsFor: TargetsForConfig = (configId) => packTargets[configId] ?? [];
+
 export class LocalGameClient implements GameClient {
   private readonly activeRounds = new Map<string, RoundPlan>();
+  private readonly targetsFor: TargetsForConfig;
+  private readonly configs: readonly RoundConfig[];
 
-  constructor() {
+  constructor(deps: LocalGameClientDeps = {}) {
+    this.targetsFor = deps.targetsFor ?? defaultTargetsFor;
+    this.configs = deps.configs ?? roundConfigs;
     this.hydrateActiveRounds();
+  }
+
+  getConfig(configId: string): RoundConfig {
+    const found = this.configs.find((c) => c.id === configId);
+    if (!found) {
+      throw new Error(`Unknown round config id: "${configId}"`);
+    }
+    return found;
+  }
+
+  // Цели темы, лежащие внутри региона её карты (цель вне рамки на карте не видна)
+  private regionTargets(config: RoundConfig): Target[] {
+    let raw: readonly Target[] = [];
+    try {
+      raw = this.targetsFor(config.id) ?? [];
+    } catch {
+      raw = [];
+    }
+    return raw.filter((t) => isPointInRegion(t.point, config.region));
+  }
+
+  // Сколько целей доступно для темы на выбранной сложности (после фильтров тира)
+  countEligibleTargets(configId: string, difficulty?: Difficulty): number {
+    const base = this.configs.find((c) => c.id === configId);
+    if (!base) return 0;
+    const effective = adaptConfigForDifficulty(base, difficulty);
+    return filterTargets(this.regionTargets(base), effective).length;
+  }
+
+  // Тему можно играть, только если целей хватает на полный раунд
+  canCreateRound(configId: string, difficulty?: Difficulty): boolean {
+    const base = this.configs.find((c) => c.id === configId);
+    if (!base) return false;
+    return this.countEligibleTargets(configId, difficulty) >= base.questionCount;
+  }
+
+  playableConfigs(difficulty?: Difficulty): RoundConfig[] {
+    return this.configs.filter((c) => this.canCreateRound(c.id, difficulty));
   }
 
   private hydrateActiveRounds(): void {
@@ -197,7 +258,7 @@ export class LocalGameClient implements GameClient {
     seed?: string,
     difficultyOverride?: Difficulty,
   ): Promise<RoundPlan> {
-    const baseConfig = getRoundConfig(configId);
+    const baseConfig = this.getConfig(configId);
     const effectiveConfig = adaptConfigForDifficulty(baseConfig, difficultyOverride);
     const effectiveSeed =
       seed && seed.trim().length > 0
@@ -205,7 +266,12 @@ export class LocalGameClient implements GameClient {
         : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 
     const roundId = generateId(`round-${effectiveConfig.id}`);
-    const plan = createRoundPlan(effectiveConfig, capitals, effectiveSeed, roundId);
+    const plan = createRoundPlan(
+      effectiveConfig,
+      this.regionTargets(baseConfig),
+      effectiveSeed,
+      roundId,
+    );
 
     this.activeRounds.set(plan.roundId, plan);
     this.persistActiveRounds();
@@ -333,6 +399,13 @@ export class LocalGameClient implements GameClient {
     });
 
     filtered.sort((a, b) => {
+      // В общем виде (без фильтра по конкретной сложности) сортируем сначала по проценту от максимума (D22),
+      // а затем по общей сумме очков, среднему расстоянию и времени ответа.
+      if (!filter?.difficulty) {
+        const pctA = computeScorePercentage(a.total, a.maxPossible);
+        const pctB = computeScorePercentage(b.total, b.maxPossible);
+        if (pctB !== pctA) return pctB - pctA;
+      }
       if (b.total !== a.total) return b.total - a.total;
       if (a.avgDistanceKm !== b.avgDistanceKm) return a.avgDistanceKm - b.avgDistanceKm;
       return a.avgElapsedMs - b.avgElapsedMs;
@@ -365,7 +438,7 @@ export class LocalGameClient implements GameClient {
   }
 
   async getConfigs(): Promise<RoundConfig[]> {
-    return [...roundConfigs];
+    return [...this.configs];
   }
 
   getEvents(): TelemetryEvent[] {

@@ -8,7 +8,7 @@ import type { GeoPoint, ProjectionName } from '@geo/shared';
 import { describe, expect, it, vi } from 'vitest';
 import { MapRenderer } from '../src/map/MapRenderer.js';
 import { MAP_PALETTES, getMapPalette } from '../src/map/palettes.js';
-import { createMapProjection } from '../src/map/projections.js';
+import { buildRegionFrame, createMapProjection } from '../src/map/projections.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -79,6 +79,167 @@ describe('Проекции карты (projections.ts)', () => {
     expect(adapter.toGeo({ x: -5000, y: -5000 })).toBeNull();
     expect(adapter.toGeo({ x: Number.NaN, y: 100 })).toBeNull();
   });
+});
+
+describe('Региональные карты (D26): europe и uefa', () => {
+  const REGION_POINTS: Record<'europe' | 'uefa', Array<{ name: string; geo: GeoPoint }>> = {
+    europe: [
+      { name: 'Париж', geo: { lat: 48.8566, lon: 2.3522 } },
+      { name: 'Рейкьявик', geo: { lat: 64.1466, lon: -21.9426 } },
+      { name: 'Лиссабон', geo: { lat: 38.7223, lon: -9.1393 } },
+      { name: 'Москва', geo: { lat: 55.7558, lon: 37.6173 } },
+      { name: 'Никосия', geo: { lat: 35.1856, lon: 33.3823 } },
+      { name: 'Баку', geo: { lat: 40.4093, lon: 49.8671 } },
+      { name: 'Хельсинки', geo: { lat: 60.1699, lon: 24.9384 } },
+    ],
+    uefa: [
+      { name: 'Париж', geo: { lat: 48.8566, lon: 2.3522 } },
+      { name: 'Рейкьявик', geo: { lat: 64.1466, lon: -21.9426 } },
+      { name: 'Баку', geo: { lat: 40.4093, lon: 49.8671 } },
+      { name: 'Алматы', geo: { lat: 43.222, lon: 76.8512 } },
+      { name: 'Лиссабон', geo: { lat: 38.7223, lon: -9.1393 } },
+      { name: 'Никосия', geo: { lat: 35.1856, lon: 33.3823 } },
+    ],
+  };
+
+  it('региональная карта подстраивает ширину viewBox под контейнер 844×346, карта мира — нет', () => {
+    const makeContainer = () => {
+      const el = document.createElement('div');
+      Object.defineProperty(el, 'clientWidth', { configurable: true, value: 844 });
+      Object.defineProperty(el, 'clientHeight', { configurable: true, value: 346 });
+      return el;
+    };
+    const style = { projection: 'naturalEarth1' as const, palette: 'midnight' as const };
+
+    const regionContainer = makeContainer();
+    const regionMap = MapRenderer.render(regionContainer, style, { region: 'europe' });
+    const expectedWidth = Math.round(400 * (844 / 346));
+    expect(regionContainer.querySelector('svg')!.getAttribute('viewBox')).toBe(
+      `0 0 ${expectedWidth} 400`,
+    );
+    expect(regionContainer.querySelector('[data-layer="sphere"]')!.getAttribute('d')).toBe(
+      `M0,0L${expectedWidth},0L${expectedWidth},400L0,400Z`,
+    );
+    // Roundtrip остаётся точным и в расширенном viewBox
+    const paris = { lat: 48.8566, lon: 2.3522 };
+    const px = regionMap.toPx(paris)!;
+    expect(px.x).toBeGreaterThan(0);
+    expect(px.x).toBeLessThan(expectedWidth);
+    const back = regionMap.toGeo(px)!;
+    expect(Math.abs(back.lat - paris.lat)).toBeLessThan(0.01);
+    expect(Math.abs(back.lon - paris.lon)).toBeLessThan(0.01);
+    regionMap.destroy();
+
+    const worldContainer = makeContainer();
+    const worldMap = MapRenderer.render(worldContainer, style);
+    expect(worldContainer.querySelector('svg')!.getAttribute('viewBox')).toBe('0 0 800 400');
+    worldMap.destroy();
+  });
+
+  for (const region of ['europe', 'uefa'] as const) {
+    it(`${region}: все точки региона видны на экране и roundtrip toGeo(toPx(p)) ≈ p`, () => {
+      const adapter = createMapProjection('naturalEarth1', 800, 400, 8, region);
+      for (const { name, geo } of REGION_POINTS[region]) {
+        const px = adapter.toPx(geo);
+        expect(px, `${region}: toPx вернул null для ${name}`).not.toBeNull();
+        expect(px!.x, name).toBeGreaterThanOrEqual(0);
+        expect(px!.x, name).toBeLessThanOrEqual(800);
+        expect(px!.y, name).toBeGreaterThanOrEqual(0);
+        expect(px!.y, name).toBeLessThanOrEqual(400);
+
+        const back = adapter.toGeo(px!);
+        expect(back, `${region}: toGeo вернул null для ${name}`).not.toBeNull();
+        expect(Math.abs(back!.lat - geo.lat)).toBeLessThan(0.01);
+        expect(Math.abs(back!.lon - geo.lon)).toBeLessThan(0.01);
+      }
+
+      // Сетка пикселей внутри экрана: toPx(toGeo(px)) ≈ px
+      for (let x = 20; x <= 780; x += 95) {
+        for (let y = 20; y <= 380; y += 60) {
+          const geo = adapter.toGeo({ x, y });
+          expect(geo, `${region}: toGeo(${x},${y})`).not.toBeNull();
+          const px = adapter.toPx(geo!);
+          expect(Math.abs(px!.x - x)).toBeLessThan(0.01);
+          expect(Math.abs(px!.y - y)).toBeLessThan(0.01);
+        }
+      }
+    });
+
+    it(`${region}: рамка региона заполняет экран, а пользовательская проекция не влияет на карту`, () => {
+      const a = createMapProjection('naturalEarth1', 800, 400, 8, region);
+      const b = createMapProjection('robinson', 800, 400, 8, region);
+      const paris = { lat: 48.8566, lon: 2.3522 };
+      expect(a.toPx(paris)).toEqual(b.toPx(paris));
+
+      // Рамка вписана по высоте: верх и низ рамки почти касаются краёв экрана
+      const frame = buildRegionFrame(region);
+      const ys = frame.coordinates.map(([lon, lat]) => a.toPx({ lat, lon })!.y);
+      const xs = frame.coordinates.map(([lon, lat]) => a.toPx({ lat, lon })!.x);
+      expect(Math.min(...ys)).toBeLessThan(20);
+      expect(Math.max(...ys)).toBeGreaterThan(380);
+      expect(Math.min(...xs)).toBeGreaterThanOrEqual(7);
+      expect(Math.max(...xs)).toBeLessThanOrEqual(793);
+      // Ширина рамки — не меньше половины экрана (регион не «теряется» в углу)
+      expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(400);
+
+      // Тап за пределами экрана региональной карты не превращается в координаты
+      expect(a.toGeo({ x: -10, y: 200 })).toBeNull();
+      expect(a.toGeo({ x: 400, y: 410 })).toBeNull();
+    });
+
+    it(`${region}: Париж лежит в ожидаемой области экрана (запад-центр), Москва — восточнее и выше`, () => {
+      const adapter = createMapProjection('naturalEarth1', 800, 400, 8, region);
+      const paris = adapter.toPx({ lat: 48.8566, lon: 2.3522 })!;
+      const moscow = adapter.toPx({ lat: 55.7558, lon: 37.6173 })!;
+      expect(paris.x).toBeGreaterThan(150);
+      expect(paris.x).toBeLessThan(400);
+      expect(paris.y).toBeGreaterThan(150);
+      expect(paris.y).toBeLessThan(300);
+      expect(moscow.x).toBeGreaterThan(paris.x + 100);
+      expect(moscow.y).toBeLessThan(paris.y);
+    });
+
+    it(`${region}: SVG содержит только sphere/graticule/land/markers, океан закрывает весь экран`, () => {
+      const container = document.createElement('div');
+      const instance = MapRenderer.render(
+        container,
+        { projection: 'robinson', palette: 'midnight' },
+        { region, perfectRadiusKm: 25 },
+      );
+      const svg = container.querySelector('svg[data-testid="world-map-svg"]')!;
+      expect(svg.getAttribute('data-region')).toBe(region);
+      const layers = Array.from(svg.querySelectorAll('[data-layer]')).map((el) =>
+        el.getAttribute('data-layer'),
+      );
+      expect(layers).toEqual(['sphere', 'graticule', 'land', 'markers']);
+      expect(svg.querySelector('[data-layer="sphere"]')!.getAttribute('d')).toBe(
+        'M0,0L800,0L800,400L0,400Z',
+      );
+      expect(svg.querySelector('[data-layer="graticule"]')!.getAttribute('d')!.length).toBeGreaterThan(
+        100,
+      );
+      expect(svg.querySelector('[data-layer="land"]')!.getAttribute('d')!.length).toBeGreaterThan(1000);
+
+      // Кольцо идеального попадания учитывает радиус из параметров раунда
+      instance.setMarkers({ target: { lat: 48.8566, lon: 2.3522 } });
+      const smallRing = svg.querySelector('[data-marker="perfect-ring"]')!.getAttribute('d')!;
+      instance.destroy();
+
+      const container2 = document.createElement('div');
+      const instance2 = MapRenderer.render(
+        container2,
+        { projection: 'robinson', palette: 'midnight' },
+        { region, markers: { target: { lat: 48.8566, lon: 2.3522 } } },
+      );
+      const bigRing = container2.querySelector('[data-marker="perfect-ring"]')!.getAttribute('d')!;
+      const widthOf = (d: string) => {
+        const xs = Array.from(d.matchAll(/[ML]([\d.-]+),/g)).map((m) => Number(m[1]));
+        return Math.max(...xs) - Math.min(...xs);
+      };
+      expect(widthOf(bigRing)).toBeGreaterThan(widthOf(smallRing) * 4);
+      instance2.destroy();
+    });
+  }
 });
 
 describe('Инвариант «без государственных границ»', () => {

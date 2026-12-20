@@ -1,0 +1,2402 @@
+[
+  {
+    "id": "lm-q10285",
+    "kind": "landmark",
+    "name": {
+      "en": "Colosseum",
+      "ru": "Колизей"
+    },
+    "point": {
+      "lat": 41.890278,
+      "lon": 12.492222
+    },
+    "tier": 1,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q10285",
+    "hint": {
+      "en": "Rome, Italy",
+      "ru": "Рим, Италия"
+    },
+    "sitelinks": 148
+  },
+  {
+    "id": "lm-q106187",
+    "kind": "landmark",
+    "name": {
+      "en": "Giant's Causeway",
+      "ru": "Мостовая гигантов"
+    },
+    "point": {
+      "lat": 55.240833,
+      "lon": -6.511667
+    },
+    "tier": 2,
+    "countryCode": "GB",
+    "countryName": {
+      "en": "United Kingdom",
+      "ru": "Великобритания"
+    },
+    "qid": "Q106187",
+    "hint": {
+      "en": "United Kingdom",
+      "ru": "Великобритания"
+    },
+    "sitelinks": 75
+  },
+  {
+    "id": "lm-q11819",
+    "kind": "landmark",
+    "name": {
+      "en": "Hungarian Parliament Building",
+      "ru": "Здание венгерского парламента"
+    },
+    "point": {
+      "lat": 47.506944,
+      "lon": 19.045556
+    },
+    "tier": 2,
+    "countryCode": "HU",
+    "countryName": {
+      "en": "Hungary",
+      "ru": "Венгрия"
+    },
+    "qid": "Q11819",
+    "hint": {
+      "en": "Budapest, Hungary",
+      "ru": "Будапешт, Венгрия"
+    },
+    "sitelinks": 57
+  },
+  {
+    "id": "lm-q12506",
+    "kind": "landmark",
+    "name": {
+      "en": "Hagia Sophia",
+      "ru": "Собор Святой Софии"
+    },
+    "point": {
+      "lat": 41.008333,
+      "lon": 28.98
+    },
+    "tier": 1,
+    "countryCode": "TR",
+    "countryName": {
+      "en": "Turkey",
+      "ru": "Турция"
+    },
+    "qid": "Q12506",
+    "hint": {
+      "en": "Istanbul, Turkey",
+      "ru": "Стамбул, Турция"
+    },
+    "sitelinks": 152
+  },
+  {
+    "id": "lm-q12512",
+    "kind": "landmark",
+    "name": {
+      "en": "St. Peter's Basilica",
+      "ru": "Собор Святого Петра"
+    },
+    "point": {
+      "lat": 41.902222,
+      "lon": 12.453417
+    },
+    "tier": 1,
+    "countryCode": "VA",
+    "countryName": {
+      "en": "Vatican City",
+      "ru": "Ватикан"
+    },
+    "qid": "Q12512",
+    "hint": {
+      "en": "Vatican City",
+      "ru": "Ватикан"
+    },
+    "sitelinks": 133
+  },
+  {
+    "id": "lm-q1258473",
+    "kind": "landmark",
+    "name": {
+      "en": "Peterhof Palace",
+      "ru": "Петергоф"
+    },
+    "point": {
+      "lat": 59.88629,
+      "lon": 29.909722
+    },
+    "tier": 3,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q1258473",
+    "hint": {
+      "en": "Peterhof, Russia",
+      "ru": "Петергоф, Россия"
+    },
+    "sitelinks": 48
+  },
+  {
+    "id": "lm-q129846",
+    "kind": "landmark",
+    "name": {
+      "en": "St. Basil's Cathedral",
+      "ru": "Храм Василия Блаженного"
+    },
+    "point": {
+      "lat": 55.7525,
+      "lon": 37.623056
+    },
+    "tier": 1,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q129846",
+    "hint": {
+      "en": "Moscow, Russia",
+      "ru": "Москва, Россия"
+    },
+    "sitelinks": 79
+  },
+  {
+    "id": "lm-q131013",
+    "kind": "landmark",
+    "name": {
+      "en": "Acropolis of Athens",
+      "ru": "Афинский Акрополь"
+    },
+    "point": {
+      "lat": 37.971667,
+      "lon": 23.726111
+    },
+    "tier": 1,
+    "countryCode": "GR",
+    "countryName": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "qid": "Q131013",
+    "hint": {
+      "en": "Athens, Greece",
+      "ru": "Афины, Греция"
+    },
+    "sitelinks": 97
+  },
+  {
+    "id": "lm-q131330",
+    "kind": "landmark",
+    "name": {
+      "en": "Schönbrunn Palace",
+      "ru": "Шёнбрунн"
+    },
+    "point": {
+      "lat": 48.18479,
+      "lon": 16.31227
+    },
+    "tier": 2,
+    "countryCode": "AT",
+    "countryName": {
+      "en": "Austria",
+      "ru": "Австрия"
+    },
+    "qid": "Q131330",
+    "hint": {
+      "en": "Vienna, Austria",
+      "ru": "Вена, Австрия"
+    },
+    "sitelinks": 66
+  },
+  {
+    "id": "lm-q132783",
+    "kind": "landmark",
+    "name": {
+      "en": "Hermitage Museum",
+      "ru": "Эрмитаж"
+    },
+    "point": {
+      "lat": 59.940556,
+      "lon": 30.313611
+    },
+    "tier": 1,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q132783",
+    "hint": {
+      "en": "Saint Petersburg, Russia",
+      "ru": "Санкт-Петербург, Россия"
+    },
+    "sitelinks": 88
+  },
+  {
+    "id": "lm-q133274",
+    "kind": "landmark",
+    "name": {
+      "en": "Kremlin",
+      "ru": "Московский Кремль"
+    },
+    "point": {
+      "lat": 55.751667,
+      "lon": 37.617778
+    },
+    "tier": 1,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q133274",
+    "hint": {
+      "en": "Moscow, Russia",
+      "ru": "Москва, Россия"
+    },
+    "sitelinks": 99
+  },
+  {
+    "id": "lm-q1374",
+    "kind": "landmark",
+    "name": {
+      "en": "Matterhorn",
+      "ru": "Маттерхорн"
+    },
+    "point": {
+      "lat": 45.976389,
+      "lon": 7.658611
+    },
+    "tier": 1,
+    "countryCode": "CH",
+    "countryName": {
+      "en": "Switzerland",
+      "ru": "Швейцария"
+    },
+    "qid": "Q1374",
+    "hint": {
+      "en": "Switzerland",
+      "ru": "Швейцария"
+    },
+    "sitelinks": 93
+  },
+  {
+    "id": "lm-q1482013",
+    "kind": "landmark",
+    "name": {
+      "en": "Trakai Island Castle",
+      "ru": "Тракайский замок"
+    },
+    "point": {
+      "lat": 54.6525,
+      "lon": 24.933056
+    },
+    "tier": 3,
+    "countryCode": "LT",
+    "countryName": {
+      "en": "Lithuania",
+      "ru": "Литва"
+    },
+    "qid": "Q1482013",
+    "hint": {
+      "en": "Trakai, Lithuania",
+      "ru": "Тракай, Литва"
+    },
+    "sitelinks": 37
+  },
+  {
+    "id": "lm-q151330",
+    "kind": "landmark",
+    "name": {
+      "en": "Sanssouci",
+      "ru": "Сан-Суси"
+    },
+    "point": {
+      "lat": 52.403257,
+      "lon": 13.038626
+    },
+    "tier": 3,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q151330",
+    "hint": {
+      "en": "Potsdam, Germany",
+      "ru": "Потсдам, Германия"
+    },
+    "sitelinks": 53
+  },
+  {
+    "id": "lm-q153430",
+    "kind": "landmark",
+    "name": {
+      "en": "Bryggen",
+      "ru": "Брюгген"
+    },
+    "point": {
+      "lat": 60.3975,
+      "lon": 5.323333
+    },
+    "tier": 3,
+    "countryCode": "NO",
+    "countryName": {
+      "en": "Norway",
+      "ru": "Норвегия"
+    },
+    "qid": "Q153430",
+    "hint": {
+      "en": "Bergen, Norway",
+      "ru": "Берген, Норвегия"
+    },
+    "sitelinks": 47
+  },
+  {
+    "id": "lm-q157229",
+    "kind": "landmark",
+    "name": {
+      "en": "Frauenkirche",
+      "ru": "Фрауэнкирхе"
+    },
+    "point": {
+      "lat": 51.051944,
+      "lon": 13.741667
+    },
+    "tier": 3,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q157229",
+    "hint": {
+      "en": "Dresden, Germany",
+      "ru": "Дрезден, Германия"
+    },
+    "sitelinks": 48
+  },
+  {
+    "id": "lm-q1601986",
+    "kind": "landmark",
+    "name": {
+      "en": "The Motherland Calls",
+      "ru": "Родина-мать"
+    },
+    "point": {
+      "lat": 48.742278,
+      "lon": 44.537083
+    },
+    "tier": 3,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q1601986",
+    "hint": {
+      "en": "Volgograd, Russia",
+      "ru": "Волгоград, Россия"
+    },
+    "sitelinks": 54
+  },
+  {
+    "id": "lm-q164150",
+    "kind": "landmark",
+    "name": {
+      "en": "Palace of the Parliament",
+      "ru": "Дворец парламента"
+    },
+    "point": {
+      "lat": 44.4275,
+      "lon": 26.0875
+    },
+    "tier": 3,
+    "countryCode": "RO",
+    "countryName": {
+      "en": "Romania",
+      "ru": "Румыния"
+    },
+    "qid": "Q164150",
+    "hint": {
+      "en": "Bucharest, Romania",
+      "ru": "Бухарест, Румыния"
+    },
+    "sitelinks": 45
+  },
+  {
+    "id": "lm-q167566",
+    "kind": "landmark",
+    "name": {
+      "en": "Palace of Culture and Science",
+      "ru": "Дворец культуры и науки"
+    },
+    "point": {
+      "lat": 52.231667,
+      "lon": 21.006389
+    },
+    "tier": 3,
+    "countryCode": "PL",
+    "countryName": {
+      "en": "Poland",
+      "ru": "Польша"
+    },
+    "qid": "Q167566",
+    "hint": {
+      "en": "Warsaw, Poland",
+      "ru": "Варшава, Польша"
+    },
+    "sitelinks": 51
+  },
+  {
+    "id": "lm-q16990",
+    "kind": "landmark",
+    "name": {
+      "en": "Mount Etna",
+      "ru": "Этна"
+    },
+    "point": {
+      "lat": 37.750835,
+      "lon": 14.99322
+    },
+    "tier": 1,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q16990",
+    "hint": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "sitelinks": 125
+  },
+  {
+    "id": "lm-q172988",
+    "kind": "landmark",
+    "name": {
+      "en": "St Mark's Basilica",
+      "ru": "Собор Святого Марка"
+    },
+    "point": {
+      "lat": 45.434444,
+      "lon": 12.339722
+    },
+    "tier": 2,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q172988",
+    "hint": {
+      "en": "Venice, Italy",
+      "ru": "Венеция, Италия"
+    },
+    "sitelinks": 65
+  },
+  {
+    "id": "lm-q173527",
+    "kind": "landmark",
+    "name": {
+      "en": "Knossos",
+      "ru": "Кносс"
+    },
+    "point": {
+      "lat": 35.297961,
+      "lon": 25.163156
+    },
+    "tier": 2,
+    "countryCode": "GR",
+    "countryName": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "qid": "Q173527",
+    "hint": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "sitelinks": 72
+  },
+  {
+    "id": "lm-q179199",
+    "kind": "landmark",
+    "name": {
+      "en": "Guggenheim Museum Bilbao",
+      "ru": "Музей Гуггенхайма в Бильбао"
+    },
+    "point": {
+      "lat": 43.26883,
+      "lon": -2.934099
+    },
+    "tier": 2,
+    "countryCode": "ES",
+    "countryName": {
+      "en": "Spain",
+      "ru": "Испания"
+    },
+    "qid": "Q179199",
+    "hint": {
+      "en": "Bilbao, Spain",
+      "ru": "Бильбао, Испания"
+    },
+    "sitelinks": 68
+  },
+  {
+    "id": "lm-q18068",
+    "kind": "landmark",
+    "name": {
+      "en": "Milan Cathedral",
+      "ru": "Миланский собор"
+    },
+    "point": {
+      "lat": 45.463968,
+      "lon": 9.190578
+    },
+    "tier": 2,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q18068",
+    "hint": {
+      "en": "Milan, Italy",
+      "ru": "Милан, Италия"
+    },
+    "sitelinks": 78
+  },
+  {
+    "id": "lm-q180901",
+    "kind": "landmark",
+    "name": {
+      "en": "Atomium",
+      "ru": "Атомиум"
+    },
+    "point": {
+      "lat": 50.895,
+      "lon": 4.341389
+    },
+    "tier": 3,
+    "countryCode": "BE",
+    "countryName": {
+      "en": "Belgium",
+      "ru": "Бельгия"
+    },
+    "qid": "Q180901",
+    "hint": {
+      "en": "Brussels, Belgium",
+      "ru": "Брюссель, Бельгия"
+    },
+    "sitelinks": 53
+  },
+  {
+    "id": "lm-q185382",
+    "kind": "landmark",
+    "name": {
+      "en": "Trevi Fountain",
+      "ru": "Фонтан Треви"
+    },
+    "point": {
+      "lat": 41.900932,
+      "lon": 12.483313
+    },
+    "tier": 1,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q185382",
+    "hint": {
+      "en": "Rome, Italy",
+      "ru": "Рим, Италия"
+    },
+    "sitelinks": 68
+  },
+  {
+    "id": "lm-q18820",
+    "kind": "landmark",
+    "name": {
+      "en": "Wawel Castle",
+      "ru": "Вавельский замок"
+    },
+    "point": {
+      "lat": 50.0544,
+      "lon": 19.9366
+    },
+    "tier": 3,
+    "countryCode": "PL",
+    "countryName": {
+      "en": "Poland",
+      "ru": "Польша"
+    },
+    "qid": "Q18820",
+    "hint": {
+      "en": "Kraków, Poland",
+      "ru": "Краков, Польша"
+    },
+    "sitelinks": 33
+  },
+  {
+    "id": "lm-q188528",
+    "kind": "landmark",
+    "name": {
+      "en": "Stari Most",
+      "ru": "Старый мост"
+    },
+    "point": {
+      "lat": 43.337278,
+      "lon": 17.815028
+    },
+    "tier": 2,
+    "countryCode": "BA",
+    "countryName": {
+      "en": "Bosnia and Herzegovina",
+      "ru": "Босния и Герцеговина"
+    },
+    "qid": "Q188528",
+    "hint": {
+      "en": "Mostar, Bosnia and Herzegovina",
+      "ru": "Мостар, Босния и Герцеговина"
+    },
+    "sitelinks": 61
+  },
+  {
+    "id": "lm-q189764",
+    "kind": "landmark",
+    "name": {
+      "en": "Pont du Gard",
+      "ru": "Пон-дю-Гар"
+    },
+    "point": {
+      "lat": 43.9473,
+      "lon": 4.5355
+    },
+    "tier": 2,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q189764",
+    "hint": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "sitelinks": 59
+  },
+  {
+    "id": "lm-q189849",
+    "kind": "landmark",
+    "name": {
+      "en": "Plitvice Lakes National Park",
+      "ru": "Плитвицкие озёра"
+    },
+    "point": {
+      "lat": 44.880445,
+      "lon": 15.616035
+    },
+    "tier": 2,
+    "countryCode": "HR",
+    "countryName": {
+      "en": "Croatia",
+      "ru": "Хорватия"
+    },
+    "qid": "Q189849",
+    "hint": {
+      "en": "Croatia",
+      "ru": "Хорватия"
+    },
+    "sitelinks": 71
+  },
+  {
+    "id": "lm-q190804",
+    "kind": "landmark",
+    "name": {
+      "en": "Rijksmuseum",
+      "ru": "Рейксмюсеум"
+    },
+    "point": {
+      "lat": 52.36,
+      "lon": 4.885278
+    },
+    "tier": 2,
+    "countryCode": "NL",
+    "countryName": {
+      "en": "Netherlands",
+      "ru": "Нидерланды"
+    },
+    "qid": "Q190804",
+    "hint": {
+      "en": "Amsterdam, Netherlands",
+      "ru": "Амстердам, Нидерланды"
+    },
+    "sitelinks": 70
+  },
+  {
+    "id": "lm-q191739",
+    "kind": "landmark",
+    "name": {
+      "en": "Florence Cathedral",
+      "ru": "Санта-Мария-дель-Фьоре"
+    },
+    "point": {
+      "lat": 43.773056,
+      "lon": 11.256944
+    },
+    "tier": 2,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q191739",
+    "hint": {
+      "en": "Florence, Italy",
+      "ru": "Флоренция, Италия"
+    },
+    "sitelinks": 71
+  },
+  {
+    "id": "lm-q193369",
+    "kind": "landmark",
+    "name": {
+      "en": "Prague Castle",
+      "ru": "Пражский Град"
+    },
+    "point": {
+      "lat": 50.09,
+      "lon": 14.4
+    },
+    "tier": 2,
+    "countryCode": "CZ",
+    "countryName": {
+      "en": "Czech Republic",
+      "ru": "Чехия"
+    },
+    "qid": "Q193369",
+    "hint": {
+      "en": "Prague, Czech Republic",
+      "ru": "Прага, Чехия"
+    },
+    "sitelinks": 66
+  },
+  {
+    "id": "lm-q193989",
+    "kind": "landmark",
+    "name": {
+      "en": "Geirangerfjord",
+      "ru": "Гейрангер-фьорд"
+    },
+    "point": {
+      "lat": 62.094444,
+      "lon": 7.080556
+    },
+    "tier": 2,
+    "countryCode": "NO",
+    "countryName": {
+      "en": "Norway",
+      "ru": "Норвегия"
+    },
+    "qid": "Q193989",
+    "hint": {
+      "en": "Norway",
+      "ru": "Норвегия"
+    },
+    "sitelinks": 58
+  },
+  {
+    "id": "lm-q19675",
+    "kind": "landmark",
+    "name": {
+      "en": "Louvre",
+      "ru": "Лувр"
+    },
+    "point": {
+      "lat": 48.861111,
+      "lon": 2.335833
+    },
+    "tier": 1,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q19675",
+    "hint": {
+      "en": "Paris, France",
+      "ru": "Париж, Франция"
+    },
+    "sitelinks": 171
+  },
+  {
+    "id": "lm-q204871",
+    "kind": "landmark",
+    "name": {
+      "en": "Charles Bridge",
+      "ru": "Карлов мост"
+    },
+    "point": {
+      "lat": 50.086389,
+      "lon": 14.411944
+    },
+    "tier": 2,
+    "countryCode": "CZ",
+    "countryName": {
+      "en": "Czech Republic",
+      "ru": "Чехия"
+    },
+    "qid": "Q204871",
+    "hint": {
+      "en": "Prague, Czech Republic",
+      "ru": "Прага, Чехия"
+    },
+    "sitelinks": 62
+  },
+  {
+    "id": "lm-q205136",
+    "kind": "landmark",
+    "name": {
+      "en": "Santiago de Compostela Cathedral",
+      "ru": "Собор Святого Иакова"
+    },
+    "point": {
+      "lat": 42.880556,
+      "lon": -8.544444
+    },
+    "tier": 2,
+    "countryCode": "ES",
+    "countryName": {
+      "en": "Spain",
+      "ru": "Испания"
+    },
+    "qid": "Q205136",
+    "hint": {
+      "en": "Santiago de Compostela, Spain",
+      "ru": "Сантьяго-де-Компостела, Испания"
+    },
+    "sitelinks": 66
+  },
+  {
+    "id": "lm-q205367",
+    "kind": "landmark",
+    "name": {
+      "en": "Château de Chambord",
+      "ru": "Замок Шамбор"
+    },
+    "point": {
+      "lat": 47.616111,
+      "lon": 1.517222
+    },
+    "tier": 2,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q205367",
+    "hint": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "sitelinks": 55
+  },
+  {
+    "id": "lm-q207945",
+    "kind": "landmark",
+    "name": {
+      "en": "Rila Monastery",
+      "ru": "Рильский монастырь"
+    },
+    "point": {
+      "lat": 42.134379,
+      "lon": 23.339551
+    },
+    "tier": 3,
+    "countryCode": "BG",
+    "countryName": {
+      "en": "Bulgaria",
+      "ru": "Болгария"
+    },
+    "qid": "Q207945",
+    "hint": {
+      "en": "Bulgaria",
+      "ru": "Болгария"
+    },
+    "sitelinks": 51
+  },
+  {
+    "id": "lm-q20892",
+    "kind": "landmark",
+    "name": {
+      "en": "Mont-Saint-Michel",
+      "ru": "Мон-Сен-Мишель"
+    },
+    "point": {
+      "lat": 48.635833,
+      "lon": -1.510278
+    },
+    "tier": 1,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q20892",
+    "hint": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "sitelinks": 97
+  },
+  {
+    "id": "lm-q209643",
+    "kind": "landmark",
+    "name": {
+      "en": "Mir Castle Complex",
+      "ru": "Мирский замок"
+    },
+    "point": {
+      "lat": 53.451267,
+      "lon": 26.472894
+    },
+    "tier": 3,
+    "countryCode": "BY",
+    "countryName": {
+      "en": "Belarus",
+      "ru": "Беларусь"
+    },
+    "qid": "Q209643",
+    "hint": {
+      "en": "Belarus",
+      "ru": "Беларусь"
+    },
+    "sitelinks": 49
+  },
+  {
+    "id": "lm-q212065",
+    "kind": "landmark",
+    "name": {
+      "en": "Edinburgh Castle",
+      "ru": "Эдинбургский замок"
+    },
+    "point": {
+      "lat": 55.9487,
+      "lon": -3.20073
+    },
+    "tier": 2,
+    "countryCode": "GB",
+    "countryName": {
+      "en": "United Kingdom",
+      "ru": "Великобритания"
+    },
+    "qid": "Q212065",
+    "hint": {
+      "en": "Edinburgh, United Kingdom",
+      "ru": "Эдинбург, Великобритания"
+    },
+    "sitelinks": 58
+  },
+  {
+    "id": "lm-q212867",
+    "kind": "landmark",
+    "name": {
+      "en": "Park Güell",
+      "ru": "Парк Гуэль"
+    },
+    "point": {
+      "lat": 41.413611,
+      "lon": 2.152778
+    },
+    "tier": 2,
+    "countryCode": "ES",
+    "countryName": {
+      "en": "Spain",
+      "ru": "Испания"
+    },
+    "qid": "Q212867",
+    "hint": {
+      "en": "Barcelona, Spain",
+      "ru": "Барселона, Испания"
+    },
+    "sitelinks": 55
+  },
+  {
+    "id": "lm-q214619",
+    "kind": "landmark",
+    "name": {
+      "en": "The Little Mermaid",
+      "ru": "Русалочка"
+    },
+    "point": {
+      "lat": 55.69286,
+      "lon": 12.59926
+    },
+    "tier": 1,
+    "countryCode": "DK",
+    "countryName": {
+      "en": "Denmark",
+      "ru": "Дания"
+    },
+    "qid": "Q214619",
+    "hint": {
+      "en": "Copenhagen, Denmark",
+      "ru": "Копенгаген, Дания"
+    },
+    "sitelinks": 84
+  },
+  {
+    "id": "lm-q215003",
+    "kind": "landmark",
+    "name": {
+      "en": "Belém Tower",
+      "ru": "Башня Белен"
+    },
+    "point": {
+      "lat": 38.691389,
+      "lon": -9.215833
+    },
+    "tier": 2,
+    "countryCode": "PT",
+    "countryName": {
+      "en": "Portugal",
+      "ru": "Португалия"
+    },
+    "qid": "Q215003",
+    "hint": {
+      "en": "Lisbon, Portugal",
+      "ru": "Лиссабон, Португалия"
+    },
+    "sitelinks": 57
+  },
+  {
+    "id": "lm-q215423",
+    "kind": "landmark",
+    "name": {
+      "en": "Saint Isaac's Cathedral",
+      "ru": "Исаакиевский собор"
+    },
+    "point": {
+      "lat": 59.934047,
+      "lon": 30.30595
+    },
+    "tier": 2,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q215423",
+    "hint": {
+      "en": "Saint Petersburg, Russia",
+      "ru": "Санкт-Петербург, Россия"
+    },
+    "sitelinks": 57
+  },
+  {
+    "id": "lm-q215429",
+    "kind": "landmark",
+    "name": {
+      "en": "Grand-Place",
+      "ru": "Гран-Плас"
+    },
+    "point": {
+      "lat": 50.846708,
+      "lon": 4.352538
+    },
+    "tier": 2,
+    "countryCode": "BE",
+    "countryName": {
+      "en": "Belgium",
+      "ru": "Бельгия"
+    },
+    "qid": "Q215429",
+    "hint": {
+      "en": "Brussels, Belgium",
+      "ru": "Брюссель, Бельгия"
+    },
+    "sitelinks": 56
+  },
+  {
+    "id": "lm-q2164919",
+    "kind": "landmark",
+    "name": {
+      "en": "Český Krumlov Castle",
+      "ru": "Крумловский замок"
+    },
+    "point": {
+      "lat": 48.8125,
+      "lon": 14.315278
+    },
+    "tier": 3,
+    "countryCode": "CZ",
+    "countryName": {
+      "en": "Czech Republic",
+      "ru": "Чехия"
+    },
+    "qid": "Q2164919",
+    "hint": {
+      "en": "Český Krumlov, Czech Republic",
+      "ru": "Чески-Крумлов, Чехия"
+    },
+    "sitelinks": 29
+  },
+  {
+    "id": "lm-q216846",
+    "kind": "landmark",
+    "name": {
+      "en": "Great Geysir",
+      "ru": "Большой гейзер"
+    },
+    "point": {
+      "lat": 64.313834,
+      "lon": -20.299494
+    },
+    "tier": 3,
+    "countryCode": "IS",
+    "countryName": {
+      "en": "Iceland",
+      "ru": "Исландия"
+    },
+    "qid": "Q216846",
+    "hint": {
+      "en": "Iceland",
+      "ru": "Исландия"
+    },
+    "sitelinks": 38
+  },
+  {
+    "id": "lm-q231606",
+    "kind": "landmark",
+    "name": {
+      "en": "Seville Cathedral",
+      "ru": "Севильский собор"
+    },
+    "point": {
+      "lat": 37.385742,
+      "lon": -5.993096
+    },
+    "tier": 2,
+    "countryCode": "ES",
+    "countryName": {
+      "en": "Spain",
+      "ru": "Испания"
+    },
+    "qid": "Q231606",
+    "hint": {
+      "en": "Seville, Spain",
+      "ru": "Севилья, Испания"
+    },
+    "sitelinks": 63
+  },
+  {
+    "id": "lm-q239477",
+    "kind": "landmark",
+    "name": {
+      "en": "Cliffs of Moher",
+      "ru": "Утёсы Мохер"
+    },
+    "point": {
+      "lat": 52.936111,
+      "lon": -9.470833
+    },
+    "tier": 3,
+    "countryCode": "IE",
+    "countryName": {
+      "en": "Ireland",
+      "ru": "Ирландия"
+    },
+    "qid": "Q239477",
+    "hint": {
+      "en": "Ireland",
+      "ru": "Ирландия"
+    },
+    "sitelinks": 48
+  },
+  {
+    "id": "lm-q242711",
+    "kind": "landmark",
+    "name": {
+      "en": "Kyiv Pechersk Lavra",
+      "ru": "Киево-Печерская лавра"
+    },
+    "point": {
+      "lat": 50.434148,
+      "lon": 30.558323
+    },
+    "tier": 2,
+    "countryCode": "UA",
+    "countryName": {
+      "en": "Ukraine",
+      "ru": "Украина"
+    },
+    "qid": "Q242711",
+    "hint": {
+      "en": "Kyiv, Ukraine",
+      "ru": "Киев, Украина"
+    },
+    "sitelinks": 68
+  },
+  {
+    "id": "lm-q243",
+    "kind": "landmark",
+    "name": {
+      "en": "Eiffel Tower",
+      "ru": "Эйфелева башня"
+    },
+    "point": {
+      "lat": 48.858296,
+      "lon": 2.294479
+    },
+    "tier": 1,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q243",
+    "hint": {
+      "en": "Paris, France",
+      "ru": "Париж, Франция"
+    },
+    "sitelinks": 193
+  },
+  {
+    "id": "lm-q244947",
+    "kind": "landmark",
+    "name": {
+      "en": "Aqueduct of Segovia",
+      "ru": "Акведук в Сеговии"
+    },
+    "point": {
+      "lat": 40.947889,
+      "lon": -4.117806
+    },
+    "tier": 2,
+    "countryCode": "ES",
+    "countryName": {
+      "en": "Spain",
+      "ru": "Испания"
+    },
+    "qid": "Q244947",
+    "hint": {
+      "en": "Segovia, Spain",
+      "ru": "Сеговия, Испания"
+    },
+    "sitelinks": 58
+  },
+  {
+    "id": "lm-q271466",
+    "kind": "landmark",
+    "name": {
+      "en": "Hallgrímskirkja",
+      "ru": "Хадльгримскиркья"
+    },
+    "point": {
+      "lat": 64.141944,
+      "lon": -21.926944
+    },
+    "tier": 3,
+    "countryCode": "IS",
+    "countryName": {
+      "en": "Iceland",
+      "ru": "Исландия"
+    },
+    "qid": "Q271466",
+    "hint": {
+      "en": "Reykjavík, Iceland",
+      "ru": "Рейкьявик, Исландия"
+    },
+    "sitelinks": 43
+  },
+  {
+    "id": "lm-q275639",
+    "kind": "landmark",
+    "name": {
+      "en": "Cinque Terre",
+      "ru": "Чинкве-Терре"
+    },
+    "point": {
+      "lat": 44.126944,
+      "lon": 9.709444
+    },
+    "tier": 2,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q275639",
+    "hint": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "sitelinks": 67
+  },
+  {
+    "id": "lm-q28785",
+    "kind": "landmark",
+    "name": {
+      "en": "Sacré-Cœur",
+      "ru": "Базилика Сакре-Кёр"
+    },
+    "point": {
+      "lat": 48.88665,
+      "lon": 2.34295
+    },
+    "tier": 2,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q28785",
+    "hint": {
+      "en": "Paris, France",
+      "ru": "Париж, Франция"
+    },
+    "sitelinks": 61
+  },
+  {
+    "id": "lm-q2946",
+    "kind": "landmark",
+    "name": {
+      "en": "Palace of Versailles",
+      "ru": "Версальский дворец"
+    },
+    "point": {
+      "lat": 48.804722,
+      "lon": 2.120278
+    },
+    "tier": 1,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q2946",
+    "hint": {
+      "en": "Versailles, France",
+      "ru": "Версаль, Франция"
+    },
+    "sitelinks": 109
+  },
+  {
+    "id": "lm-q2981",
+    "kind": "landmark",
+    "name": {
+      "en": "Notre-Dame de Paris",
+      "ru": "Собор Парижской Богоматери"
+    },
+    "point": {
+      "lat": 48.853,
+      "lon": 2.3498
+    },
+    "tier": 1,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q2981",
+    "hint": {
+      "en": "Paris, France",
+      "ru": "Париж, Франция"
+    },
+    "sitelinks": 125
+  },
+  {
+    "id": "lm-q3125051",
+    "kind": "landmark",
+    "name": {
+      "en": "Meteora",
+      "ru": "Метеора"
+    },
+    "point": {
+      "lat": 39.7125,
+      "lon": 21.626667
+    },
+    "tier": 2,
+    "countryCode": "GR",
+    "countryName": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "qid": "Q3125051",
+    "hint": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "sitelinks": 71
+  },
+  {
+    "id": "lm-q33200",
+    "kind": "landmark",
+    "name": {
+      "en": "Mosque–Cathedral of Córdoba",
+      "ru": "Мескита"
+    },
+    "point": {
+      "lat": 37.878865,
+      "lon": -4.779342
+    },
+    "tier": 2,
+    "countryCode": "ES",
+    "countryName": {
+      "en": "Spain",
+      "ru": "Испания"
+    },
+    "qid": "Q33200",
+    "hint": {
+      "en": "Córdoba, Spain",
+      "ru": "Кордова, Испания"
+    },
+    "sitelinks": 62
+  },
+  {
+    "id": "lm-q339503",
+    "kind": "landmark",
+    "name": {
+      "en": "Newgrange",
+      "ru": "Ньюгрейндж"
+    },
+    "point": {
+      "lat": 53.694725,
+      "lon": -6.475566
+    },
+    "tier": 3,
+    "countryCode": "IE",
+    "countryName": {
+      "en": "Ireland",
+      "ru": "Ирландия"
+    },
+    "qid": "Q339503",
+    "hint": {
+      "en": "Ireland",
+      "ru": "Ирландия"
+    },
+    "sitelinks": 48
+  },
+  {
+    "id": "lm-q372647",
+    "kind": "landmark",
+    "name": {
+      "en": "Chillon Castle",
+      "ru": "Шильонский замок"
+    },
+    "point": {
+      "lat": 46.414167,
+      "lon": 6.9275
+    },
+    "tier": 3,
+    "countryCode": "CH",
+    "countryName": {
+      "en": "Switzerland",
+      "ru": "Швейцария"
+    },
+    "qid": "Q372647",
+    "hint": {
+      "en": "Switzerland",
+      "ru": "Швейцария"
+    },
+    "sitelinks": 48
+  },
+  {
+    "id": "lm-q38646",
+    "kind": "landmark",
+    "name": {
+      "en": "Peter and Paul Fortress",
+      "ru": "Петропавловская крепость"
+    },
+    "point": {
+      "lat": 59.95,
+      "lon": 30.316667
+    },
+    "tier": 3,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q38646",
+    "hint": {
+      "en": "Saint Petersburg, Russia",
+      "ru": "Санкт-Петербург, Россия"
+    },
+    "sitelinks": 53
+  },
+  {
+    "id": "lm-q389269",
+    "kind": "landmark",
+    "name": {
+      "en": "Cité de Carcassonne",
+      "ru": "Крепость Каркасон"
+    },
+    "point": {
+      "lat": 43.206439,
+      "lon": 2.363788
+    },
+    "tier": 3,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q389269",
+    "hint": {
+      "en": "Carcassonne, France",
+      "ru": "Каркасон, Франция"
+    },
+    "sitelinks": 38
+  },
+  {
+    "id": "lm-q390275",
+    "kind": "landmark",
+    "name": {
+      "en": "Bran Castle",
+      "ru": "Замок Бран"
+    },
+    "point": {
+      "lat": 45.515,
+      "lon": 25.3671
+    },
+    "tier": 3,
+    "countryCode": "RO",
+    "countryName": {
+      "en": "Romania",
+      "ru": "Румыния"
+    },
+    "qid": "Q390275",
+    "hint": {
+      "en": "Romania",
+      "ru": "Румыния"
+    },
+    "sitelinks": 50
+  },
+  {
+    "id": "lm-q39054",
+    "kind": "landmark",
+    "name": {
+      "en": "Leaning Tower of Pisa",
+      "ru": "Пизанская башня"
+    },
+    "point": {
+      "lat": 43.72301,
+      "lon": 10.396624
+    },
+    "tier": 1,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q39054",
+    "hint": {
+      "en": "Pisa, Italy",
+      "ru": "Пиза, Италия"
+    },
+    "sitelinks": 119
+  },
+  {
+    "id": "lm-q39671",
+    "kind": "landmark",
+    "name": {
+      "en": "Stonehenge",
+      "ru": "Стоунхендж"
+    },
+    "point": {
+      "lat": 51.178889,
+      "lon": -1.826111
+    },
+    "tier": 1,
+    "countryCode": "GB",
+    "countryName": {
+      "en": "United Kingdom",
+      "ru": "Великобритания"
+    },
+    "qid": "Q39671",
+    "hint": {
+      "en": "United Kingdom",
+      "ru": "Великобритания"
+    },
+    "sitelinks": 136
+  },
+  {
+    "id": "lm-q41225",
+    "kind": "landmark",
+    "name": {
+      "en": "Big Ben",
+      "ru": "Биг-Бен"
+    },
+    "point": {
+      "lat": 51.50067,
+      "lon": -0.12457
+    },
+    "tier": 1,
+    "countryCode": "GB",
+    "countryName": {
+      "en": "United Kingdom",
+      "ru": "Великобритания"
+    },
+    "qid": "Q41225",
+    "hint": {
+      "en": "London, United Kingdom",
+      "ru": "Лондон, Великобритания"
+    },
+    "sitelinks": 88
+  },
+  {
+    "id": "lm-q4152",
+    "kind": "landmark",
+    "name": {
+      "en": "Neuschwanstein Castle",
+      "ru": "Нойшванштайн"
+    },
+    "point": {
+      "lat": 47.557489,
+      "lon": 10.749442
+    },
+    "tier": 1,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q4152",
+    "hint": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "sitelinks": 93
+  },
+  {
+    "id": "lm-q4176",
+    "kind": "landmark",
+    "name": {
+      "en": "Cologne Cathedral",
+      "ru": "Кёльнский собор"
+    },
+    "point": {
+      "lat": 50.941389,
+      "lon": 6.958333
+    },
+    "tier": 1,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q4176",
+    "hint": {
+      "en": "Cologne, Germany",
+      "ru": "Кёльн, Германия"
+    },
+    "sitelinks": 86
+  },
+  {
+    "id": "lm-q42182",
+    "kind": "landmark",
+    "name": {
+      "en": "Buckingham Palace",
+      "ru": "Букингемский дворец"
+    },
+    "point": {
+      "lat": 51.501,
+      "lon": -0.142
+    },
+    "tier": 1,
+    "countryCode": "GB",
+    "countryName": {
+      "en": "United Kingdom",
+      "ru": "Великобритания"
+    },
+    "qid": "Q42182",
+    "hint": {
+      "en": "London, United Kingdom",
+      "ru": "Лондон, Великобритания"
+    },
+    "sitelinks": 95
+  },
+  {
+    "id": "lm-q43105",
+    "kind": "landmark",
+    "name": {
+      "en": "Mount Elbrus",
+      "ru": "Эльбрус"
+    },
+    "point": {
+      "lat": 43.35254,
+      "lon": 42.437875
+    },
+    "tier": 1,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q43105",
+    "hint": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "sitelinks": 113
+  },
+  {
+    "id": "lm-q43280",
+    "kind": "landmark",
+    "name": {
+      "en": "Oslo Opera House",
+      "ru": "Оперный театр Осло"
+    },
+    "point": {
+      "lat": 59.906944,
+      "lon": 10.753611
+    },
+    "tier": 3,
+    "countryCode": "NO",
+    "countryName": {
+      "en": "Norway",
+      "ru": "Норвегия"
+    },
+    "qid": "Q43280",
+    "hint": {
+      "en": "Oslo, Norway",
+      "ru": "Осло, Норвегия"
+    },
+    "sitelinks": 44
+  },
+  {
+    "id": "lm-q43282",
+    "kind": "landmark",
+    "name": {
+      "en": "Alexander Nevsky Cathedral",
+      "ru": "Александро-Невский собор"
+    },
+    "point": {
+      "lat": 42.695839,
+      "lon": 23.332969
+    },
+    "tier": 3,
+    "countryCode": "BG",
+    "countryName": {
+      "en": "Bulgaria",
+      "ru": "Болгария"
+    },
+    "qid": "Q43282",
+    "hint": {
+      "en": "Sofia, Bulgaria",
+      "ru": "София, Болгария"
+    },
+    "sitelinks": 52
+  },
+  {
+    "id": "lm-q43332",
+    "kind": "landmark",
+    "name": {
+      "en": "Pompeii",
+      "ru": "Помпеи"
+    },
+    "point": {
+      "lat": 40.750556,
+      "lon": 14.489722
+    },
+    "tier": 1,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q43332",
+    "hint": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "sitelinks": 122
+  },
+  {
+    "id": "lm-q47476",
+    "kind": "landmark",
+    "name": {
+      "en": "Alhambra",
+      "ru": "Альгамбра"
+    },
+    "point": {
+      "lat": 37.17634,
+      "lon": -3.58821
+    },
+    "tier": 1,
+    "countryCode": "ES",
+    "countryName": {
+      "en": "Spain",
+      "ru": "Испания"
+    },
+    "qid": "Q47476",
+    "hint": {
+      "en": "Granada, Spain",
+      "ru": "Гранада, Испания"
+    },
+    "sitelinks": 96
+  },
+  {
+    "id": "lm-q477462",
+    "kind": "landmark",
+    "name": {
+      "en": "Kizhi Pogost",
+      "ru": "Кижский погост"
+    },
+    "point": {
+      "lat": 62.06767,
+      "lon": 35.22345
+    },
+    "tier": 3,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q477462",
+    "hint": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "sitelinks": 35
+  },
+  {
+    "id": "lm-q48435",
+    "kind": "landmark",
+    "name": {
+      "en": "Sagrada Família",
+      "ru": "Саграда Фамилия"
+    },
+    "point": {
+      "lat": 41.40369,
+      "lon": 2.17433
+    },
+    "tier": 1,
+    "countryCode": "ES",
+    "countryName": {
+      "en": "Spain",
+      "ru": "Испания"
+    },
+    "qid": "Q48435",
+    "hint": {
+      "en": "Barcelona, Spain",
+      "ru": "Барселона, Испания"
+    },
+    "sitelinks": 110
+  },
+  {
+    "id": "lm-q49650",
+    "kind": "landmark",
+    "name": {
+      "en": "Loch Ness",
+      "ru": "Лох-Несс"
+    },
+    "point": {
+      "lat": 57.3,
+      "lon": -4.45
+    },
+    "tier": 2,
+    "countryCode": "GB",
+    "countryName": {
+      "en": "United Kingdom",
+      "ru": "Великобритания"
+    },
+    "qid": "Q49650",
+    "hint": {
+      "en": "United Kingdom",
+      "ru": "Великобритания"
+    },
+    "sitelinks": 80
+  },
+  {
+    "id": "lm-q524",
+    "kind": "landmark",
+    "name": {
+      "en": "Mount Vesuvius",
+      "ru": "Везувий"
+    },
+    "point": {
+      "lat": 40.82261,
+      "lon": 14.42919
+    },
+    "tier": 1,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q524",
+    "hint": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "sitelinks": 136
+  },
+  {
+    "id": "lm-q583",
+    "kind": "landmark",
+    "name": {
+      "en": "Mont Blanc",
+      "ru": "Монблан"
+    },
+    "point": {
+      "lat": 45.832778,
+      "lon": 6.865
+    },
+    "tier": 1,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q583",
+    "hint": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "sitelinks": 128
+  },
+  {
+    "id": "lm-q5943",
+    "kind": "landmark",
+    "name": {
+      "en": "St. Stephen's Cathedral",
+      "ru": "Собор Святого Стефана в Вене"
+    },
+    "point": {
+      "lat": 48.208427,
+      "lon": 16.373256
+    },
+    "tier": 2,
+    "countryCode": "AT",
+    "countryName": {
+      "en": "Austria",
+      "ru": "Австрия"
+    },
+    "qid": "Q5943",
+    "hint": {
+      "en": "Vienna, Austria",
+      "ru": "Вена, Австрия"
+    },
+    "sitelinks": 60
+  },
+  {
+    "id": "lm-q641556",
+    "kind": "landmark",
+    "name": {
+      "en": "Verona Arena",
+      "ru": "Арена ди Верона"
+    },
+    "point": {
+      "lat": 45.438889,
+      "lon": 10.994444
+    },
+    "tier": 3,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q641556",
+    "hint": {
+      "en": "Verona, Italy",
+      "ru": "Верона, Италия"
+    },
+    "sitelinks": 44
+  },
+  {
+    "id": "lm-q64436",
+    "kind": "landmark",
+    "name": {
+      "en": "Arc de Triomphe",
+      "ru": "Триумфальная арка"
+    },
+    "point": {
+      "lat": 48.87378,
+      "lon": 2.29504
+    },
+    "tier": 1,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q64436",
+    "hint": {
+      "en": "Paris, France",
+      "ru": "Париж, Франция"
+    },
+    "sitelinks": 86
+  },
+  {
+    "id": "lm-q648902",
+    "kind": "landmark",
+    "name": {
+      "en": "Lake Bled",
+      "ru": "Бледское озеро"
+    },
+    "point": {
+      "lat": 46.364444,
+      "lon": 14.094722
+    },
+    "tier": 2,
+    "countryCode": "SI",
+    "countryName": {
+      "en": "Slovenia",
+      "ru": "Словения"
+    },
+    "qid": "Q648902",
+    "hint": {
+      "en": "Slovenia",
+      "ru": "Словения"
+    },
+    "sitelinks": 55
+  },
+  {
+    "id": "lm-q69513",
+    "kind": "landmark",
+    "name": {
+      "en": "Pena Palace",
+      "ru": "Дворец Пена"
+    },
+    "point": {
+      "lat": 38.787778,
+      "lon": -9.390556
+    },
+    "tier": 3,
+    "countryCode": "PT",
+    "countryName": {
+      "en": "Portugal",
+      "ru": "Португалия"
+    },
+    "qid": "Q69513",
+    "hint": {
+      "en": "Sintra, Portugal",
+      "ru": "Синтра, Португалия"
+    },
+    "sitelinks": 41
+  },
+  {
+    "id": "lm-q71279",
+    "kind": "landmark",
+    "name": {
+      "en": "Malbork Castle",
+      "ru": "Мальборкский замок"
+    },
+    "point": {
+      "lat": 54.039722,
+      "lon": 19.027778
+    },
+    "tier": 2,
+    "countryCode": "PL",
+    "countryName": {
+      "en": "Poland",
+      "ru": "Польша"
+    },
+    "qid": "Q71279",
+    "hint": {
+      "en": "Malbork, Poland",
+      "ru": "Мальборк, Польша"
+    },
+    "sitelinks": 58
+  },
+  {
+    "id": "lm-q738015",
+    "kind": "landmark",
+    "name": {
+      "en": "Helsinki Cathedral",
+      "ru": "Кафедральный собор Хельсинки"
+    },
+    "point": {
+      "lat": 60.170378,
+      "lon": 24.952177
+    },
+    "tier": 3,
+    "countryCode": "FI",
+    "countryName": {
+      "en": "Finland",
+      "ru": "Финляндия"
+    },
+    "qid": "Q738015",
+    "hint": {
+      "en": "Helsinki, Finland",
+      "ru": "Хельсинки, Финляндия"
+    },
+    "sitelinks": 51
+  },
+  {
+    "id": "lm-q740066",
+    "kind": "landmark",
+    "name": {
+      "en": "Kinderdijk",
+      "ru": "Киндердейк"
+    },
+    "point": {
+      "lat": 51.883333,
+      "lon": 4.633333
+    },
+    "tier": 3,
+    "countryCode": "NL",
+    "countryName": {
+      "en": "Netherlands",
+      "ru": "Нидерланды"
+    },
+    "qid": "Q740066",
+    "hint": {
+      "en": "Netherlands",
+      "ru": "Нидерланды"
+    },
+    "sitelinks": 46
+  },
+  {
+    "id": "lm-q746223",
+    "kind": "landmark",
+    "name": {
+      "en": "Preikestolen",
+      "ru": "Прекестулен"
+    },
+    "point": {
+      "lat": 58.98666,
+      "lon": 6.18748
+    },
+    "tier": 3,
+    "countryCode": "NO",
+    "countryName": {
+      "en": "Norway",
+      "ru": "Норвегия"
+    },
+    "qid": "Q746223",
+    "hint": {
+      "en": "Norway",
+      "ru": "Норвегия"
+    },
+    "sitelinks": 39
+  },
+  {
+    "id": "lm-q74736",
+    "kind": "landmark",
+    "name": {
+      "en": "House of the Blackheads",
+      "ru": "Дом Черноголовых"
+    },
+    "point": {
+      "lat": 56.947139,
+      "lon": 24.106917
+    },
+    "tier": 3,
+    "countryCode": "LV",
+    "countryName": {
+      "en": "Latvia",
+      "ru": "Латвия"
+    },
+    "qid": "Q74736",
+    "hint": {
+      "en": "Riga, Latvia",
+      "ru": "Рига, Латвия"
+    },
+    "sitelinks": 37
+  },
+  {
+    "id": "lm-q75459",
+    "kind": "landmark",
+    "name": {
+      "en": "Delphi",
+      "ru": "Дельфы"
+    },
+    "point": {
+      "lat": 38.482222,
+      "lon": 22.501667
+    },
+    "tier": 2,
+    "countryCode": "GR",
+    "countryName": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "qid": "Q75459",
+    "hint": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "sitelinks": 88
+  },
+  {
+    "id": "lm-q80344",
+    "kind": "landmark",
+    "name": {
+      "en": "Mount Olympus",
+      "ru": "Олимп"
+    },
+    "point": {
+      "lat": 40.083333,
+      "lon": 22.35
+    },
+    "tier": 1,
+    "countryCode": "GR",
+    "countryName": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "qid": "Q80344",
+    "hint": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "sitelinks": 111
+  },
+  {
+    "id": "lm-q82425",
+    "kind": "landmark",
+    "name": {
+      "en": "Brandenburg Gate",
+      "ru": "Бранденбургские ворота"
+    },
+    "point": {
+      "lat": 52.516272,
+      "lon": 13.377722
+    },
+    "tier": 1,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q82425",
+    "hint": {
+      "en": "Berlin, Germany",
+      "ru": "Берлин, Германия"
+    },
+    "sitelinks": 86
+  },
+  {
+    "id": "lm-q83125",
+    "kind": "landmark",
+    "name": {
+      "en": "Tower Bridge",
+      "ru": "Тауэрский мост"
+    },
+    "point": {
+      "lat": 51.505556,
+      "lon": -0.075278
+    },
+    "tier": 1,
+    "countryCode": "GB",
+    "countryName": {
+      "en": "United Kingdom",
+      "ru": "Великобритания"
+    },
+    "qid": "Q83125",
+    "hint": {
+      "en": "London, United Kingdom",
+      "ru": "Лондон, Великобритания"
+    },
+    "sitelinks": 86
+  },
+  {
+    "id": "lm-q901371",
+    "kind": "landmark",
+    "name": {
+      "en": "Vasa Museum",
+      "ru": "Музей «Васа»"
+    },
+    "point": {
+      "lat": 59.32807,
+      "lon": 18.09139
+    },
+    "tier": 3,
+    "countryCode": "SE",
+    "countryName": {
+      "en": "Sweden",
+      "ru": "Швеция"
+    },
+    "qid": "Q901371",
+    "hint": {
+      "en": "Stockholm, Sweden",
+      "ru": "Стокгольм, Швеция"
+    },
+    "sitelinks": 40
+  },
+  {
+    "id": "lm-q904057",
+    "kind": "landmark",
+    "name": {
+      "en": "Tallinn Town Hall",
+      "ru": "Таллинская ратуша"
+    },
+    "point": {
+      "lat": 59.437005,
+      "lon": 24.745309
+    },
+    "tier": 3,
+    "countryCode": "EE",
+    "countryName": {
+      "en": "Estonia",
+      "ru": "Эстония"
+    },
+    "qid": "Q904057",
+    "hint": {
+      "en": "Tallinn, Estonia",
+      "ru": "Таллин, Эстония"
+    },
+    "sitelinks": 28
+  },
+  {
+    "id": "lm-q931733",
+    "kind": "landmark",
+    "name": {
+      "en": "Walls of Dubrovnik",
+      "ru": "Городские стены Дубровника"
+    },
+    "point": {
+      "lat": 42.64,
+      "lon": 18.108
+    },
+    "tier": 3,
+    "countryCode": "HR",
+    "countryName": {
+      "en": "Croatia",
+      "ru": "Хорватия"
+    },
+    "qid": "Q931733",
+    "hint": {
+      "en": "Dubrovnik, Croatia",
+      "ru": "Дубровник, Хорватия"
+    },
+    "sitelinks": 28
+  },
+  {
+    "id": "lm-q99309",
+    "kind": "landmark",
+    "name": {
+      "en": "Pantheon",
+      "ru": "Пантеон"
+    },
+    "point": {
+      "lat": 41.898611,
+      "lon": 12.476944
+    },
+    "tier": 2,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q99309",
+    "hint": {
+      "en": "Rome, Italy",
+      "ru": "Рим, Италия"
+    },
+    "sitelinks": 81
+  }
+]

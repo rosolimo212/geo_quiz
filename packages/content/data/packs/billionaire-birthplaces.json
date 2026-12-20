@@ -1,0 +1,2774 @@
+[
+  {
+    "id": "rich-q1012622",
+    "kind": "birthplace",
+    "name": {
+      "en": "Kwong Siu-hing",
+      "ru": "Квон Сиухин"
+    },
+    "point": {
+      "lat": 23.394444,
+      "lon": 113.211111
+    },
+    "tier": 3,
+    "countryCode": "CN",
+    "countryName": {
+      "en": "China",
+      "ru": "Китай"
+    },
+    "qid": "Q1012622",
+    "hint": {
+      "en": "Sun Hung Kai Properties",
+      "ru": "Sun Hung Kai Properties"
+    },
+    "place": {
+      "en": "Huadu District",
+      "ru": "Хуаду"
+    },
+    "sitelinks": 11
+  },
+  {
+    "id": "rich-q10322797",
+    "kind": "birthplace",
+    "name": {
+      "en": "MacKenzie Scott",
+      "ru": "Маккензи Скотт"
+    },
+    "point": {
+      "lat": 37.775,
+      "lon": -122.419444
+    },
+    "tier": 1,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q10322797",
+    "hint": {
+      "en": "Yield Giving",
+      "ru": "Yield Giving"
+    },
+    "place": {
+      "en": "San Francisco",
+      "ru": "Сан-Франциско"
+    },
+    "sitelinks": 44
+  },
+  {
+    "id": "rich-q105338400",
+    "kind": "birthplace",
+    "name": {
+      "en": "Zhong Huijuan",
+      "ru": "Чжун Хуэйцзюань"
+    },
+    "point": {
+      "lat": 34.59057,
+      "lon": 119.1801
+    },
+    "tier": 3,
+    "countryCode": "CN",
+    "countryName": {
+      "en": "China",
+      "ru": "Китай"
+    },
+    "qid": "Q105338400",
+    "hint": {
+      "en": "China",
+      "ru": "Китай"
+    },
+    "place": {
+      "en": "Lianyungang",
+      "ru": "Ляньюньган"
+    },
+    "sitelinks": 3
+  },
+  {
+    "id": "rich-q1066551",
+    "kind": "birthplace",
+    "name": {
+      "en": "Charles Koch",
+      "ru": "Чарльз Кох"
+    },
+    "point": {
+      "lat": 37.688889,
+      "lon": -97.336111
+    },
+    "tier": 2,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q1066551",
+    "hint": {
+      "en": "Koch, Inc.",
+      "ru": "Koch Industries"
+    },
+    "place": {
+      "en": "Wichita",
+      "ru": "Уичито"
+    },
+    "sitelinks": 34
+  },
+  {
+    "id": "rich-q107414226",
+    "kind": "birthplace",
+    "name": {
+      "en": "Adam Foroughi",
+      "ru": "Адам Форуги"
+    },
+    "point": {
+      "lat": 36.155278,
+      "lon": 45.478889
+    },
+    "tier": 3,
+    "countryCode": "IR",
+    "countryName": {
+      "en": "Iran",
+      "ru": "Иран"
+    },
+    "qid": "Q107414226",
+    "hint": {
+      "en": "AppLovin",
+      "ru": "AppLovin"
+    },
+    "place": {
+      "en": "Sardasht",
+      "ru": "Сердешт"
+    },
+    "sitelinks": 2
+  },
+  {
+    "id": "rich-q1137062",
+    "kind": "birthplace",
+    "name": {
+      "en": "Jack Ma",
+      "ru": "Джек Ма"
+    },
+    "point": {
+      "lat": 30.25,
+      "lon": 120.1675
+    },
+    "tier": 1,
+    "countryCode": "CN",
+    "countryName": {
+      "en": "China",
+      "ru": "Китай"
+    },
+    "qid": "Q1137062",
+    "hint": {
+      "en": "Alibaba Group",
+      "ru": "Alibaba Group"
+    },
+    "place": {
+      "en": "Hangzhou",
+      "ru": "Ханчжоу"
+    },
+    "sitelinks": 95
+  },
+  {
+    "id": "rich-q11565122",
+    "kind": "birthplace",
+    "name": {
+      "en": "Takemitsu Takizaki",
+      "ru": "Такэмицу Такидзаки"
+    },
+    "point": {
+      "lat": 34.727,
+      "lon": 135.304111
+    },
+    "tier": 3,
+    "countryCode": "JP",
+    "countryName": {
+      "en": "Japan",
+      "ru": "Япония"
+    },
+    "qid": "Q11565122",
+    "hint": {
+      "en": "Japan",
+      "ru": "Япония"
+    },
+    "place": {
+      "en": "Ashiya",
+      "ru": "Асия"
+    },
+    "sitelinks": 8
+  },
+  {
+    "id": "rich-q122286",
+    "kind": "birthplace",
+    "name": {
+      "en": "Jorge Paulo Lemann",
+      "ru": "Жорже Паулу Леманн"
+    },
+    "point": {
+      "lat": -22.911111,
+      "lon": -43.205556
+    },
+    "tier": 3,
+    "countryCode": "BR",
+    "countryName": {
+      "en": "Brazil",
+      "ru": "Бразилия"
+    },
+    "qid": "Q122286",
+    "hint": {
+      "en": "3G Capital",
+      "ru": "3G Capital"
+    },
+    "place": {
+      "en": "Rio de Janeiro",
+      "ru": "Рио-де-Жанейро"
+    },
+    "sitelinks": 19
+  },
+  {
+    "id": "rich-q1278705",
+    "kind": "birthplace",
+    "name": {
+      "en": "John Mars",
+      "ru": "Джон Марс"
+    },
+    "point": {
+      "lat": 38.880278,
+      "lon": -77.108333
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q1278705",
+    "hint": {
+      "en": "Mars, Incorporated",
+      "ru": "Mars"
+    },
+    "place": {
+      "en": "Arlington County",
+      "ru": "Арлингтон"
+    },
+    "sitelinks": 12
+  },
+  {
+    "id": "rich-q1280022",
+    "kind": "birthplace",
+    "name": {
+      "en": "Jerry Jones",
+      "ru": "Джерри Джонс"
+    },
+    "point": {
+      "lat": 34.05223,
+      "lon": -118.24368
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q1280022",
+    "hint": {
+      "en": "Dallas Cowboys",
+      "ru": "Даллас Ковбойз"
+    },
+    "place": {
+      "en": "Los Angeles",
+      "ru": "Лос-Анджелес"
+    },
+    "sitelinks": 19
+  },
+  {
+    "id": "rich-q1380459",
+    "kind": "birthplace",
+    "name": {
+      "en": "John Doerr",
+      "ru": "Джон Доерр"
+    },
+    "point": {
+      "lat": 38.626389,
+      "lon": -90.199444
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q1380459",
+    "hint": {
+      "en": "Kleiner Perkins Caufield & Byers",
+      "ru": "Kleiner Perkins Caufield & Byers"
+    },
+    "place": {
+      "en": "St. Louis",
+      "ru": "Сент-Луис"
+    },
+    "sitelinks": 14
+  },
+  {
+    "id": "rich-q1395387",
+    "kind": "birthplace",
+    "name": {
+      "en": "Alexei Mordashov",
+      "ru": "Алексей Мордашов"
+    },
+    "point": {
+      "lat": 59.133333,
+      "lon": 37.916667
+    },
+    "tier": 2,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q1395387",
+    "hint": {
+      "en": "Severstal",
+      "ru": "Северсталь"
+    },
+    "place": {
+      "en": "Cherepovets",
+      "ru": "Череповец"
+    },
+    "sitelinks": 26
+  },
+  {
+    "id": "rich-q1395411",
+    "kind": "birthplace",
+    "name": {
+      "en": "Germán Larrea",
+      "ru": "Херман Ларреа"
+    },
+    "point": {
+      "lat": 19.353773,
+      "lon": -99.13589
+    },
+    "tier": 3,
+    "countryCode": "MX",
+    "countryName": {
+      "en": "Mexico",
+      "ru": "Мексика"
+    },
+    "qid": "Q1395411",
+    "hint": {
+      "en": "Grupo México",
+      "ru": "Grupo México"
+    },
+    "place": {
+      "en": "Mexico City",
+      "ru": "Мехико"
+    },
+    "sitelinks": 9
+  },
+  {
+    "id": "rich-q1451167",
+    "kind": "birthplace",
+    "name": {
+      "en": "François Pinault",
+      "ru": "Франсуа Пино"
+    },
+    "point": {
+      "lat": 48.416667,
+      "lon": -1.970556
+    },
+    "tier": 2,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q1451167",
+    "hint": {
+      "en": "Kering",
+      "ru": "Kering"
+    },
+    "place": {
+      "en": "Les Champs-Géraux",
+      "ru": "Ле-Шан-Жеро"
+    },
+    "sitelinks": 30
+  },
+  {
+    "id": "rich-q1502398",
+    "kind": "birthplace",
+    "name": {
+      "en": "Gennady Timchenko",
+      "ru": "Геннадий Тимченко"
+    },
+    "point": {
+      "lat": 40.783333,
+      "lon": 43.833333
+    },
+    "tier": 2,
+    "countryCode": "AM",
+    "countryName": {
+      "en": "Armenia",
+      "ru": "Армения"
+    },
+    "qid": "Q1502398",
+    "hint": {
+      "en": "Volga Group",
+      "ru": "Volga Group"
+    },
+    "place": {
+      "en": "Gyumri",
+      "ru": "Гюмри"
+    },
+    "sitelinks": 25
+  },
+  {
+    "id": "rich-q1508188",
+    "kind": "birthplace",
+    "name": {
+      "en": "George Roberts",
+      "ru": "Джордж Робертс"
+    },
+    "point": {
+      "lat": 29.762778,
+      "lon": -95.383056
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q1508188",
+    "hint": {
+      "en": "Kohlberg Kravis Roberts",
+      "ru": "Kohlberg Kravis Roberts"
+    },
+    "place": {
+      "en": "Houston",
+      "ru": "Хьюстон"
+    },
+    "sitelinks": 8
+  },
+  {
+    "id": "rich-q1515641",
+    "kind": "birthplace",
+    "name": {
+      "en": "He Xiangjian",
+      "ru": "Хэ Сянцзянь"
+    },
+    "point": {
+      "lat": 22.7957,
+      "lon": 113.28492
+    },
+    "tier": 3,
+    "countryCode": "CN",
+    "countryName": {
+      "en": "China",
+      "ru": "Китай"
+    },
+    "qid": "Q1515641",
+    "hint": {
+      "en": "Midea",
+      "ru": "Midea"
+    },
+    "place": {
+      "en": "Shunde District",
+      "ru": "Шуньдэ"
+    },
+    "sitelinks": 13
+  },
+  {
+    "id": "rich-q15737800",
+    "kind": "birthplace",
+    "name": {
+      "en": "Jan Koum",
+      "ru": "Ян Кум"
+    },
+    "point": {
+      "lat": 50.45,
+      "lon": 30.523611
+    },
+    "tier": 2,
+    "countryCode": "UA",
+    "countryName": {
+      "en": "Ukraine",
+      "ru": "Украина"
+    },
+    "qid": "Q15737800",
+    "hint": {
+      "en": "WhatsApp",
+      "ru": "WhatsApp"
+    },
+    "place": {
+      "en": "Kyiv",
+      "ru": "Киев"
+    },
+    "sitelinks": 34
+  },
+  {
+    "id": "rich-q15819866",
+    "kind": "birthplace",
+    "name": {
+      "en": "Idan Ofer",
+      "ru": "Идан Офер"
+    },
+    "point": {
+      "lat": 32.819167,
+      "lon": 34.999167
+    },
+    "tier": 3,
+    "countryCode": "IL",
+    "countryName": {
+      "en": "Israel",
+      "ru": "Израиль"
+    },
+    "qid": "Q15819866",
+    "hint": {
+      "en": "Kenon Holdings Ltd",
+      "ru": "Kenon Holdings Ltd"
+    },
+    "place": {
+      "en": "Haifa",
+      "ru": "Хайфа"
+    },
+    "sitelinks": 16
+  },
+  {
+    "id": "rich-q16120832",
+    "kind": "birthplace",
+    "name": {
+      "en": "Israel Englander",
+      "ru": "Исраэль Ингландер"
+    },
+    "point": {
+      "lat": 40.712778,
+      "lon": -74.006111
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q16120832",
+    "hint": {
+      "en": "Millennium Management",
+      "ru": "Millennium Management"
+    },
+    "place": {
+      "en": "New York City",
+      "ru": "Нью-Йорк"
+    },
+    "sitelinks": 9
+  },
+  {
+    "id": "rich-q164997",
+    "kind": "birthplace",
+    "name": {
+      "en": "Len Blavatnik",
+      "ru": "Лен Блаватник"
+    },
+    "point": {
+      "lat": 46.484167,
+      "lon": 30.7325
+    },
+    "tier": 2,
+    "countryCode": "UA",
+    "countryName": {
+      "en": "Ukraine",
+      "ru": "Украина"
+    },
+    "qid": "Q164997",
+    "hint": {
+      "en": "Access Industries",
+      "ru": "Access Industries"
+    },
+    "place": {
+      "en": "Odesa",
+      "ru": "Одесса"
+    },
+    "sitelinks": 24
+  },
+  {
+    "id": "rich-q170419",
+    "kind": "birthplace",
+    "name": {
+      "en": "Carlos Slim",
+      "ru": "Карлос Слим Элу"
+    },
+    "point": {
+      "lat": 19.353773,
+      "lon": -99.13589
+    },
+    "tier": 1,
+    "countryCode": "MX",
+    "countryName": {
+      "en": "Mexico",
+      "ru": "Мексика"
+    },
+    "qid": "Q170419",
+    "hint": {
+      "en": "América Móvil",
+      "ru": "América Móvil"
+    },
+    "place": {
+      "en": "Mexico City",
+      "ru": "Мехико"
+    },
+    "sitelinks": 81
+  },
+  {
+    "id": "rich-q1739008",
+    "kind": "birthplace",
+    "name": {
+      "en": "Ma Huateng",
+      "ru": "Ма Хуатен"
+    },
+    "point": {
+      "lat": 23.26191,
+      "lon": 116.59778
+    },
+    "tier": 1,
+    "countryCode": "CN",
+    "countryName": {
+      "en": "China",
+      "ru": "Китай"
+    },
+    "qid": "Q1739008",
+    "hint": {
+      "en": "Tencent",
+      "ru": "Tencent"
+    },
+    "place": {
+      "en": "Chaoyang, Shantou",
+      "ru": "Чаоян (Шаньтоу)"
+    },
+    "sitelinks": 44
+  },
+  {
+    "id": "rich-q181162",
+    "kind": "birthplace",
+    "name": {
+      "en": "Steve Ballmer",
+      "ru": "Стив Балмер"
+    },
+    "point": {
+      "lat": 42.331667,
+      "lon": -83.0475
+    },
+    "tier": 1,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q181162",
+    "hint": {
+      "en": "Microsoft",
+      "ru": "Microsoft"
+    },
+    "place": {
+      "en": "Detroit",
+      "ru": "Детройт"
+    },
+    "sitelinks": 76
+  },
+  {
+    "id": "rich-q1819424",
+    "kind": "birthplace",
+    "name": {
+      "en": "Leonid Mikhelson",
+      "ru": "Леонид Михельсон"
+    },
+    "point": {
+      "lat": 42.883333,
+      "lon": 47.633333
+    },
+    "tier": 3,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q1819424",
+    "hint": {
+      "en": "Novatek",
+      "ru": "Новатэк"
+    },
+    "place": {
+      "en": "Kaspiysk",
+      "ru": "Каспийск"
+    },
+    "sitelinks": 19
+  },
+  {
+    "id": "rich-q18704846",
+    "kind": "birthplace",
+    "name": {
+      "en": "Theo Albrecht Jr.",
+      "ru": "Тео Альбрехт-младший"
+    },
+    "point": {
+      "lat": 51.450833,
+      "lon": 7.013056
+    },
+    "tier": 3,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q18704846",
+    "hint": {
+      "en": "Aldi",
+      "ru": "Aldi"
+    },
+    "place": {
+      "en": "Essen",
+      "ru": "Эссен"
+    },
+    "sitelinks": 4
+  },
+  {
+    "id": "rich-q19662125",
+    "kind": "birthplace",
+    "name": {
+      "en": "Wang Wei",
+      "ru": "Ван Вэй"
+    },
+    "point": {
+      "lat": 31.2325,
+      "lon": 121.469167
+    },
+    "tier": 3,
+    "countryCode": "CN",
+    "countryName": {
+      "en": "China",
+      "ru": "Китай"
+    },
+    "qid": "Q19662125",
+    "hint": {
+      "en": "SF Express",
+      "ru": "SF Holding"
+    },
+    "place": {
+      "en": "Shanghai",
+      "ru": "Шанхай"
+    },
+    "sitelinks": 9
+  },
+  {
+    "id": "rich-q19757588",
+    "kind": "birthplace",
+    "name": {
+      "en": "Robert Duggan",
+      "ru": "Роберт Дагган"
+    },
+    "point": {
+      "lat": 37.8,
+      "lon": -122.25
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q19757588",
+    "hint": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "place": {
+      "en": "Oakland",
+      "ru": "Окленд"
+    },
+    "sitelinks": 3
+  },
+  {
+    "id": "rich-q20151",
+    "kind": "birthplace",
+    "name": {
+      "en": "Li Ka-shing",
+      "ru": "Ли Цзячэн"
+    },
+    "point": {
+      "lat": 23.46509,
+      "lon": 116.67388
+    },
+    "tier": 1,
+    "countryCode": "CN",
+    "countryName": {
+      "en": "China",
+      "ru": "Китай"
+    },
+    "qid": "Q20151",
+    "hint": {
+      "en": "CK Hutchison Holdings",
+      "ru": "CK Hutchison Holdings"
+    },
+    "place": {
+      "en": "Chao'an District",
+      "ru": "Чаоань"
+    },
+    "sitelinks": 46
+  },
+  {
+    "id": "rich-q2105413",
+    "kind": "birthplace",
+    "name": {
+      "en": "Wang Jianlin",
+      "ru": "Ван Цзяньлинь"
+    },
+    "point": {
+      "lat": 31.46688,
+      "lon": 104.73847
+    },
+    "tier": 2,
+    "countryCode": "CN",
+    "countryName": {
+      "en": "China",
+      "ru": "Китай"
+    },
+    "qid": "Q2105413",
+    "hint": {
+      "en": "Wanda Group",
+      "ru": "Wanda Group"
+    },
+    "place": {
+      "en": "Mianyang",
+      "ru": "Мяньян"
+    },
+    "sitelinks": 25
+  },
+  {
+    "id": "rich-q2156645",
+    "kind": "birthplace",
+    "name": {
+      "en": "Robert Budi Hartono",
+      "ru": "Роберт Буди Хартоно"
+    },
+    "point": {
+      "lat": -6.8,
+      "lon": 110.866667
+    },
+    "tier": 3,
+    "countryCode": "ID",
+    "countryName": {
+      "en": "Indonesia",
+      "ru": "Индонезия"
+    },
+    "qid": "Q2156645",
+    "hint": {
+      "en": "Bank Central Asia",
+      "ru": "Bank Central Asia"
+    },
+    "place": {
+      "en": "Kudus",
+      "ru": "Кудус"
+    },
+    "sitelinks": 8
+  },
+  {
+    "id": "rich-q218630",
+    "kind": "birthplace",
+    "name": {
+      "en": "Michael Dell",
+      "ru": "Майкл Делл"
+    },
+    "point": {
+      "lat": 29.762778,
+      "lon": -95.383056
+    },
+    "tier": 1,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q218630",
+    "hint": {
+      "en": "Dell",
+      "ru": "Dell"
+    },
+    "place": {
+      "en": "Houston",
+      "ru": "Хьюстон"
+    },
+    "sitelinks": 58
+  },
+  {
+    "id": "rich-q21872814",
+    "kind": "birthplace",
+    "name": {
+      "en": "Lukas Walton",
+      "ru": "Лукас Уолтон"
+    },
+    "point": {
+      "lat": 32.715,
+      "lon": -117.1625
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q21872814",
+    "hint": {
+      "en": "Builders Vision",
+      "ru": "Builders Vision"
+    },
+    "place": {
+      "en": "San Diego",
+      "ru": "Сан-Диего"
+    },
+    "sitelinks": 4
+  },
+  {
+    "id": "rich-q22100291",
+    "kind": "birthplace",
+    "name": {
+      "en": "Qin Yinglin",
+      "ru": "Цинь Инлинь"
+    },
+    "point": {
+      "lat": 33.04896,
+      "lon": 111.8437
+    },
+    "tier": 3,
+    "countryCode": "CN",
+    "countryName": {
+      "en": "China",
+      "ru": "Китай"
+    },
+    "qid": "Q22100291",
+    "hint": {
+      "en": "Muyuan Foods",
+      "ru": "Muyuan Foods"
+    },
+    "place": {
+      "en": "Neixiang County",
+      "ru": "Нэйсян"
+    },
+    "sitelinks": 5
+  },
+  {
+    "id": "rich-q23799828",
+    "kind": "birthplace",
+    "name": {
+      "en": "Isha Ambani",
+      "ru": "Иша Амбани"
+    },
+    "point": {
+      "lat": 19.075833,
+      "lon": 72.8775
+    },
+    "tier": 3,
+    "countryCode": "IN",
+    "countryName": {
+      "en": "India",
+      "ru": "Индия"
+    },
+    "qid": "Q23799828",
+    "hint": {
+      "en": "Reliance Retail",
+      "ru": "Reliance Retail"
+    },
+    "place": {
+      "en": "Mumbai",
+      "ru": "Мумбаи"
+    },
+    "sitelinks": 6
+  },
+  {
+    "id": "rich-q242982",
+    "kind": "birthplace",
+    "name": {
+      "en": "Gina Rinehart",
+      "ru": "Джина Райнхарт"
+    },
+    "point": {
+      "lat": -31.955833,
+      "lon": 115.859722
+    },
+    "tier": 2,
+    "countryCode": "AU",
+    "countryName": {
+      "en": "Australia",
+      "ru": "Австралия"
+    },
+    "qid": "Q242982",
+    "hint": {
+      "en": "Hancock Prospecting",
+      "ru": "Hancock Prospecting"
+    },
+    "place": {
+      "en": "Perth",
+      "ru": "Перт"
+    },
+    "sitelinks": 28
+  },
+  {
+    "id": "rich-q289571",
+    "kind": "birthplace",
+    "name": {
+      "en": "Alice Walton",
+      "ru": "Элис Уолтон"
+    },
+    "point": {
+      "lat": 35.611944,
+      "lon": -91.262222
+    },
+    "tier": 2,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q289571",
+    "hint": {
+      "en": "Walton Enterprises",
+      "ru": "Walton Enterprises"
+    },
+    "place": {
+      "en": "Newport",
+      "ru": "Ньюпорт"
+    },
+    "sitelinks": 41
+  },
+  {
+    "id": "rich-q289590",
+    "kind": "birthplace",
+    "name": {
+      "en": "Susanne Klatten",
+      "ru": "Сюзанна Клаттен"
+    },
+    "point": {
+      "lat": 50.229236,
+      "lon": 8.610486
+    },
+    "tier": 2,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q289590",
+    "hint": {
+      "en": "BMW",
+      "ru": "BMW Group"
+    },
+    "place": {
+      "en": "Bad Homburg vor der Höhe",
+      "ru": "Бад-Хомбург"
+    },
+    "sitelinks": 28
+  },
+  {
+    "id": "rich-q29279",
+    "kind": "birthplace",
+    "name": {
+      "en": "Amancio Ortega",
+      "ru": "Амансио Ортега"
+    },
+    "point": {
+      "lat": 42.983556,
+      "lon": -5.717833
+    },
+    "tier": 1,
+    "countryCode": "ES",
+    "countryName": {
+      "en": "Spain",
+      "ru": "Испания"
+    },
+    "qid": "Q29279",
+    "hint": {
+      "en": "Zara",
+      "ru": "Zara"
+    },
+    "place": {
+      "en": "Busdongo de Arbas",
+      "ru": "Бусдонго де Арбас"
+    },
+    "sitelinks": 58
+  },
+  {
+    "id": "rich-q293679",
+    "kind": "birthplace",
+    "name": {
+      "en": "Alwaleed bin Talal",
+      "ru": "Аль-Валид ибн Талал"
+    },
+    "point": {
+      "lat": 21.529167,
+      "lon": 39.161111
+    },
+    "tier": 2,
+    "countryCode": "SA",
+    "countryName": {
+      "en": "Saudi Arabia",
+      "ru": "Саудовская Аравия"
+    },
+    "qid": "Q293679",
+    "hint": {
+      "en": "Kingdom Holding Company",
+      "ru": "Kingdom Holding Company"
+    },
+    "place": {
+      "en": "Jeddah",
+      "ru": "Джидда"
+    },
+    "sitelinks": 40
+  },
+  {
+    "id": "rich-q297765",
+    "kind": "birthplace",
+    "name": {
+      "en": "Christy Walton",
+      "ru": "Кристи Уолтон"
+    },
+    "point": {
+      "lat": 43.475278,
+      "lon": -110.769167
+    },
+    "tier": 2,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q297765",
+    "hint": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "place": {
+      "en": "Jackson",
+      "ru": "Джэксон"
+    },
+    "sitelinks": 23
+  },
+  {
+    "id": "rich-q298547",
+    "kind": "birthplace",
+    "name": {
+      "en": "Mukesh Ambani",
+      "ru": "Мукеш Амбани"
+    },
+    "point": {
+      "lat": 12.8,
+      "lon": 45.033333
+    },
+    "tier": 1,
+    "countryCode": "YE",
+    "countryName": {
+      "en": "Yemen",
+      "ru": "Йемен"
+    },
+    "qid": "Q298547",
+    "hint": {
+      "en": "Reliance Industries",
+      "ru": "Reliance Industries"
+    },
+    "place": {
+      "en": "Aden",
+      "ru": "Аден"
+    },
+    "sitelinks": 82
+  },
+  {
+    "id": "rich-q305177",
+    "kind": "birthplace",
+    "name": {
+      "en": "Jensen Huang",
+      "ru": "Дженсен Хуанг"
+    },
+    "point": {
+      "lat": 22.99,
+      "lon": 120.185
+    },
+    "tier": 1,
+    "countryCode": "TW",
+    "countryName": {
+      "en": "Taiwan",
+      "ru": "Китайская Республика"
+    },
+    "qid": "Q305177",
+    "hint": {
+      "en": "Nvidia",
+      "ru": "Nvidia"
+    },
+    "place": {
+      "en": "Tainan",
+      "ru": "Тайнань"
+    },
+    "sitelinks": 75
+  },
+  {
+    "id": "rich-q312556",
+    "kind": "birthplace",
+    "name": {
+      "en": "Jeff Bezos",
+      "ru": "Джефф Безос"
+    },
+    "point": {
+      "lat": 35.084444,
+      "lon": -106.650278
+    },
+    "tier": 1,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q312556",
+    "hint": {
+      "en": "Amazon",
+      "ru": "Amazon"
+    },
+    "place": {
+      "en": "Albuquerque",
+      "ru": "Альбукерке"
+    },
+    "sitelinks": 118
+  },
+  {
+    "id": "rich-q3133593",
+    "kind": "birthplace",
+    "name": {
+      "en": "Laurene Powell Jobs",
+      "ru": "Лоурен Пауэл Джобс"
+    },
+    "point": {
+      "lat": 41.118611,
+      "lon": -74.383611
+    },
+    "tier": 2,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q3133593",
+    "hint": {
+      "en": "Emerson Collective",
+      "ru": "Emerson Collective"
+    },
+    "place": {
+      "en": "West Milford",
+      "ru": "Уэст-Милфорд"
+    },
+    "sitelinks": 38
+  },
+  {
+    "id": "rich-q317521",
+    "kind": "birthplace",
+    "name": {
+      "en": "Elon Musk",
+      "ru": "Илон Маск"
+    },
+    "point": {
+      "lat": -25.746389,
+      "lon": 28.188056
+    },
+    "tier": 1,
+    "countryCode": "ZA",
+    "countryName": {
+      "en": "South Africa",
+      "ru": "ЮАР"
+    },
+    "qid": "Q317521",
+    "hint": {
+      "en": "Tesla",
+      "ru": "Tesla, Inc."
+    },
+    "place": {
+      "en": "Pretoria",
+      "ru": "Претория"
+    },
+    "sitelinks": 204
+  },
+  {
+    "id": "rich-q3195170",
+    "kind": "birthplace",
+    "name": {
+      "en": "Ken Griffin",
+      "ru": "Кеннет Гриффин"
+    },
+    "point": {
+      "lat": 29.210833,
+      "lon": -81.022778
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q3195170",
+    "hint": {
+      "en": "Citadel LLC",
+      "ru": "Citadel LLC"
+    },
+    "place": {
+      "en": "Daytona Beach",
+      "ru": "Дейтона-Бич"
+    },
+    "sitelinks": 17
+  },
+  {
+    "id": "rich-q32055",
+    "kind": "birthplace",
+    "name": {
+      "en": "Bernard Arnault",
+      "ru": "Бернар Арно"
+    },
+    "point": {
+      "lat": 50.69,
+      "lon": 3.181667
+    },
+    "tier": 1,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q32055",
+    "hint": {
+      "en": "LVMH",
+      "ru": "LVMH"
+    },
+    "place": {
+      "en": "Roubaix",
+      "ru": "Рубе"
+    },
+    "sitelinks": 71
+  },
+  {
+    "id": "rich-q321125",
+    "kind": "birthplace",
+    "name": {
+      "en": "Abigail Johnson",
+      "ru": "Эбигейл Джонсон"
+    },
+    "point": {
+      "lat": 42.360278,
+      "lon": -71.057778
+    },
+    "tier": 2,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q321125",
+    "hint": {
+      "en": "Fidelity Investments",
+      "ru": "Fidelity Investments"
+    },
+    "place": {
+      "en": "Boston",
+      "ru": "Бостон"
+    },
+    "sitelinks": 45
+  },
+  {
+    "id": "rich-q3290675",
+    "kind": "birthplace",
+    "name": {
+      "en": "Dan Gilbert",
+      "ru": "Дэн Гилберт"
+    },
+    "point": {
+      "lat": 42.331667,
+      "lon": -83.0475
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q3290675",
+    "hint": {
+      "en": "Rocket Mortgage",
+      "ru": "Rocket Mortgage"
+    },
+    "place": {
+      "en": "Detroit",
+      "ru": "Детройт"
+    },
+    "sitelinks": 16
+  },
+  {
+    "id": "rich-q3522726",
+    "kind": "birthplace",
+    "name": {
+      "en": "Shiv Nadar",
+      "ru": "Шив Надар"
+    },
+    "point": {
+      "lat": 8.783333,
+      "lon": 78.133333
+    },
+    "tier": 3,
+    "countryCode": "IN",
+    "countryName": {
+      "en": "India",
+      "ru": "Индия"
+    },
+    "qid": "Q3522726",
+    "hint": {
+      "en": "HCL Technologies",
+      "ru": "HCL Technologies"
+    },
+    "place": {
+      "en": "Thoothukudi",
+      "ru": "Тутикорин"
+    },
+    "sitelinks": 17
+  },
+  {
+    "id": "rich-q36215",
+    "kind": "birthplace",
+    "name": {
+      "en": "Mark Zuckerberg",
+      "ru": "Марк Цукерберг"
+    },
+    "point": {
+      "lat": 41.0325,
+      "lon": -73.766667
+    },
+    "tier": 1,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q36215",
+    "hint": {
+      "en": "Facebook",
+      "ru": "Facebook"
+    },
+    "place": {
+      "en": "White Plains",
+      "ru": "Уайт-Плейнс"
+    },
+    "sitelinks": 170
+  },
+  {
+    "id": "rich-q3767222",
+    "kind": "birthplace",
+    "name": {
+      "en": "Giovanni Ferrero",
+      "ru": "Джованни Ферреро"
+    },
+    "point": {
+      "lat": 44.516667,
+      "lon": 7.916667
+    },
+    "tier": 3,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q3767222",
+    "hint": {
+      "en": "Ferrero SpA",
+      "ru": "Ferrero"
+    },
+    "place": {
+      "en": "Farigliano",
+      "ru": "Фарильяно"
+    },
+    "sitelinks": 14
+  },
+  {
+    "id": "rich-q380152",
+    "kind": "birthplace",
+    "name": {
+      "en": "Azim Premji",
+      "ru": "Азим Премджи"
+    },
+    "point": {
+      "lat": 19.075833,
+      "lon": 72.8775
+    },
+    "tier": 2,
+    "countryCode": "IN",
+    "countryName": {
+      "en": "India",
+      "ru": "Индия"
+    },
+    "qid": "Q380152",
+    "hint": {
+      "en": "Wipro",
+      "ru": "Wipro"
+    },
+    "place": {
+      "en": "Mumbai",
+      "ru": "Мумбаи"
+    },
+    "sitelinks": 41
+  },
+  {
+    "id": "rich-q451455",
+    "kind": "birthplace",
+    "name": {
+      "en": "Vagit Alekperov",
+      "ru": "Вагит Алекперов"
+    },
+    "point": {
+      "lat": 40.366656,
+      "lon": 49.835183
+    },
+    "tier": 2,
+    "countryCode": "AZ",
+    "countryName": {
+      "en": "Azerbaijan",
+      "ru": "Азербайджан"
+    },
+    "qid": "Q451455",
+    "hint": {
+      "en": "Lukoil",
+      "ru": "Лукойл"
+    },
+    "place": {
+      "en": "Baku",
+      "ru": "Баку"
+    },
+    "sitelinks": 36
+  },
+  {
+    "id": "rich-q463877",
+    "kind": "birthplace",
+    "name": {
+      "en": "Melinda Gates",
+      "ru": "Мелинда Гейтс"
+    },
+    "point": {
+      "lat": 32.779167,
+      "lon": -96.808889
+    },
+    "tier": 1,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q463877",
+    "hint": {
+      "en": "Gates Foundation",
+      "ru": "Фонд Билла и Мелинды Гейтс"
+    },
+    "place": {
+      "en": "Dallas",
+      "ru": "Даллас"
+    },
+    "sitelinks": 87
+  },
+  {
+    "id": "rich-q464748",
+    "kind": "birthplace",
+    "name": {
+      "en": "Yang Huiyan",
+      "ru": "Ян Хуэйянь"
+    },
+    "point": {
+      "lat": 22.7957,
+      "lon": 113.28492
+    },
+    "tier": 2,
+    "countryCode": "CN",
+    "countryName": {
+      "en": "China",
+      "ru": "Китай"
+    },
+    "qid": "Q464748",
+    "hint": {
+      "en": "Country Garden",
+      "ru": "Country Garden Holdings"
+    },
+    "place": {
+      "en": "Shunde District",
+      "ru": "Шуньдэ"
+    },
+    "sitelinks": 22
+  },
+  {
+    "id": "rich-q470975",
+    "kind": "birthplace",
+    "name": {
+      "en": "Vladimir Lisin",
+      "ru": "Владимир Лисин"
+    },
+    "point": {
+      "lat": 57,
+      "lon": 41
+    },
+    "tier": 2,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q470975",
+    "hint": {
+      "en": "Novolipetsk Steel",
+      "ru": "Группа НЛМК"
+    },
+    "place": {
+      "en": "Ivanovo",
+      "ru": "Иваново"
+    },
+    "sitelinks": 27
+  },
+  {
+    "id": "rich-q4934",
+    "kind": "birthplace",
+    "name": {
+      "en": "Larry Page",
+      "ru": "Ларри Пейдж"
+    },
+    "point": {
+      "lat": 42.7348,
+      "lon": -84.4808
+    },
+    "tier": 1,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q4934",
+    "hint": {
+      "en": "Google",
+      "ru": "Google"
+    },
+    "place": {
+      "en": "East Lansing",
+      "ru": "Ист-Лансинг"
+    },
+    "sitelinks": 104
+  },
+  {
+    "id": "rich-q4955022",
+    "kind": "birthplace",
+    "name": {
+      "en": "Brad Jacobs",
+      "ru": "Брэд Джейкобс"
+    },
+    "point": {
+      "lat": 41.82399,
+      "lon": -71.41283
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q4955022",
+    "hint": {
+      "en": "XPO, Inc.",
+      "ru": "XPO, Inc."
+    },
+    "place": {
+      "en": "Providence",
+      "ru": "Провиденс"
+    },
+    "sitelinks": 4
+  },
+  {
+    "id": "rich-q516720",
+    "kind": "birthplace",
+    "name": {
+      "en": "Françoise Bettencourt Meyers",
+      "ru": "Франсуаза Бетанкур Майерс"
+    },
+    "point": {
+      "lat": 48.887222,
+      "lon": 2.2675
+    },
+    "tier": 2,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q516720",
+    "hint": {
+      "en": "L'Oréal",
+      "ru": "L’Oréal"
+    },
+    "place": {
+      "en": "Neuilly-sur-Seine",
+      "ru": "Нёйи-сюр-Сен"
+    },
+    "sitelinks": 28
+  },
+  {
+    "id": "rich-q52714313",
+    "kind": "birthplace",
+    "name": {
+      "en": "Changpeng Zhao",
+      "ru": "Чанпэн Чжао"
+    },
+    "point": {
+      "lat": 34.84107,
+      "lon": 119.12371
+    },
+    "tier": 2,
+    "countryCode": "CN",
+    "countryName": {
+      "en": "China",
+      "ru": "Китай"
+    },
+    "qid": "Q52714313",
+    "hint": {
+      "en": "Binance",
+      "ru": "Binance"
+    },
+    "place": {
+      "en": "Ganyu District",
+      "ru": "Ганьюй"
+    },
+    "sitelinks": 26
+  },
+  {
+    "id": "rich-q5278137",
+    "kind": "birthplace",
+    "name": {
+      "en": "Ding Lei",
+      "ru": "Дин Лэй"
+    },
+    "point": {
+      "lat": 29.875,
+      "lon": 121.549167
+    },
+    "tier": 3,
+    "countryCode": "CN",
+    "countryName": {
+      "en": "China",
+      "ru": "Китай"
+    },
+    "qid": "Q5278137",
+    "hint": {
+      "en": "NetEase",
+      "ru": "NetEase"
+    },
+    "place": {
+      "en": "Ningbo",
+      "ru": "Нинбо"
+    },
+    "sitelinks": 13
+  },
+  {
+    "id": "rich-q5284",
+    "kind": "birthplace",
+    "name": {
+      "en": "Bill Gates",
+      "ru": "Билл Гейтс"
+    },
+    "point": {
+      "lat": 47.605,
+      "lon": -122.33
+    },
+    "tier": 1,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q5284",
+    "hint": {
+      "en": "Microsoft",
+      "ru": "Microsoft"
+    },
+    "place": {
+      "en": "Seattle",
+      "ru": "Сиэтл"
+    },
+    "sitelinks": 247
+  },
+  {
+    "id": "rich-q5387535",
+    "kind": "birthplace",
+    "name": {
+      "en": "Eric Smidt",
+      "ru": "Эрик Смидт"
+    },
+    "point": {
+      "lat": 34.05223,
+      "lon": -118.24368
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q5387535",
+    "hint": {
+      "en": "Smidt Tech",
+      "ru": "Smidt Tech"
+    },
+    "place": {
+      "en": "Los Angeles",
+      "ru": "Лос-Анджелес"
+    },
+    "sitelinks": 4
+  },
+  {
+    "id": "rich-q5527865",
+    "kind": "birthplace",
+    "name": {
+      "en": "Gautam Adani",
+      "ru": "Гаутама Адани"
+    },
+    "point": {
+      "lat": 23.021944,
+      "lon": 72.579722
+    },
+    "tier": 1,
+    "countryCode": "IN",
+    "countryName": {
+      "en": "India",
+      "ru": "Индия"
+    },
+    "qid": "Q5527865",
+    "hint": {
+      "en": "Adani Group",
+      "ru": "Adani Group"
+    },
+    "place": {
+      "en": "Ahmedabad",
+      "ru": "Ахмадабад"
+    },
+    "sitelinks": 44
+  },
+  {
+    "id": "rich-q554822",
+    "kind": "birthplace",
+    "name": {
+      "en": "Donald Bren",
+      "ru": "Дональд Брен"
+    },
+    "point": {
+      "lat": 34.05223,
+      "lon": -118.24368
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q554822",
+    "hint": {
+      "en": "Irvine Company",
+      "ru": "Irvine Company"
+    },
+    "place": {
+      "en": "Los Angeles",
+      "ru": "Лос-Анджелес"
+    },
+    "sitelinks": 12
+  },
+  {
+    "id": "rich-q557074",
+    "kind": "birthplace",
+    "name": {
+      "en": "Alain Wertheimer",
+      "ru": "Ален Вертхаймер"
+    },
+    "point": {
+      "lat": 48.856667,
+      "lon": 2.352222
+    },
+    "tier": 3,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q557074",
+    "hint": {
+      "en": "Chanel",
+      "ru": "Chanel"
+    },
+    "place": {
+      "en": "Paris",
+      "ru": "Париж"
+    },
+    "sitelinks": 11
+  },
+  {
+    "id": "rich-q557305",
+    "kind": "birthplace",
+    "name": {
+      "en": "Phil Knight",
+      "ru": "Фил Найт"
+    },
+    "point": {
+      "lat": 45.515,
+      "lon": -122.679167
+    },
+    "tier": 1,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q557305",
+    "hint": {
+      "en": "Nike",
+      "ru": "Nike"
+    },
+    "place": {
+      "en": "Portland",
+      "ru": "Портленд"
+    },
+    "sitelinks": 36
+  },
+  {
+    "id": "rich-q55950925",
+    "kind": "birthplace",
+    "name": {
+      "en": "Miriam Adelson",
+      "ru": "Мириам Адельсон"
+    },
+    "point": {
+      "lat": 32.08,
+      "lon": 34.78
+    },
+    "tier": 2,
+    "countryCode": "IL",
+    "countryName": {
+      "en": "Israel",
+      "ru": "Израиль"
+    },
+    "qid": "Q55950925",
+    "hint": {
+      "en": "Dallas Mavericks",
+      "ru": "Даллас Маверикс"
+    },
+    "place": {
+      "en": "Tel Aviv",
+      "ru": "Тель-Авив"
+    },
+    "sitelinks": 23
+  },
+  {
+    "id": "rich-q5726332",
+    "kind": "birthplace",
+    "name": {
+      "en": "Henry Nicholas",
+      "ru": "Генри Николас"
+    },
+    "point": {
+      "lat": 39.1,
+      "lon": -84.5125
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q5726332",
+    "hint": {
+      "en": "Broadcom",
+      "ru": "Broadcom Corporation"
+    },
+    "place": {
+      "en": "Cincinnati",
+      "ru": "Цинциннати"
+    },
+    "sitelinks": 10
+  },
+  {
+    "id": "rich-q607",
+    "kind": "birthplace",
+    "name": {
+      "en": "Michael Bloomberg",
+      "ru": "Майкл Блумберг"
+    },
+    "point": {
+      "lat": 42.360278,
+      "lon": -71.057778
+    },
+    "tier": 1,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q607",
+    "hint": {
+      "en": "Bloomberg L.P.",
+      "ru": "Bloomberg"
+    },
+    "place": {
+      "en": "Boston",
+      "ru": "Бостон"
+    },
+    "sitelinks": 86
+  },
+  {
+    "id": "rich-q6175302",
+    "kind": "birthplace",
+    "name": {
+      "en": "Jeff Yass",
+      "ru": "Джефф Ясс"
+    },
+    "point": {
+      "lat": 40.837222,
+      "lon": -73.886111
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q6175302",
+    "hint": {
+      "en": "Susquehanna International Group",
+      "ru": "Susquehanna International Group"
+    },
+    "place": {
+      "en": "The Bronx",
+      "ru": "Бронкс"
+    },
+    "sitelinks": 11
+  },
+  {
+    "id": "rich-q63306804",
+    "kind": "birthplace",
+    "name": {
+      "en": "Zhang Yiming",
+      "ru": "Чжан Имин"
+    },
+    "point": {
+      "lat": 25.088056,
+      "lon": 117.024444
+    },
+    "tier": 2,
+    "countryCode": "CN",
+    "countryName": {
+      "en": "China",
+      "ru": "Китай"
+    },
+    "qid": "Q63306804",
+    "hint": {
+      "en": "ByteDance",
+      "ru": "ByteDance"
+    },
+    "place": {
+      "en": "Longyan",
+      "ru": "Лунъянь"
+    },
+    "sitelinks": 23
+  },
+  {
+    "id": "rich-q69873545",
+    "kind": "birthplace",
+    "name": {
+      "en": "Jay Chaudhry",
+      "ru": "Джей Чаудри"
+    },
+    "point": {
+      "lat": 31.476111,
+      "lon": 76.270278
+    },
+    "tier": 3,
+    "countryCode": "IN",
+    "countryName": {
+      "en": "India",
+      "ru": "Индия"
+    },
+    "qid": "Q69873545",
+    "place": {
+      "en": "Una district",
+      "ru": "Уна"
+    },
+    "sitelinks": 4,
+    "hint": {
+      "en": "Zscaler",
+      "ru": "Zscaler"
+    }
+  },
+  {
+    "id": "rich-q705525",
+    "kind": "birthplace",
+    "name": {
+      "en": "Peter Thiel",
+      "ru": "Питер Тиль"
+    },
+    "point": {
+      "lat": 50.110556,
+      "lon": 8.682222
+    },
+    "tier": 1,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q705525",
+    "hint": {
+      "en": "PayPal",
+      "ru": "PayPal"
+    },
+    "place": {
+      "en": "Frankfurt",
+      "ru": "Франкфурт-на-Майне"
+    },
+    "sitelinks": 53
+  },
+  {
+    "id": "rich-q717038",
+    "kind": "birthplace",
+    "name": {
+      "en": "Masayoshi Son",
+      "ru": "Масаёси Сон"
+    },
+    "point": {
+      "lat": 33.377833,
+      "lon": 130.506139
+    },
+    "tier": 1,
+    "countryCode": "JP",
+    "countryName": {
+      "en": "Japan",
+      "ru": "Япония"
+    },
+    "qid": "Q717038",
+    "hint": {
+      "en": "SoftBank Group",
+      "ru": "SoftBank"
+    },
+    "place": {
+      "en": "Tosu",
+      "ru": "Тосу"
+    },
+    "sitelinks": 46
+  },
+  {
+    "id": "rich-q731705",
+    "kind": "birthplace",
+    "name": {
+      "en": "Dhanin Chearavanont",
+      "ru": "Танин Чиараванон"
+    },
+    "point": {
+      "lat": 13.75,
+      "lon": 100.516667
+    },
+    "tier": 3,
+    "countryCode": "TH",
+    "countryName": {
+      "en": "Thailand",
+      "ru": "Таиланд"
+    },
+    "qid": "Q731705",
+    "hint": {
+      "en": "Charoen Pokphand",
+      "ru": "Charoen Pokphand"
+    },
+    "place": {
+      "en": "Bangkok",
+      "ru": "Бангкок"
+    },
+    "sitelinks": 11
+  },
+  {
+    "id": "rich-q732142",
+    "kind": "birthplace",
+    "name": {
+      "en": "Mikhail Fridman",
+      "ru": "Михаил Фридман"
+    },
+    "point": {
+      "lat": 49.841952,
+      "lon": 24.031592
+    },
+    "tier": 2,
+    "countryCode": "UA",
+    "countryName": {
+      "en": "Ukraine",
+      "ru": "Украина"
+    },
+    "qid": "Q732142",
+    "hint": {
+      "en": "Alfa Group",
+      "ru": "Альфа-Групп"
+    },
+    "place": {
+      "en": "Lviv",
+      "ru": "Львов"
+    },
+    "sitelinks": 35
+  },
+  {
+    "id": "rich-q732167",
+    "kind": "birthplace",
+    "name": {
+      "en": "Gérard Wertheimer",
+      "ru": "Жерар Вертхаймер"
+    },
+    "point": {
+      "lat": 48.856667,
+      "lon": 2.352222
+    },
+    "tier": 3,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q732167",
+    "hint": {
+      "en": "Château Rauzan-Ségla",
+      "ru": "Шато Розан-Сегла"
+    },
+    "place": {
+      "en": "Paris",
+      "ru": "Париж"
+    },
+    "sitelinks": 8
+  },
+  {
+    "id": "rich-q732202",
+    "kind": "birthplace",
+    "name": {
+      "en": "Stefan Persson",
+      "ru": "Стефан Перссон"
+    },
+    "point": {
+      "lat": 59.329444,
+      "lon": 18.068611
+    },
+    "tier": 2,
+    "countryCode": "SE",
+    "countryName": {
+      "en": "Sweden",
+      "ru": "Швеция"
+    },
+    "qid": "Q732202",
+    "hint": {
+      "en": "H&M",
+      "ru": "H&M"
+    },
+    "place": {
+      "en": "Stockholm",
+      "ru": "Стокгольм"
+    },
+    "sitelinks": 23
+  },
+  {
+    "id": "rich-q7345956",
+    "kind": "birthplace",
+    "name": {
+      "en": "Robert Pera",
+      "ru": "Роберт Пера"
+    },
+    "point": {
+      "lat": 37.499167,
+      "lon": -122.263333
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q7345956",
+    "hint": {
+      "en": "Ubiquiti",
+      "ru": "Ubiquiti Networks"
+    },
+    "place": {
+      "en": "San Carlos",
+      "ru": "Сан-Карлос"
+    },
+    "sitelinks": 4
+  },
+  {
+    "id": "rich-q736477",
+    "kind": "birthplace",
+    "name": {
+      "en": "Rob Walton",
+      "ru": "Роб Уолтон"
+    },
+    "point": {
+      "lat": 36.131389,
+      "lon": -95.937222
+    },
+    "tier": 2,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q736477",
+    "hint": {
+      "en": "Walmart",
+      "ru": "Walmart"
+    },
+    "place": {
+      "en": "Tulsa",
+      "ru": "Талса"
+    },
+    "sitelinks": 27
+  },
+  {
+    "id": "rich-q739315",
+    "kind": "birthplace",
+    "name": {
+      "en": "Vladimir Potanin",
+      "ru": "Владимир Потанин"
+    },
+    "point": {
+      "lat": 55.750556,
+      "lon": 37.6175
+    },
+    "tier": 2,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q739315",
+    "hint": {
+      "en": "Interros",
+      "ru": "Интеррос"
+    },
+    "place": {
+      "en": "Moscow",
+      "ru": "Москва"
+    },
+    "sitelinks": 33
+  },
+  {
+    "id": "rich-q741784",
+    "kind": "birthplace",
+    "name": {
+      "en": "Jim Walton",
+      "ru": "Джим Уолтон"
+    },
+    "point": {
+      "lat": 35.611944,
+      "lon": -91.262222
+    },
+    "tier": 2,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q741784",
+    "hint": {
+      "en": "Walmart",
+      "ru": "Walmart"
+    },
+    "place": {
+      "en": "Newport",
+      "ru": "Ньюпорт"
+    },
+    "sitelinks": 29
+  },
+  {
+    "id": "rich-q75088207",
+    "kind": "birthplace",
+    "name": {
+      "en": "Julia Koch",
+      "ru": "Джулия Кох"
+    },
+    "point": {
+      "lat": 41.590833,
+      "lon": -93.620833
+    },
+    "tier": 2,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q75088207",
+    "hint": {
+      "en": "David H. Koch Foundation",
+      "ru": "David H. Koch Foundation"
+    },
+    "place": {
+      "en": "Des Moines",
+      "ru": "Де-Мойн"
+    },
+    "sitelinks": 20
+  },
+  {
+    "id": "rich-q75900",
+    "kind": "birthplace",
+    "name": {
+      "en": "Stefan Quandt",
+      "ru": "Штефан Квандт"
+    },
+    "point": {
+      "lat": 50.229236,
+      "lon": 8.610486
+    },
+    "tier": 3,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q75900",
+    "hint": {
+      "en": "BMW",
+      "ru": "BMW Group"
+    },
+    "place": {
+      "en": "Bad Homburg vor der Höhe",
+      "ru": "Бад-Хомбург"
+    },
+    "sitelinks": 12
+  },
+  {
+    "id": "rich-q7793127",
+    "kind": "birthplace",
+    "name": {
+      "en": "Thomas Peterffy",
+      "ru": "Томас Петерффи"
+    },
+    "point": {
+      "lat": 47.498333,
+      "lon": 19.040833
+    },
+    "tier": 3,
+    "countryCode": "HU",
+    "countryName": {
+      "en": "Hungary",
+      "ru": "Венгрия"
+    },
+    "qid": "Q7793127",
+    "hint": {
+      "en": "Interactive Brokers",
+      "ru": "Interactive Brokers"
+    },
+    "place": {
+      "en": "Budapest",
+      "ru": "Будапешт"
+    },
+    "sitelinks": 10
+  },
+  {
+    "id": "rich-q7812395",
+    "kind": "birthplace",
+    "name": {
+      "en": "Todd Graves",
+      "ru": "Тодд Грейвс"
+    },
+    "point": {
+      "lat": 29.976111,
+      "lon": -90.078333
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q7812395",
+    "hint": {
+      "en": "Raising Cane's Chicken Fingers",
+      "ru": "Raising Cane's Chicken Fingers"
+    },
+    "place": {
+      "en": "New Orleans",
+      "ru": "Новый Орлеан"
+    },
+    "sitelinks": 4
+  },
+  {
+    "id": "rich-q78308",
+    "kind": "birthplace",
+    "name": {
+      "en": "Dieter Schwarz",
+      "ru": "Дитер Шварц"
+    },
+    "point": {
+      "lat": 49.140428,
+      "lon": 9.217953
+    },
+    "tier": 3,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q78308",
+    "hint": {
+      "en": "Lidl",
+      "ru": "Lidl"
+    },
+    "place": {
+      "en": "Heilbronn",
+      "ru": "Хайльбронн"
+    },
+    "sitelinks": 19
+  },
+  {
+    "id": "rich-q78465",
+    "kind": "birthplace",
+    "name": {
+      "en": "Reinhold Würth",
+      "ru": "Райнхольд Вюрт"
+    },
+    "point": {
+      "lat": 49.2,
+      "lon": 9.5
+    },
+    "tier": 3,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q78465",
+    "hint": {
+      "en": "Würth Collection",
+      "ru": "Собрание Вюрта"
+    },
+    "place": {
+      "en": "Öhringen",
+      "ru": "Эринген"
+    },
+    "sitelinks": 8
+  },
+  {
+    "id": "rich-q92733",
+    "kind": "birthplace",
+    "name": {
+      "en": "James Goodnight",
+      "ru": "Джеймс Гуднайт"
+    },
+    "point": {
+      "lat": 35.668333,
+      "lon": -80.478611
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q92733",
+    "hint": {
+      "en": "SAS Institute",
+      "ru": "SAS Institute"
+    },
+    "place": {
+      "en": "Salisbury",
+      "ru": "Солсбери"
+    },
+    "sitelinks": 9
+  },
+  {
+    "id": "rich-q92759",
+    "kind": "birthplace",
+    "name": {
+      "en": "Larry Ellison",
+      "ru": "Ларри Эллисон"
+    },
+    "point": {
+      "lat": 40.837222,
+      "lon": -73.886111
+    },
+    "tier": 1,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q92759",
+    "hint": {
+      "en": "Oracle Corporation",
+      "ru": "Oracle"
+    },
+    "place": {
+      "en": "The Bronx",
+      "ru": "Бронкс"
+    },
+    "sitelinks": 78
+  },
+  {
+    "id": "rich-q92764",
+    "kind": "birthplace",
+    "name": {
+      "en": "Sergey Brin",
+      "ru": "Сергей Брин"
+    },
+    "point": {
+      "lat": 55.750556,
+      "lon": 37.6175
+    },
+    "tier": 1,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q92764",
+    "hint": {
+      "en": "Google",
+      "ru": "Google"
+    },
+    "place": {
+      "en": "Moscow",
+      "ru": "Москва"
+    },
+    "sitelinks": 99
+  },
+  {
+    "id": "rich-q933721",
+    "kind": "birthplace",
+    "name": {
+      "en": "Henry Kravis",
+      "ru": "Генри Кравис"
+    },
+    "point": {
+      "lat": 36.131389,
+      "lon": -95.937222
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q933721",
+    "hint": {
+      "en": "Kohlberg Kravis Roberts",
+      "ru": "Kohlberg Kravis Roberts"
+    },
+    "place": {
+      "en": "Tulsa",
+      "ru": "Талса"
+    },
+    "sitelinks": 13
+  },
+  {
+    "id": "rich-q944937",
+    "kind": "birthplace",
+    "name": {
+      "en": "Henry Samueli",
+      "ru": "Генри Самуэли"
+    },
+    "point": {
+      "lat": 42.886389,
+      "lon": -78.878056
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q944937",
+    "hint": {
+      "en": "Broadcom",
+      "ru": "Broadcom"
+    },
+    "place": {
+      "en": "Buffalo",
+      "ru": "Буффало"
+    },
+    "sitelinks": 12
+  },
+  {
+    "id": "rich-q945207",
+    "kind": "birthplace",
+    "name": {
+      "en": "Stan Kroenke",
+      "ru": "Стэн Кронке"
+    },
+    "point": {
+      "lat": 38.95171,
+      "lon": -92.33407
+    },
+    "tier": 2,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q945207",
+    "hint": {
+      "en": "Kroenke Sports & Entertainment",
+      "ru": "Kroenke Sports & Entertainment"
+    },
+    "place": {
+      "en": "Columbia",
+      "ru": "Колумбия"
+    },
+    "sitelinks": 24
+  },
+  {
+    "id": "rich-q981262",
+    "kind": "birthplace",
+    "name": {
+      "en": "David Thomson",
+      "ru": "Дэвид Томсон"
+    },
+    "point": {
+      "lat": 43.670278,
+      "lon": -79.386667
+    },
+    "tier": 3,
+    "countryCode": "CA",
+    "countryName": {
+      "en": "Canada",
+      "ru": "Канада"
+    },
+    "qid": "Q981262",
+    "hint": {
+      "en": "Thomson Reuters",
+      "ru": "Thomson Reuters"
+    },
+    "place": {
+      "en": "Toronto",
+      "ru": "Торонто"
+    },
+    "sitelinks": 14
+  },
+  {
+    "id": "rich-q981479",
+    "kind": "birthplace",
+    "name": {
+      "en": "Carl Icahn",
+      "ru": "Карл Айкан"
+    },
+    "point": {
+      "lat": 40.600919,
+      "lon": -73.756972
+    },
+    "tier": 2,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q981479",
+    "hint": {
+      "en": "Icahn Enterprises",
+      "ru": "Icahn Enterprises"
+    },
+    "place": {
+      "en": "Far Rockaway",
+      "ru": "Фар-Рокавей"
+    },
+    "sitelinks": 23
+  }
+]

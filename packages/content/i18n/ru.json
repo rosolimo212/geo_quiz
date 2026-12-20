@@ -1,8 +1,8 @@
 {
   "app": {
-    "title": "Geo Quiz",
-    "subtitle": "Географический блиц без границ",
-    "tagline": "Найди столицу на слепой карте мира за 7 секунд"
+    "title": "GeoDarts",
+    "subtitle": "Брось дротик в карту",
+    "tagline": "Тапни, где это, на карте без границ — чем ближе и быстрее, тем больше очков"
   },
   "menu": {
     "quickPlay": "Быстрая игра",
@@ -13,15 +13,22 @@
     "pvpSoonBadge": "Скоро"
   },
   "chooseTheme": {
-    "title": "Выбор режима",
-    "subtitle": "Выберите тему раунда и сложность",
+    "title": "Выбор темы",
+    "subtitle": "Выберите тему и сложность",
     "selectRound": "Тема раунда",
+    "regions": {
+      "world": "Мир",
+      "europe": "Европа",
+      "uefa": "Большая Европа"
+    },
+    "notEnoughTargets": "Мало вопросов",
     "difficulty": "Сложность",
     "difficultyEasy": "Легко",
     "difficultyNormal": "Нормально",
     "difficultyHard": "Сложно",
     "questionsCount": "Вопросов: {count}",
     "timePerQuestion": "{sec} с на ответ",
+    "maxPointsPerQuestion": "До {pts} очк. за вопрос",
     "secondsShort": "с",
     "startRound": "Начать раунд",
     "backToMenu": "В меню"
@@ -32,15 +39,24 @@
     "ofLabel": "из",
     "timerLabel": "Время",
     "secondsUnit": "с",
-    "findCapital": "Найди столицу",
-    "countryHint": "Страна: {country}",
+    "defaultTask": "Найди на карте",
+    "answerLabel": "Ответ",
     "pointsEarned": "+{points} очк.",
     "pointsUnit": "очк.",
+    "distanceLabel": "До цели",
     "distanceKm": "{km} км",
     "distanceUnit": "км",
     "elapsedTime": "{sec} с",
     "timeout": "Время вышло!",
     "perfectHit": "Точно в цель!",
+    "grades": {
+      "perfect": "Точно в яблочко!",
+      "excellent": "Великолепно!",
+      "good": "Неплохо!",
+      "fair": "Бывает лучше",
+      "poor": "Совсем далеко",
+      "timeout": "Время вышло!"
+    },
     "nextQuestion": "Далее",
     "finishRound": "К итогам",
     "autoNextHint": "Автопереход…",
@@ -48,17 +64,36 @@
   },
   "result": {
     "title": "Итог раунда",
+    "themeLabel": "Тема",
+    "difficultyLabel": "Сложность",
     "totalScore": "Итоговый счёт",
     "outOf": "из {max}",
+    "scorePercent": "{pct}% от максимума",
+    "roundGradeLabel": "Оценка раунда",
+    "roundGrades": {
+      "excellent": "Великолепно! Вы настоящий знаток географии!",
+      "good": "Неплохо! Крепкий результат!",
+      "fair": "Бывает лучше — стоит потренироваться",
+      "poor": "Первый блин комом — попробуйте ещё раз!"
+    },
+    "mapTitle": "Ваши ответы на карте",
+    "mapLegendTap": "Ваш ответ",
+    "mapLegendTarget": "Цель",
     "accuracy": "Точность",
     "avgDistance": "Среднее расстояние",
     "avgTime": "Среднее время",
     "bestQuestion": "Лучший ответ",
-    "breakdownTitle": "Результаты по вопросам",
+    "breakdownTitle": "Таблица ответов по вопросам",
+    "colNum": "#",
+    "colTarget": "Вопрос",
+    "colAnswer": "Ответ",
+    "colDistance": "Расстояние",
+    "colGrade": "Оценка",
+    "colPoints": "Очки",
     "noAnswer": "Нет ответа",
     "share": "Поделиться",
     "shareCopied": "Текст результата скопирован в буфер обмена!",
-    "shareTemplate": "Geo Quiz ({title}): {score} из {max} очков! Средний промах: {avgKm} км.",
+    "shareTemplate": "GeoDarts ({title}): {score} из {max} очков ({pct}%, {grade})! Средний промах: {avgKm} км.",
     "playAgain": "Сыграть ещё раз",
     "otherMode": "Другой режим",
     "backToMenu": "В меню"
@@ -66,10 +101,13 @@
   "leaderboard": {
     "title": "Таблица лидеров",
     "filterAll": "Все",
-    "filterByTheme": "По теме",
-    "filterByDifficulty": "По сложности",
+    "filterByTheme": "Тема",
+    "filterByDifficulty": "Сложность",
     "colRank": "Место",
     "colPlayer": "Игрок",
+    "colTheme": "Тема",
+    "colDifficulty": "Сложность",
+    "colPercent": "% от макс.",
     "colScore": "Очки",
     "colAvgKm": "Сред. км",
     "colAvgTime": "Время",
@@ -108,7 +146,7 @@
   },
   "rotateHint": {
     "title": "Поверните телефон",
-    "message": "Поверните телефон горизонтально, чтобы карта мира поместилась целиком"
+    "message": "Поверните телефон горизонтально, чтобы карта поместилась целиком"
   },
   "pvp": {
     "title": "PvP Баттл",

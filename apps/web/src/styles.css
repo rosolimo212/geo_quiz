@@ -1,4 +1,4 @@
-/* Глобальные стили Geo Quiz: mobile-first landscape (844×390 CSS px), тёмная тема по умолчанию (D12). */
+/* Глобальные стили GeoDarts: mobile-first landscape (844×390 CSS px), тёмная тема по умолчанию (D12). */
 
 :root,
 [data-theme='dark'] {
@@ -266,6 +266,113 @@ body,
   gap: 8px;
 }
 
+.section-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Экран выбора темы: панель сложности прилипает к верху, сетка карточек прокручивается */
+.choose-theme-screen {
+  gap: 8px;
+}
+
+.theme-toolbar {
+  position: sticky;
+  top: -12px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 0;
+  background-color: var(--bg-primary);
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  padding-bottom: 12px;
+}
+
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 104px;
+  padding: 10px 12px;
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.theme-card:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.theme-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.theme-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.region-badge {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-primary);
+  background-color: var(--bg-elevated);
+}
+
+.region-badge.region-europe,
+.region-badge.region-uefa {
+  color: var(--accent-secondary);
+}
+
+.theme-card-description {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.theme-card-stats {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.theme-card-stats.muted {
+  color: var(--text-muted);
+}
+
 /* Экран игры (Game): жёстко вписан в 100dvh без прокрутки в landscape 844×390 */
 .game-screen {
   width: 100%;
@@ -303,13 +410,36 @@ body,
 
 .game-hud-center {
   display: flex;
-  align-items: baseline;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 8px;
   min-width: 0;
   flex: 1 1 auto;
   overflow: hidden;
   white-space: nowrap;
+  line-height: 1.15;
+}
+
+/* Текст задания темы над вопросом: «Find the capital», «Where was this person born?» */
+.game-task-text {
+  max-width: 100%;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-question-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .game-progress-badge {
@@ -384,24 +514,84 @@ body,
   justify-content: center;
 }
 
-/* Плашка результата вопроса поверх карты (не раздвигает высоту страницы) */
-.question-feedback-overlay {
+/* Центральное окошко результата вопроса поверх карты (не раздвигает высоту страницы) */
+.question-feedback-modal {
   position: absolute;
-  bottom: 10px;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
-  z-index: 20;
+  transform: translate(-50%, -50%);
+  z-index: 25;
   background-color: var(--bg-overlay);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  padding: 6px 12px;
+  border: 1.5px solid var(--accent-primary);
+  border-radius: 14px;
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  min-width: 240px;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}
+
+.question-feedback-modal.grade-perfect,
+.question-feedback-modal.grade-excellent {
+  border-color: var(--accent-success);
+}
+
+.question-feedback-modal.grade-good {
+  border-color: var(--accent-primary);
+}
+
+.question-feedback-modal.grade-fair {
+  border-color: var(--accent-secondary);
+}
+
+.question-feedback-modal.grade-poor,
+.question-feedback-modal.grade-timeout {
+  border-color: var(--accent-danger);
+}
+
+.feedback-grade-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.feedback-answer-line {
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.feedback-stats-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  box-shadow: var(--shadow-card);
-  backdrop-filter: blur(6px);
-  max-width: calc(100% - 24px);
-  white-space: nowrap;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.feedback-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+}
+
+.feedback-stat-label {
+  color: var(--text-secondary);
+}
+
+.feedback-stat-value {
+  font-size: 14px;
+  color: var(--text-primary);
 }
 
 .feedback-points {
@@ -410,15 +600,39 @@ body,
   color: var(--accent-success);
 }
 
-.feedback-meta {
-  font-size: 13px;
-  color: var(--text-primary);
+.feedback-next-btn {
+  margin-top: 2px;
+  min-width: 120px;
 }
 
 /* Экран итогов (Result) */
+.result-header {
+  flex-wrap: wrap;
+}
+
+.result-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.meta-badge {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.meta-badge strong {
+  color: var(--text-primary);
+}
+
 .result-summary-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 10px;
 }
 
@@ -426,12 +640,21 @@ body,
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
-  padding: 8px 12px;
+  padding: 10px 12px;
 }
 
 .stat-label {
   font-size: 12px;
   color: var(--text-secondary);
+}
+
+.stat-value-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
 }
 
 .stat-value {
@@ -441,28 +664,148 @@ body,
   margin-top: 2px;
 }
 
-.breakdown-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 6px;
-  max-height: 150px;
-  overflow-y: auto;
-  padding: 4px;
+.stat-percent-badge {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-secondary);
 }
 
-.breakdown-item {
+.result-grade-banner {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.result-grade-banner.grade-excellent {
+  color: var(--accent-success);
+}
+
+.result-grade-banner.grade-good {
+  color: var(--accent-primary);
+}
+
+.result-grade-banner.grade-fair {
+  color: var(--accent-secondary);
+}
+
+.result-grade-banner.grade-poor {
+  color: var(--accent-danger);
+}
+
+.result-map-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.result-map-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 8px;
-  padding: 5px 8px;
-  border-radius: 6px;
+}
+
+.result-map-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  display: inline-block;
+}
+
+.result-map-box {
+  width: 100%;
+  height: 240px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-secondary);
+}
+
+.result-breakdown-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 12px;
+}
+
+.result-table-wrapper {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
-  font-size: 12px;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.grade-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: var(--bg-elevated);
+}
+
+.grade-chip.grade-perfect,
+.grade-chip.grade-excellent {
+  color: var(--accent-success);
+}
+
+.grade-chip.grade-good {
+  color: var(--accent-primary);
+}
+
+.grade-chip.grade-fair {
+  color: var(--accent-secondary);
+}
+
+.grade-chip.grade-poor,
+.grade-chip.grade-timeout {
+  color: var(--accent-danger);
 }
 
 /* Таблица лидеров */
+.leaderboard-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-group .settings-label {
+  margin-bottom: 0;
+}
+
 .leaderboard-table {
   width: 100%;
   border-collapse: collapse;

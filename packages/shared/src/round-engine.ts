@@ -98,6 +98,7 @@ export function createRoundPlan(
     targetId: target.id,
     prompt: target.name,
     hint: target.hint ?? target.countryName,
+    place: target.place,
     point: target.point,
     timeLimitMs: config.timeLimitMs,
   }));
@@ -107,6 +108,8 @@ export function createRoundPlan(
     seed,
     configId: config.id,
     title: config.title,
+    task: config.task,
+    region: config.region ?? 'world',
     difficulty: config.difficulty,
     scoring: config.scoring,
     questions,

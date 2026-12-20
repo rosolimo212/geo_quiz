@@ -1,6 +1,14 @@
 // Глобальный хук инвариантов window.__geo для E2E и monkey-тестирования (раздел 6 AGENTS.md).
 
-import type { Difficulty, Locale, MapStyle, ThemeMode } from '@geo/shared';
+import {
+  isPointInRegion,
+  type Difficulty,
+  type GeoPoint,
+  type Locale,
+  type MapRegionId,
+  type MapStyle,
+  type ThemeMode,
+} from '@geo/shared';
 
 export type ScreenName =
   | 'menu'
@@ -18,6 +26,10 @@ export interface GeoRuntimeState {
   nickname: string;
   mapStyle: MapStyle;
   roundId: string | null;
+  configId: string | null;
+  region: MapRegionId;
+  // Точка текущей цели на экране игры (для проверки «цель внутри региона карты»)
+  targetPoint: GeoPoint | null;
   difficulty: Difficulty;
   questionIndex: number;
   questionCount: number;
@@ -44,7 +56,7 @@ declare global {
 
 let currentState: GeoRuntimeState = {
   screen: 'menu',
-  locale: 'ru',
+  locale: 'en',
   theme: 'dark',
   nickname: 'Player',
   mapStyle: {
@@ -52,6 +64,9 @@ let currentState: GeoRuntimeState = {
     palette: 'midnight',
   },
   roundId: null,
+  configId: null,
+  region: 'world',
+  targetPoint: null,
   difficulty: 'normal',
   questionIndex: 0,
   questionCount: 0,
@@ -140,6 +155,20 @@ export function checkGeoInvariants(): InvariantCheckResult {
 
     const scoreEl = document.querySelector('[data-testid="game-score"]');
     const timerEl = document.querySelector('[data-testid="game-timer"]');
+
+    // Текущая цель обязана лежать внутри рамки региона карты (D26)
+    if (currentState.targetPoint && !isPointInRegion(currentState.targetPoint, currentState.region)) {
+      violations.push(
+        `Current target (${currentState.targetPoint.lat}, ${currentState.targetPoint.lon}) is outside map region "${currentState.region}"`,
+      );
+    }
+    const svg = document.querySelector('[data-testid="world-map-svg"]');
+    const renderedRegion = svg?.getAttribute('data-region');
+    if (svg && renderedRegion && renderedRegion !== currentState.region) {
+      violations.push(
+        `Rendered map region "${renderedRegion}" differs from round region "${currentState.region}"`,
+      );
+    }
     if (scoreEl) {
       const rawScore = Number(scoreEl.getAttribute('data-value') ?? scoreEl.textContent?.replace(/[^\d.-]/g, ''));
       if (!Number.isFinite(rawScore) || rawScore < 0) {

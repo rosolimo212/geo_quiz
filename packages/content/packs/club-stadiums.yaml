@@ -1,0 +1,228 @@
+# Пак «Стадионы топ-клубов Европы 2025/26» (D24–D27). Как редактировать — docs/LEVELS.md.
+# После правки source/query: `npm run fetch:wikidata -- club-stadiums`, затем `npm run build:content`.
+# После правки остальных полей достаточно `npm run build:content`.
+# Товарные знаки турнира в названии и текстах не используем (D27) — только описательно.
+
+# Короткое имя уровня (= имя файла). Не менять: по нему хранится лидерборд.
+id: club-stadiums
+
+title:
+  en: Stadiums of Europe's Top Clubs 2025/26
+  ru: Стадионы топ-клубов Европы 2025/26
+description:
+  en: >-
+    The 36 clubs of the league phase of the main European club competition, season 2025/26.
+    Find the stadium where each club played its home matches
+  ru: >-
+    36 клубов общего этапа главного клубного турнира Европы сезона 2025/26.
+    Найдите стадион, на котором клуб проводил домашние матчи
+
+# Текст задания над вопросом: спрашиваем клуб, ответ — его стадион (place), подсказка — город
+task:
+  en: Find the club's home stadium
+  ru: Найдите домашний стадион клуба
+
+kind: stadium
+# Европа + Баку и Алматы (Qarabağ и Kairat)
+region: uefa
+difficulty: normal
+
+round:
+  questionCount: 12
+  timeLimitMs: 7000
+  pauseBetweenQuestionsMs: 1800
+  order: random
+
+# Карта uefa (35°–71° с. ш., 25° з. д.–80° в. д.) в landscape 844×390 даёт примерно 10–12 км на пиксель —
+# в ~4 раза крупнее карты мира (~45 км/px). Поэтому радиусы ~в 4 раза меньше, чем у столиц:
+# perfectRadiusKm 35 ≈ 3 px (как 150 км у столиц), zeroRadiusKm 1500 ≈ 130 px
+# (промах «в соседнюю страну» ещё приносит очки, «через пол-Европы» — нет), k 70 ≈ 6 px.
+scoring:
+  maxPoints: 1000
+  perfectRadiusKm: 35
+  zeroRadiusKm: 1500
+  k: 70
+  minTimeFactor: 0.5
+
+allowOcean: false
+
+# id цели = "club-" + QID клуба строчными (club-q7156). Не менять — сломается лидерборд.
+ids:
+  prefix: club-
+  from: qid
+
+# Источник: явный список «клуб → стадион → город → код страны».
+# Список 36 клубов и стадионов взят из самих матчей общего этапа в Wikidata: у объектов матчей
+# (P361 = Q135985327 «2025–26 league phase», сентябрь 2025 — январь 2026) есть команды с ролью
+# «home team» (P1923 + P3831) и место проведения (P276). У каждого клуба 4 домашних матча,
+# у всех кроме Барселоны — на одном стадионе. Состав совпал с ожидаемым списком из 36 клубов.
+# Город (подсказка) задан явно: P131 стадиона часто указывает на район (Islington, Fulham).
+# Код страны задан явно и сверен с P17 стадиона.
+source:
+  type: wikidata-sparql
+  snapshot: Общий этап сезона 2025/26 (сентябрь 2025 — январь 2026), стадионы домашних матчей по Wikidata
+  query: |
+    SELECT ?item ?nameEn ?nameRu ?coord ?countryCode ?countryEn ?countryRu ?sitelinks ?placeEn ?placeRu ?hintEn ?hintRu ?venue WHERE {
+      VALUES (?item ?venue ?city ?countryCode) {
+        (wd:Q81888 wd:Q207109 wd:Q9899 "NL") # AFC Ajax — Johan Cruyff Arena, Amsterdam
+        (wd:Q9617 wd:Q163995 wd:Q84 "GB") # Arsenal — Emirates Stadium, London
+        (wd:Q1886 wd:Q780526 wd:Q628 "IT") # Atalanta — Stadio Atleti Azzurri d'Italia, Bergamo
+        (wd:Q8687 wd:Q182864 wd:Q8692 "ES") # Athletic Club — San Mamés, Bilbao
+        (wd:Q8701 wd:Q1369687 wd:Q2807 "ES") # Atlético Madrid — Metropolitano, Madrid
+        (wd:Q7156 wd:Q159848 wd:Q1492 "ES") # FC Barcelona — Camp Nou, Barcelona (см. overrides)
+        (wd:Q104761 wd:Q156630 wd:Q2938 "DE") # Bayer Leverkusen — BayArena, Leverkusen
+        (wd:Q15789 wd:Q127429 wd:Q1726 "DE") # Bayern Munich — Allianz Arena, Munich
+        (wd:Q131499 wd:Q7875112 wd:Q597 "PT") # Benfica — Estádio da Luz, Lisbon
+        (wd:Q478167 wd:Q376674 wd:Q221119 "NO") # Bodø/Glimt — Aspmyra Stadion, Bodø
+        (wd:Q41420 wd:Q150928 wd:Q1295 "DE") # Borussia Dortmund — Westfalenstadion, Dortmund
+        (wd:Q9616 wd:Q171458 wd:Q84 "GB") # Chelsea — Stamford Bridge, London
+        (wd:Q190916 wd:Q1070150 wd:Q12994 "BE") # Club Brugge — Jan Breydel Stadium, Bruges
+        (wd:Q188430 wd:Q33003 wd:Q1748 "DK") # FC Copenhagen — Parken, Copenhagen
+        (wd:Q38245 wd:Q157273 wd:Q1794 "DE") # Eintracht Frankfurt — Waldstadion, Frankfurt
+        (wd:Q495299 wd:Q81492 wd:Q406 "TR") # Galatasaray — Rams Park, Istanbul
+        (wd:Q631 wd:Q133566 wd:Q490 "IT") # Inter — San Siro (Giuseppe Meazza), Milan
+        (wd:Q1422 wd:Q62149 wd:Q495 "IT") # Juventus — Juventus Stadium, Turin
+        (wd:Q420594 wd:Q190788 wd:Q35493 "KZ") # Kairat — Almaty Central Stadium, Almaty
+        (wd:Q1130849 wd:Q45671 wd:Q24826 "GB") # Liverpool — Anfield, Liverpool
+        (wd:Q50602 wd:Q48159 wd:Q18125 "GB") # Manchester City — Etihad Stadium, Manchester
+        (wd:Q132885 wd:Q202150 wd:Q23482 "FR") # Marseille — Stade Vélodrome, Marseille
+        (wd:Q180305 wd:Q318851 wd:Q235 "MC") # AS Monaco — Stade Louis II, Monaco
+        (wd:Q2641 wd:Q82709 wd:Q2634 "IT") # Napoli — Stadio Diego Armando Maradona, Naples
+        (wd:Q18716 wd:Q191774 wd:Q1425428 "GB") # Newcastle United — St James' Park, Newcastle
+        (wd:Q19628 wd:Q213508 wd:Q58976 "GR") # Olympiacos — Karaiskakis Stadium, Piraeus
+        (wd:Q17442894 wd:Q1132478 wd:Q180918 "CY") # Pafos FC — Pafiako Stadium, Paphos (см. overrides)
+        (wd:Q483020 wd:Q193431 wd:Q90 "FR") # Paris Saint-Germain — Parc des Princes, Paris
+        (wd:Q11938 wd:Q500972 wd:Q9832 "NL") # PSV — Philips Stadion, Eindhoven
+        (wd:Q723476 wd:Q18126330 wd:Q9248 "AZ") # Qarabağ — Azersun Arena, Baku (см. overrides)
+        (wd:Q8682 wd:Q164027 wd:Q2807 "ES") # Real Madrid — Santiago Bernabéu, Madrid
+        (wd:Q194393 wd:Q64858 wd:Q1085 "CZ") # Slavia Prague — Fortuna Arena, Prague
+        (wd:Q75729 wd:Q287359 wd:Q597 "PT") # Sporting CP — Estádio José Alvalade, Lisbon
+        (wd:Q18741 wd:Q55074091 wd:Q84 "GB") # Tottenham Hotspur — Tottenham Hotspur Stadium, London
+        (wd:Q196160 wd:Q3495665 wd:Q239 "BE") # Union Saint-Gilloise — Joseph Marien Stadium, Brussels (см. overrides)
+        (wd:Q12297 wd:Q741157 wd:Q12292 "ES") # Villarreal — Estadio de la Cerámica, Villarreal
+      }
+      ?item wikibase:sitelinks ?sitelinks .
+      ?venue wdt:P625 ?coord .
+      ?country wdt:P297 ?countryCode .
+      OPTIONAL { ?item rdfs:label ?nameEn . FILTER(LANG(?nameEn) = "en") }
+      OPTIONAL { ?item rdfs:label ?nameRu . FILTER(LANG(?nameRu) = "ru") }
+      OPTIONAL { ?venue rdfs:label ?placeEn . FILTER(LANG(?placeEn) = "en") }
+      OPTIONAL { ?venue rdfs:label ?placeRu . FILTER(LANG(?placeRu) = "ru") }
+      OPTIONAL { ?city rdfs:label ?hintEn . FILTER(LANG(?hintEn) = "en") }
+      OPTIONAL { ?city rdfs:label ?hintRu . FILTER(LANG(?hintRu) = "ru") }
+      OPTIONAL { ?country rdfs:label ?countryEn . FILTER(LANG(?countryEn) = "en") }
+      OPTIONAL { ?country rdfs:label ?countryRu . FILTER(LANG(?countryRu) = "ru") }
+    }
+
+# Сложность по числу статей Википедии о клубе: >= 100 — tier 1 (режим easy), >= 80 — tier 2, иначе tier 3
+tiers:
+  by: sitelinks
+  tier1Min: 100
+  tier2Min: 80
+
+# Ручные правки поверх Wikidata (ключ — QID клуба или id цели)
+overrides:
+  # --- Спорные решения о стадионе ---
+  Q7156:
+    note: >-
+      Барселона: в сезоне 2025/26 два домашних матча общего этапа сыграны на Олимпийском стадионе Монжуик (Q275715),
+      два — на обновлённом Camp Nou (Q159848) после возвращения туда в ноябре 2025. Берём Camp Nou — домашний
+      стадион клуба; до Монжуика ~3 км, для очков (perfectRadiusKm 35) разницы нет
+  Q17442894:
+    note: >-
+      Пафос: в Wikidata все 4 домашних матча общего этапа — на Pafiako Stadium (Пафос). Ходили сведения, что клуб
+      мог играть в Лимасоле; проверьте при желании — исправляется заменой стадиона в запросе
+  Q723476:
+    note: >-
+      Карабах: в Wikidata есть только 2 из 4 домашних матчей общего этапа (с Челси и Аяксом) — оба на Azersun Arena
+      (Баку). Два других матча в Wikidata не заведены; берём Azersun Arena. Если клуб играл на Республиканском
+      стадионе им. Тофика Бахрамова — тоже Баку (~15 км), на очки почти не влияет
+  Q196160:
+    name: { en: Union Saint-Gilloise, ru: Юнион Сент-Жилуаз }
+    place: { ru: Стадион Жозеф Марьен }
+    note: >-
+      Юнион: в Wikidata все 4 домашних матча общего этапа — на Joseph Marien Stadium (Lotto Park, коммуна Форе,
+      Брюссель), не на стадионе Короля Бодуэна. В Wikidata en — «Royale Union Saint-Gilloise», ru — просто «Юнион»
+
+  # --- Названия клубов: короче и однозначнее, чем метки Wikidata ---
+  Q8682:
+    name: { en: Real Madrid }
+    place: { en: Santiago Bernabéu Stadium }
+    note: "В Wikidata — «Real Madrid Club de Fútbol» и стадион «Bernabéu»"
+  Q188430:
+    name: { en: FC Copenhagen }
+    place: { en: Parken }
+    note: "В Wikidata — «F.C. Copenhagen» и «Parken Stadium»"
+  Q132885:
+    name: { ru: Олимпик Марсель }
+    place: { ru: Стад Велодром }
+    allowOcean: true
+    note: >-
+      В Wikidata ru — «Олимпик» и «Велодром»: неоднозначно. allowOcean: грубая береговая линия 1:110m
+      срезает побережье у Марселя, стадион на суше, но в ~70 км от маски
+  Q41420:
+    name: { ru: Боруссия Дортмунд }
+    place: { en: Westfalenstadion (Signal Iduna Park), ru: Вестфаленштадион («Сигнал Идуна Парк») }
+    tier: 1
+    note: >-
+      В Wikidata ru — «Боруссия» (путается с мёнхенгладбахской); стадион в Wikidata en — Westfalenstadion,
+      ru — коммерческое имя, показываем оба. Tier 1: финалист турнира 2024 года, 99 статей — на 1 ниже порога
+  Q38245:
+    name: { ru: Айнтрахт Франкфурт }
+    place: { en: Waldstadion (Deutsche Bank Park), ru: Вальдштадион («Дойче Банк Парк») }
+    note: "В Wikidata ru — «Айнтрахт» (есть другие Айнтрахты); у стадиона en и ru — разные имена, показываем оба"
+  Q75729:
+    name: { ru: Спортинг Лиссабон }
+    place: { ru: Жозе Алваладе }
+    note: "В Wikidata ru — «Спортинг» (есть Спортинг Хихон и др.)"
+  Q104761:
+    name: { ru: Байер Леверкузен }
+    note: "В Wikidata ru — «Байер 04»"
+  Q631:
+    place: { en: San Siro (Giuseppe Meazza), ru: Сан-Сиро («Джузеппе Меацца») }
+    note: "Официальное имя — Giuseppe Meazza, общеупотребимое — San Siro; показываем оба"
+  Q1422:
+    place: { ru: Ювентус Стэдиум }
+    note: "В Wikidata ru-метка стадиона — «Ювентус», совпадает с клубом. Коммерческое имя — Allianz Stadium"
+  Q9617:
+    place: { ru: Эмирейтс Стэдиум }
+    note: "В Wikidata ru — «Эмирейтс»"
+  Q50602:
+    place: { ru: Этихад Стэдиум }
+    note: "В Wikidata ru — «Этихад»"
+  Q180305:
+    place: { ru: Стад Луи II }
+    note: "В Wikidata ru — «Луи II»"
+  Q11938:
+    countryName: { en: Netherlands, ru: Нидерланды }
+    place: { ru: Филипс Стадион }
+    note: "P297 NL стоит у «Kingdom of the Netherlands»; в Wikidata ru стадиона — «Филипс»"
+  Q81888:
+    countryName: { en: Netherlands, ru: Нидерланды }
+    note: "P297 NL стоит у «Kingdom of the Netherlands»"
+  Q19628:
+    place: { ru: Стадион Караискакис }
+    note: "В Wikidata ru — «Караискакис»"
+  Q420594:
+    place: { ru: Центральный стадион }
+    note: "В Wikidata ru — «Центральный»"
+  Q495299:
+    place: { ru: Рамс Парк }
+    note: "В Wikidata ru — прежнее имя «Тюрк Телеком Арена»"
+  Q478167:
+    place: { ru: Аспмюра }
+    hint: { en: Bodø }
+    note: "В Wikidata ru — «Аспмюра (стадион)»; город в Wikidata en — «Bodø Municipality»"
+  Q18741:
+    place: { ru: Тоттенхэм Хотспур Стэдиум }
+    note: "В Wikidata ru-метка стадиона — «Тоттенхэм Хотспур», совпадает с клубом"
+  Q194393:
+    name: { ru: Славия Прага }
+    place: { ru: Фортуна Арена }
+    note: "В Wikidata ru — «Славия» (есть Славия София) и прежнее имя стадиона «Синобо Стэдиум»"
+  Q8701:
+    place: { en: Metropolitano, ru: Метрополитано }
+    note: "В Wikidata — «Metropolitano Stadium» / «Стадион Метрополитен»"
+  Q12297:
+    hint: { en: Villarreal }
+    note: "В Wikidata en у города — валенсийское «Vila-real»; клуб и город по-английски обычно Villarreal"

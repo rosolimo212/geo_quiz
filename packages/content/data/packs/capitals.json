@@ -1,0 +1,4097 @@
+[
+  {
+    "id": "cap-ad",
+    "kind": "capital",
+    "name": {
+      "en": "Andorra la Vella",
+      "ru": "Андорра-ла-Велья"
+    },
+    "point": {
+      "lat": 42.507222,
+      "lon": 1.522222
+    },
+    "tier": 2,
+    "countryCode": "AD",
+    "countryName": {
+      "en": "Andorra",
+      "ru": "Андорра"
+    },
+    "qid": "Q1863",
+    "continent": "Europe",
+    "sitelinks": 194
+  },
+  {
+    "id": "cap-ae",
+    "kind": "capital",
+    "name": {
+      "en": "Abu Dhabi",
+      "ru": "Абу-Даби"
+    },
+    "point": {
+      "lat": 24.451111,
+      "lon": 54.396944
+    },
+    "tier": 2,
+    "countryCode": "AE",
+    "countryName": {
+      "en": "United Arab Emirates",
+      "ru": "Объединённые Арабские Эмираты"
+    },
+    "qid": "Q1519",
+    "continent": "Asia",
+    "sitelinks": 189
+  },
+  {
+    "id": "cap-af",
+    "kind": "capital",
+    "name": {
+      "en": "Kabul",
+      "ru": "Кабул"
+    },
+    "point": {
+      "lat": 34.532778,
+      "lon": 69.165833
+    },
+    "tier": 1,
+    "countryCode": "AF",
+    "countryName": {
+      "en": "Afghanistan",
+      "ru": "Афганистан"
+    },
+    "qid": "Q5838",
+    "continent": "Asia",
+    "sitelinks": 227
+  },
+  {
+    "id": "cap-ag",
+    "kind": "capital",
+    "name": {
+      "en": "St. John's",
+      "ru": "Сент-Джонс"
+    },
+    "point": {
+      "lat": 17.121111,
+      "lon": -61.844722
+    },
+    "tier": 3,
+    "countryCode": "AG",
+    "countryName": {
+      "en": "Antigua and Barbuda",
+      "ru": "Антигуа и Барбуда"
+    },
+    "qid": "Q36262",
+    "continent": "North America",
+    "sitelinks": 137
+  },
+  {
+    "id": "cap-al",
+    "kind": "capital",
+    "name": {
+      "en": "Tirana",
+      "ru": "Тирана"
+    },
+    "point": {
+      "lat": 41.328333,
+      "lon": 19.818056
+    },
+    "tier": 1,
+    "countryCode": "AL",
+    "countryName": {
+      "en": "Albania",
+      "ru": "Албания"
+    },
+    "qid": "Q19689",
+    "continent": "Europe",
+    "sitelinks": 280
+  },
+  {
+    "id": "cap-am",
+    "kind": "capital",
+    "name": {
+      "en": "Yerevan",
+      "ru": "Ереван"
+    },
+    "point": {
+      "lat": 40.181389,
+      "lon": 44.514444
+    },
+    "tier": 2,
+    "countryCode": "AM",
+    "countryName": {
+      "en": "Armenia",
+      "ru": "Армения"
+    },
+    "qid": "Q1953",
+    "continent": "Europe",
+    "sitelinks": 214
+  },
+  {
+    "id": "cap-ao",
+    "kind": "capital",
+    "name": {
+      "en": "Luanda",
+      "ru": "Луанда"
+    },
+    "point": {
+      "lat": -8.815,
+      "lon": 13.23
+    },
+    "tier": 2,
+    "countryCode": "AO",
+    "countryName": {
+      "en": "Angola",
+      "ru": "Ангола"
+    },
+    "qid": "Q3897",
+    "continent": "Africa",
+    "sitelinks": 187
+  },
+  {
+    "id": "cap-ar",
+    "kind": "capital",
+    "name": {
+      "en": "Buenos Aires",
+      "ru": "Буэнос-Айрес"
+    },
+    "point": {
+      "lat": -34.599722,
+      "lon": -58.381944
+    },
+    "tier": 1,
+    "countryCode": "AR",
+    "countryName": {
+      "en": "Argentina",
+      "ru": "Аргентина"
+    },
+    "qid": "Q1486",
+    "continent": "South America",
+    "sitelinks": 276
+  },
+  {
+    "id": "cap-at",
+    "kind": "capital",
+    "name": {
+      "en": "Vienna",
+      "ru": "Вена"
+    },
+    "point": {
+      "lat": 48.208333,
+      "lon": 16.3725
+    },
+    "tier": 1,
+    "countryCode": "AT",
+    "countryName": {
+      "en": "Austria",
+      "ru": "Австрия"
+    },
+    "qid": "Q1741",
+    "continent": "Europe",
+    "sitelinks": 296
+  },
+  {
+    "id": "cap-au",
+    "kind": "capital",
+    "name": {
+      "en": "Canberra",
+      "ru": "Канберра"
+    },
+    "point": {
+      "lat": -35.293056,
+      "lon": 149.126944
+    },
+    "tier": 1,
+    "countryCode": "AU",
+    "countryName": {
+      "en": "Australia",
+      "ru": "Австралия"
+    },
+    "qid": "Q3114",
+    "continent": "Oceania",
+    "sitelinks": 213
+  },
+  {
+    "id": "cap-az",
+    "kind": "capital",
+    "name": {
+      "en": "Baku",
+      "ru": "Баку"
+    },
+    "point": {
+      "lat": 40.366656,
+      "lon": 49.835183
+    },
+    "tier": 1,
+    "countryCode": "AZ",
+    "countryName": {
+      "en": "Azerbaijan",
+      "ru": "Азербайджан"
+    },
+    "qid": "Q9248",
+    "continent": "Europe",
+    "sitelinks": 250
+  },
+  {
+    "id": "cap-ba",
+    "kind": "capital",
+    "name": {
+      "en": "Sarajevo",
+      "ru": "Сараево"
+    },
+    "point": {
+      "lat": 43.856389,
+      "lon": 18.413056
+    },
+    "tier": 2,
+    "countryCode": "BA",
+    "countryName": {
+      "en": "Bosnia and Herzegovina",
+      "ru": "Босния и Герцеговина"
+    },
+    "qid": "Q11194",
+    "continent": "Europe",
+    "sitelinks": 218
+  },
+  {
+    "id": "cap-bb",
+    "kind": "capital",
+    "name": {
+      "en": "Bridgetown",
+      "ru": "Бриджтаун"
+    },
+    "point": {
+      "lat": 13.0975,
+      "lon": -59.616667
+    },
+    "tier": 3,
+    "countryCode": "BB",
+    "countryName": {
+      "en": "Barbados",
+      "ru": "Барбадос"
+    },
+    "qid": "Q36168",
+    "continent": "North America",
+    "sitelinks": 146
+  },
+  {
+    "id": "cap-bd",
+    "kind": "capital",
+    "name": {
+      "en": "Dhaka",
+      "ru": "Дакка"
+    },
+    "point": {
+      "lat": 23.728889,
+      "lon": 90.394444
+    },
+    "tier": 1,
+    "countryCode": "BD",
+    "countryName": {
+      "en": "Bangladesh",
+      "ru": "Бангладеш"
+    },
+    "qid": "Q1354",
+    "continent": "Asia",
+    "sitelinks": 225
+  },
+  {
+    "id": "cap-be",
+    "kind": "capital",
+    "name": {
+      "en": "Brussels",
+      "ru": "Брюссель"
+    },
+    "point": {
+      "lat": 50.846667,
+      "lon": 4.351667
+    },
+    "tier": 1,
+    "countryCode": "BE",
+    "countryName": {
+      "en": "Belgium",
+      "ru": "Бельгия"
+    },
+    "qid": "Q239",
+    "continent": "Europe",
+    "sitelinks": 241
+  },
+  {
+    "id": "cap-bf",
+    "kind": "capital",
+    "name": {
+      "en": "Ouagadougou",
+      "ru": "Уагадугу"
+    },
+    "point": {
+      "lat": 12.368611,
+      "lon": -1.5275
+    },
+    "tier": 2,
+    "countryCode": "BF",
+    "countryName": {
+      "en": "Burkina Faso",
+      "ru": "Буркина-Фасо"
+    },
+    "qid": "Q3777",
+    "continent": "Africa",
+    "sitelinks": 171
+  },
+  {
+    "id": "cap-bg",
+    "kind": "capital",
+    "name": {
+      "en": "Sofia",
+      "ru": "София"
+    },
+    "point": {
+      "lat": 42.697886,
+      "lon": 23.321726
+    },
+    "tier": 1,
+    "countryCode": "BG",
+    "countryName": {
+      "en": "Bulgaria",
+      "ru": "Болгария"
+    },
+    "qid": "Q472",
+    "continent": "Europe",
+    "sitelinks": 228
+  },
+  {
+    "id": "cap-bh",
+    "kind": "capital",
+    "name": {
+      "en": "Manama",
+      "ru": "Манама"
+    },
+    "point": {
+      "lat": 26.216667,
+      "lon": 50.583333
+    },
+    "tier": 2,
+    "countryCode": "BH",
+    "countryName": {
+      "en": "Bahrain",
+      "ru": "Бахрейн"
+    },
+    "qid": "Q3882",
+    "continent": "Asia",
+    "sitelinks": 170
+  },
+  {
+    "id": "cap-bi",
+    "kind": "capital",
+    "name": {
+      "en": "Gitega",
+      "ru": "Гитега"
+    },
+    "point": {
+      "lat": -3.428333,
+      "lon": 29.925
+    },
+    "tier": 3,
+    "countryCode": "BI",
+    "countryName": {
+      "en": "Burundi",
+      "ru": "Бурунди"
+    },
+    "qid": "Q167551",
+    "continent": "Africa",
+    "sitelinks": 98
+  },
+  {
+    "id": "cap-bj",
+    "kind": "capital",
+    "name": {
+      "en": "Porto-Novo",
+      "ru": "Порто-Ново"
+    },
+    "point": {
+      "lat": 6.483333,
+      "lon": 2.616667
+    },
+    "tier": 2,
+    "countryCode": "BJ",
+    "countryName": {
+      "en": "Benin",
+      "ru": "Бенин"
+    },
+    "qid": "Q3799",
+    "continent": "Africa",
+    "sitelinks": 160
+  },
+  {
+    "id": "cap-bn",
+    "kind": "capital",
+    "name": {
+      "en": "Bandar Seri Begawan",
+      "ru": "Бандар-Сери-Бегаван"
+    },
+    "point": {
+      "lat": 4.916667,
+      "lon": 114.916667
+    },
+    "tier": 2,
+    "countryCode": "BN",
+    "countryName": {
+      "en": "Brunei",
+      "ru": "Бруней"
+    },
+    "qid": "Q9279",
+    "continent": "Asia",
+    "sitelinks": 165
+  },
+  {
+    "id": "cap-bo",
+    "kind": "capital",
+    "name": {
+      "en": "Sucre",
+      "ru": "Сукре"
+    },
+    "point": {
+      "lat": -19.0475,
+      "lon": -65.26
+    },
+    "tier": 3,
+    "countryCode": "BO",
+    "countryName": {
+      "en": "Bolivia",
+      "ru": "Боливия"
+    },
+    "qid": "Q2907",
+    "continent": "South America",
+    "sitelinks": 152
+  },
+  {
+    "id": "cap-br",
+    "kind": "capital",
+    "name": {
+      "en": "Brasília",
+      "ru": "Бразилиа"
+    },
+    "point": {
+      "lat": -15.793889,
+      "lon": -47.882778
+    },
+    "tier": 1,
+    "countryCode": "BR",
+    "countryName": {
+      "en": "Brazil",
+      "ru": "Бразилия"
+    },
+    "qid": "Q2844",
+    "continent": "South America",
+    "sitelinks": 226
+  },
+  {
+    "id": "cap-bs",
+    "kind": "capital",
+    "name": {
+      "en": "Nassau",
+      "ru": "Нассау"
+    },
+    "point": {
+      "lat": 25.078056,
+      "lon": -77.338611
+    },
+    "tier": 3,
+    "countryCode": "BS",
+    "countryName": {
+      "en": "The Bahamas",
+      "ru": "Багамские Острова"
+    },
+    "qid": "Q2467",
+    "continent": "North America",
+    "sitelinks": 143
+  },
+  {
+    "id": "cap-bt",
+    "kind": "capital",
+    "name": {
+      "en": "Thimphu",
+      "ru": "Тхимпху"
+    },
+    "point": {
+      "lat": 27.47135,
+      "lon": 89.63367
+    },
+    "tier": 2,
+    "countryCode": "BT",
+    "countryName": {
+      "en": "Bhutan",
+      "ru": "Бутан"
+    },
+    "qid": "Q9270",
+    "continent": "Asia",
+    "sitelinks": 170
+  },
+  {
+    "id": "cap-bw",
+    "kind": "capital",
+    "name": {
+      "en": "Gaborone",
+      "ru": "Габороне"
+    },
+    "point": {
+      "lat": -24.656944,
+      "lon": 25.908611
+    },
+    "tier": 2,
+    "countryCode": "BW",
+    "countryName": {
+      "en": "Botswana",
+      "ru": "Ботсвана"
+    },
+    "qid": "Q3919",
+    "continent": "Africa",
+    "sitelinks": 164
+  },
+  {
+    "id": "cap-by",
+    "kind": "capital",
+    "name": {
+      "en": "Minsk",
+      "ru": "Минск"
+    },
+    "point": {
+      "lat": 53.902246,
+      "lon": 27.561837
+    },
+    "tier": 1,
+    "countryCode": "BY",
+    "countryName": {
+      "en": "Belarus",
+      "ru": "Беларусь"
+    },
+    "qid": "Q2280",
+    "continent": "Europe",
+    "sitelinks": 232
+  },
+  {
+    "id": "cap-bz",
+    "kind": "capital",
+    "name": {
+      "en": "Belmopan",
+      "ru": "Бельмопан"
+    },
+    "point": {
+      "lat": 17.25,
+      "lon": -88.7675
+    },
+    "tier": 3,
+    "countryCode": "BZ",
+    "countryName": {
+      "en": "Belize",
+      "ru": "Белиз"
+    },
+    "qid": "Q3043",
+    "continent": "North America",
+    "sitelinks": 147
+  },
+  {
+    "id": "cap-ca",
+    "kind": "capital",
+    "name": {
+      "en": "Ottawa",
+      "ru": "Оттава"
+    },
+    "point": {
+      "lat": 45.424722,
+      "lon": -75.695
+    },
+    "tier": 1,
+    "countryCode": "CA",
+    "countryName": {
+      "en": "Canada",
+      "ru": "Канада"
+    },
+    "qid": "Q1930",
+    "continent": "North America",
+    "sitelinks": 235
+  },
+  {
+    "id": "cap-cd",
+    "kind": "capital",
+    "name": {
+      "en": "Kinshasa",
+      "ru": "Киншаса"
+    },
+    "point": {
+      "lat": -4.321944,
+      "lon": 15.311944
+    },
+    "tier": 2,
+    "countryCode": "CD",
+    "countryName": {
+      "en": "Democratic Republic of the Congo",
+      "ru": "Демократическая Республика Конго"
+    },
+    "qid": "Q3838",
+    "continent": "Africa",
+    "sitelinks": 209
+  },
+  {
+    "id": "cap-cf",
+    "kind": "capital",
+    "name": {
+      "en": "Bangui",
+      "ru": "Банги"
+    },
+    "point": {
+      "lat": 4.37325,
+      "lon": 18.562833
+    },
+    "tier": 3,
+    "countryCode": "CF",
+    "countryName": {
+      "en": "Central African Republic",
+      "ru": "Центральноафриканская Республика"
+    },
+    "qid": "Q3832",
+    "continent": "Africa",
+    "sitelinks": 159
+  },
+  {
+    "id": "cap-cg",
+    "kind": "capital",
+    "name": {
+      "en": "Brazzaville",
+      "ru": "Браззавиль"
+    },
+    "point": {
+      "lat": -4.269444,
+      "lon": 15.271111
+    },
+    "tier": 2,
+    "countryCode": "CG",
+    "countryName": {
+      "en": "Republic of the Congo",
+      "ru": "Республика Конго"
+    },
+    "qid": "Q3844",
+    "continent": "Africa",
+    "sitelinks": 173
+  },
+  {
+    "id": "cap-ch",
+    "kind": "capital",
+    "name": {
+      "en": "Bern",
+      "ru": "Берн"
+    },
+    "point": {
+      "lat": 46.94798,
+      "lon": 7.44743
+    },
+    "tier": 1,
+    "countryCode": "CH",
+    "countryName": {
+      "en": "Switzerland",
+      "ru": "Швейцария"
+    },
+    "qid": "Q70",
+    "continent": "Europe",
+    "sitelinks": 207
+  },
+  {
+    "id": "cap-ci",
+    "kind": "capital",
+    "name": {
+      "en": "Yamoussoukro",
+      "ru": "Ямусукро"
+    },
+    "point": {
+      "lat": 6.816111,
+      "lon": -5.274167
+    },
+    "tier": 3,
+    "countryCode": "CI",
+    "countryName": {
+      "en": "Ivory Coast",
+      "ru": "Кот-д’Ивуар"
+    },
+    "qid": "Q3768",
+    "continent": "Africa",
+    "sitelinks": 156
+  },
+  {
+    "id": "cap-cl",
+    "kind": "capital",
+    "name": {
+      "en": "Santiago",
+      "ru": "Сантьяго"
+    },
+    "point": {
+      "lat": -33.4375,
+      "lon": -70.65
+    },
+    "tier": 1,
+    "countryCode": "CL",
+    "countryName": {
+      "en": "Chile",
+      "ru": "Чили"
+    },
+    "qid": "Q2887",
+    "continent": "South America",
+    "sitelinks": 276
+  },
+  {
+    "id": "cap-cm",
+    "kind": "capital",
+    "name": {
+      "en": "Yaoundé",
+      "ru": "Яунде"
+    },
+    "point": {
+      "lat": 3.857778,
+      "lon": 11.518056
+    },
+    "tier": 2,
+    "countryCode": "CM",
+    "countryName": {
+      "en": "Cameroon",
+      "ru": "Камерун"
+    },
+    "qid": "Q3808",
+    "continent": "Africa",
+    "sitelinks": 166
+  },
+  {
+    "id": "cap-cn",
+    "kind": "capital",
+    "name": {
+      "en": "Beijing",
+      "ru": "Пекин"
+    },
+    "point": {
+      "lat": 39.90403,
+      "lon": 116.407526
+    },
+    "tier": 1,
+    "countryCode": "CN",
+    "countryName": {
+      "en": "China",
+      "ru": "Китай"
+    },
+    "qid": "Q956",
+    "continent": "Asia",
+    "sitelinks": 307
+  },
+  {
+    "id": "cap-co",
+    "kind": "capital",
+    "name": {
+      "en": "Bogotá",
+      "ru": "Богота"
+    },
+    "point": {
+      "lat": 4.60971,
+      "lon": -74.08175
+    },
+    "tier": 1,
+    "countryCode": "CO",
+    "countryName": {
+      "en": "Colombia",
+      "ru": "Колумбия"
+    },
+    "qid": "Q2841",
+    "continent": "South America",
+    "sitelinks": 285
+  },
+  {
+    "id": "cap-cr",
+    "kind": "capital",
+    "name": {
+      "en": "San José",
+      "ru": "Сан-Хосе"
+    },
+    "point": {
+      "lat": 9.932739,
+      "lon": -84.079614
+    },
+    "tier": 3,
+    "countryCode": "CR",
+    "countryName": {
+      "en": "Costa Rica",
+      "ru": "Коста-Рика"
+    },
+    "qid": "Q3070",
+    "continent": "North America",
+    "sitelinks": 151
+  },
+  {
+    "id": "cap-cu",
+    "kind": "capital",
+    "name": {
+      "en": "Havana",
+      "ru": "Гавана"
+    },
+    "point": {
+      "lat": 23.136667,
+      "lon": -82.358889
+    },
+    "tier": 2,
+    "countryCode": "CU",
+    "countryName": {
+      "en": "Cuba",
+      "ru": "Куба"
+    },
+    "qid": "Q1563",
+    "continent": "North America",
+    "sitelinks": 199
+  },
+  {
+    "id": "cap-cv",
+    "kind": "capital",
+    "name": {
+      "en": "Praia",
+      "ru": "Прая"
+    },
+    "point": {
+      "lat": 14.917719,
+      "lon": -23.509156
+    },
+    "tier": 3,
+    "countryCode": "CV",
+    "countryName": {
+      "en": "Cape Verde",
+      "ru": "Кабо-Верде"
+    },
+    "qid": "Q3751",
+    "continent": "Africa",
+    "sitelinks": 158
+  },
+  {
+    "id": "cap-cy",
+    "kind": "capital",
+    "name": {
+      "en": "Nicosia",
+      "ru": "Никосия"
+    },
+    "point": {
+      "lat": 35.1725,
+      "lon": 33.365
+    },
+    "tier": 2,
+    "countryCode": "CY",
+    "countryName": {
+      "en": "Cyprus",
+      "ru": "Кипр"
+    },
+    "qid": "Q3856",
+    "continent": "Europe",
+    "sitelinks": 204
+  },
+  {
+    "id": "cap-cz",
+    "kind": "capital",
+    "name": {
+      "en": "Prague",
+      "ru": "Прага"
+    },
+    "point": {
+      "lat": 50.0875,
+      "lon": 14.421389
+    },
+    "tier": 1,
+    "countryCode": "CZ",
+    "countryName": {
+      "en": "Czech Republic",
+      "ru": "Чехия"
+    },
+    "qid": "Q1085",
+    "continent": "Europe",
+    "sitelinks": 271
+  },
+  {
+    "id": "cap-de",
+    "kind": "capital",
+    "name": {
+      "en": "Berlin",
+      "ru": "Берлин"
+    },
+    "point": {
+      "lat": 52.516667,
+      "lon": 13.383333
+    },
+    "tier": 1,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q64",
+    "continent": "Europe",
+    "sitelinks": 334
+  },
+  {
+    "id": "cap-dj",
+    "kind": "capital",
+    "name": {
+      "en": "Djibouti",
+      "ru": "Джибути"
+    },
+    "point": {
+      "lat": 11.595,
+      "lon": 43.148056
+    },
+    "tier": 3,
+    "countryCode": "DJ",
+    "countryName": {
+      "en": "Djibouti",
+      "ru": "Джибути"
+    },
+    "qid": "Q3604",
+    "continent": "Africa",
+    "sitelinks": 150
+  },
+  {
+    "id": "cap-dk",
+    "kind": "capital",
+    "name": {
+      "en": "Copenhagen",
+      "ru": "Копенгаген"
+    },
+    "point": {
+      "lat": 55.676111,
+      "lon": 12.568889
+    },
+    "tier": 1,
+    "countryCode": "DK",
+    "countryName": {
+      "en": "Denmark",
+      "ru": "Дания"
+    },
+    "qid": "Q1748",
+    "continent": "Europe",
+    "sitelinks": 246
+  },
+  {
+    "id": "cap-dm",
+    "kind": "capital",
+    "name": {
+      "en": "Roseau",
+      "ru": "Розо"
+    },
+    "point": {
+      "lat": 15.3,
+      "lon": -61.383333
+    },
+    "tier": 3,
+    "countryCode": "DM",
+    "countryName": {
+      "en": "Dominica",
+      "ru": "Доминика"
+    },
+    "qid": "Q36281",
+    "continent": "North America",
+    "sitelinks": 126
+  },
+  {
+    "id": "cap-do",
+    "kind": "capital",
+    "name": {
+      "en": "Santo Domingo",
+      "ru": "Санто-Доминго"
+    },
+    "point": {
+      "lat": 18.4625,
+      "lon": -69.936111
+    },
+    "tier": 3,
+    "countryCode": "DO",
+    "countryName": {
+      "en": "Dominican Republic",
+      "ru": "Доминиканская Республика"
+    },
+    "qid": "Q34820",
+    "continent": "North America",
+    "sitelinks": 153
+  },
+  {
+    "id": "cap-dz",
+    "kind": "capital",
+    "name": {
+      "en": "Algiers",
+      "ru": "Алжир"
+    },
+    "point": {
+      "lat": 36.776389,
+      "lon": 3.058611
+    },
+    "tier": 2,
+    "countryCode": "DZ",
+    "countryName": {
+      "en": "Algeria",
+      "ru": "Алжир"
+    },
+    "qid": "Q3561",
+    "continent": "Africa",
+    "sitelinks": 217
+  },
+  {
+    "id": "cap-ec",
+    "kind": "capital",
+    "name": {
+      "en": "Quito",
+      "ru": "Кито"
+    },
+    "point": {
+      "lat": -0.22,
+      "lon": -78.5125
+    },
+    "tier": 2,
+    "countryCode": "EC",
+    "countryName": {
+      "en": "Ecuador",
+      "ru": "Эквадор"
+    },
+    "qid": "Q2900",
+    "continent": "South America",
+    "sitelinks": 181
+  },
+  {
+    "id": "cap-ee",
+    "kind": "capital",
+    "name": {
+      "en": "Tallinn",
+      "ru": "Таллин"
+    },
+    "point": {
+      "lat": 59.437222,
+      "lon": 24.745
+    },
+    "tier": 1,
+    "countryCode": "EE",
+    "countryName": {
+      "en": "Estonia",
+      "ru": "Эстония"
+    },
+    "qid": "Q1770",
+    "continent": "Europe",
+    "sitelinks": 231
+  },
+  {
+    "id": "cap-eg",
+    "kind": "capital",
+    "name": {
+      "en": "Cairo",
+      "ru": "Каир"
+    },
+    "point": {
+      "lat": 30.044444,
+      "lon": 31.235833
+    },
+    "tier": 1,
+    "countryCode": "EG",
+    "countryName": {
+      "en": "Egypt",
+      "ru": "Египет"
+    },
+    "qid": "Q85",
+    "continent": "Africa",
+    "sitelinks": 262
+  },
+  {
+    "id": "cap-er",
+    "kind": "capital",
+    "name": {
+      "en": "Asmara",
+      "ru": "Асмэра"
+    },
+    "point": {
+      "lat": 15.333333,
+      "lon": 38.916667
+    },
+    "tier": 2,
+    "countryCode": "ER",
+    "countryName": {
+      "en": "Eritrea",
+      "ru": "Эритрея"
+    },
+    "qid": "Q3642",
+    "continent": "Africa",
+    "sitelinks": 167
+  },
+  {
+    "id": "cap-es",
+    "kind": "capital",
+    "name": {
+      "en": "Madrid",
+      "ru": "Мадрид"
+    },
+    "point": {
+      "lat": 40.416944,
+      "lon": -3.703333
+    },
+    "tier": 1,
+    "countryCode": "ES",
+    "countryName": {
+      "en": "Spain",
+      "ru": "Испания"
+    },
+    "qid": "Q2807",
+    "continent": "Europe",
+    "sitelinks": 307
+  },
+  {
+    "id": "cap-et",
+    "kind": "capital",
+    "name": {
+      "en": "Addis Ababa",
+      "ru": "Аддис-Абеба"
+    },
+    "point": {
+      "lat": 9.035833,
+      "lon": 38.7525
+    },
+    "tier": 2,
+    "countryCode": "ET",
+    "countryName": {
+      "en": "Ethiopia",
+      "ru": "Эфиопия"
+    },
+    "qid": "Q3624",
+    "continent": "Africa",
+    "sitelinks": 200
+  },
+  {
+    "id": "cap-fi",
+    "kind": "capital",
+    "name": {
+      "en": "Helsinki",
+      "ru": "Хельсинки"
+    },
+    "point": {
+      "lat": 60.170833,
+      "lon": 24.9375
+    },
+    "tier": 1,
+    "countryCode": "FI",
+    "countryName": {
+      "en": "Finland",
+      "ru": "Финляндия"
+    },
+    "qid": "Q1757",
+    "continent": "Europe",
+    "sitelinks": 293
+  },
+  {
+    "id": "cap-fj",
+    "kind": "capital",
+    "name": {
+      "en": "Suva",
+      "ru": "Сува"
+    },
+    "point": {
+      "lat": -18.126667,
+      "lon": 178.44
+    },
+    "tier": 3,
+    "countryCode": "FJ",
+    "countryName": {
+      "en": "Fiji",
+      "ru": "Фиджи"
+    },
+    "qid": "Q38807",
+    "continent": "Oceania",
+    "sitelinks": 142
+  },
+  {
+    "id": "cap-fm",
+    "kind": "capital",
+    "name": {
+      "en": "Palikir",
+      "ru": "Паликир"
+    },
+    "point": {
+      "lat": 6.917778,
+      "lon": 158.185
+    },
+    "tier": 3,
+    "countryCode": "FM",
+    "countryName": {
+      "en": "Federated States of Micronesia",
+      "ru": "Федеративные Штаты Микронезии"
+    },
+    "qid": "Q42751",
+    "continent": "Oceania",
+    "sitelinks": 121
+  },
+  {
+    "id": "cap-fr",
+    "kind": "capital",
+    "name": {
+      "en": "Paris",
+      "ru": "Париж"
+    },
+    "point": {
+      "lat": 48.856667,
+      "lon": 2.352222
+    },
+    "tier": 1,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q90",
+    "continent": "Europe",
+    "sitelinks": 367
+  },
+  {
+    "id": "cap-ga",
+    "kind": "capital",
+    "name": {
+      "en": "Libreville",
+      "ru": "Либревиль"
+    },
+    "point": {
+      "lat": 0.407778,
+      "lon": 9.440278
+    },
+    "tier": 2,
+    "countryCode": "GA",
+    "countryName": {
+      "en": "Gabon",
+      "ru": "Габон"
+    },
+    "qid": "Q3825",
+    "continent": "Africa",
+    "sitelinks": 162
+  },
+  {
+    "id": "cap-gb",
+    "kind": "capital",
+    "name": {
+      "en": "London",
+      "ru": "Лондон"
+    },
+    "point": {
+      "lat": 51.507222,
+      "lon": -0.1275
+    },
+    "tier": 1,
+    "countryCode": "GB",
+    "countryName": {
+      "en": "United Kingdom",
+      "ru": "Великобритания"
+    },
+    "qid": "Q84",
+    "continent": "Europe",
+    "sitelinks": 357
+  },
+  {
+    "id": "cap-gd",
+    "kind": "capital",
+    "name": {
+      "en": "St. George's",
+      "ru": "Сент-Джорджес"
+    },
+    "point": {
+      "lat": 12.0525,
+      "lon": -61.753056
+    },
+    "tier": 3,
+    "countryCode": "GD",
+    "countryName": {
+      "en": "Grenada",
+      "ru": "Гренада"
+    },
+    "qid": "Q41547",
+    "continent": "North America",
+    "sitelinks": 130
+  },
+  {
+    "id": "cap-ge",
+    "kind": "capital",
+    "name": {
+      "en": "Tbilisi",
+      "ru": "Тбилиси"
+    },
+    "point": {
+      "lat": 41.7225,
+      "lon": 44.7925
+    },
+    "tier": 1,
+    "countryCode": "GE",
+    "countryName": {
+      "en": "Georgia",
+      "ru": "Грузия"
+    },
+    "qid": "Q994",
+    "continent": "Europe",
+    "sitelinks": 229
+  },
+  {
+    "id": "cap-gh",
+    "kind": "capital",
+    "name": {
+      "en": "Accra",
+      "ru": "Аккра"
+    },
+    "point": {
+      "lat": 5.55602,
+      "lon": -0.1969
+    },
+    "tier": 2,
+    "countryCode": "GH",
+    "countryName": {
+      "en": "Ghana",
+      "ru": "Гана"
+    },
+    "qid": "Q3761",
+    "continent": "Africa",
+    "sitelinks": 202
+  },
+  {
+    "id": "cap-gm",
+    "kind": "capital",
+    "name": {
+      "en": "Banjul",
+      "ru": "Банжул"
+    },
+    "point": {
+      "lat": 13.453056,
+      "lon": -16.5775
+    },
+    "tier": 2,
+    "countryCode": "GM",
+    "countryName": {
+      "en": "The Gambia",
+      "ru": "Гамбия"
+    },
+    "qid": "Q3726",
+    "continent": "Africa",
+    "sitelinks": 165
+  },
+  {
+    "id": "cap-gn",
+    "kind": "capital",
+    "name": {
+      "en": "Conakry",
+      "ru": "Конакри"
+    },
+    "point": {
+      "lat": 9.509167,
+      "lon": -13.712222
+    },
+    "tier": 2,
+    "countryCode": "GN",
+    "countryName": {
+      "en": "Guinea",
+      "ru": "Гвинея"
+    },
+    "qid": "Q3733",
+    "continent": "Africa",
+    "sitelinks": 164
+  },
+  {
+    "id": "cap-gq",
+    "kind": "capital",
+    "name": {
+      "en": "Ciudad de la Paz",
+      "ru": "Сьюдад-де-ла-Пас"
+    },
+    "point": {
+      "lat": 1.591667,
+      "lon": 10.822222
+    },
+    "tier": 3,
+    "countryCode": "GQ",
+    "countryName": {
+      "en": "Equatorial Guinea",
+      "ru": "Экваториальная Гвинея"
+    },
+    "qid": "Q1140136",
+    "continent": "Africa",
+    "sitelinks": 68
+  },
+  {
+    "id": "cap-gr",
+    "kind": "capital",
+    "name": {
+      "en": "Athens",
+      "ru": "Афины"
+    },
+    "point": {
+      "lat": 37.984167,
+      "lon": 23.728056
+    },
+    "tier": 1,
+    "countryCode": "GR",
+    "countryName": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "qid": "Q1524",
+    "continent": "Europe",
+    "sitelinks": 289
+  },
+  {
+    "id": "cap-gt",
+    "kind": "capital",
+    "name": {
+      "en": "Guatemala City",
+      "ru": "Гватемала"
+    },
+    "point": {
+      "lat": 14.641667,
+      "lon": -90.513333
+    },
+    "tier": 3,
+    "countryCode": "GT",
+    "countryName": {
+      "en": "Guatemala",
+      "ru": "Гватемала"
+    },
+    "qid": "Q1555",
+    "continent": "North America",
+    "sitelinks": 156
+  },
+  {
+    "id": "cap-gw",
+    "kind": "capital",
+    "name": {
+      "en": "Bissau",
+      "ru": "Бисау"
+    },
+    "point": {
+      "lat": 11.86,
+      "lon": -15.583333
+    },
+    "tier": 2,
+    "countryCode": "GW",
+    "countryName": {
+      "en": "Guinea-Bissau",
+      "ru": "Гвинея-Бисау"
+    },
+    "qid": "Q3739",
+    "continent": "Africa",
+    "sitelinks": 170
+  },
+  {
+    "id": "cap-gy",
+    "kind": "capital",
+    "name": {
+      "en": "Georgetown",
+      "ru": "Джорджтаун"
+    },
+    "point": {
+      "lat": 6.805833,
+      "lon": -58.150833
+    },
+    "tier": 3,
+    "countryCode": "GY",
+    "countryName": {
+      "en": "Guyana",
+      "ru": "Гайана"
+    },
+    "qid": "Q10717",
+    "continent": "South America",
+    "sitelinks": 147
+  },
+  {
+    "id": "cap-hn",
+    "kind": "capital",
+    "name": {
+      "en": "Tegucigalpa",
+      "ru": "Тегусигальпа"
+    },
+    "point": {
+      "lat": 14.105783,
+      "lon": -87.204706
+    },
+    "tier": 3,
+    "countryCode": "HN",
+    "countryName": {
+      "en": "Honduras",
+      "ru": "Гондурас"
+    },
+    "qid": "Q3238",
+    "continent": "North America",
+    "sitelinks": 159
+  },
+  {
+    "id": "cap-hr",
+    "kind": "capital",
+    "name": {
+      "en": "Zagreb",
+      "ru": "Загреб"
+    },
+    "point": {
+      "lat": 45.813056,
+      "lon": 15.977222
+    },
+    "tier": 2,
+    "countryCode": "HR",
+    "countryName": {
+      "en": "Croatia",
+      "ru": "Хорватия"
+    },
+    "qid": "Q1435",
+    "continent": "Europe",
+    "sitelinks": 218
+  },
+  {
+    "id": "cap-ht",
+    "kind": "capital",
+    "name": {
+      "en": "Port-au-Prince",
+      "ru": "Порт-о-Пренс"
+    },
+    "point": {
+      "lat": 18.546944,
+      "lon": -72.340278
+    },
+    "tier": 3,
+    "countryCode": "HT",
+    "countryName": {
+      "en": "Haiti",
+      "ru": "Гаити"
+    },
+    "qid": "Q34261",
+    "continent": "North America",
+    "sitelinks": 158
+  },
+  {
+    "id": "cap-hu",
+    "kind": "capital",
+    "name": {
+      "en": "Budapest",
+      "ru": "Будапешт"
+    },
+    "point": {
+      "lat": 47.498333,
+      "lon": 19.040833
+    },
+    "tier": 1,
+    "countryCode": "HU",
+    "countryName": {
+      "en": "Hungary",
+      "ru": "Венгрия"
+    },
+    "qid": "Q1781",
+    "continent": "Europe",
+    "sitelinks": 260
+  },
+  {
+    "id": "cap-id",
+    "kind": "capital",
+    "name": {
+      "en": "Jakarta",
+      "ru": "Джакарта"
+    },
+    "point": {
+      "lat": -6.175278,
+      "lon": 106.826944
+    },
+    "tier": 1,
+    "countryCode": "ID",
+    "countryName": {
+      "en": "Indonesia",
+      "ru": "Индонезия"
+    },
+    "qid": "Q3630",
+    "continent": "Asia",
+    "sitelinks": 252
+  },
+  {
+    "id": "cap-ie",
+    "kind": "capital",
+    "name": {
+      "en": "Dublin",
+      "ru": "Дублин"
+    },
+    "point": {
+      "lat": 53.349722,
+      "lon": -6.260278
+    },
+    "tier": 1,
+    "countryCode": "IE",
+    "countryName": {
+      "en": "Ireland",
+      "ru": "Ирландия"
+    },
+    "qid": "Q1761",
+    "continent": "Europe",
+    "sitelinks": 239
+  },
+  {
+    "id": "cap-il",
+    "kind": "capital",
+    "name": {
+      "en": "Jerusalem",
+      "ru": "Иерусалим"
+    },
+    "point": {
+      "lat": 31.776679,
+      "lon": 35.234156
+    },
+    "tier": 1,
+    "countryCode": "IL",
+    "countryName": {
+      "en": "Israel",
+      "ru": "Израиль"
+    },
+    "qid": "Q1218",
+    "continent": "Asia",
+    "sitelinks": 300
+  },
+  {
+    "id": "cap-in",
+    "kind": "capital",
+    "name": {
+      "en": "New Delhi",
+      "ru": "Нью-Дели"
+    },
+    "point": {
+      "lat": 28.613889,
+      "lon": 77.208889
+    },
+    "tier": 1,
+    "countryCode": "IN",
+    "countryName": {
+      "en": "India",
+      "ru": "Индия"
+    },
+    "qid": "Q987",
+    "continent": "Asia",
+    "sitelinks": 223
+  },
+  {
+    "id": "cap-iq",
+    "kind": "capital",
+    "name": {
+      "en": "Baghdad",
+      "ru": "Багдад"
+    },
+    "point": {
+      "lat": 33.315278,
+      "lon": 44.366111
+    },
+    "tier": 1,
+    "countryCode": "IQ",
+    "countryName": {
+      "en": "Iraq",
+      "ru": "Ирак"
+    },
+    "qid": "Q1530",
+    "continent": "Asia",
+    "sitelinks": 252
+  },
+  {
+    "id": "cap-ir",
+    "kind": "capital",
+    "name": {
+      "en": "Tehran",
+      "ru": "Тегеран"
+    },
+    "point": {
+      "lat": 35.688889,
+      "lon": 51.389722
+    },
+    "tier": 1,
+    "countryCode": "IR",
+    "countryName": {
+      "en": "Iran",
+      "ru": "Иран"
+    },
+    "qid": "Q3616",
+    "continent": "Asia",
+    "sitelinks": 242
+  },
+  {
+    "id": "cap-is",
+    "kind": "capital",
+    "name": {
+      "en": "Reykjavík",
+      "ru": "Рейкьявик"
+    },
+    "point": {
+      "lat": 64.1475,
+      "lon": -21.935
+    },
+    "tier": 2,
+    "countryCode": "IS",
+    "countryName": {
+      "en": "Iceland",
+      "ru": "Исландия"
+    },
+    "qid": "Q1764",
+    "continent": "Europe",
+    "sitelinks": 218
+  },
+  {
+    "id": "cap-it",
+    "kind": "capital",
+    "name": {
+      "en": "Rome",
+      "ru": "Рим"
+    },
+    "point": {
+      "lat": 41.893056,
+      "lon": 12.482778
+    },
+    "tier": 1,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q220",
+    "continent": "Europe",
+    "sitelinks": 344
+  },
+  {
+    "id": "cap-jm",
+    "kind": "capital",
+    "name": {
+      "en": "Kingston",
+      "ru": "Кингстон"
+    },
+    "point": {
+      "lat": 17.971389,
+      "lon": -76.793056
+    },
+    "tier": 2,
+    "countryCode": "JM",
+    "countryName": {
+      "en": "Jamaica",
+      "ru": "Ямайка"
+    },
+    "qid": "Q34692",
+    "continent": "North America",
+    "sitelinks": 160
+  },
+  {
+    "id": "cap-jo",
+    "kind": "capital",
+    "name": {
+      "en": "Amman",
+      "ru": "Амман"
+    },
+    "point": {
+      "lat": 31.930983,
+      "lon": 35.926084
+    },
+    "tier": 2,
+    "countryCode": "JO",
+    "countryName": {
+      "en": "Jordan",
+      "ru": "Иордания"
+    },
+    "qid": "Q3805",
+    "continent": "Asia",
+    "sitelinks": 195
+  },
+  {
+    "id": "cap-jp",
+    "kind": "capital",
+    "name": {
+      "en": "Tokyo",
+      "ru": "Токио"
+    },
+    "point": {
+      "lat": 35.689444,
+      "lon": 139.691667
+    },
+    "tier": 1,
+    "countryCode": "JP",
+    "countryName": {
+      "en": "Japan",
+      "ru": "Япония"
+    },
+    "qid": "Q1490",
+    "continent": "Asia",
+    "sitelinks": 305
+  },
+  {
+    "id": "cap-ke",
+    "kind": "capital",
+    "name": {
+      "en": "Nairobi",
+      "ru": "Найроби"
+    },
+    "point": {
+      "lat": -1.286389,
+      "lon": 36.817222
+    },
+    "tier": 1,
+    "countryCode": "KE",
+    "countryName": {
+      "en": "Kenya",
+      "ru": "Кения"
+    },
+    "qid": "Q3870",
+    "continent": "Africa",
+    "sitelinks": 239
+  },
+  {
+    "id": "cap-kg",
+    "kind": "capital",
+    "name": {
+      "en": "Bishkek",
+      "ru": "Бишкек"
+    },
+    "point": {
+      "lat": 42.866667,
+      "lon": 74.566667
+    },
+    "tier": 2,
+    "countryCode": "KG",
+    "countryName": {
+      "en": "Kyrgyzstan",
+      "ru": "Кыргызстан"
+    },
+    "qid": "Q9361",
+    "continent": "Asia",
+    "sitelinks": 188
+  },
+  {
+    "id": "cap-kh",
+    "kind": "capital",
+    "name": {
+      "en": "Phnom Penh",
+      "ru": "Пномпень"
+    },
+    "point": {
+      "lat": 11.569583,
+      "lon": 104.921028
+    },
+    "tier": 2,
+    "countryCode": "KH",
+    "countryName": {
+      "en": "Cambodia",
+      "ru": "Камбоджа"
+    },
+    "qid": "Q1850",
+    "continent": "Asia",
+    "sitelinks": 182
+  },
+  {
+    "id": "cap-ki",
+    "kind": "capital",
+    "name": {
+      "en": "South Tarawa",
+      "ru": "Южная Тарава"
+    },
+    "point": {
+      "lat": 1.333333,
+      "lon": 172.966667
+    },
+    "tier": 3,
+    "countryCode": "KI",
+    "countryName": {
+      "en": "Kiribati",
+      "ru": "Кирибати"
+    },
+    "qid": "Q131233",
+    "continent": "Oceania",
+    "sitelinks": 100
+  },
+  {
+    "id": "cap-km",
+    "kind": "capital",
+    "name": {
+      "en": "Moroni",
+      "ru": "Морони"
+    },
+    "point": {
+      "lat": -11.703611,
+      "lon": 43.253611
+    },
+    "tier": 3,
+    "countryCode": "KM",
+    "countryName": {
+      "en": "Comoros",
+      "ru": "Коморы"
+    },
+    "qid": "Q3901",
+    "continent": "Africa",
+    "sitelinks": 145
+  },
+  {
+    "id": "cap-kn",
+    "kind": "capital",
+    "name": {
+      "en": "Basseterre",
+      "ru": "Бастер"
+    },
+    "point": {
+      "lat": 17.298333,
+      "lon": -62.734167
+    },
+    "tier": 3,
+    "countryCode": "KN",
+    "countryName": {
+      "en": "Saint Kitts and Nevis",
+      "ru": "Сент-Китс и Невис"
+    },
+    "qid": "Q41295",
+    "continent": "North America",
+    "sitelinks": 124
+  },
+  {
+    "id": "cap-kp",
+    "kind": "capital",
+    "name": {
+      "en": "Pyongyang",
+      "ru": "Пхеньян"
+    },
+    "point": {
+      "lat": 39.016667,
+      "lon": 125.7475
+    },
+    "tier": 2,
+    "countryCode": "KP",
+    "countryName": {
+      "en": "North Korea",
+      "ru": "Северная Корея"
+    },
+    "qid": "Q18808",
+    "continent": "Asia",
+    "sitelinks": 202
+  },
+  {
+    "id": "cap-kr",
+    "kind": "capital",
+    "name": {
+      "en": "Seoul",
+      "ru": "Сеул"
+    },
+    "point": {
+      "lat": 37.56,
+      "lon": 126.99
+    },
+    "tier": 1,
+    "countryCode": "KR",
+    "countryName": {
+      "en": "South Korea",
+      "ru": "Южная Корея"
+    },
+    "qid": "Q8684",
+    "continent": "Asia",
+    "sitelinks": 260
+  },
+  {
+    "id": "cap-kw",
+    "kind": "capital",
+    "name": {
+      "en": "Kuwait City",
+      "ru": "Эль-Кувейт"
+    },
+    "point": {
+      "lat": 29.375,
+      "lon": 47.98
+    },
+    "tier": 2,
+    "countryCode": "KW",
+    "countryName": {
+      "en": "Kuwait",
+      "ru": "Кувейт"
+    },
+    "qid": "Q35178",
+    "continent": "Asia",
+    "sitelinks": 169
+  },
+  {
+    "id": "cap-kz",
+    "kind": "capital",
+    "name": {
+      "en": "Astana",
+      "ru": "Астана"
+    },
+    "point": {
+      "lat": 51.133333,
+      "lon": 71.433333
+    },
+    "tier": 2,
+    "countryCode": "KZ",
+    "countryName": {
+      "en": "Kazakhstan",
+      "ru": "Казахстан"
+    },
+    "qid": "Q1520",
+    "continent": "Asia",
+    "sitelinks": 220
+  },
+  {
+    "id": "cap-la",
+    "kind": "capital",
+    "name": {
+      "en": "Vientiane",
+      "ru": "Вьентьян"
+    },
+    "point": {
+      "lat": 17.98,
+      "lon": 102.63
+    },
+    "tier": 2,
+    "countryCode": "LA",
+    "countryName": {
+      "en": "Laos",
+      "ru": "Лаос"
+    },
+    "qid": "Q9326",
+    "continent": "Asia",
+    "sitelinks": 175
+  },
+  {
+    "id": "cap-lb",
+    "kind": "capital",
+    "name": {
+      "en": "Beirut",
+      "ru": "Бейрут"
+    },
+    "point": {
+      "lat": 33.886944,
+      "lon": 35.513056
+    },
+    "tier": 2,
+    "countryCode": "LB",
+    "countryName": {
+      "en": "Lebanon",
+      "ru": "Ливан"
+    },
+    "qid": "Q3820",
+    "continent": "Asia",
+    "sitelinks": 214
+  },
+  {
+    "id": "cap-lc",
+    "kind": "capital",
+    "name": {
+      "en": "Castries",
+      "ru": "Кастри"
+    },
+    "point": {
+      "lat": 14.010833,
+      "lon": -60.989444
+    },
+    "tier": 3,
+    "countryCode": "LC",
+    "countryName": {
+      "en": "Saint Lucia",
+      "ru": "Сент-Люсия"
+    },
+    "qid": "Q41699",
+    "continent": "North America",
+    "sitelinks": 133
+  },
+  {
+    "id": "cap-li",
+    "kind": "capital",
+    "name": {
+      "en": "Vaduz",
+      "ru": "Вадуц"
+    },
+    "point": {
+      "lat": 47.140556,
+      "lon": 9.522222
+    },
+    "tier": 2,
+    "countryCode": "LI",
+    "countryName": {
+      "en": "Liechtenstein",
+      "ru": "Лихтенштейн"
+    },
+    "qid": "Q1844",
+    "continent": "Europe",
+    "sitelinks": 188
+  },
+  {
+    "id": "cap-lk",
+    "kind": "capital",
+    "name": {
+      "en": "Sri Jayawardenepura Kotte",
+      "ru": "Шри-Джаяварденепура-Котте"
+    },
+    "point": {
+      "lat": 6.9,
+      "lon": 79.916389
+    },
+    "tier": 3,
+    "countryCode": "LK",
+    "countryName": {
+      "en": "Sri Lanka",
+      "ru": "Шри-Ланка"
+    },
+    "qid": "Q41963",
+    "continent": "Asia",
+    "sitelinks": 127
+  },
+  {
+    "id": "cap-lr",
+    "kind": "capital",
+    "name": {
+      "en": "Monrovia",
+      "ru": "Монровия"
+    },
+    "point": {
+      "lat": 6.310556,
+      "lon": -10.804722
+    },
+    "tier": 2,
+    "countryCode": "LR",
+    "countryName": {
+      "en": "Liberia",
+      "ru": "Либерия"
+    },
+    "qid": "Q3748",
+    "continent": "Africa",
+    "sitelinks": 164
+  },
+  {
+    "id": "cap-ls",
+    "kind": "capital",
+    "name": {
+      "en": "Maseru",
+      "ru": "Масеру"
+    },
+    "point": {
+      "lat": -29.31,
+      "lon": 27.48
+    },
+    "tier": 3,
+    "countryCode": "LS",
+    "countryName": {
+      "en": "Lesotho",
+      "ru": "Лесото"
+    },
+    "qid": "Q3909",
+    "continent": "Africa",
+    "sitelinks": 154
+  },
+  {
+    "id": "cap-lt",
+    "kind": "capital",
+    "name": {
+      "en": "Vilnius",
+      "ru": "Вильнюс"
+    },
+    "point": {
+      "lat": 54.687222,
+      "lon": 25.28
+    },
+    "tier": 1,
+    "countryCode": "LT",
+    "countryName": {
+      "en": "Lithuania",
+      "ru": "Литва"
+    },
+    "qid": "Q216",
+    "continent": "Europe",
+    "sitelinks": 230
+  },
+  {
+    "id": "cap-lu",
+    "kind": "capital",
+    "name": {
+      "en": "Luxembourg",
+      "ru": "Люксембург"
+    },
+    "point": {
+      "lat": 49.611389,
+      "lon": 6.13
+    },
+    "tier": 2,
+    "countryCode": "LU",
+    "countryName": {
+      "en": "Luxembourg",
+      "ru": "Люксембург"
+    },
+    "qid": "Q1842",
+    "continent": "Europe",
+    "sitelinks": 176
+  },
+  {
+    "id": "cap-lv",
+    "kind": "capital",
+    "name": {
+      "en": "Riga",
+      "ru": "Рига"
+    },
+    "point": {
+      "lat": 56.9475,
+      "lon": 24.106944
+    },
+    "tier": 1,
+    "countryCode": "LV",
+    "countryName": {
+      "en": "Latvia",
+      "ru": "Латвия"
+    },
+    "qid": "Q1773",
+    "continent": "Europe",
+    "sitelinks": 226
+  },
+  {
+    "id": "cap-ly",
+    "kind": "capital",
+    "name": {
+      "en": "Tripoli",
+      "ru": "Триполи"
+    },
+    "point": {
+      "lat": 32.8875,
+      "lon": 13.1875
+    },
+    "tier": 2,
+    "countryCode": "LY",
+    "countryName": {
+      "en": "Libya",
+      "ru": "Ливия"
+    },
+    "qid": "Q3579",
+    "continent": "Africa",
+    "sitelinks": 189
+  },
+  {
+    "id": "cap-ma",
+    "kind": "capital",
+    "name": {
+      "en": "Rabat",
+      "ru": "Рабат"
+    },
+    "point": {
+      "lat": 34.021111,
+      "lon": -6.841389
+    },
+    "tier": 2,
+    "countryCode": "MA",
+    "countryName": {
+      "en": "Morocco",
+      "ru": "Марокко"
+    },
+    "qid": "Q3551",
+    "continent": "Africa",
+    "sitelinks": 191
+  },
+  {
+    "id": "cap-mc",
+    "kind": "capital",
+    "name": {
+      "en": "Monaco",
+      "ru": "Монако"
+    },
+    "point": {
+      "lat": 43.731111,
+      "lon": 7.42
+    },
+    "tier": 1,
+    "countryCode": "MC",
+    "countryName": {
+      "en": "Monaco",
+      "ru": "Монако"
+    },
+    "qid": "Q235",
+    "continent": "Europe",
+    "sitelinks": 321
+  },
+  {
+    "id": "cap-md",
+    "kind": "capital",
+    "name": {
+      "en": "Chișinău",
+      "ru": "Кишинёв"
+    },
+    "point": {
+      "lat": 47.022778,
+      "lon": 28.835278
+    },
+    "tier": 2,
+    "countryCode": "MD",
+    "countryName": {
+      "en": "Moldova",
+      "ru": "Молдова"
+    },
+    "qid": "Q21197",
+    "continent": "Europe",
+    "sitelinks": 195
+  },
+  {
+    "id": "cap-me",
+    "kind": "capital",
+    "name": {
+      "en": "Podgorica",
+      "ru": "Подгорица"
+    },
+    "point": {
+      "lat": 42.441389,
+      "lon": 19.262778
+    },
+    "tier": 2,
+    "countryCode": "ME",
+    "countryName": {
+      "en": "Montenegro",
+      "ru": "Черногория"
+    },
+    "qid": "Q23564",
+    "continent": "Europe",
+    "sitelinks": 192
+  },
+  {
+    "id": "cap-mg",
+    "kind": "capital",
+    "name": {
+      "en": "Antananarivo",
+      "ru": "Антананариву"
+    },
+    "point": {
+      "lat": -18.91,
+      "lon": 47.525
+    },
+    "tier": 2,
+    "countryCode": "MG",
+    "countryName": {
+      "en": "Madagascar",
+      "ru": "Мадагаскар"
+    },
+    "qid": "Q3915",
+    "continent": "Africa",
+    "sitelinks": 165
+  },
+  {
+    "id": "cap-mh",
+    "kind": "capital",
+    "name": {
+      "en": "Majuro",
+      "ru": "Маджуро"
+    },
+    "point": {
+      "lat": 7.0918,
+      "lon": 171.3802
+    },
+    "tier": 3,
+    "countryCode": "MH",
+    "countryName": {
+      "en": "Marshall Islands",
+      "ru": "Маршалловы Острова"
+    },
+    "qid": "Q12919",
+    "continent": "Oceania",
+    "sitelinks": 124
+  },
+  {
+    "id": "cap-mk",
+    "kind": "capital",
+    "name": {
+      "en": "Skopje",
+      "ru": "Скопье"
+    },
+    "point": {
+      "lat": 41.996111,
+      "lon": 21.431667
+    },
+    "tier": 2,
+    "countryCode": "MK",
+    "countryName": {
+      "en": "North Macedonia",
+      "ru": "Северная Македония"
+    },
+    "qid": "Q384",
+    "continent": "Europe",
+    "sitelinks": 197
+  },
+  {
+    "id": "cap-ml",
+    "kind": "capital",
+    "name": {
+      "en": "Bamako",
+      "ru": "Бамако"
+    },
+    "point": {
+      "lat": 12.645833,
+      "lon": -7.992222
+    },
+    "tier": 2,
+    "countryCode": "ML",
+    "countryName": {
+      "en": "Mali",
+      "ru": "Мали"
+    },
+    "qid": "Q3703",
+    "continent": "Africa",
+    "sitelinks": 177
+  },
+  {
+    "id": "cap-mm",
+    "kind": "capital",
+    "name": {
+      "en": "Naypyidaw",
+      "ru": "Нейпьидо"
+    },
+    "point": {
+      "lat": 19.7475,
+      "lon": 96.115
+    },
+    "tier": 3,
+    "countryCode": "MM",
+    "countryName": {
+      "en": "Myanmar",
+      "ru": "Мьянма"
+    },
+    "qid": "Q37400",
+    "continent": "Asia",
+    "sitelinks": 158
+  },
+  {
+    "id": "cap-mn",
+    "kind": "capital",
+    "name": {
+      "en": "Ulaanbaatar",
+      "ru": "Улан-Батор"
+    },
+    "point": {
+      "lat": 47.921357,
+      "lon": 106.905515
+    },
+    "tier": 2,
+    "countryCode": "MN",
+    "countryName": {
+      "en": "Mongolia",
+      "ru": "Монголия"
+    },
+    "qid": "Q23430",
+    "continent": "Asia",
+    "sitelinks": 191
+  },
+  {
+    "id": "cap-mr",
+    "kind": "capital",
+    "name": {
+      "en": "Nouakchott",
+      "ru": "Нуакшот"
+    },
+    "point": {
+      "lat": 18.08581,
+      "lon": -15.9785
+    },
+    "tier": 3,
+    "countryCode": "MR",
+    "countryName": {
+      "en": "Mauritania",
+      "ru": "Мавритания"
+    },
+    "qid": "Q3688",
+    "continent": "Africa",
+    "sitelinks": 157
+  },
+  {
+    "id": "cap-mt",
+    "kind": "capital",
+    "name": {
+      "en": "Valletta",
+      "ru": "Валлетта"
+    },
+    "point": {
+      "lat": 35.897778,
+      "lon": 14.5125
+    },
+    "tier": 2,
+    "countryCode": "MT",
+    "countryName": {
+      "en": "Malta",
+      "ru": "Мальта"
+    },
+    "qid": "Q23800",
+    "continent": "Europe",
+    "sitelinks": 181
+  },
+  {
+    "id": "cap-mu",
+    "kind": "capital",
+    "name": {
+      "en": "Port Louis",
+      "ru": "Порт-Луи"
+    },
+    "point": {
+      "lat": -20.161944,
+      "lon": 57.498889
+    },
+    "tier": 3,
+    "countryCode": "MU",
+    "countryName": {
+      "en": "Mauritius",
+      "ru": "Маврикий"
+    },
+    "qid": "Q3929",
+    "continent": "Africa",
+    "sitelinks": 155
+  },
+  {
+    "id": "cap-mv",
+    "kind": "capital",
+    "name": {
+      "en": "Malé",
+      "ru": "Мале"
+    },
+    "point": {
+      "lat": 4.175,
+      "lon": 73.508333
+    },
+    "tier": 3,
+    "countryCode": "MV",
+    "countryName": {
+      "en": "Maldives",
+      "ru": "Мальдивы"
+    },
+    "qid": "Q9347",
+    "continent": "Asia",
+    "sitelinks": 155
+  },
+  {
+    "id": "cap-mw",
+    "kind": "capital",
+    "name": {
+      "en": "Lilongwe",
+      "ru": "Лилонгве"
+    },
+    "point": {
+      "lat": -13.986389,
+      "lon": 33.768056
+    },
+    "tier": 3,
+    "countryCode": "MW",
+    "countryName": {
+      "en": "Malawi",
+      "ru": "Малави"
+    },
+    "qid": "Q3876",
+    "continent": "Africa",
+    "sitelinks": 157
+  },
+  {
+    "id": "cap-mx",
+    "kind": "capital",
+    "name": {
+      "en": "Mexico City",
+      "ru": "Мехико"
+    },
+    "point": {
+      "lat": 19.353773,
+      "lon": -99.13589
+    },
+    "tier": 1,
+    "countryCode": "MX",
+    "countryName": {
+      "en": "Mexico",
+      "ru": "Мексика"
+    },
+    "qid": "Q1489",
+    "continent": "North America",
+    "sitelinks": 260
+  },
+  {
+    "id": "cap-my",
+    "kind": "capital",
+    "name": {
+      "en": "Kuala Lumpur",
+      "ru": "Куала-Лумпур"
+    },
+    "point": {
+      "lat": 3.147778,
+      "lon": 101.695278
+    },
+    "tier": 2,
+    "countryCode": "MY",
+    "countryName": {
+      "en": "Malaysia",
+      "ru": "Малайзия"
+    },
+    "qid": "Q1865",
+    "continent": "Asia",
+    "sitelinks": 214
+  },
+  {
+    "id": "cap-mz",
+    "kind": "capital",
+    "name": {
+      "en": "Maputo",
+      "ru": "Мапуту"
+    },
+    "point": {
+      "lat": -25.968889,
+      "lon": 32.573333
+    },
+    "tier": 2,
+    "countryCode": "MZ",
+    "countryName": {
+      "en": "Mozambique",
+      "ru": "Мозамбик"
+    },
+    "qid": "Q3889",
+    "continent": "Africa",
+    "sitelinks": 166
+  },
+  {
+    "id": "cap-na",
+    "kind": "capital",
+    "name": {
+      "en": "Windhoek",
+      "ru": "Виндхук"
+    },
+    "point": {
+      "lat": -22.57,
+      "lon": 17.083611
+    },
+    "tier": 2,
+    "countryCode": "NA",
+    "countryName": {
+      "en": "Namibia",
+      "ru": "Намибия"
+    },
+    "qid": "Q3935",
+    "continent": "Africa",
+    "sitelinks": 174
+  },
+  {
+    "id": "cap-ne",
+    "kind": "capital",
+    "name": {
+      "en": "Niamey",
+      "ru": "Ниамей"
+    },
+    "point": {
+      "lat": 13.515,
+      "lon": 2.1175
+    },
+    "tier": 2,
+    "countryCode": "NE",
+    "countryName": {
+      "en": "Niger",
+      "ru": "Нигер"
+    },
+    "qid": "Q3674",
+    "continent": "Africa",
+    "sitelinks": 164
+  },
+  {
+    "id": "cap-ng",
+    "kind": "capital",
+    "name": {
+      "en": "Abuja",
+      "ru": "Абуджа"
+    },
+    "point": {
+      "lat": 9.055556,
+      "lon": 7.491389
+    },
+    "tier": 2,
+    "countryCode": "NG",
+    "countryName": {
+      "en": "Nigeria",
+      "ru": "Нигерия"
+    },
+    "qid": "Q3787",
+    "continent": "Africa",
+    "sitelinks": 201
+  },
+  {
+    "id": "cap-ni",
+    "kind": "capital",
+    "name": {
+      "en": "Managua",
+      "ru": "Манагуа"
+    },
+    "point": {
+      "lat": 12.154681,
+      "lon": -86.273725
+    },
+    "tier": 3,
+    "countryCode": "NI",
+    "countryName": {
+      "en": "Nicaragua",
+      "ru": "Никарагуа"
+    },
+    "qid": "Q131546626",
+    "continent": "North America",
+    "sitelinks": 1
+  },
+  {
+    "id": "cap-nl",
+    "kind": "capital",
+    "name": {
+      "en": "Amsterdam",
+      "ru": "Амстердам"
+    },
+    "point": {
+      "lat": 52.366667,
+      "lon": 4.883333
+    },
+    "tier": 1,
+    "countryCode": "NL",
+    "countryName": {
+      "en": "Netherlands",
+      "ru": "Нидерланды"
+    },
+    "qid": "Q727",
+    "continent": "Europe",
+    "sitelinks": 286
+  },
+  {
+    "id": "cap-no",
+    "kind": "capital",
+    "name": {
+      "en": "Oslo",
+      "ru": "Осло"
+    },
+    "point": {
+      "lat": 59.913333,
+      "lon": 10.738889
+    },
+    "tier": 1,
+    "countryCode": "NO",
+    "countryName": {
+      "en": "Norway",
+      "ru": "Норвегия"
+    },
+    "qid": "Q585",
+    "continent": "Europe",
+    "sitelinks": 245
+  },
+  {
+    "id": "cap-np",
+    "kind": "capital",
+    "name": {
+      "en": "Kathmandu",
+      "ru": "Катманду"
+    },
+    "point": {
+      "lat": 27.71,
+      "lon": 85.32
+    },
+    "tier": 2,
+    "countryCode": "NP",
+    "countryName": {
+      "en": "Nepal",
+      "ru": "Непал"
+    },
+    "qid": "Q3037",
+    "continent": "Asia",
+    "sitelinks": 199
+  },
+  {
+    "id": "cap-nr",
+    "kind": "capital",
+    "name": {
+      "en": "Yaren",
+      "ru": "Ярен"
+    },
+    "point": {
+      "lat": -0.5477,
+      "lon": 166.920867
+    },
+    "tier": 3,
+    "countryCode": "NR",
+    "countryName": {
+      "en": "Nauru",
+      "ru": "Науру"
+    },
+    "qid": "Q31026",
+    "continent": "Oceania",
+    "sitelinks": 116
+  },
+  {
+    "id": "cap-nz",
+    "kind": "capital",
+    "name": {
+      "en": "Wellington",
+      "ru": "Веллингтон"
+    },
+    "point": {
+      "lat": -41.288889,
+      "lon": 174.777222
+    },
+    "tier": 2,
+    "countryCode": "NZ",
+    "countryName": {
+      "en": "New Zealand",
+      "ru": "Новая Зеландия"
+    },
+    "qid": "Q23661",
+    "continent": "Oceania",
+    "sitelinks": 187
+  },
+  {
+    "id": "cap-om",
+    "kind": "capital",
+    "name": {
+      "en": "Muscat",
+      "ru": "Маскат"
+    },
+    "point": {
+      "lat": 23.613889,
+      "lon": 58.592222
+    },
+    "tier": 3,
+    "countryCode": "OM",
+    "countryName": {
+      "en": "Oman",
+      "ru": "Оман"
+    },
+    "qid": "Q3826",
+    "continent": "Asia",
+    "sitelinks": 159
+  },
+  {
+    "id": "cap-pa",
+    "kind": "capital",
+    "name": {
+      "en": "Panama City",
+      "ru": "Панама"
+    },
+    "point": {
+      "lat": 8.971111,
+      "lon": -79.534722
+    },
+    "tier": 2,
+    "countryCode": "PA",
+    "countryName": {
+      "en": "Panama",
+      "ru": "Панама"
+    },
+    "qid": "Q3306",
+    "continent": "North America",
+    "sitelinks": 160
+  },
+  {
+    "id": "cap-pe",
+    "kind": "capital",
+    "name": {
+      "en": "Lima",
+      "ru": "Лима"
+    },
+    "point": {
+      "lat": -12.06,
+      "lon": -77.0375
+    },
+    "tier": 2,
+    "countryCode": "PE",
+    "countryName": {
+      "en": "Peru",
+      "ru": "Перу"
+    },
+    "qid": "Q2868",
+    "continent": "South America",
+    "sitelinks": 220
+  },
+  {
+    "id": "cap-pg",
+    "kind": "capital",
+    "name": {
+      "en": "Port Moresby",
+      "ru": "Порт-Морсби"
+    },
+    "point": {
+      "lat": -9.478889,
+      "lon": 147.149444
+    },
+    "tier": 3,
+    "countryCode": "PG",
+    "countryName": {
+      "en": "Papua New Guinea",
+      "ru": "Папуа — Новая Гвинея"
+    },
+    "qid": "Q36526",
+    "continent": "Oceania",
+    "sitelinks": 155
+  },
+  {
+    "id": "cap-ph",
+    "kind": "capital",
+    "name": {
+      "en": "Manila",
+      "ru": "Манила"
+    },
+    "point": {
+      "lat": 14.595833,
+      "lon": 120.977222
+    },
+    "tier": 2,
+    "countryCode": "PH",
+    "countryName": {
+      "en": "Philippines",
+      "ru": "Филиппины"
+    },
+    "qid": "Q1461",
+    "continent": "Asia",
+    "sitelinks": 210
+  },
+  {
+    "id": "cap-pk",
+    "kind": "capital",
+    "name": {
+      "en": "Islamabad",
+      "ru": "Исламабад"
+    },
+    "point": {
+      "lat": 33.698889,
+      "lon": 73.036944
+    },
+    "tier": 2,
+    "countryCode": "PK",
+    "countryName": {
+      "en": "Pakistan",
+      "ru": "Пакистан"
+    },
+    "qid": "Q1362",
+    "continent": "Asia",
+    "sitelinks": 197
+  },
+  {
+    "id": "cap-pl",
+    "kind": "capital",
+    "name": {
+      "en": "Warsaw",
+      "ru": "Варшава"
+    },
+    "point": {
+      "lat": 52.23,
+      "lon": 21.011111
+    },
+    "tier": 1,
+    "countryCode": "PL",
+    "countryName": {
+      "en": "Poland",
+      "ru": "Польша"
+    },
+    "qid": "Q270",
+    "continent": "Europe",
+    "sitelinks": 289
+  },
+  {
+    "id": "cap-ps",
+    "kind": "capital",
+    "name": {
+      "en": "Ramallah",
+      "ru": "Рамалла"
+    },
+    "point": {
+      "lat": 31.896944,
+      "lon": 35.201667
+    },
+    "tier": 2,
+    "countryCode": "PS",
+    "countryName": {
+      "en": "Palestine",
+      "ru": "Палестина"
+    },
+    "qid": "Q158119",
+    "continent": "Asia",
+    "sitelinks": 130
+  },
+  {
+    "id": "cap-pt",
+    "kind": "capital",
+    "name": {
+      "en": "Lisbon",
+      "ru": "Лиссабон"
+    },
+    "point": {
+      "lat": 38.708042,
+      "lon": -9.139016
+    },
+    "tier": 1,
+    "countryCode": "PT",
+    "countryName": {
+      "en": "Portugal",
+      "ru": "Португалия"
+    },
+    "qid": "Q597",
+    "continent": "Europe",
+    "sitelinks": 267
+  },
+  {
+    "id": "cap-pw",
+    "kind": "capital",
+    "name": {
+      "en": "Ngerulmud",
+      "ru": "Нгерулмуд"
+    },
+    "point": {
+      "lat": 7.500556,
+      "lon": 134.624167
+    },
+    "tier": 3,
+    "countryCode": "PW",
+    "countryName": {
+      "en": "Palau",
+      "ru": "Палау"
+    },
+    "qid": "Q515229",
+    "continent": "Oceania",
+    "sitelinks": 89
+  },
+  {
+    "id": "cap-py",
+    "kind": "capital",
+    "name": {
+      "en": "Asunción",
+      "ru": "Асунсьон"
+    },
+    "point": {
+      "lat": -25.28,
+      "lon": -57.634444
+    },
+    "tier": 2,
+    "countryCode": "PY",
+    "countryName": {
+      "en": "Paraguay",
+      "ru": "Парагвай"
+    },
+    "qid": "Q2933",
+    "continent": "South America",
+    "sitelinks": 177
+  },
+  {
+    "id": "cap-qa",
+    "kind": "capital",
+    "name": {
+      "en": "Doha",
+      "ru": "Доха"
+    },
+    "point": {
+      "lat": 25.286111,
+      "lon": 51.529444
+    },
+    "tier": 2,
+    "countryCode": "QA",
+    "countryName": {
+      "en": "Qatar",
+      "ru": "Катар"
+    },
+    "qid": "Q3861",
+    "continent": "Asia",
+    "sitelinks": 189
+  },
+  {
+    "id": "cap-ro",
+    "kind": "capital",
+    "name": {
+      "en": "Bucharest",
+      "ru": "Бухарест"
+    },
+    "point": {
+      "lat": 44.413361,
+      "lon": 26.097778
+    },
+    "tier": 1,
+    "countryCode": "RO",
+    "countryName": {
+      "en": "Romania",
+      "ru": "Румыния"
+    },
+    "qid": "Q19660",
+    "continent": "Europe",
+    "sitelinks": 238
+  },
+  {
+    "id": "cap-rs",
+    "kind": "capital",
+    "name": {
+      "en": "Belgrade",
+      "ru": "Белград"
+    },
+    "point": {
+      "lat": 44.817778,
+      "lon": 20.456944
+    },
+    "tier": 1,
+    "countryCode": "RS",
+    "countryName": {
+      "en": "Serbia",
+      "ru": "Сербия"
+    },
+    "qid": "Q3711",
+    "continent": "Europe",
+    "sitelinks": 230
+  },
+  {
+    "id": "cap-ru",
+    "kind": "capital",
+    "name": {
+      "en": "Moscow",
+      "ru": "Москва"
+    },
+    "point": {
+      "lat": 55.750556,
+      "lon": 37.6175
+    },
+    "tier": 1,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q649",
+    "continent": "Europe",
+    "sitelinks": 339
+  },
+  {
+    "id": "cap-rw",
+    "kind": "capital",
+    "name": {
+      "en": "Kigali",
+      "ru": "Кигали"
+    },
+    "point": {
+      "lat": -1.9525,
+      "lon": 30.115
+    },
+    "tier": 2,
+    "countryCode": "RW",
+    "countryName": {
+      "en": "Rwanda",
+      "ru": "Руанда"
+    },
+    "qid": "Q3859",
+    "continent": "Africa",
+    "sitelinks": 165
+  },
+  {
+    "id": "cap-sa",
+    "kind": "capital",
+    "name": {
+      "en": "Riyadh",
+      "ru": "Эр-Рияд"
+    },
+    "point": {
+      "lat": 24.638333,
+      "lon": 46.715
+    },
+    "tier": 2,
+    "countryCode": "SA",
+    "countryName": {
+      "en": "Saudi Arabia",
+      "ru": "Саудовская Аравия"
+    },
+    "qid": "Q3692",
+    "continent": "Asia",
+    "sitelinks": 197
+  },
+  {
+    "id": "cap-sb",
+    "kind": "capital",
+    "name": {
+      "en": "Honiara",
+      "ru": "Хониара"
+    },
+    "point": {
+      "lat": -9.433333,
+      "lon": 159.95
+    },
+    "tier": 3,
+    "countryCode": "SB",
+    "countryName": {
+      "en": "Solomon Islands",
+      "ru": "Соломоновы Острова"
+    },
+    "qid": "Q40921",
+    "continent": "Oceania",
+    "sitelinks": 130
+  },
+  {
+    "id": "cap-sc",
+    "kind": "capital",
+    "name": {
+      "en": "Victoria",
+      "ru": "Виктория"
+    },
+    "point": {
+      "lat": -4.623611,
+      "lon": 55.454444
+    },
+    "tier": 3,
+    "countryCode": "SC",
+    "countryName": {
+      "en": "Seychelles",
+      "ru": "Сейшельские Острова"
+    },
+    "qid": "Q3940",
+    "continent": "Africa",
+    "sitelinks": 147
+  },
+  {
+    "id": "cap-sd",
+    "kind": "capital",
+    "name": {
+      "en": "Khartoum",
+      "ru": "Хартум"
+    },
+    "point": {
+      "lat": 15.60308,
+      "lon": 32.52654
+    },
+    "tier": 2,
+    "countryCode": "SD",
+    "countryName": {
+      "en": "Sudan",
+      "ru": "Судан"
+    },
+    "qid": "Q1963",
+    "continent": "Africa",
+    "sitelinks": 186
+  },
+  {
+    "id": "cap-se",
+    "kind": "capital",
+    "name": {
+      "en": "Stockholm",
+      "ru": "Стокгольм"
+    },
+    "point": {
+      "lat": 59.329444,
+      "lon": 18.068611
+    },
+    "tier": 1,
+    "countryCode": "SE",
+    "countryName": {
+      "en": "Sweden",
+      "ru": "Швеция"
+    },
+    "qid": "Q1754",
+    "continent": "Europe",
+    "sitelinks": 279
+  },
+  {
+    "id": "cap-sg",
+    "kind": "capital",
+    "name": {
+      "en": "Singapore",
+      "ru": "Сингапур"
+    },
+    "point": {
+      "lat": 1.3,
+      "lon": 103.8
+    },
+    "tier": 1,
+    "countryCode": "SG",
+    "countryName": {
+      "en": "Singapore",
+      "ru": "Сингапур"
+    },
+    "qid": "Q334",
+    "continent": "Asia",
+    "sitelinks": 333
+  },
+  {
+    "id": "cap-si",
+    "kind": "capital",
+    "name": {
+      "en": "Ljubljana",
+      "ru": "Любляна"
+    },
+    "point": {
+      "lat": 46.051389,
+      "lon": 14.506111
+    },
+    "tier": 2,
+    "countryCode": "SI",
+    "countryName": {
+      "en": "Slovenia",
+      "ru": "Словения"
+    },
+    "qid": "Q437",
+    "continent": "Europe",
+    "sitelinks": 206
+  },
+  {
+    "id": "cap-sk",
+    "kind": "capital",
+    "name": {
+      "en": "Bratislava",
+      "ru": "Братислава"
+    },
+    "point": {
+      "lat": 48.151699,
+      "lon": 17.109306
+    },
+    "tier": 1,
+    "countryCode": "SK",
+    "countryName": {
+      "en": "Slovakia",
+      "ru": "Словакия"
+    },
+    "qid": "Q1780",
+    "continent": "Europe",
+    "sitelinks": 226
+  },
+  {
+    "id": "cap-sl",
+    "kind": "capital",
+    "name": {
+      "en": "Freetown",
+      "ru": "Фритаун"
+    },
+    "point": {
+      "lat": 8.487222,
+      "lon": -13.235556
+    },
+    "tier": 3,
+    "countryCode": "SL",
+    "countryName": {
+      "en": "Sierra Leone",
+      "ru": "Сьерра-Леоне"
+    },
+    "qid": "Q3780",
+    "continent": "Africa",
+    "sitelinks": 157
+  },
+  {
+    "id": "cap-sm",
+    "kind": "capital",
+    "name": {
+      "en": "San Marino",
+      "ru": "Сан-Марино"
+    },
+    "point": {
+      "lat": 43.932011,
+      "lon": 12.44845
+    },
+    "tier": 3,
+    "countryCode": "SM",
+    "countryName": {
+      "en": "San Marino",
+      "ru": "Сан-Марино"
+    },
+    "qid": "Q1848",
+    "continent": "Europe",
+    "sitelinks": 143
+  },
+  {
+    "id": "cap-sn",
+    "kind": "capital",
+    "name": {
+      "en": "Dakar",
+      "ru": "Дакар"
+    },
+    "point": {
+      "lat": 14.672556,
+      "lon": -17.432
+    },
+    "tier": 2,
+    "countryCode": "SN",
+    "countryName": {
+      "en": "Senegal",
+      "ru": "Сенегал"
+    },
+    "qid": "Q3718",
+    "continent": "Africa",
+    "sitelinks": 177
+  },
+  {
+    "id": "cap-so",
+    "kind": "capital",
+    "name": {
+      "en": "Mogadishu",
+      "ru": "Могадишо"
+    },
+    "point": {
+      "lat": 2.039167,
+      "lon": 45.341944
+    },
+    "tier": 2,
+    "countryCode": "SO",
+    "countryName": {
+      "en": "Somalia",
+      "ru": "Сомали"
+    },
+    "qid": "Q2449",
+    "continent": "Africa",
+    "sitelinks": 172
+  },
+  {
+    "id": "cap-sr",
+    "kind": "capital",
+    "name": {
+      "en": "Paramaribo",
+      "ru": "Парамарибо"
+    },
+    "point": {
+      "lat": 5.866667,
+      "lon": -55.166667
+    },
+    "tier": 2,
+    "countryCode": "SR",
+    "countryName": {
+      "en": "Suriname",
+      "ru": "Суринам"
+    },
+    "qid": "Q3001",
+    "continent": "South America",
+    "sitelinks": 161
+  },
+  {
+    "id": "cap-ss",
+    "kind": "capital",
+    "name": {
+      "en": "Juba",
+      "ru": "Джуба"
+    },
+    "point": {
+      "lat": 4.853889,
+      "lon": 31.5825
+    },
+    "tier": 3,
+    "countryCode": "SS",
+    "countryName": {
+      "en": "South Sudan",
+      "ru": "Южный Судан"
+    },
+    "qid": "Q1947",
+    "continent": "Africa",
+    "sitelinks": 153
+  },
+  {
+    "id": "cap-st",
+    "kind": "capital",
+    "name": {
+      "en": "São Tomé",
+      "ru": "Сан-Томе"
+    },
+    "point": {
+      "lat": 0.3375,
+      "lon": 6.728333
+    },
+    "tier": 3,
+    "countryCode": "ST",
+    "countryName": {
+      "en": "São Tomé and Príncipe",
+      "ru": "Сан-Томе и Принсипи"
+    },
+    "qid": "Q3932",
+    "continent": "Africa",
+    "sitelinks": 141
+  },
+  {
+    "id": "cap-sv",
+    "kind": "capital",
+    "name": {
+      "en": "San Salvador",
+      "ru": "Сан-Сальвадор"
+    },
+    "point": {
+      "lat": 13.697597,
+      "lon": -89.191156
+    },
+    "tier": 3,
+    "countryCode": "SV",
+    "countryName": {
+      "en": "El Salvador",
+      "ru": "Сальвадор"
+    },
+    "qid": "Q3110",
+    "continent": "North America",
+    "sitelinks": 151
+  },
+  {
+    "id": "cap-sy",
+    "kind": "capital",
+    "name": {
+      "en": "Damascus",
+      "ru": "Дамаск"
+    },
+    "point": {
+      "lat": 33.513,
+      "lon": 36.292
+    },
+    "tier": 1,
+    "countryCode": "SY",
+    "countryName": {
+      "en": "Syria",
+      "ru": "Сирия"
+    },
+    "qid": "Q3766",
+    "continent": "Asia",
+    "sitelinks": 243
+  },
+  {
+    "id": "cap-sz",
+    "kind": "capital",
+    "name": {
+      "en": "Mbabane",
+      "ru": "Мбабане"
+    },
+    "point": {
+      "lat": -26.316667,
+      "lon": 31.133333
+    },
+    "tier": 3,
+    "countryCode": "SZ",
+    "countryName": {
+      "en": "Eswatini",
+      "ru": "Эсватини"
+    },
+    "qid": "Q3904",
+    "continent": "Africa",
+    "sitelinks": 144
+  },
+  {
+    "id": "cap-td",
+    "kind": "capital",
+    "name": {
+      "en": "N'Djamena",
+      "ru": "Нджамена"
+    },
+    "point": {
+      "lat": 12.11,
+      "lon": 15.05
+    },
+    "tier": 2,
+    "countryCode": "TD",
+    "countryName": {
+      "en": "Chad",
+      "ru": "Чад"
+    },
+    "qid": "Q3659",
+    "continent": "Africa",
+    "sitelinks": 166
+  },
+  {
+    "id": "cap-tg",
+    "kind": "capital",
+    "name": {
+      "en": "Lomé",
+      "ru": "Ломе"
+    },
+    "point": {
+      "lat": 6.13,
+      "lon": 1.215833
+    },
+    "tier": 2,
+    "countryCode": "TG",
+    "countryName": {
+      "en": "Togo",
+      "ru": "Того"
+    },
+    "qid": "Q3792",
+    "continent": "Africa",
+    "sitelinks": 165
+  },
+  {
+    "id": "cap-th",
+    "kind": "capital",
+    "name": {
+      "en": "Bangkok",
+      "ru": "Бангкок"
+    },
+    "point": {
+      "lat": 13.75,
+      "lon": 100.516667
+    },
+    "tier": 1,
+    "countryCode": "TH",
+    "countryName": {
+      "en": "Thailand",
+      "ru": "Таиланд"
+    },
+    "qid": "Q1861",
+    "continent": "Asia",
+    "sitelinks": 265
+  },
+  {
+    "id": "cap-tj",
+    "kind": "capital",
+    "name": {
+      "en": "Dushanbe",
+      "ru": "Душанбе"
+    },
+    "point": {
+      "lat": 38.573056,
+      "lon": 68.786389
+    },
+    "tier": 2,
+    "countryCode": "TJ",
+    "countryName": {
+      "en": "Tajikistan",
+      "ru": "Таджикистан"
+    },
+    "qid": "Q9365",
+    "continent": "Asia",
+    "sitelinks": 179
+  },
+  {
+    "id": "cap-tl",
+    "kind": "capital",
+    "name": {
+      "en": "Dili",
+      "ru": "Дили"
+    },
+    "point": {
+      "lat": -8.553611,
+      "lon": 125.578333
+    },
+    "tier": 2,
+    "countryCode": "TL",
+    "countryName": {
+      "en": "Timor-Leste",
+      "ru": "Восточный Тимор"
+    },
+    "qid": "Q9310",
+    "continent": "Asia",
+    "sitelinks": 160
+  },
+  {
+    "id": "cap-tm",
+    "kind": "capital",
+    "name": {
+      "en": "Ashgabat",
+      "ru": "Ашхабад"
+    },
+    "point": {
+      "lat": 37.95,
+      "lon": 58.383333
+    },
+    "tier": 2,
+    "countryCode": "TM",
+    "countryName": {
+      "en": "Turkmenistan",
+      "ru": "Туркменистан"
+    },
+    "qid": "Q23438",
+    "continent": "Asia",
+    "sitelinks": 189
+  },
+  {
+    "id": "cap-tn",
+    "kind": "capital",
+    "name": {
+      "en": "Tunis",
+      "ru": "Тунис"
+    },
+    "point": {
+      "lat": 36.800833,
+      "lon": 10.18
+    },
+    "tier": 2,
+    "countryCode": "TN",
+    "countryName": {
+      "en": "Tunisia",
+      "ru": "Тунис"
+    },
+    "qid": "Q3572",
+    "continent": "Africa",
+    "sitelinks": 184
+  },
+  {
+    "id": "cap-to",
+    "kind": "capital",
+    "name": {
+      "en": "Nukuʻalofa",
+      "ru": "Нукуалофа"
+    },
+    "point": {
+      "lat": -21.13434,
+      "lon": -175.201808
+    },
+    "tier": 3,
+    "countryCode": "TO",
+    "countryName": {
+      "en": "Tonga",
+      "ru": "Тонга"
+    },
+    "qid": "Q38834",
+    "continent": "Oceania",
+    "sitelinks": 126
+  },
+  {
+    "id": "cap-tr",
+    "kind": "capital",
+    "name": {
+      "en": "Ankara",
+      "ru": "Анкара"
+    },
+    "point": {
+      "lat": 39.93576,
+      "lon": 32.83869
+    },
+    "tier": 1,
+    "countryCode": "TR",
+    "countryName": {
+      "en": "Turkey",
+      "ru": "Турция"
+    },
+    "qid": "Q3640",
+    "continent": "Europe",
+    "sitelinks": 245
+  },
+  {
+    "id": "cap-tt",
+    "kind": "capital",
+    "name": {
+      "en": "Port of Spain",
+      "ru": "Порт-оф-Спейн"
+    },
+    "point": {
+      "lat": 10.666667,
+      "lon": -61.516667
+    },
+    "tier": 3,
+    "countryCode": "TT",
+    "countryName": {
+      "en": "Trinidad and Tobago",
+      "ru": "Тринидад и Тобаго"
+    },
+    "qid": "Q39178",
+    "continent": "North America",
+    "sitelinks": 140
+  },
+  {
+    "id": "cap-tv",
+    "kind": "capital",
+    "name": {
+      "en": "Funafuti",
+      "ru": "Фунафути"
+    },
+    "point": {
+      "lat": -8.504778,
+      "lon": 179.117361
+    },
+    "tier": 3,
+    "countryCode": "TV",
+    "countryName": {
+      "en": "Tuvalu",
+      "ru": "Тувалу"
+    },
+    "qid": "Q34126",
+    "continent": "Oceania",
+    "sitelinks": 125
+  },
+  {
+    "id": "cap-tz",
+    "kind": "capital",
+    "name": {
+      "en": "Dodoma",
+      "ru": "Додома"
+    },
+    "point": {
+      "lat": -6.1835,
+      "lon": 35.746
+    },
+    "tier": 3,
+    "countryCode": "TZ",
+    "countryName": {
+      "en": "Tanzania",
+      "ru": "Танзания"
+    },
+    "qid": "Q3866",
+    "continent": "Africa",
+    "sitelinks": 159
+  },
+  {
+    "id": "cap-ua",
+    "kind": "capital",
+    "name": {
+      "en": "Kyiv",
+      "ru": "Киев"
+    },
+    "point": {
+      "lat": 50.45,
+      "lon": 30.523611
+    },
+    "tier": 1,
+    "countryCode": "UA",
+    "countryName": {
+      "en": "Ukraine",
+      "ru": "Украина"
+    },
+    "qid": "Q1899",
+    "continent": "Europe",
+    "sitelinks": 277
+  },
+  {
+    "id": "cap-ug",
+    "kind": "capital",
+    "name": {
+      "en": "Kampala",
+      "ru": "Кампала"
+    },
+    "point": {
+      "lat": 0.313611,
+      "lon": 32.581111
+    },
+    "tier": 2,
+    "countryCode": "UG",
+    "countryName": {
+      "en": "Uganda",
+      "ru": "Уганда"
+    },
+    "qid": "Q3894",
+    "continent": "Africa",
+    "sitelinks": 184
+  },
+  {
+    "id": "cap-us",
+    "kind": "capital",
+    "name": {
+      "en": "Washington, D.C.",
+      "ru": "Вашингтон"
+    },
+    "point": {
+      "lat": 38.895,
+      "lon": -77.036667
+    },
+    "tier": 1,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q61",
+    "continent": "North America",
+    "sitelinks": 299
+  },
+  {
+    "id": "cap-uy",
+    "kind": "capital",
+    "name": {
+      "en": "Montevideo",
+      "ru": "Монтевидео"
+    },
+    "point": {
+      "lat": -34.905917,
+      "lon": -56.191311
+    },
+    "tier": 2,
+    "countryCode": "UY",
+    "countryName": {
+      "en": "Uruguay",
+      "ru": "Уругвай"
+    },
+    "qid": "Q1335",
+    "continent": "South America",
+    "sitelinks": 206
+  },
+  {
+    "id": "cap-uz",
+    "kind": "capital",
+    "name": {
+      "en": "Tashkent",
+      "ru": "Ташкент"
+    },
+    "point": {
+      "lat": 41.311111,
+      "lon": 69.279722
+    },
+    "tier": 2,
+    "countryCode": "UZ",
+    "countryName": {
+      "en": "Uzbekistan",
+      "ru": "Узбекистан"
+    },
+    "qid": "Q269",
+    "continent": "Asia",
+    "sitelinks": 195
+  },
+  {
+    "id": "cap-va",
+    "kind": "capital",
+    "name": {
+      "en": "Vatican City",
+      "ru": "Ватикан"
+    },
+    "point": {
+      "lat": 41.904,
+      "lon": 12.453
+    },
+    "tier": 1,
+    "countryCode": "VA",
+    "countryName": {
+      "en": "Vatican City",
+      "ru": "Ватикан"
+    },
+    "qid": "Q237",
+    "continent": "Europe",
+    "sitelinks": 345
+  },
+  {
+    "id": "cap-vc",
+    "kind": "capital",
+    "name": {
+      "en": "Kingstown",
+      "ru": "Кингстаун"
+    },
+    "point": {
+      "lat": 13.15527,
+      "lon": -61.22742
+    },
+    "tier": 3,
+    "countryCode": "VC",
+    "countryName": {
+      "en": "Saint Vincent and the Grenadines",
+      "ru": "Сент-Винсент и Гренадины"
+    },
+    "qid": "Q41474",
+    "continent": "North America",
+    "sitelinks": 120
+  },
+  {
+    "id": "cap-ve",
+    "kind": "capital",
+    "name": {
+      "en": "Caracas",
+      "ru": "Каракас"
+    },
+    "point": {
+      "lat": 10.506111,
+      "lon": -66.914444
+    },
+    "tier": 2,
+    "countryCode": "VE",
+    "countryName": {
+      "en": "Venezuela",
+      "ru": "Венесуэла"
+    },
+    "qid": "Q1533",
+    "continent": "South America",
+    "sitelinks": 216
+  },
+  {
+    "id": "cap-vn",
+    "kind": "capital",
+    "name": {
+      "en": "Hanoi",
+      "ru": "Ханой"
+    },
+    "point": {
+      "lat": 21.0245,
+      "lon": 105.84117
+    },
+    "tier": 2,
+    "countryCode": "VN",
+    "countryName": {
+      "en": "Vietnam",
+      "ru": "Вьетнам"
+    },
+    "qid": "Q1858",
+    "continent": "Asia",
+    "sitelinks": 203
+  },
+  {
+    "id": "cap-vu",
+    "kind": "capital",
+    "name": {
+      "en": "Port Vila",
+      "ru": "Порт-Вила"
+    },
+    "point": {
+      "lat": -17.73333,
+      "lon": 168.316667
+    },
+    "tier": 3,
+    "countryCode": "VU",
+    "countryName": {
+      "en": "Vanuatu",
+      "ru": "Вануату"
+    },
+    "qid": "Q37806",
+    "continent": "Oceania",
+    "sitelinks": 137
+  },
+  {
+    "id": "cap-ws",
+    "kind": "capital",
+    "name": {
+      "en": "Apia",
+      "ru": "Апиа"
+    },
+    "point": {
+      "lat": -13.833333,
+      "lon": -171.833333
+    },
+    "tier": 3,
+    "countryCode": "WS",
+    "countryName": {
+      "en": "Samoa",
+      "ru": "Самоа"
+    },
+    "qid": "Q36260",
+    "continent": "Oceania",
+    "sitelinks": 143
+  },
+  {
+    "id": "cap-ye",
+    "kind": "capital",
+    "name": {
+      "en": "Sanaa",
+      "ru": "Сана"
+    },
+    "point": {
+      "lat": 15.35,
+      "lon": 44.2
+    },
+    "tier": 2,
+    "countryCode": "YE",
+    "countryName": {
+      "en": "Yemen",
+      "ru": "Йемен"
+    },
+    "qid": "Q2471",
+    "continent": "Asia",
+    "sitelinks": 173
+  },
+  {
+    "id": "cap-za",
+    "kind": "capital",
+    "name": {
+      "en": "Pretoria",
+      "ru": "Претория"
+    },
+    "point": {
+      "lat": -25.746389,
+      "lon": 28.188056
+    },
+    "tier": 2,
+    "countryCode": "ZA",
+    "countryName": {
+      "en": "South Africa",
+      "ru": "ЮАР"
+    },
+    "qid": "Q3926",
+    "continent": "Africa",
+    "sitelinks": 194
+  },
+  {
+    "id": "cap-zm",
+    "kind": "capital",
+    "name": {
+      "en": "Lusaka",
+      "ru": "Лусака"
+    },
+    "point": {
+      "lat": -15.416667,
+      "lon": 28.283333
+    },
+    "tier": 2,
+    "countryCode": "ZM",
+    "countryName": {
+      "en": "Zambia",
+      "ru": "Замбия"
+    },
+    "qid": "Q3881",
+    "continent": "Africa",
+    "sitelinks": 166
+  },
+  {
+    "id": "cap-zw",
+    "kind": "capital",
+    "name": {
+      "en": "Harare",
+      "ru": "Хараре"
+    },
+    "point": {
+      "lat": -17.829167,
+      "lon": 31.052222
+    },
+    "tier": 2,
+    "countryCode": "ZW",
+    "countryName": {
+      "en": "Zimbabwe",
+      "ru": "Зимбабве"
+    },
+    "qid": "Q3921",
+    "continent": "Africa",
+    "sitelinks": 175
+  }
+]

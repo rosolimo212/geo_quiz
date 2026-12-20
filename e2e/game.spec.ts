@@ -1,6 +1,142 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
 
-test.describe('Geo Quiz E2E (mobile landscape 844×390 & portrait 390×844)', () => {
+// Скриншоты для ручного просмотра пользователем (каталог в .gitignore)
+const SHOTS_DIR = 'e2e/reports/screenshots';
+
+// Скриншот вспомогательный: сбой захвата в headless Chrome не должен ронять проверку
+async function shot(page: Page, name: string): Promise<void> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      await page.screenshot({ path: `${SHOTS_DIR}/${name}.png` });
+      return;
+    } catch {
+      await page.waitForTimeout(300);
+    }
+  }
+}
+
+test.describe('GeoDarts E2E (mobile landscape 844×390 & portrait 390×844)', () => {
+  test('меню на английском по умолчанию (D28) с названием GeoDarts, сетка тем с бейджем региона', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.goto('/');
+
+    await expect(page).toHaveTitle('GeoDarts');
+    await expect(page.locator('.menu-title')).toHaveText('GeoDarts');
+    await expect(page.getByTestId('btn-quick-play')).toHaveText('Quick Play');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await shot(page, '01-menu');
+
+    await page.getByTestId('btn-choose-theme').click();
+    await expect(page.getByTestId('theme-grid')).toBeVisible();
+    const cards = page.locator('[data-testid^="round-card-"]');
+    expect(await cards.count()).toBeGreaterThanOrEqual(1);
+    await expect(page.getByTestId('round-card-capitals')).toHaveAttribute('data-available', 'true');
+    await expect(page.getByTestId('round-region-capitals')).toHaveText('World');
+    // Неактивные темы (мало целей) нельзя выбрать
+    const disabledCount = await page.locator('[data-testid^="round-card-"][data-available="false"]').count();
+    expect(await page.locator('[data-testid^="round-card-"]:disabled').count()).toBe(disabledCount);
+    await shot(page, '02-themes');
+
+    // Сетка влезает по ширине экрана: горизонтальной прокрутки нет
+    const overflowX = await page.evaluate(() => {
+      const el = document.querySelector('[data-testid="screen-choose-theme"]')!;
+      return el.scrollWidth - el.clientWidth;
+    });
+    expect(overflowX).toBeLessThanOrEqual(1);
+
+    await page.getByTestId('round-card-capitals').click();
+    await page.getByTestId('btn-start-round').click();
+    await expect(page.getByTestId('screen-game')).toBeVisible();
+    await expect(page.getByTestId('game-task')).not.toBeEmpty();
+    await shot(page, '03-game');
+
+    const inv = await page.evaluate(() => window.__geo?.invariants());
+    expect(inv).toEqual({ ok: true, violations: [] });
+  });
+
+  test('региональная карта (D26) и сетка из 16 тем: подменяем rounds.json в dev-сервере', async ({
+    page,
+  }) => {
+    // Тема столиц переводится в регион europe (европейских столиц хватает на раунд),
+    // плюс 15 тем без целей — они должны быть видны, но неактивны
+    const original = JSON.parse(
+      fs.readFileSync(path.resolve('packages/content/data/rounds.json'), 'utf-8'),
+    ) as Array<Record<string, unknown>>;
+    const capitalsCfg = original.find((c) => c.id === 'capitals')!;
+    const configs = [
+      { ...capitalsCfg, region: 'europe' },
+      ...Array.from({ length: 15 }, (_, i) => ({
+        ...capitalsCfg,
+        id: `fake-pack-${i}`,
+        title: { en: `Fake theme number ${i + 1}`, ru: `Тестовая тема ${i + 1}` },
+        region: i % 2 === 0 ? 'uefa' : 'world',
+      })),
+    ];
+    await page.route('**/packages/content/data/rounds.json*', (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/javascript',
+        body: `export default ${JSON.stringify(configs)};`,
+      }),
+    );
+
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.goto('/');
+    await page.getByTestId('btn-choose-theme').click();
+    await expect(page.locator('[data-testid^="round-card-"]')).toHaveCount(16);
+    await expect(page.locator('[data-testid^="round-card-"][data-available="false"]')).toHaveCount(15);
+    await expect(page.getByTestId('round-region-capitals')).toHaveText('Europe');
+    await expect(page.getByTestId('round-region-fake-pack-0')).toHaveText('Wider Europe');
+    await expect(page.getByTestId('round-unavailable-fake-pack-1')).toBeVisible();
+
+    // Сетка прокручивается вертикально, кнопка старта остаётся доступной
+    await page.getByTestId('round-card-fake-pack-14').scrollIntoViewIfNeeded();
+    await expect(page.getByTestId('round-card-fake-pack-14')).toBeInViewport();
+    await expect(page.getByTestId('btn-start-round')).toBeInViewport();
+    await shot(page, '06-themes-many');
+
+    await page.getByTestId('round-card-capitals').click();
+    await page.getByTestId('btn-start-round').click();
+    await expect(page.getByTestId('screen-game')).toBeVisible();
+
+    const svg = page.getByTestId('world-map-svg');
+    await expect(svg).toHaveAttribute('data-region', 'europe');
+    const box = (await svg.boundingBox())!;
+    expect(box.x + box.width).toBeLessThanOrEqual(844 + 2);
+    expect(box.y + box.height).toBeLessThanOrEqual(390 + 2);
+    expect(box.width).toBeGreaterThan(600);
+    await shot(page, '07-europe-game');
+
+    for (let i = 0; i < 12; i++) {
+      const state = await page.evaluate(() => window.__geo?.getState());
+      expect(state?.region).toBe('europe');
+      const inv = await page.evaluate(() => window.__geo?.invariants());
+      expect(inv).toEqual({ ok: true, violations: [] });
+
+      await page.mouse.click(box.x + box.width * (0.35 + (i % 4) * 0.1), box.y + box.height * 0.5);
+      await expect(page.getByTestId('question-feedback')).toBeVisible();
+      // Тап в центре карты Европы — промах не больше пары тысяч км
+      const km = Number(
+        ((await page.getByTestId('feedback-distance').textContent()) ?? '').replace(/\D/g, ''),
+      );
+      expect(km).toBeLessThan(5000);
+      if (i === 0) await shot(page, '08-europe-feedback');
+      await page.getByTestId('next-question-btn').click();
+    }
+
+    await expect(page.getByTestId('screen-result')).toBeVisible();
+    await expect(page.getByTestId('result-summary-map').locator('svg')).toHaveAttribute(
+      'data-region',
+      'europe',
+    );
+    await expect(page.getByTestId('result-summary-map').locator('[data-marker="target"]')).toHaveCount(12);
+    await shot(page, '09-europe-result');
+  });
+
   test('показывает подсказку поворота экрана в portrait (390×844) и скрывает в landscape (844×390)', async ({
     page,
   }) => {
@@ -55,6 +191,8 @@ test.describe('Geo Quiz E2E (mobile landscape 844×390 & portrait 390×844)', ()
 
     await page.getByTestId('btn-quick-play').click();
     await expect(page.getByTestId('screen-game')).toBeVisible();
+    const configId = await page.evaluate(() => window.__geo?.getState().configId);
+    expect(configId).toBeTruthy();
 
     const svg = page.getByTestId('world-map-svg');
 
@@ -69,22 +207,41 @@ test.describe('Geo Quiz E2E (mobile landscape 844×390 & portrait 390×844)', ()
         (box?.y ?? 50) + (box?.height ?? 300) * (0.35 + (i % 3) * 0.12),
       );
 
-      // Появляется плашка результата вопроса и маркеры на карте
+      // Появляется центральное окошко результата вопроса (оценка + расстояние + очки) и маркеры на карте
       await expect(page.getByTestId('question-feedback')).toBeVisible();
+      await expect(page.getByTestId('feedback-grade')).toBeVisible();
+      await expect(page.getByTestId('feedback-distance')).toBeVisible();
+      await expect(page.getByTestId('feedback-answer')).toContainText('Answer');
       await expect(svg.locator('[data-marker="tap"]')).toHaveCount(1);
       await expect(svg.locator('[data-marker="target"]')).toHaveCount(1);
 
       // Проверяем инварианты после каждого вопроса
       const inv = await page.evaluate(() => window.__geo?.invariants());
       expect(inv?.ok).toBe(true);
+      if (i === 0) await shot(page, '04-feedback');
 
       await page.getByTestId('next-question-btn').click();
     }
 
     // Открылся экран результатов
     await expect(page.getByTestId('screen-result')).toBeVisible();
+    await expect(page.getByTestId('result-theme-badge')).toBeVisible();
+    await expect(page.getByTestId('result-difficulty-badge')).toBeVisible();
     await expect(page.getByTestId('result-total-score')).toBeVisible();
+    await expect(page.getByTestId('result-score-percent')).toContainText('%');
+    await expect(page.getByTestId('result-round-grade')).toBeVisible();
     await expect(page.getByTestId('result-avg-distance')).toBeVisible();
+
+    // На обзорной карте итогов отрисованы все 12 целей и 12 тапов
+    const summaryMap = page.getByTestId('result-summary-map');
+    await expect(summaryMap).toBeVisible();
+    await expect(summaryMap.locator('[data-marker="target"]')).toHaveCount(12);
+    await expect(summaryMap.locator('[data-marker="tap"]')).toHaveCount(12);
+
+    // Таблица ответов внизу содержит все 12 строк
+    await expect(page.getByTestId('result-breakdown').locator('tbody tr')).toHaveCount(12);
+    await expect(page.getByTestId('result-answer-0')).not.toBeEmpty();
+    await shot(page, '05-result');
 
     // Проверяем шаринг
     await page.getByTestId('btn-share').click();
@@ -97,17 +254,20 @@ test.describe('Geo Quiz E2E (mobile landscape 844×390 & portrait 390×844)', ()
     await page.getByTestId('btn-leaderboard').click();
     await expect(page.getByTestId('screen-leaderboard')).toBeVisible();
     await expect(page.getByTestId('leaderboard-table')).toBeVisible();
+    await expect(page.getByTestId('lb-row-percent-0')).toContainText('%');
+    await page.getByTestId(`lb-theme-${configId}`).click();
+    await expect(page.getByTestId('leaderboard-table')).toBeVisible();
   });
 
-  test('настройки: смена языка RU/EN, темы, палитры, проекции и сохранение после перезагрузки', async ({
+  test('настройки: смена языка EN/RU, темы, палитры, проекции и сохранение после перезагрузки', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 844, height: 390 });
     await page.goto('/');
 
-    // Переключаем язык на EN прямо из меню
+    // Переключаем язык на RU прямо из меню
     await page.getByTestId('lang-toggle').click();
-    await expect(page.getByTestId('btn-quick-play')).toContainText('Quick Play');
+    await expect(page.getByTestId('btn-quick-play')).toContainText('Быстрая игра');
 
     // Открываем настройки
     await page.getByTestId('btn-settings').click();
@@ -122,10 +282,10 @@ test.describe('Geo Quiz E2E (mobile landscape 844×390 & portrait 390×844)', ()
     // Перезагружаем страницу и проверяем, что все настройки сохранились
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    await expect(page.getByTestId('btn-quick-play')).toContainText('Quick Play');
+    await expect(page.getByTestId('btn-quick-play')).toContainText('Быстрая игра');
 
     const state = await page.evaluate(() => window.__geo?.getState());
-    expect(state?.locale).toBe('en');
+    expect(state?.locale).toBe('ru');
     expect(state?.theme).toBe('light');
     expect(state?.nickname).toBe('CaptainGeo');
     expect(state?.mapStyle).toEqual({

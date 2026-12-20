@@ -1,11 +1,29 @@
 // @vitest-environment jsdom
 // Интеграционные тесты экранов веб-приложения и инвариантов window.__geo (Этап 5).
 
+import { getDictionary, getRoundConfig } from '@geo/content';
+import { localize, scoreRound, type RoundPlan } from '@geo/shared';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../src/App.js';
+import { GameScreen } from '../src/screens/GameScreen.js';
+import { ResultScreen } from '../src/screens/ResultScreen.js';
 import { localGameClient } from '../src/services/local-game-client.js';
 import { loadSettings } from '../src/services/settings-store.js';
+
+function mockSvgRect(svg: Element): void {
+  vi.spyOn(svg, 'getBoundingClientRect').mockReturnValue({
+    left: 0,
+    top: 44,
+    width: 800,
+    height: 346,
+    right: 800,
+    bottom: 390,
+    x: 0,
+    y: 44,
+    toJSON: () => ({}),
+  });
+}
 
 function setViewportSize(width: number, height: number): void {
   act(() => {
@@ -23,7 +41,7 @@ function setViewportSize(width: number, height: number): void {
   });
 }
 
-describe('Geo Quiz Web App — экраны, настройки, раунд и инварианты', () => {
+describe('GeoDarts Web App — экраны, настройки, раунд и инварианты', () => {
   beforeEach(() => {
     localStorage.clear();
     localGameClient.clearAll();
@@ -35,21 +53,23 @@ describe('Geo Quiz Web App — экраны, настройки, раунд и �
     vi.restoreAllMocks();
   });
 
-  it('рендерит главное меню, переключает язык RU/EN и тему Dark/Light, проверяет инварианты', () => {
+  it('рендерит главное меню на английском (D28), переключает язык EN/RU и тему Dark/Light, проверяет инварианты', () => {
     render(<App />);
 
     expect(screen.getByTestId('screen-menu')).toBeTruthy();
-    expect(screen.getByTestId('btn-quick-play').textContent).toBe('Быстрая игра');
+    expect(screen.getByText('GeoDarts')).toBeTruthy();
+    expect(screen.getByTestId('btn-quick-play').textContent).toBe('Quick Play');
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
 
     // Проверка глобального хука инвариантов на старте
     expect(window.__geo).toBeDefined();
     expect(window.__geo!.invariants()).toEqual({ ok: true, violations: [] });
 
-    // Переключаем язык RU → EN
+    // Переключаем язык EN → RU
     fireEvent.click(screen.getByTestId('lang-toggle'));
-    expect(screen.getByTestId('btn-quick-play').textContent).toBe('Quick Play');
-    expect(loadSettings().locale).toBe('en');
+    expect(screen.getByTestId('btn-quick-play').textContent).toBe('Быстрая игра');
+    expect(loadSettings().locale).toBe('ru');
+    expect(document.documentElement.lang).toBe('ru');
 
     // Переключаем тему dark → light
     fireEvent.click(screen.getByTestId('theme-toggle'));
@@ -94,9 +114,9 @@ describe('Geo Quiz Web App — экраны, настройки, раунд и �
     });
 
     // Смена языка и темы внутри экрана настроек
-    fireEvent.click(screen.getByTestId('settings-lang-en'));
+    fireEvent.click(screen.getByTestId('settings-lang-ru'));
     fireEvent.click(screen.getByTestId('settings-theme-light'));
-    expect(loadSettings().locale).toBe('en');
+    expect(loadSettings().locale).toBe('ru');
     expect(loadSettings().theme).toBe('light');
 
     expect(window.__geo!.invariants()).toEqual({ ok: true, violations: [] });
@@ -119,7 +139,16 @@ describe('Geo Quiz Web App — экраны, настройки, раунд и �
     expect(screen.getByTestId('game-progress').textContent).toContain('1');
     expect(screen.getByTestId('game-Progress'.toLowerCase()).textContent).toContain('12');
     expect(screen.getByTestId('game-prompt').textContent?.length).toBeGreaterThan(1);
+    expect(screen.getByTestId('game-task').textContent?.length).toBeGreaterThan(3);
     expect(screen.getByTestId('world-map-svg')).toBeTruthy();
+
+    // Быстрая игра выбрала одну из играбельных тем; карта нарисована в регионе этой темы
+    const configId = window.__geo!.getState().configId!;
+    const config = getRoundConfig(configId);
+    expect(localGameClient.canCreateRound(configId, 'normal')).toBe(true);
+    expect(screen.getByTestId('world-map-svg').getAttribute('data-region')).toBe(
+      config.region ?? 'world',
+    );
 
     // Проверяем инварианты на экране игры
     expect(window.__geo!.invariants()).toEqual({ ok: true, violations: [] });
@@ -127,24 +156,18 @@ describe('Geo Quiz Web App — экраны, настройки, раунд и �
     // Проходим все 12 вопросов подряд
     for (let i = 0; i < 12; i++) {
       const svg = screen.getByTestId('world-map-svg');
-      vi.spyOn(svg, 'getBoundingClientRect').mockReturnValue({
-        left: 0,
-        top: 44,
-        width: 800,
-        height: 346,
-        right: 800,
-        bottom: 390,
-        x: 0,
-        y: 44,
-        toJSON: () => ({}),
-      });
+      mockSvgRect(svg);
 
       // Клик по центру карты
       fireEvent.click(svg, { clientX: 400, clientY: 200 });
 
-      // Появляется плашка обратной связи и кнопка перехода
+      // Появляется центральное окошко обратной связи с оценкой, расстоянием и очками
       const feedback = await waitFor(() => screen.getByTestId('question-feedback'));
       expect(feedback).toBeTruthy();
+      expect(screen.getByTestId('feedback-grade').textContent?.length).toBeGreaterThan(2);
+      expect(screen.getByTestId('feedback-answer').textContent).toContain('Answer');
+      expect(screen.getByTestId('feedback-distance').textContent).toContain('km');
+      expect(screen.getByTestId('feedback-points').textContent).toContain('pts');
 
       // Повторный клик по карте во время показа обратной связи не должен ломать состояние
       fireEvent.click(svg, { clientX: 250, clientY: 150 });
@@ -160,8 +183,15 @@ describe('Geo Quiz Web App — экраны, настройки, раунд и �
     });
 
     expect(screen.getByTestId('result-total-score').textContent).toBeTruthy();
+    expect(screen.getByTestId('result-score-percent').textContent).toContain('%');
+    expect(screen.getByTestId('result-round-grade').textContent?.length).toBeGreaterThan(3);
+    expect(screen.getByTestId('result-theme-badge').textContent).toContain(
+      localize(config.title, 'en'),
+    );
+    expect(screen.getByTestId('result-difficulty-badge').textContent).toContain('Normal');
     expect(screen.getByTestId('result-avg-distance').textContent).toBeTruthy();
-    expect(screen.getByTestId('result-breakdown').children).toHaveLength(12);
+    expect(screen.getByTestId('result-summary-map')).toBeTruthy();
+    expect(screen.getByTestId('result-breakdown').querySelectorAll('tbody tr')).toHaveLength(12);
 
     // Проверяем кнопку шаринга
     fireEvent.click(screen.getByTestId('btn-share'));
@@ -181,6 +211,14 @@ describe('Geo Quiz Web App — экраны, настройки, раунд и �
       expect(screen.getByTestId('leaderboard-table')).toBeTruthy();
     });
 
+    // В таблице лидеров есть процент от максимума, тема, сложность и фильтр по теме (D22)
+    expect(screen.getByTestId('lb-row-percent-0').textContent).toContain('%');
+    expect(screen.getByTestId(`lb-theme-${configId}`)).toBeTruthy();
+    fireEvent.click(screen.getByTestId(`lb-theme-${configId}`));
+    await waitFor(() => {
+      expect(screen.getByTestId('leaderboard-table')).toBeTruthy();
+    });
+
     expect(window.__geo!.invariants()).toEqual({ ok: true, violations: [] });
   });
 
@@ -196,7 +234,11 @@ describe('Geo Quiz Web App — экраны, настройки, раунд и �
     // Проверим экран выбора режима
     fireEvent.click(screen.getByTestId('btn-choose-theme'));
     expect(screen.getByTestId('screen-choose-theme')).toBeTruthy();
+    expect(screen.getByTestId('theme-grid')).toBeTruthy();
     expect(screen.getByTestId('round-card-capitals')).toBeTruthy();
+    expect(screen.getByTestId('round-card-capitals').getAttribute('data-available')).toBe('true');
+    expect(screen.getByTestId('round-region-capitals').textContent).toBe('World');
+    fireEvent.click(screen.getByTestId('round-card-capitals'));
 
     fireEvent.click(screen.getByTestId('difficulty-hard'));
     fireEvent.click(screen.getByTestId('btn-start-round'));
@@ -206,5 +248,133 @@ describe('Geo Quiz Web App — экраны, настройки, раунд и �
     });
     expect(window.__geo!.getState().difficulty).toBe('hard');
     expect(window.__geo!.invariants()).toEqual({ ok: true, violations: [] });
+  });
+
+  it('при русском языке браузера и без сохранённых настроек интерфейс открывается на русском (D28)', () => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('ru-RU');
+    render(<App />);
+    expect(screen.getByTestId('btn-quick-play').textContent).toBe('Быстрая игра');
+    expect(document.documentElement.lang).toBe('ru');
+  });
+});
+
+describe('Региональный раунд (D26) и универсальный интерфейс вопроса', () => {
+  const plan: RoundPlan = {
+    roundId: 'round-test-europe',
+    seed: 'seed',
+    configId: 'billionaire-birthplaces',
+    title: { en: 'Birthplaces', ru: 'Места рождения' },
+    task: { en: 'Where was this person born?', ru: 'Где родился этот человек?' },
+    region: 'europe',
+    difficulty: 'normal',
+    scoring: { maxPoints: 1000, perfectRadiusKm: 25, zeroRadiusKm: 1500, k: 100, minTimeFactor: 0.5 },
+    questions: [
+      {
+        index: 0,
+        targetId: 'q1',
+        prompt: { en: 'Karl Example' },
+        hint: { en: 'Retail', ru: 'Ритейл' },
+        place: { en: 'Hamburg', ru: 'Гамбург' },
+        point: { lat: 53.55, lon: 9.99 },
+        timeLimitMs: 7000,
+      },
+      {
+        index: 1,
+        targetId: 'q2',
+        prompt: { en: 'Lisbon', ru: 'Лиссабон' },
+        point: { lat: 38.72, lon: -9.14 },
+        timeLimitMs: 7000,
+      },
+    ],
+  };
+
+  beforeEach(() => {
+    localStorage.clear();
+    setViewportSize(844, 390);
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it('GameScreen: задание темы над вопросом, карта региона, подпись ответа = place ?? prompt', async () => {
+    const onFinish = vi.fn();
+    const settings = { ...loadSettings(), locale: 'ru' as const };
+    render(
+      <GameScreen
+        dict={getDictionary('ru')}
+        settings={settings}
+        plan={plan}
+        onFinishRound={onFinish}
+        onQuitToMenu={() => {}}
+      />,
+    );
+
+    expect(screen.getByTestId('game-task').textContent).toBe('Где родился этот человек?');
+    expect(screen.getByTestId('game-prompt').textContent).toBe('Karl Example');
+    expect(screen.getByTestId('game-hint').textContent).toBe('Ритейл');
+    const svg = screen.getByTestId('world-map-svg');
+    expect(svg.getAttribute('data-region')).toBe('europe');
+    expect(window.__geo!.getState().region).toBe('europe');
+    expect(window.__geo!.invariants()).toEqual({ ok: true, violations: [] });
+
+    mockSvgRect(svg);
+    fireEvent.click(svg, { clientX: 400, clientY: 200 });
+    await waitFor(() => screen.getByTestId('question-feedback'));
+    expect(screen.getByTestId('feedback-answer').textContent).toContain('Гамбург');
+
+    fireEvent.click(screen.getByTestId('next-question-btn'));
+    // Второй вопрос без place и hint: ответ — сам вопрос, подсказки нет
+    expect(screen.getByTestId('game-prompt').textContent).toBe('Лиссабон');
+    expect(screen.queryByTestId('game-hint')).toBeNull();
+    fireEvent.click(screen.getByTestId('world-map-svg'), { clientX: 300, clientY: 250 });
+    await waitFor(() => screen.getByTestId('question-feedback'));
+    expect(screen.getByTestId('feedback-answer').textContent).toContain('Лиссабон');
+    expect(window.__geo!.invariants()).toEqual({ ok: true, violations: [] });
+  });
+
+  it('инвариант: цель вне рамки региона карты — нарушение', () => {
+    const outside: RoundPlan = {
+      ...plan,
+      questions: [{ ...plan.questions[0]!, point: { lat: 35.68, lon: 139.65 } }],
+    };
+    render(
+      <GameScreen
+        dict={getDictionary('en')}
+        settings={loadSettings()}
+        plan={outside}
+        onFinishRound={() => {}}
+        onQuitToMenu={() => {}}
+      />,
+    );
+    const inv = window.__geo!.invariants();
+    expect(inv.ok).toBe(false);
+    expect(inv.violations.join(' ')).toMatch(/outside map region "europe"/);
+  });
+
+  it('ResultScreen: обзорная карта в регионе раунда и колонка правильного ответа', () => {
+    const result = scoreRound(plan, [
+      { questionIndex: 0, tap: { lat: 52.52, lon: 13.4 }, elapsedMs: 2000 },
+      { questionIndex: 1, tap: null, elapsedMs: 7000 },
+    ]);
+    render(
+      <ResultScreen
+        dict={getDictionary('en')}
+        locale="en"
+        playerId="p"
+        mapStyle={{ projection: 'naturalEarth1', palette: 'midnight' }}
+        plan={plan}
+        result={result}
+        onPlayAgain={() => {}}
+        onOtherMode={() => {}}
+        onBackToMenu={() => {}}
+      />,
+    );
+    const svg = screen.getByTestId('result-summary-map').querySelector('svg')!;
+    expect(svg.getAttribute('data-region')).toBe('europe');
+    expect(screen.getByTestId('result-answer-0').textContent).toBe('Hamburg');
+    expect(screen.getByTestId('result-answer-1').textContent).toBe('Lisbon');
+    expect(screen.getByTestId('result-row-0').textContent).toContain('Karl Example');
   });
 });

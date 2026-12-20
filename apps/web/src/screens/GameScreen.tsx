@@ -1,7 +1,10 @@
-// Игровой экран (GameScreen): компактный HUD 44px + карта во весь остаток экрана без скролла.
+// Игровой экран (GameScreen): компактный HUD 44px + карта региона раунда во весь остаток экрана.
+// В HUD — текст задания темы (plan.task), вопрос и подсказка. После клика по карте (или таймаута)
+// показывает центральное окошко с правильным ответом, расстоянием, оценкой (D18) и очками.
 
 import type { I18nDictionary } from '@geo/content';
 import {
+  evaluateQuestionGrade,
   localize,
   scoreQuestion,
   type Answer,
@@ -16,7 +19,6 @@ import { updateGeoRuntimeState } from '../invariants.js';
 import { WorldMap } from '../map/WorldMap.js';
 import { localGameClient } from '../services/local-game-client.js';
 
-const AUTO_NEXT_DELAY_MS = 1800;
 const TIMER_TICK_MS = 100;
 
 export interface GameScreenProps {
@@ -55,6 +57,9 @@ export function GameScreen({
       screen: 'game',
       roundId: plan.roundId,
       difficulty: plan.difficulty,
+      configId: plan.configId,
+      region: plan.region,
+      targetPoint: currentQuestion.point,
       questionIndex: currentIndex,
       questionCount: plan.questions.length,
       score: currentScore,
@@ -63,8 +68,11 @@ export function GameScreen({
     });
   }, [
     plan.roundId,
+    plan.configId,
+    plan.region,
     plan.difficulty,
     plan.questions.length,
+    currentQuestion.point,
     currentIndex,
     currentScore,
     remainingMs,
@@ -142,21 +150,6 @@ export function GameScreen({
     };
   }, [currentIndex, answeredResult, timeLimitMs, handleTimeout]);
 
-  // Автопереход к следующему вопросу через ~1.8 с после ответа или таймаута
-  useEffect(() => {
-    if (answeredResult === null) {
-      return;
-    }
-
-    const timerId = window.setTimeout(() => {
-      handleAdvanceQuestion();
-    }, AUTO_NEXT_DELAY_MS);
-
-    return () => {
-      window.clearTimeout(timerId);
-    };
-  }, [answeredResult, handleAdvanceQuestion]);
-
   // Обработка клика/тапа по карте
   const handleMapTap = useCallback(
     (geo: GeoPoint) => {
@@ -205,9 +198,11 @@ export function GameScreen({
     current: currentIndex + 1,
     total: plan.questions.length,
   });
+  const taskText = plan.task ? localize(plan.task, settings.locale) : dict.game.defaultTask;
   const promptText = localize(currentQuestion.prompt, settings.locale);
-  const countryName = localize(currentQuestion.hint, settings.locale);
-  const hintText = formatText(dict.game.countryHint, { country: countryName });
+  const hintText = localize(currentQuestion.hint, settings.locale);
+  // Подпись правильного ответа: место (стадион, город рождения), иначе сам вопрос
+  const answerText = localize(currentQuestion.place ?? currentQuestion.prompt, settings.locale);
 
   const remainingSecText = (Math.max(0, remainingMs) / 1000).toFixed(1);
   const timerText = formatText(dict.game.elapsedTime, { sec: remainingSecText });
@@ -224,6 +219,10 @@ export function GameScreen({
       }
     : undefined;
 
+  const questionGrade =
+    answeredResult !== null ? evaluateQuestionGrade(answeredResult.distanceKm) : null;
+  const questionGradeLabel = questionGrade ? dict.game.grades[questionGrade] : '';
+
   return (
     <div data-testid="screen-game" className="game-screen">
       <header className="game-hud">
@@ -234,11 +233,18 @@ export function GameScreen({
         </div>
 
         <div className="game-hud-center">
-          <span data-testid="game-prompt" className="game-prompt-text">
-            {promptText}
+          <span data-testid="game-task" className="game-task-text">
+            {taskText}
           </span>
-          <span data-testid="game-hint" className="game-hint-text">
-            {hintText}
+          <span className="game-question-line">
+            <span data-testid="game-prompt" className="game-prompt-text">
+              {promptText}
+            </span>
+            {hintText ? (
+              <span data-testid="game-hint" className="game-hint-text">
+                {hintText}
+              </span>
+            ) : null}
           </span>
         </div>
 
@@ -278,27 +284,53 @@ export function GameScreen({
       <div className="game-map-stage">
         <WorldMap
           style={settings.mapStyle}
+          region={plan.region}
+          perfectRadiusKm={plan.scoring.perfectRadiusKm}
           markers={markers}
           interactive={answeredResult === null}
           onMapTap={handleMapTap}
         />
 
-        {answeredResult !== null && (
-          <div data-testid="question-feedback" className="question-feedback-overlay">
-            <span className="feedback-points">
-              {formatText(dict.game.pointsEarned, { points: answeredResult.points })}
-            </span>
-            <span className="feedback-meta">
-              {answeredResult.tap === null || answeredResult.distanceKm === null
-                ? dict.game.timeout
-                : formatText(dict.game.distanceKm, {
-                    km: Math.round(answeredResult.distanceKm),
-                  })}
-            </span>
+        {answeredResult !== null && questionGrade !== null && (
+          <div
+            data-testid="question-feedback"
+            data-grade={questionGrade}
+            className={`question-feedback-modal grade-${questionGrade}`}
+            role="dialog"
+            aria-live="polite"
+          >
+            <div data-testid="feedback-grade" className="feedback-grade-title">
+              {questionGradeLabel}
+            </div>
+
+            <div data-testid="feedback-answer" className="feedback-answer-line">
+              <span className="feedback-stat-label">{dict.game.answerLabel}:</span>{' '}
+              <strong>{answerText}</strong>
+            </div>
+
+            <div className="feedback-stats-row">
+              {answeredResult.tap !== null && answeredResult.distanceKm !== null && (
+                <div className="feedback-stat-pill">
+                  <span className="feedback-stat-label">{dict.game.distanceLabel}:</span>
+                  <strong data-testid="feedback-distance" className="feedback-stat-value">
+                    {formatText(dict.game.distanceKm, {
+                      km: Math.round(answeredResult.distanceKm),
+                    })}
+                  </strong>
+                </div>
+              )}
+
+              <div className="feedback-stat-pill">
+                <strong data-testid="feedback-points" className="feedback-points">
+                  {formatText(dict.game.pointsEarned, { points: answeredResult.points })}
+                </strong>
+              </div>
+            </div>
+
             <button
               type="button"
               data-testid="next-question-btn"
-              className="btn btn-primary btn-sm"
+              className="btn btn-primary btn-sm feedback-next-btn"
               onClick={handleAdvanceQuestion}
             >
               {isLastQuestion ? dict.game.finishRound : dict.game.nextQuestion}

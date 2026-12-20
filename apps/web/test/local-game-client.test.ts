@@ -1,29 +1,35 @@
 // @vitest-environment jsdom
 // Тесты клиентского хранилища настроек и LocalGameClient (D10, D12, D14, D17).
 
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { capitals } from '@geo/content';
-import type { Answer } from '@geo/shared';
+import type { Answer, RoundConfig, Target } from '@geo/shared';
 import {
   ACTIVE_ROUNDS_STORAGE_KEY,
   EVENTS_STORAGE_KEY,
   LEADERBOARD_STORAGE_KEY,
   loadSettings,
   resetAllLocalData,
+  detectDefaultLocale,
   saveSettings,
   SETTINGS_STORAGE_KEY,
 } from '../src/services/settings-store.js';
-import { LocalGameClient } from '../src/services/local-game-client.js';
+import { LocalGameClient, defaultTargetsFor } from '../src/services/local-game-client.js';
+import { pickQuickPlayConfig } from '../src/App.js';
 
 describe('settings-store & LocalGameClient', () => {
   beforeEach(() => {
     localStorage.clear();
   });
 
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   describe('settings-store', () => {
-    it('возвращает дефолтные настройки (locale=ru, theme=dark, midnight/naturalEarth1) и сохраняет playerId', () => {
+    it('возвращает дефолтные настройки (locale=en, theme=dark, midnight/naturalEarth1) и сохраняет playerId', () => {
       const s1 = loadSettings();
-      expect(s1.locale).toBe('ru');
+      expect(s1.locale).toBe('en');
       expect(s1.theme).toBe('dark');
       expect(s1.nickname).toBe('Player');
       expect(s1.playerId.length).toBeGreaterThan(5);
@@ -57,6 +63,28 @@ describe('settings-store & LocalGameClient', () => {
 
       const reloaded = loadSettings();
       expect(reloaded).toEqual(updated);
+    });
+
+    it('язык по умолчанию (D28): en, но ru для русскоязычного браузера; сохранённый выбор важнее', () => {
+      const langSpy = vi.spyOn(navigator, 'language', 'get');
+
+      langSpy.mockReturnValue('ru-RU');
+      expect(detectDefaultLocale()).toBe('ru');
+      expect(loadSettings().locale).toBe('ru');
+
+      // Игрок явно выбрал английский — русский браузер больше не влияет
+      saveSettings({ locale: 'en' });
+      expect(loadSettings().locale).toBe('en');
+
+      localStorage.clear();
+      langSpy.mockReturnValue('de-DE');
+      expect(detectDefaultLocale()).toBe('en');
+      expect(loadSettings().locale).toBe('en');
+
+      // Сохранённый русский остаётся русским в англоязычном браузере
+      saveSettings({ locale: 'ru' });
+      langSpy.mockReturnValue('en-US');
+      expect(loadSettings().locale).toBe('ru');
     });
   });
 
@@ -135,7 +163,7 @@ describe('settings-store & LocalGameClient', () => {
       expect(() => loadSettings()).not.toThrow();
       const settings = loadSettings();
       expect(settings.theme).toBe('dark');
-      expect(settings.locale).toBe('ru');
+      expect(settings.locale).toBe('en');
 
       const client = new LocalGameClient();
       const board = await client.leaderboard();
@@ -161,7 +189,7 @@ describe('settings-store & LocalGameClient', () => {
       localStorage.setItem(EVENTS_STORAGE_KEY, JSON.stringify([null, { type: 123 }]));
 
       const sanitized = loadSettings();
-      expect(sanitized.locale).toBe('ru');
+      expect(sanitized.locale).toBe('en');
       expect(sanitized.theme).toBe('dark');
       expect(sanitized.nickname).toBe('Player');
       expect(sanitized.mapStyle).toEqual({
@@ -203,29 +231,48 @@ describe('settings-store & LocalGameClient', () => {
         expect([2, 3]).toContain(tierByTargetId.get(q.targetId));
       }
 
-      // Отправляем результаты во все 3 сложности
+      // Отправляем результаты во все 3 сложности с одинаковым идеальным попаданием (0 км, 1000 мс)
+      // и ещё один раунд easy с мгновенным ответом (0 мс -> 100% от максимума)
+      const easyPerfectPctPlan = await client.createRound('capitals', 'seed-easy-100', 'easy');
       await client.submitAnswers(
+        easyPerfectPctPlan.roundId,
+        easyPerfectPctPlan.questions.map((q) => ({ questionIndex: q.index, tap: q.point, elapsedMs: 0 })),
+        'Easy100PctPlayer',
+      );
+
+      const easyRes = await client.submitAnswers(
         easyPlan.roundId,
         easyPlan.questions.map((q) => ({ questionIndex: q.index, tap: q.point, elapsedMs: 1000 })),
         'EasyPlayer',
       );
-      await client.submitAnswers(
+      const normalRes = await client.submitAnswers(
         normalPlan.roundId,
-        normalPlan.questions.map((q) => ({ questionIndex: q.index, tap: q.point, elapsedMs: 2000 })),
+        normalPlan.questions.map((q) => ({ questionIndex: q.index, tap: q.point, elapsedMs: 1000 })),
         'NormalPlayer',
       );
-      await client.submitAnswers(
+      const hardRes = await client.submitAnswers(
         hardPlan.roundId,
-        hardPlan.questions.map((q) => ({ questionIndex: q.index, tap: q.point, elapsedMs: 1500 })),
+        hardPlan.questions.map((q) => ({ questionIndex: q.index, tap: q.point, elapsedMs: 1000 })),
         'HardPlayer',
       );
 
+      // Чем выше уровень сложности, тем больше очков при прочих равных (D20)
+      expect(easyPlan.scoring.maxPoints).toBe(750);
+      expect(normalPlan.scoring.maxPoints).toBe(1000);
+      expect(hardPlan.scoring.maxPoints).toBe(1500);
+      expect(easyRes.total).toBeLessThan(normalRes.total);
+      expect(normalRes.total).toBeLessThan(hardRes.total);
+
       const allEntries = await client.leaderboard({ configId: 'capitals' });
-      expect(allEntries).toHaveLength(3);
+      expect(allEntries).toHaveLength(4);
+      // В общем зачёте (без фильтра по сложности) на 1-м месте игрок со 100% от максимума (D22),
+      // даже если его абсолютная сумма очков на easy (9000) меньше, чем у HardPlayer (~16200 из 18000 = 90%)
+      expect(allEntries[0]!.nickname).toBe('Easy100PctPlayer');
 
       const easyOnly = await client.leaderboard({ configId: 'capitals', difficulty: 'easy' });
-      expect(easyOnly).toHaveLength(1);
-      expect(easyOnly[0]!.nickname).toBe('EasyPlayer');
+      expect(easyOnly).toHaveLength(2);
+      expect(easyOnly[0]!.nickname).toBe('Easy100PctPlayer');
+      expect(easyOnly[1]!.nickname).toBe('EasyPlayer');
 
       const hardOnly = await client.leaderboard({ configId: 'capitals', difficulty: 'hard' });
       expect(hardOnly).toHaveLength(1);
@@ -236,8 +283,8 @@ describe('settings-store & LocalGameClient', () => {
 
       // Проверяем события телеметрии
       const events = client.getEvents();
-      expect(events.filter((e) => e.type === 'round_started')).toHaveLength(3);
-      expect(events.filter((e) => e.type === 'round_completed')).toHaveLength(3);
+      expect(events.filter((e) => e.type === 'round_started')).toHaveLength(4);
+      expect(events.filter((e) => e.type === 'round_completed')).toHaveLength(4);
 
       // Очистка данных
       client.clearAll();
@@ -245,6 +292,89 @@ describe('settings-store & LocalGameClient', () => {
       expect(client.getEvents()).toEqual([]);
 
       resetAllLocalData();
+    });
+  });
+
+  describe('Темы (паки) и внедряемые цели targetsFor', () => {
+    const europeConfig: RoundConfig = {
+      id: 'europe-test',
+      title: { en: 'Europe test', ru: 'Европа тест' },
+      task: { en: 'Find the landmark', ru: 'Найди достопримечательность' },
+      region: 'europe',
+      difficulty: 'normal',
+      source: { dataset: 'europe-test' },
+      questionCount: 3,
+      timeLimitMs: 7000,
+      order: 'random',
+      scoring: { maxPoints: 1000, perfectRadiusKm: 25, zeroRadiusKm: 1500, k: 100, minTimeFactor: 0.5 },
+    };
+    const emptyConfig: RoundConfig = { ...europeConfig, id: 'empty-test', region: 'world' };
+
+    const makeTarget = (id: string, lat: number, lon: number, tier: 1 | 2 | 3 = 1): Target => ({
+      id,
+      kind: 'birthplace',
+      name: { en: `Person ${id}` },
+      place: { en: `City ${id}`, ru: `Город ${id}` },
+      point: { lat, lon },
+      tier,
+      countryCode: 'XX',
+      countryName: { en: 'Country' },
+    });
+
+    const europeTargets: Target[] = [
+      makeTarget('a', 48.85, 2.35),
+      makeTarget('b', 52.52, 13.4),
+      makeTarget('c', 41.9, 12.5),
+      makeTarget('d', 59.33, 18.07, 3),
+      // Вне рамки Европы — в раунд не попадает
+      makeTarget('tokyo', 35.68, 139.65),
+    ];
+
+    const makeClient = () =>
+      new LocalGameClient({
+        configs: [europeConfig, emptyConfig],
+        targetsFor: (id) => (id === 'europe-test' ? europeTargets : []),
+      });
+
+    it('строит раунд из целей своей темы, переносит task/region/place и не берёт цели вне региона', async () => {
+      const client = makeClient();
+      const plan = await client.createRound('europe-test', 'seed-eu');
+      expect(plan.region).toBe('europe');
+      expect(plan.task?.en).toBe('Find the landmark');
+      expect(plan.questions).toHaveLength(3);
+      for (const q of plan.questions) {
+        expect(q.targetId).not.toBe('tokyo');
+        expect(q.place?.en).toMatch(/^City /);
+      }
+    });
+
+    it('считает доступность тем по сложности и не падает на темах без целей', async () => {
+      const client = makeClient();
+      expect(client.countEligibleTargets('europe-test', 'normal')).toBe(4);
+      expect(client.canCreateRound('europe-test', 'normal')).toBe(true);
+      expect(client.canCreateRound('europe-test', 'easy')).toBe(true);
+      // hard берёт только тиры 2–3: одна цель — мало для раунда из 3 вопросов
+      expect(client.canCreateRound('europe-test', 'hard')).toBe(false);
+      expect(client.canCreateRound('empty-test', 'normal')).toBe(false);
+      expect(client.canCreateRound('unknown', 'normal')).toBe(false);
+      expect(client.playableConfigs('normal').map((c) => c.id)).toEqual(['europe-test']);
+
+      await expect(client.createRound('empty-test', 'seed')).rejects.toThrow(/Not enough targets/);
+      await expect(client.createRound('unknown', 'seed')).rejects.toThrow(/Unknown round config/);
+    });
+
+    it('по умолчанию цели берутся из паков контента; быстрая игра выбирает случайную играбельную тему', () => {
+      expect(defaultTargetsFor('capitals')).toBe(capitals);
+      expect(defaultTargetsFor('no-such-pack')).toEqual([]);
+
+      const configs = [europeConfig, emptyConfig];
+      expect(pickQuickPlayConfig([])).toBeNull();
+      const picked = new Set(
+        Array.from({ length: 40 }, (_, i) => pickQuickPlayConfig(configs, `seed-${i}`)!.id),
+      );
+      expect(picked).toEqual(new Set(['europe-test', 'empty-test']));
+      // Один и тот же seed — один и тот же выбор
+      expect(pickQuickPlayConfig(configs, 'fixed')).toBe(pickQuickPlayConfig(configs, 'fixed'));
     });
   });
 });

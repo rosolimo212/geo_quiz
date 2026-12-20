@@ -1,0 +1,359 @@
+# Пак «Столицы мира» (D24, D25, D27). Как редактировать — docs/LEVELS.md.
+# После правки source/query: `npm run fetch:wikidata -- capitals`, затем `npm run build:content`.
+# После правки остальных полей достаточно `npm run build:content`.
+
+# Короткое имя уровня (= имя файла). Не менять: по нему хранится лидерборд.
+id: capitals
+
+# Название и описание темы в меню
+title:
+  en: World Capitals
+  ru: Столицы мира
+description:
+  en: Find the capitals of the 193 UN member states and 2 observer states on a borderless world map
+  ru: Найдите столицы 193 государств — членов ООН и 2 государств-наблюдателей на карте мира без границ
+
+# Текст задания над вопросом
+task:
+  en: Find the capital
+  ru: Найдите столицу
+
+kind: capital
+region: world
+difficulty: normal
+
+round:
+  questionCount: 12
+  timeLimitMs: 7000
+  pauseBetweenQuestionsMs: 1800
+  order: random
+
+scoring:
+  maxPoints: 1000
+  perfectRadiusKm: 150
+  zeroRadiusKm: 5000
+  k: 300
+  minTimeFactor: 0.5
+
+# Столицы — на суше; исключения для крошечных островов — в overrides (allowOcean: true)
+allowOcean: false
+
+# id цели = "cap-" + код страны строчными (cap-ru). Не менять — сломается лидерборд.
+ids:
+  prefix: cap-
+  from: countryCode
+
+# Источник: государство по коду ISO (P297) → его действующая столица (P36, без даты окончания P582).
+# Список VALUES — это и есть перечень стран пака: 193 члена ООН + Ватикан и Палестина (D13).
+# Континент задан вручную прямо в списке (в Wikidata у стран бывает по несколько континентов).
+source:
+  type: wikidata-sparql
+  snapshot: Действующие столицы по Wikidata на дату выгрузки (fetchedAt в кэше)
+  query: |
+    SELECT ?item ?nameEn ?nameRu ?coord ?countryCode ?countryEn ?countryRu ?continent ?sitelinks ?country WHERE {
+      VALUES (?countryCode ?continent) {
+        ("AD" "Europe") # Andorra
+        ("AE" "Asia") # United Arab Emirates
+        ("AF" "Asia") # Afghanistan
+        ("AG" "North America") # Antigua and Barbuda
+        ("AL" "Europe") # Albania
+        ("AM" "Europe") # Armenia
+        ("AO" "Africa") # Angola
+        ("AR" "South America") # Argentina
+        ("AT" "Europe") # Austria
+        ("AU" "Oceania") # Australia
+        ("AZ" "Europe") # Azerbaijan
+        ("BA" "Europe") # Bosnia and Herzegovina
+        ("BB" "North America") # Barbados
+        ("BD" "Asia") # Bangladesh
+        ("BE" "Europe") # Belgium
+        ("BF" "Africa") # Burkina Faso
+        ("BG" "Europe") # Bulgaria
+        ("BH" "Asia") # Bahrain
+        ("BI" "Africa") # Burundi
+        ("BJ" "Africa") # Benin
+        ("BN" "Asia") # Brunei Darussalam
+        ("BO" "South America") # Bolivia
+        ("BR" "South America") # Brazil
+        ("BS" "North America") # Bahamas
+        ("BT" "Asia") # Bhutan
+        ("BW" "Africa") # Botswana
+        ("BY" "Europe") # Belarus
+        ("BZ" "North America") # Belize
+        ("CA" "North America") # Canada
+        ("CD" "Africa") # Democratic Republic of the Congo
+        ("CF" "Africa") # Central African Republic
+        ("CG" "Africa") # Republic of Congo
+        ("CH" "Europe") # Switzerland
+        ("CI" "Africa") # Cote d'Ivoire
+        ("CL" "South America") # Chile
+        ("CM" "Africa") # Cameroon
+        ("CN" "Asia") # China
+        ("CO" "South America") # Colombia
+        ("CR" "North America") # Costa Rica
+        ("CU" "North America") # Cuba
+        ("CV" "Africa") # Cape Verde
+        ("CY" "Europe") # Cyprus
+        ("CZ" "Europe") # Czech Republic
+        ("DE" "Europe") # Germany
+        ("DJ" "Africa") # Djibouti
+        ("DK" "Europe") # Denmark
+        ("DM" "North America") # Dominica
+        ("DO" "North America") # Dominican Republic
+        ("DZ" "Africa") # Algeria
+        ("EC" "South America") # Ecuador
+        ("EE" "Europe") # Estonia
+        ("EG" "Africa") # Egypt
+        ("ER" "Africa") # Eritrea
+        ("ES" "Europe") # Spain
+        ("ET" "Africa") # Ethiopia
+        ("FI" "Europe") # Finland
+        ("FJ" "Oceania") # Fiji
+        ("FM" "Oceania") # Federated States of Micronesia
+        ("FR" "Europe") # France
+        ("GA" "Africa") # Gabon
+        ("GB" "Europe") # United Kingdom
+        ("GD" "North America") # Grenada
+        ("GE" "Europe") # Georgia
+        ("GH" "Africa") # Ghana
+        ("GM" "Africa") # The Gambia
+        ("GN" "Africa") # Guinea
+        ("GQ" "Africa") # Equatorial Guinea
+        ("GR" "Europe") # Greece
+        ("GT" "North America") # Guatemala
+        ("GW" "Africa") # Guinea-Bissau
+        ("GY" "South America") # Guyana
+        ("HN" "North America") # Honduras
+        ("HR" "Europe") # Croatia
+        ("HT" "North America") # Haiti
+        ("HU" "Europe") # Hungary
+        ("ID" "Asia") # Indonesia
+        ("IE" "Europe") # Ireland
+        ("IL" "Asia") # Israel
+        ("IN" "Asia") # India
+        ("IQ" "Asia") # Iraq
+        ("IR" "Asia") # Iran
+        ("IS" "Europe") # Iceland
+        ("IT" "Europe") # Italy
+        ("JM" "North America") # Jamaica
+        ("JO" "Asia") # Jordan
+        ("JP" "Asia") # Japan
+        ("KE" "Africa") # Kenya
+        ("KG" "Asia") # Kyrgyzstan
+        ("KH" "Asia") # Cambodia
+        ("KI" "Oceania") # Kiribati
+        ("KM" "Africa") # Comoros
+        ("KN" "North America") # Saint Kitts and Nevis
+        ("KP" "Asia") # North Korea
+        ("KR" "Asia") # South Korea
+        ("KW" "Asia") # Kuwait
+        ("KZ" "Asia") # Kazakhstan
+        ("LA" "Asia") # Laos
+        ("LB" "Asia") # Lebanon
+        ("LC" "North America") # Saint Lucia
+        ("LI" "Europe") # Liechtenstein
+        ("LK" "Asia") # Sri Lanka
+        ("LR" "Africa") # Liberia
+        ("LS" "Africa") # Lesotho
+        ("LT" "Europe") # Lithuania
+        ("LU" "Europe") # Luxembourg
+        ("LV" "Europe") # Latvia
+        ("LY" "Africa") # Libya
+        ("MA" "Africa") # Morocco
+        ("MC" "Europe") # Monaco
+        ("MD" "Europe") # Moldova
+        ("ME" "Europe") # Montenegro
+        ("MG" "Africa") # Madagascar
+        ("MH" "Oceania") # Marshall Islands
+        ("MK" "Europe") # North Macedonia
+        ("ML" "Africa") # Mali
+        ("MM" "Asia") # Myanmar
+        ("MN" "Asia") # Mongolia
+        ("MR" "Africa") # Mauritania
+        ("MT" "Europe") # Malta
+        ("MU" "Africa") # Mauritius
+        ("MV" "Asia") # Maldives
+        ("MW" "Africa") # Malawi
+        ("MX" "North America") # Mexico
+        ("MY" "Asia") # Malaysia
+        ("MZ" "Africa") # Mozambique
+        ("NA" "Africa") # Namibia
+        ("NE" "Africa") # Niger
+        ("NG" "Africa") # Nigeria
+        ("NI" "North America") # Nicaragua
+        ("NL" "Europe") # Netherlands
+        ("NO" "Europe") # Norway
+        ("NP" "Asia") # Nepal
+        ("NR" "Oceania") # Nauru
+        ("NZ" "Oceania") # New Zealand
+        ("OM" "Asia") # Oman
+        ("PA" "North America") # Panama
+        ("PE" "South America") # Peru
+        ("PG" "Oceania") # Papua New Guinea
+        ("PH" "Asia") # Philippines
+        ("PK" "Asia") # Pakistan
+        ("PL" "Europe") # Poland
+        ("PS" "Asia") # Palestine (наблюдатель ООН)
+        ("PT" "Europe") # Portugal
+        ("PW" "Oceania") # Palau
+        ("PY" "South America") # Paraguay
+        ("QA" "Asia") # Qatar
+        ("RO" "Europe") # Romania
+        ("RS" "Europe") # Serbia
+        ("RU" "Europe") # Russia
+        ("RW" "Africa") # Rwanda
+        ("SA" "Asia") # Saudi Arabia
+        ("SB" "Oceania") # Solomon Islands
+        ("SC" "Africa") # Seychelles
+        ("SD" "Africa") # Sudan
+        ("SE" "Europe") # Sweden
+        ("SG" "Asia") # Singapore
+        ("SI" "Europe") # Slovenia
+        ("SK" "Europe") # Slovakia
+        ("SL" "Africa") # Sierra Leone
+        ("SM" "Europe") # San Marino
+        ("SN" "Africa") # Senegal
+        ("SO" "Africa") # Somalia
+        ("SR" "South America") # Suriname
+        ("SS" "Africa") # South Sudan
+        ("ST" "Africa") # Sao Tome and Principe
+        ("SV" "North America") # El Salvador
+        ("SY" "Asia") # Syria
+        ("SZ" "Africa") # Eswatini
+        ("TD" "Africa") # Chad
+        ("TG" "Africa") # Togo
+        ("TH" "Asia") # Thailand
+        ("TJ" "Asia") # Tajikistan
+        ("TL" "Asia") # Timor-Leste
+        ("TM" "Asia") # Turkmenistan
+        ("TN" "Africa") # Tunisia
+        ("TO" "Oceania") # Tonga
+        ("TR" "Europe") # Turkey
+        ("TT" "North America") # Trinidad and Tobago
+        ("TV" "Oceania") # Tuvalu
+        ("TZ" "Africa") # Tanzania
+        ("UA" "Europe") # Ukraine
+        ("UG" "Africa") # Uganda
+        ("US" "North America") # United States
+        ("UY" "South America") # Uruguay
+        ("UZ" "Asia") # Uzbekistan
+        ("VA" "Europe") # Vatican City (наблюдатель ООН)
+        ("VC" "North America") # Saint Vincent and the Grenadines
+        ("VE" "South America") # Venezuela
+        ("VN" "Asia") # Vietnam
+        ("VU" "Oceania") # Vanuatu
+        ("WS" "Oceania") # Samoa
+        ("YE" "Asia") # Yemen
+        ("ZA" "Africa") # South Africa
+        ("ZM" "Africa") # Zambia
+        ("ZW" "Africa") # Zimbabwe
+      }
+      ?country wdt:P297 ?countryCode .
+      ?country p:P36 ?capitalStatement .
+      ?capitalStatement ps:P36 ?item ;
+                        wikibase:rank ?rank .
+      FILTER(?rank != wikibase:DeprecatedRank)
+      FILTER NOT EXISTS { ?capitalStatement pq:P582 ?endTime . }
+      ?item wdt:P625 ?coord ;
+            wikibase:sitelinks ?sitelinks .
+      OPTIONAL { ?item rdfs:label ?nameEn . FILTER(LANG(?nameEn) = "en") }
+      OPTIONAL { ?item rdfs:label ?nameRu . FILTER(LANG(?nameRu) = "ru") }
+      OPTIONAL { ?country rdfs:label ?countryEn . FILTER(LANG(?countryEn) = "en") }
+      OPTIONAL { ?country rdfs:label ?countryRu . FILTER(LANG(?countryRu) = "ru") }
+    }
+
+# Сложность по числу статей Википедии о столице: >= 225 — tier 1 (режим easy), >= 160 — tier 2, иначе tier 3
+tiers:
+  by: sitelinks
+  tier1Min: 225
+  tier2Min: 160
+
+# Страны с несколькими столицами: правило — берём официальную (конституционную) столицу,
+# если она одна; если конституция не называет одну (ЮАР) — местопребывание правительства.
+# Остальные столицы исключаются здесь с причиной.
+exclude:
+  - qid: Q1491
+    reason: "Боливия: La Paz — местопребывание правительства; конституционная столица — Sucre"
+  - qid: Q5465
+    reason: "ЮАР: Cape Town — законодательная столица; берём Pretoria (исполнительная, местопребывание правительства)"
+  - qid: Q37701
+    reason: "ЮАР: Bloemfontein — судебная столица; берём Pretoria"
+  - qid: Q131694
+    reason: "Йемен: Aden — временная столица правительства; конституционная столица — Sanaa"
+  - qid: Q182378
+    reason: "Малайзия: Putrajaya — административный центр; конституционная столица — Kuala Lumpur"
+  - qid: Q35381
+    reason: "Шри-Ланка: Colombo — коммерческая столица; официальная — Sri Jayawardenepura Kotte"
+  - qid: Q43595
+    reason: "Бенин: Cotonou — местопребывание правительства; официальная столица — Porto-Novo"
+  - qid: Q212938
+    reason: "Палестина: Восточный Иерусалим — заявленная столица, совпадает с cap-il; по D13 берём административный центр Ramallah"
+  - qid: Q101418
+    reason: "Эсватини: Lobamba — королевская и законодательная столица; берём Mbabane (административная)"
+
+# Ручные правки поверх Wikidata (ключ — id цели или QID)
+overrides:
+  # --- Названия: короче и привычнее, чем официальные метки Wikidata ---
+  cap-cn:
+    countryName: { en: China }
+    note: "В Wikidata — People's Republic of China"
+  cap-nl:
+    countryName: { en: Netherlands, ru: Нидерланды }
+    note: "P297 NL стоит у Q29999 «Kingdom of the Netherlands»; спрашиваем про страну Нидерланды"
+  cap-ie:
+    countryName: { en: Ireland }
+    note: "В Wikidata — Republic of Ireland"
+  cap-kr:
+    countryName: { ru: Южная Корея }
+    note: "В Wikidata — «Республика Корея»"
+  cap-kp:
+    countryName: { ru: Северная Корея }
+    note: "В Wikidata — «КНДР»"
+  cap-ps:
+    countryName: { ru: Палестина }
+    tier: 2
+    note: "В Wikidata — «Государство Палестина»; tier 2 — ручное решение из старого overrides.yaml"
+  cap-nr:
+    name: { en: Yaren }
+    allowOcean: true
+    note: "В Wikidata — Yaren District; официальной столицы у Науру нет, Ярен — местопребывание правительства"
+  Q131546626:
+    tier: 3
+    note: >-
+      Никарагуа: P36 указывает на новый объект «Managua (city)» с 1 sitelink;
+      основной объект Managua (Q3274) имеет 158 статей → tier 3 ставим явно
+
+  # --- Сложность: всемирно известные столицы с числом статей чуть ниже порога ---
+  cap-au:
+    tier: 1
+    note: Canberra — классический вопрос «а вы знали?», оставляем в лёгком режиме
+  cap-in:
+    tier: 1
+    note: New Delhi
+  cap-ch:
+    tier: 1
+    note: Bern
+
+  # --- Крошечные острова: на маске суши 1:110m их нет, точка законно лежит «в море» ---
+  cap-ag: { allowOcean: true, note: "St. John's, Antigua and Barbuda" }
+  cap-bb: { allowOcean: true, note: "Bridgetown, Barbados" }
+  cap-cv: { allowOcean: true, note: "Praia, Cape Verde" }
+  cap-dm: { allowOcean: true, note: "Roseau, Dominica" }
+  cap-fm: { allowOcean: true, note: "Palikir, Federated States of Micronesia" }
+  cap-gd: { allowOcean: true, note: "St. George's, Grenada" }
+  cap-ki: { allowOcean: true, note: "South Tarawa, Kiribati" }
+  cap-km: { allowOcean: true, note: "Moroni, Comoros" }
+  cap-kn: { allowOcean: true, note: "Basseterre, Saint Kitts and Nevis" }
+  cap-lc: { allowOcean: true, note: "Castries, Saint Lucia" }
+  cap-mh: { allowOcean: true, note: "Majuro, Marshall Islands" }
+  cap-mt: { allowOcean: true, note: "Valletta, Malta" }
+  cap-mu: { allowOcean: true, note: "Port Louis, Mauritius" }
+  cap-mv: { allowOcean: true, note: "Malé, Maldives" }
+  cap-pw: { allowOcean: true, note: "Ngerulmud, Palau" }
+  cap-sc: { allowOcean: true, note: "Victoria, Seychelles" }
+  cap-st: { allowOcean: true, note: "São Tomé, São Tomé and Príncipe" }
+  cap-to: { allowOcean: true, note: "Nukuʻalofa, Tonga" }
+  cap-tv: { allowOcean: true, note: "Funafuti, Tuvalu" }
+  cap-vc: { allowOcean: true, note: "Kingstown, Saint Vincent and the Grenadines" }
+  cap-vu: { allowOcean: true, note: "Port Vila, Vanuatu" }
+  cap-ws: { allowOcean: true, note: "Apia, Samoa" }

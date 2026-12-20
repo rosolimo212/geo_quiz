@@ -2,24 +2,34 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  type CompiledPack,
+  type GeoPoint,
+  type PackConfig,
+  QidSchema,
   RoundConfigSchema,
   TargetSchema,
   createRoundPlan,
   estimateRoundDurationMs,
+  haversineKm,
+  isPointInRegion,
   isValidGeoPoint,
 } from '@geo/shared';
 import { geoContains, geoDistance } from 'd3-geo';
 import { feature } from 'topojson-client';
 import type { Topology } from 'topojson-specification';
 import { describe, expect, it } from 'vitest';
-import { parse as parseYaml } from 'yaml';
-import { loadUnMembers } from '../scripts/build-content.js';
+import { buildPack } from '../scripts/build-content.js';
+import { listPackFiles, loadPackFile } from '../scripts/packs-lib.js';
 import {
   capitals,
+  findTarget,
   getDictionary,
+  getPackTargets,
   getRoundConfig,
   i18n,
   land110m,
+  packIds,
+  packTargets,
   roundConfigs,
 } from '../src/index.js';
 
@@ -27,12 +37,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const CONTENT_ROOT = path.resolve(__dirname, '..');
 
-// Малые островные государства, не имеющие собственного полигона в грубом масштабе 1:110m
-const SMALL_ISLAND_CODES_110M = new Set<string>([
-  'AG', 'BB', 'BH', 'CV', 'DM', 'FM', 'GD', 'GQ', 'KI', 'KM',
-  'KN', 'LC', 'MH', 'MT', 'MU', 'MV', 'NR', 'PW', 'SC', 'ST',
-  'TO', 'TV', 'VC', 'VU', 'WS',
-]);
+// Допуск для прибрежных точек: до ближайшей вершины береговой линии 1:110m не дальше 60 км
+const COAST_TOLERANCE_KM = 60;
 
 function flattenKeys(obj: Record<string, unknown>, prefix = ''): Map<string, unknown> {
   const result = new Map<string, unknown>();
@@ -49,205 +55,311 @@ function flattenKeys(obj: Record<string, unknown>, prefix = ''): Map<string, unk
   return result;
 }
 
-describe('Конфигурации раундов (rounds/*.yaml и roundConfigs)', () => {
-  const roundsDir = path.join(CONTENT_ROOT, 'rounds');
-  const yamlFiles = fs
-    .readdirSync(roundsDir)
-    .filter((f) => f.endsWith('.yaml') || f.endsWith('.yml'))
-    .sort();
+const landFeature = feature(
+  land110m as unknown as Topology,
+  land110m.objects.land as unknown as Topology['objects'][string],
+);
 
-  it('все файлы rounds/*.yaml валидны по RoundConfigSchema и синхронизированы с data/rounds.json', () => {
-    expect(yamlFiles.length).toBeGreaterThan(0);
+const landVertices: Array<[number, number]> = (() => {
+  const vertices: Array<[number, number]> = [];
+  function collect(geom: unknown): void {
+    if (!geom || typeof geom !== 'object') return;
+    const g = geom as { type?: string; features?: unknown[]; geometry?: unknown; coordinates?: unknown };
+    if (g.type === 'FeatureCollection' && Array.isArray(g.features)) g.features.forEach(collect);
+    else if (g.type === 'Feature') collect(g.geometry);
+    else if (g.type === 'Polygon') (g.coordinates as number[][][]).flat().forEach((p) => vertices.push([p[0]!, p[1]!]));
+    else if (g.type === 'MultiPolygon')
+      (g.coordinates as number[][][][]).flat(2).forEach((p) => vertices.push([p[0]!, p[1]!]));
+  }
+  collect(landFeature);
+  return vertices;
+})();
 
-    const fromYaml = yamlFiles.map((file) => {
-      const raw = parseYaml(fs.readFileSync(path.join(roundsDir, file), 'utf8'));
-      return RoundConfigSchema.parse(raw);
-    });
+function landDistanceKm(point: GeoPoint): number {
+  const lonLat: [number, number] = [point.lon, point.lat];
+  if (geoContains(landFeature as Parameters<typeof geoContains>[0], lonLat)) return 0;
+  let minRad = Number.POSITIVE_INFINITY;
+  for (const v of landVertices) minRad = Math.min(minRad, geoDistance(lonLat, v));
+  return minRad * 6371.0088;
+}
 
-    expect(roundConfigs).toEqual(fromYaml);
-    expect(getRoundConfig('capitals').id).toBe('capitals');
+const packFiles = listPackFiles();
+const packs: PackConfig[] = packFiles.map((f) => loadPackFile(f));
+const compiled = new Map<string, CompiledPack>(packs.map((p) => [p.id, buildPack(p)]));
+
+describe('Паки (packs/*.yaml) и собранные данные', () => {
+  it('есть хотя бы один пак, все YAML валидны и id совпадает с именем файла', () => {
+    expect(packFiles.length).toBeGreaterThan(0);
+    expect(packs.map((p) => `${p.id}.yaml`)).toEqual(packFiles);
   });
 
-  it('инвариант длительности раунда: <= 7 минут (и MVP capitals ≈ 2 минуты)', () => {
-    const maxAllowedMs = 7 * 60 * 1000;
+  it('у каждого пака есть кэш Wikidata, а data/ синхронизирована с YAML + кэшем', () => {
+    for (const pack of packs) {
+      const result = compiled.get(pack.id)!;
+      expect(getPackTargets(pack.id), `data/packs/${pack.id}.json устарел — npm run build:content`).toEqual(
+        result.targets,
+      );
+      expect(getRoundConfig(pack.id)).toEqual(result.config);
+    }
+    expect(roundConfigs.map((c) => c.id)).toEqual(packs.map((p) => p.id));
+    expect(Object.keys(packTargets).sort()).toEqual([...packIds].sort());
+    for (const config of roundConfigs) RoundConfigSchema.parse(config);
+  });
 
+  it('инвариант длительности раунда: <= 7 минут', () => {
     for (const config of roundConfigs) {
       const durationMs = estimateRoundDurationMs(config);
-      expect(durationMs).toBeLessThanOrEqual(maxAllowedMs);
       expect(durationMs).toBeGreaterThan(0);
+      expect(durationMs).toBeLessThanOrEqual(7 * 60 * 1000);
     }
+  });
 
-    const mvpCapitals = getRoundConfig('capitals');
-    expect(mvpCapitals.questionCount).toBe(12);
-    expect(mvpCapitals.timeLimitMs).toBe(7000);
+  describe.each(packs.map((p) => [p.id, p] as const))('пак %s', (packId, pack) => {
+    const targets = getPackTargets(packId);
+    const config = getRoundConfig(packId);
+    const allowOcean = new Set(compiled.get(packId)!.allowOceanIds);
 
-    const mvpDurationMs = estimateRoundDurationMs(mvpCapitals);
-    // Ожидаемая длительность MVP: ~1.5 - 2.5 минуты
-    expect(mvpDurationMs).toBeGreaterThanOrEqual(60_000);
-    expect(mvpDurationMs).toBeLessThanOrEqual(150_000);
+    it('целей >= 2 × questionCount, в tier 1 и в tiers 2–3 не меньше 12 (режимы easy и hard)', () => {
+      expect(targets.length).toBeGreaterThanOrEqual(2 * config.questionCount);
+      expect(targets.filter((t) => t.tier === 1).length).toBeGreaterThanOrEqual(Math.max(12, config.questionCount));
+      expect(targets.filter((t) => t.tier !== 1).length).toBeGreaterThanOrEqual(Math.max(12, config.questionCount));
+    });
+
+    it('каждая цель валидна: en+ru у названия и страны, уникальные id и QID, точка в регионе пака', () => {
+      const ids = new Set<string>();
+      const qids = new Set<string>();
+      for (const t of targets) {
+        TargetSchema.parse(t);
+        expect(t.kind).toBe(pack.kind);
+        for (const text of [t.name, t.countryName, t.hint, t.place]) {
+          if (!text) continue;
+          expect(text.en.trim().length, `${t.id}: пустой en`).toBeGreaterThan(0);
+          expect(text.ru?.trim().length ?? 0, `${t.id}: нет ru`).toBeGreaterThan(0);
+        }
+        expect(ids.has(t.id), `дубликат id ${t.id}`).toBe(false);
+        ids.add(t.id);
+        if (t.qid) {
+          expect(QidSchema.safeParse(t.qid).success, `${t.id}: плохой QID ${t.qid}`).toBe(true);
+          expect(qids.has(t.qid), `дубликат QID ${t.qid}`).toBe(false);
+          qids.add(t.qid);
+        }
+        expect(isValidGeoPoint(t.point)).toBe(true);
+        expect(Math.abs(t.point.lat) + Math.abs(t.point.lon)).toBeGreaterThan(0.1);
+        expect(isPointInRegion(t.point, pack.region), `${t.id} вне региона ${pack.region}`).toBe(true);
+      }
+    });
+
+    it('точки на суше 1:110m (с допуском у берега), кроме разрешённых allowOcean', () => {
+      for (const t of targets) {
+        if (allowOcean.has(t.id)) continue;
+        const km = landDistanceKm(t.point);
+        expect(km, `${t.id} (${t.name.en}) в ${km.toFixed(0)} км от суши 1:110m`).toBeLessThanOrEqual(
+          COAST_TOLERANCE_KM,
+        );
+      }
+    });
+
+    it('RoundEngine собирает раунд без повторов', () => {
+      const plan = createRoundPlan(config, targets, `truth-${packId}`);
+      expect(plan.questions).toHaveLength(config.questionCount);
+      expect(new Set(plan.questions.map((q) => q.targetId)).size).toBe(config.questionCount);
+      expect(plan.task).toEqual(pack.task);
+      expect(plan.region).toBe(pack.region);
+    });
   });
 });
 
-describe('Датасет столиц (data/capitals.json)', () => {
-  const unCodes = loadUnMembers(path.join(CONTENT_ROOT, 'un_members.yaml'));
+describe('Пак capitals: правда о столицах', () => {
+  const near = (id: string, lat: number, lon: number, km = 30) => {
+    const t = findTarget('capitals', id);
+    expect(t, id).toBeDefined();
+    expect(haversineKm(t!.point, { lat, lon }), `${id} далеко от ожидаемой точки`).toBeLessThanOrEqual(km);
+    return t!;
+  };
 
-  it('все коды из un_members.yaml (195 суверенных государств, включая NA и NO) присутствуют в capitals.json', () => {
-    expect(unCodes.length).toBe(195);
-    expect(new Set(unCodes).size).toBe(195);
-    expect(unCodes).toContain('NA'); // Намибия не должна потеряться как null/NaN
-    expect(unCodes).toContain('NO'); // Норвегия не должна потеряться как boolean false
-    expect(unCodes).toContain('VA'); // Ватикан
-    expect(unCodes).toContain('PS'); // Палестина
-
-    expect(capitals.length).toBe(unCodes.length);
-
-    const capitalCodes = new Set(capitals.map((c) => c.countryCode));
-    for (const code of unCodes) {
-      expect(capitalCodes.has(code), `Код ${code} отсутствует в capitals.json`).toBe(true);
-    }
+  it('ровно 195 государств (193 члена ООН + Ватикан и Палестина), id = cap-<код>', () => {
+    expect(capitals).toBe(getPackTargets('capitals'));
+    expect(capitals).toHaveLength(195);
+    const codes = new Set(capitals.map((c) => c.countryCode));
+    expect(codes.size).toBe(195);
+    for (const code of ['NA', 'NO', 'VA', 'PS', 'RU', 'US']) expect(codes.has(code), code).toBe(true);
+    for (const c of capitals) expect(c.id).toBe(`cap-${c.countryCode.toLowerCase()}`);
+    const continents = new Set(capitals.map((c) => c.continent));
+    expect([...continents].sort()).toEqual(['Africa', 'Asia', 'Europe', 'North America', 'Oceania', 'South America']);
   });
 
-  it('все цели проходят TargetSchema, имеют непустой name.en, валидные координаты и уникальные id / countryCode', () => {
-    const ids = new Set<string>();
-    const codes = new Set<string>();
-    const capitalNamesEn = new Set<string>();
-    let missingRuCount = 0;
+  it('точечные проверки столиц и спорных решений', () => {
+    expect(near('cap-ru', 55.75, 37.62).name).toEqual({ en: 'Moscow', ru: 'Москва' });
+    expect(near('cap-au', -35.28, 149.13).name.en).toBe('Canberra');
+    expect(near('cap-br', -15.79, -47.88).name.en).toBe('Brasília');
+    expect(near('cap-tr', 39.93, 32.86).name.en).toBe('Ankara');
+    expect(near('cap-ps', 31.9, 35.2).name).toEqual({ en: 'Ramallah', ru: 'Рамалла' });
+    expect(near('cap-mm', 19.76, 96.08).name.en).toBe('Naypyidaw');
+    expect(near('cap-tz', -6.17, 35.74).name.en).toBe('Dodoma');
+    expect(near('cap-bi', -3.43, 29.93).name.en).toBe('Gitega');
+    expect(near('cap-ki', 1.33, 172.98).countryName.en).toBe('Kiribati');
+    expect(near('cap-za', -25.75, 28.19).name.en).toBe('Pretoria');
+    expect(near('cap-bo', -19.05, -65.26).name.en).toBe('Sucre');
+    expect(near('cap-nl', 52.37, 4.9).countryName).toEqual({ en: 'Netherlands', ru: 'Нидерланды' });
+    expect(near('cap-my', 3.15, 101.69).name.en).toBe('Kuala Lumpur');
+    expect(near('cap-na', -22.57, 17.08).name.en).toBe('Windhoek');
+    expect(findTarget('capitals', 'cap-sz')?.countryName.en).toBe('Eswatini');
+    expect(findTarget('capitals', 'cap-mk')?.countryName.en).toBe('North Macedonia');
+    expect(findTarget('capitals', 'cap-cn')?.countryName.en).toBe('China');
+  });
 
-    for (const target of capitals) {
-      const parsed = TargetSchema.parse(target);
-      expect(parsed.kind).toBe('capital');
-      expect(parsed.name.en.trim().length).toBeGreaterThan(0);
-      expect(parsed.countryName.en.trim().length).toBeGreaterThan(0);
-      expect(isValidGeoPoint(parsed.point)).toBe(true);
+  it('у каждой столицы своё уникальное название', () => {
+    const names = capitals.map((c) => c.name.en);
+    expect(new Set(names).size).toBe(names.length);
+  });
+});
 
-      // Точка не должна быть вырожденным (0, 0) в Гвинейском заливе
-      expect(Math.abs(parsed.point.lat) + Math.abs(parsed.point.lon)).toBeGreaterThan(0.1);
+function expectNear(packId: string, id: string, lat: number, lon: number, km: number) {
+  const t = findTarget(packId, id);
+  expect(t, `${packId}/${id}`).toBeDefined();
+  expect(haversineKm(t!.point, { lat, lon }), `${packId}/${id} далеко от ожидаемой точки`).toBeLessThanOrEqual(km);
+  return t!;
+}
 
-      expect(ids.has(parsed.id), `Дубликат id: ${parsed.id}`).toBe(false);
-      ids.add(parsed.id);
+// Товарные знаки турниров и рейтингов в текстах, которые видит игрок, не используем (D27)
+const TRADEMARKS = /uefa|champions|лиг[аи] чемпионов|forbes|форбс/i;
 
-      expect(codes.has(parsed.countryCode), `Дубликат countryCode: ${parsed.countryCode}`).toBe(
-        false,
-      );
-      codes.add(parsed.countryCode);
-
-      expect(
-        capitalNamesEn.has(parsed.name.en),
-        `Дубликат названия столицы: ${parsed.name.en}`,
-      ).toBe(false);
-      capitalNamesEn.add(parsed.name.en);
-
-      if (!parsed.name.ru) {
-        missingRuCount++;
+describe('Паки: без товарных знаков в названиях и заданиях', () => {
+  it('title / description / task ни одного пака не содержат товарных знаков', () => {
+    for (const config of roundConfigs) {
+      for (const text of [config.title, config.description, config.task]) {
+        if (!text) continue;
+        for (const s of Object.values(text)) expect(s, config.id).not.toMatch(TRADEMARKS);
       }
     }
+  });
+});
 
-    // По решению D16 в MVP названия столиц только на английском — фиксируем предупреждением, не ошибкой
-    if (missingRuCount > 0) {
-      console.warn(
-        `[D16 info] У ${missingRuCount} из ${capitals.length} столиц пока не заполнено поле name.ru (используется fallback на name.en).`,
+describe('Пак europe-landmarks: правда о достопримечательностях', () => {
+  const targets = getPackTargets('europe-landmarks');
+
+  it('около 100 объектов, у каждого подсказка «город, страна» или страна', () => {
+    expect(targets.length).toBeGreaterThanOrEqual(60);
+    expect(targets.length).toBeLessThanOrEqual(100);
+    for (const t of targets) {
+      expect(t.hint, t.id).toBeDefined();
+      expect(t.hint!.en.endsWith(t.countryName.en), `${t.id}: подсказка должна заканчиваться страной`).toBe(true);
+      expect(t.hint!.ru?.endsWith(t.countryName.ru ?? '—'), `${t.id}: ru-подсказка должна заканчиваться страной`).toBe(
+        true,
       );
     }
-
-    // Особая проверка Намибии (NA -> Windhoek)
-    const namibia = capitals.find((c) => c.countryCode === 'NA');
-    expect(namibia).toBeDefined();
-    expect(namibia?.name.en).toBe('Windhoek');
-    expect(namibia?.countryName.en).toBe('Namibia');
   });
 
-  it('RoundEngine успешно создаёт раунд из 12 вопросов по датасету capitals', () => {
-    const config = getRoundConfig('capitals');
-    const plan = createRoundPlan(config, capitals, 'stage-2-seed');
-    expect(plan.questions).toHaveLength(12);
-    const uniqueTargets = new Set(plan.questions.map((q) => q.targetId));
-    expect(uniqueTargets.size).toBe(12);
+  it('точечные проверки координат и названий', () => {
+    expect(expectNear('europe-landmarks', 'lm-q243', 48.858, 2.294, 1).name).toEqual({
+      en: 'Eiffel Tower',
+      ru: 'Эйфелева башня',
+    });
+    expect(expectNear('europe-landmarks', 'lm-q10285', 41.89, 12.492, 1).name.en).toBe('Colosseum');
+    expect(expectNear('europe-landmarks', 'lm-q48435', 41.404, 2.174, 1).name.en).toBe('Sagrada Família');
+    expect(expectNear('europe-landmarks', 'lm-q131013', 37.972, 23.726, 1).countryCode).toBe('GR');
+    expect(expectNear('europe-landmarks', 'lm-q12506', 41.008, 28.98, 1).hint?.en).toBe('Istanbul, Turkey');
+    expect(expectNear('europe-landmarks', 'lm-q41225', 51.5, -0.125, 1).countryCode).toBe('GB');
+    expect(expectNear('europe-landmarks', 'lm-q133274', 55.752, 37.618, 1).countryCode).toBe('RU');
+    expect(expectNear('europe-landmarks', 'lm-q39671', 51.179, -1.826, 1).hint?.en).toBe('United Kingdom');
+    expect(expectNear('europe-landmarks', 'lm-q180901', 50.895, 4.341, 1).name).toEqual({ en: 'Atomium', ru: 'Атомиум' });
+    expect(expectNear('europe-landmarks', 'lm-q190804', 52.36, 4.885, 1).countryName.en).toBe('Netherlands');
+    expect(expectNear('europe-landmarks', 'lm-q1374', 45.976, 7.659, 2).countryCode).toBe('CH');
+    expect(expectNear('europe-landmarks', 'lm-q18820', 50.054, 19.937, 1).name.ru).toBe('Вавельский замок');
+  });
+
+  it('нет двух объектов в одной точке (дубли одного места)', () => {
+    for (let i = 0; i < targets.length; i++) {
+      for (let j = i + 1; j < targets.length; j++) {
+        const km = haversineKm(targets[i]!.point, targets[j]!.point);
+        expect(km, `${targets[i]!.id} и ${targets[j]!.id} в ${km.toFixed(2)} км`).toBeGreaterThan(0.3);
+      }
+    }
+  });
+});
+
+describe('Пак club-stadiums: правда о стадионах сезона 2025/26', () => {
+  const targets = getPackTargets('club-stadiums');
+
+  it('ровно 36 клубов общего этапа, у каждого стадион (place) и город (hint)', () => {
+    expect(targets).toHaveLength(36);
+    for (const t of targets) {
+      expect(t.place, t.id).toBeDefined();
+      expect(t.hint, t.id).toBeDefined();
+    }
+    const countries = new Set(targets.map((t) => t.countryCode));
+    for (const code of ['GB', 'ES', 'DE', 'IT', 'FR', 'KZ', 'AZ', 'CY', 'NO']) expect(countries.has(code), code).toBe(true);
+  });
+
+  it('точечные проверки клубов и стадионов', () => {
+    const liverpool = expectNear('club-stadiums', 'club-q1130849', 53.4308, -2.9608, 1);
+    expect(liverpool.place?.en).toBe('Anfield');
+    expect(liverpool.hint?.en).toBe('Liverpool');
+    expect(expectNear('club-stadiums', 'club-q8682', 40.453, -3.688, 1).place?.en).toBe('Santiago Bernabéu Stadium');
+    expect(expectNear('club-stadiums', 'club-q7156', 41.381, 2.123, 1).place?.en).toBe('Camp Nou');
+    expect(expectNear('club-stadiums', 'club-q15789', 48.219, 11.625, 1).place?.en).toBe('Allianz Arena');
+    const kairat = expectNear('club-stadiums', 'club-q420594', 43.238, 76.924, 2);
+    expect(kairat.countryCode).toBe('KZ');
+    expect(kairat.hint?.en).toBe('Almaty');
+    const qarabag = expectNear('club-stadiums', 'club-q723476', 40.42, 50.0, 5);
+    expect(qarabag.hint?.en).toBe('Baku');
+    expect(expectNear('club-stadiums', 'club-q478167', 67.28, 14.38, 2).hint).toEqual({ en: 'Bodø', ru: 'Будё' });
+    expect(expectNear('club-stadiums', 'club-q81888', 52.314, 4.942, 1).countryName.en).toBe('Netherlands');
+    expect(findTarget('club-stadiums', 'club-q41420')?.name.ru).toBe('Боруссия Дортмунд');
+  });
+});
+
+describe('Пак billionaire-birthplaces: правда о местах рождения', () => {
+  const targets = getPackTargets('billionaire-birthplaces');
+
+  it('около 100 человек; у каждого место рождения (place) и подсказка, которая не выдаёт ответ', () => {
+    expect(targets.length).toBeGreaterThanOrEqual(90);
+    expect(targets.length).toBeLessThanOrEqual(100);
+    for (const t of targets) {
+      expect(t.id).toBe(`rich-${t.qid!.toLowerCase()}`);
+      expect(t.place, t.id).toBeDefined();
+      // Без подсказки игра показала бы страну рождения — человек из новой выгрузки должен попасть в таблицу подсказок
+      expect(t.hint, `${t.id} (${t.name.en}): нет подсказки — добавьте в таблицу ?hintItem в паке`).toBeDefined();
+      expect(t.hint!.en, t.id).not.toBe(t.place!.en);
+    }
+  });
+
+  it('точечные проверки известных людей', () => {
+    const musk = expectNear('billionaire-birthplaces', 'rich-q317521', -25.746, 28.188, 15);
+    expect(musk.place?.en).toBe('Pretoria');
+    expect(musk.countryCode).toBe('ZA');
+    expect(expectNear('billionaire-birthplaces', 'rich-q312556', 35.084, -106.65, 20).place?.en).toBe('Albuquerque');
+    expect(expectNear('billionaire-birthplaces', 'rich-q5284', 47.606, -122.332, 20).place?.en).toBe('Seattle');
+    expect(expectNear('billionaire-birthplaces', 'rich-q92764', 55.75, 37.62, 30).place?.en).toBe('Moscow');
+    expect(expectNear('billionaire-birthplaces', 'rich-q32055', 50.69, 3.18, 15).place?.en).toBe('Roubaix');
+    expect(expectNear('billionaire-birthplaces', 'rich-q305177', 22.99, 120.185, 15).place?.en).toBe('Tainan');
+    expect(expectNear('billionaire-birthplaces', 'rich-q298547', 12.8, 45.03, 30).countryCode).toBe('YE');
+    // Современная страна места рождения, а не СССР
+    expect(expectNear('billionaire-birthplaces', 'rich-q732142', 49.84, 24.03, 15).countryCode).toBe('UA');
+    expect(findTarget('billionaire-birthplaces', 'rich-q36215')?.place?.en).toBe('White Plains');
+  });
+
+  it('исключённые и умершие не попадают в пак', () => {
+    // Hui Ka Yan — exclude; Warren Buffett умер 2026-12-01 (P570 в Wikidata)
+    expect(findTarget('billionaire-birthplaces', 'rich-q1454895')).toBeUndefined();
+    expect(findTarget('billionaire-birthplaces', 'rich-q47213')).toBeUndefined();
   });
 });
 
 describe('Геометрия суши (data/land-110m.json) и инвариант «без границ»', () => {
   it('в land-110m.json присутствует только objects.land и нет никаких слоёв стран/границ', () => {
     expect(land110m.type).toBe('Topology');
-    const objectKeys = Object.keys(land110m.objects);
-    expect(objectKeys).toEqual(['land']);
-    expect(objectKeys).not.toContain('countries');
-    expect(objectKeys).not.toContain('borders');
+    expect(Object.keys(land110m.objects)).toEqual(['land']);
+    expect(landVertices.length).toBeGreaterThan(1000);
 
-    // Проверяем также исходный код пакета @geo/content на отсутствие countries-слоёв
+    // Проверяем исходники пакета @geo/content на отсутствие countries-слоёв и fs в браузерном коде
     const indexSource = fs.readFileSync(path.join(CONTENT_ROOT, 'src', 'index.ts'), 'utf8');
     expect(indexSource).not.toMatch(/countries-\d+m/);
     expect(indexSource).not.toMatch(/from\s+['"](?:node:)?fs['"]/);
-  });
-
-  it('континентальные столицы лежат внутри полигона суши land-110m или в пределах береговой погрешности 110m', () => {
-    const landFeature = feature(
-      land110m as unknown as Topology,
-      land110m.objects.land as unknown as Topology['objects'][string],
-    );
-
-    // Собираем все вершины береговой линии 110m для оценки расстояния у прибрежных столиц
-    const vertices: Array<[number, number]> = [];
-    function collectCoords(geom: unknown): void {
-      if (!geom || typeof geom !== 'object') return;
-      const g = geom as {
-        type?: string;
-        features?: unknown[];
-        geometry?: unknown;
-        coordinates?: unknown[];
-      };
-      if (g.type === 'FeatureCollection' && Array.isArray(g.features)) {
-        g.features.forEach(collectCoords);
-      } else if (g.type === 'Feature') {
-        collectCoords(g.geometry);
-      } else if (g.type === 'Polygon' && Array.isArray(g.coordinates)) {
-        for (const ring of g.coordinates as number[][][]) {
-          for (const pt of ring) {
-            vertices.push([pt[0]!, pt[1]!]);
-          }
-        }
-      } else if (g.type === 'MultiPolygon' && Array.isArray(g.coordinates)) {
-        for (const poly of g.coordinates as number[][][][]) {
-          for (const ring of poly) {
-            for (const pt of ring) {
-              vertices.push([pt[0]!, pt[1]!]);
-            }
-          }
-        }
-      }
+    for (const file of fs.readdirSync(path.join(CONTENT_ROOT, 'scripts'))) {
+      const src = fs.readFileSync(path.join(CONTENT_ROOT, 'scripts', file), 'utf8');
+      expect(src, file).not.toMatch(/countries-\d+m/);
     }
-    collectCoords(landFeature);
-    expect(vertices.length).toBeGreaterThan(1000);
-
-    let strictlyInsideCount = 0;
-
-    for (const cap of capitals) {
-      const lonLat: [number, number] = [cap.point.lon, cap.point.lat];
-      const inside = geoContains(landFeature as Parameters<typeof geoContains>[0], lonLat);
-      if (inside) {
-        strictlyInsideCount++;
-        continue;
-      }
-
-      if (SMALL_ISLAND_CODES_110M.has(cap.countryCode)) {
-        continue;
-      }
-
-      // Для прибрежных континентальных столиц (Дакар, Триполи, Монтевидео, Маскат и т.д.)
-      // расстояние до ближайшей вершины полигона суши 110m не должно превышать 60 км
-      let minRad = Number.POSITIVE_INFINITY;
-      for (const v of vertices) {
-        const rad = geoDistance(lonLat, v);
-        if (rad < minRad) minRad = rad;
-      }
-      const distKm = minRad * 6371.0088;
-      expect(
-        distKm,
-        `Континентальная столица ${cap.countryCode} (${cap.name.en}) слишком далеко от суши 110m: ${distKm.toFixed(1)} км`,
-      ).toBeLessThanOrEqual(60);
-    }
-
-    // Подавляющее большинство столиц (>160 из 195) лежат строго внутри полигонов 110m
-    expect(strictlyInsideCount).toBeGreaterThanOrEqual(160);
   });
 });
 

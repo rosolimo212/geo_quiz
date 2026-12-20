@@ -71,12 +71,24 @@ function sanitizeMapStyle(raw: unknown): MapStyle {
   return { projection, palette };
 }
 
+// Язык по умолчанию (D28): английский, но русский, если браузер русскоязычный.
+// Сохранённый выбор игрока всегда важнее (см. sanitizeSettings).
+export function detectDefaultLocale(): Locale {
+  try {
+    if (typeof navigator === 'undefined') return 'en';
+    const primary = navigator.language || navigator.languages?.[0] || '';
+    return primary.toLowerCase().startsWith('ru') ? 'ru' : 'en';
+  } catch {
+    return 'en';
+  }
+}
+
 function sanitizeSettings(raw: unknown, fallbackPlayerId?: string): UserSettings {
   const obj = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
 
   const locale: Locale = VALID_LOCALES.includes(obj.locale as Locale)
     ? (obj.locale as Locale)
-    : 'ru';
+    : detectDefaultLocale();
 
   const theme: ThemeMode = VALID_THEMES.includes(obj.theme as ThemeMode)
     ? (obj.theme as ThemeMode)

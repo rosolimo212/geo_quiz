@@ -1,0 +1,339 @@
+# Пак «Достопримечательности Европы» (D24–D27). Как редактировать — docs/LEVELS.md.
+# После правки source/query: `npm run fetch:wikidata -- europe-landmarks`, затем `npm run build:content`.
+# После правки остальных полей достаточно `npm run build:content`.
+
+# Короткое имя уровня (= имя файла). Не менять: по нему хранится лидерборд.
+id: europe-landmarks
+
+title:
+  en: Landmarks of Europe
+  ru: Достопримечательности Европы
+description:
+  en: Find 100 famous European landmarks — towers, cathedrals, castles, ancient ruins and mountains — on a borderless map of Europe
+  ru: Найдите 100 знаменитых достопримечательностей Европы — башни, соборы, замки, древние руины и горы — на карте Европы без границ
+
+# Текст задания над вопросом; подсказка к вопросу — «город, страна» (или только страна для природных объектов)
+task:
+  en: Find the landmark
+  ru: Найдите достопримечательность
+
+kind: landmark
+region: europe
+difficulty: normal
+
+round:
+  questionCount: 12
+  timeLimitMs: 7000
+  pauseBetweenQuestionsMs: 1800
+  order: random
+
+# Карта europe (34°–71° с. ш., 25° з. д.–45° в. д.) в landscape 844×390 даёт примерно 9–11 км на пиксель —
+# в ~4–5 раз крупнее карты мира (~45 км/px). Радиусы ~в 4–5 раз меньше, чем у столиц:
+# perfectRadiusKm 30 ≈ 3 px (как 150 км у столиц), zeroRadiusKm 1200 ≈ 120 px
+# (≈ «перепутал соседние страны»), k 60 ≈ 6 px — форма кривой та же, что у столиц.
+scoring:
+  maxPoints: 1000
+  perfectRadiusKm: 30
+  zeroRadiusKm: 1200
+  k: 60
+  minTimeFactor: 0.5
+
+# Почти все объекты — на суше; исключения для крошечных островов — в overrides (allowOcean: true)
+allowOcean: false
+
+# id цели = "lm-" + QID строчными (lm-q243). Не менять — сломается лидерборд.
+ids:
+  prefix: lm-
+  from: qid
+
+# Источник: явный список «объект → код страны» и отдельный список «объект → город для подсказки».
+# QID каждого объекта найден по английскому названию и сверен: метка, координаты (P625) и страна (P17).
+# Одна достопримечательность на одно место: соседние объекты (Красная площадь при Кремле, Вестминстерское
+# аббатство при Биг-Бене, Голубая мечеть при Святой Софии, Зимний дворец = Эрмитаж) не берём — это один ответ.
+# Европа — по общепринятой границе: европейская часть Стамбула, Кавказ — только Эльбрус (вершина на
+# водоразделе, считается высшей точкой Европы); Анатолия и Закавказье не включены.
+# Крым не включён (спорный суверенитет).
+source:
+  type: wikidata-sparql
+  snapshot: Курируемый список из 100 объектов, факты — Wikidata на дату выгрузки (fetchedAt в кэше)
+  query: |
+    SELECT ?item ?nameEn ?nameRu ?coord ?countryCode ?countryEn ?countryRu ?sitelinks ?hintEn ?hintRu WHERE {
+      VALUES (?item ?countryCode) {
+        (wd:Q243 "FR") # Eiffel Tower — Paris
+        (wd:Q19675 "FR") # Louvre — Paris
+        (wd:Q2981 "FR") # Notre-Dame de Paris
+        (wd:Q64436 "FR") # Arc de Triomphe — Paris
+        (wd:Q28785 "FR") # Sacré-Cœur — Paris
+        (wd:Q2946 "FR") # Palace of Versailles
+        (wd:Q20892 "FR") # Mont-Saint-Michel
+        (wd:Q189764 "FR") # Pont du Gard
+        (wd:Q205367 "FR") # Château de Chambord
+        (wd:Q389269 "FR") # Cité de Carcassonne
+        (wd:Q583 "FR") # Mont Blanc
+        (wd:Q10285 "IT") # Colosseum — Rome
+        (wd:Q185382 "IT") # Trevi Fountain — Rome
+        (wd:Q99309 "IT") # Pantheon — Rome
+        (wd:Q12512 "VA") # St. Peter's Basilica — Vatican
+        (wd:Q39054 "IT") # Leaning Tower of Pisa
+        (wd:Q18068 "IT") # Milan Cathedral
+        (wd:Q172988 "IT") # St Mark's Basilica — Venice
+        (wd:Q191739 "IT") # Florence Cathedral
+        (wd:Q43332 "IT") # Pompeii
+        (wd:Q524 "IT") # Mount Vesuvius
+        (wd:Q16990 "IT") # Mount Etna
+        (wd:Q275639 "IT") # Cinque Terre
+        (wd:Q641556 "IT") # Verona Arena
+        (wd:Q48435 "ES") # Sagrada Família — Barcelona
+        (wd:Q212867 "ES") # Park Güell — Barcelona
+        (wd:Q47476 "ES") # Alhambra — Granada
+        (wd:Q33200 "ES") # Mosque–Cathedral of Córdoba
+        (wd:Q231606 "ES") # Seville Cathedral
+        (wd:Q244947 "ES") # Aqueduct of Segovia
+        (wd:Q179199 "ES") # Guggenheim Museum Bilbao
+        (wd:Q205136 "ES") # Santiago de Compostela Cathedral
+        (wd:Q215003 "PT") # Belém Tower — Lisbon
+        (wd:Q69513 "PT") # Pena Palace — Sintra
+        (wd:Q41225 "GB") # Big Ben (Elizabeth Tower) — London
+        (wd:Q83125 "GB") # Tower Bridge — London
+        (wd:Q42182 "GB") # Buckingham Palace — London
+        (wd:Q39671 "GB") # Stonehenge
+        (wd:Q212065 "GB") # Edinburgh Castle
+        (wd:Q106187 "GB") # Giant's Causeway
+        (wd:Q49650 "GB") # Loch Ness
+        (wd:Q239477 "IE") # Cliffs of Moher
+        (wd:Q339503 "IE") # Newgrange
+        (wd:Q82425 "DE") # Brandenburg Gate — Berlin
+        (wd:Q4152 "DE") # Neuschwanstein Castle
+        (wd:Q4176 "DE") # Cologne Cathedral
+        (wd:Q157229 "DE") # Frauenkirche — Dresden
+        (wd:Q151330 "DE") # Sanssouci — Potsdam
+        (wd:Q190804 "NL") # Rijksmuseum — Amsterdam
+        (wd:Q740066 "NL") # Kinderdijk windmills
+        (wd:Q180901 "BE") # Atomium — Brussels
+        (wd:Q215429 "BE") # Grand-Place — Brussels
+        (wd:Q214619 "DK") # The Little Mermaid — Copenhagen
+        (wd:Q43280 "NO") # Oslo Opera House
+        (wd:Q153430 "NO") # Bryggen — Bergen
+        (wd:Q746223 "NO") # Preikestolen
+        (wd:Q193989 "NO") # Geirangerfjord
+        (wd:Q901371 "SE") # Vasa Museum — Stockholm
+        (wd:Q738015 "FI") # Helsinki Cathedral
+        (wd:Q271466 "IS") # Hallgrímskirkja — Reykjavík
+        (wd:Q216846 "IS") # Geysir
+        (wd:Q904057 "EE") # Tallinn Town Hall
+        (wd:Q74736 "LV") # House of the Blackheads — Riga
+        (wd:Q1482013 "LT") # Trakai Island Castle
+        (wd:Q204871 "CZ") # Charles Bridge — Prague
+        (wd:Q193369 "CZ") # Prague Castle
+        (wd:Q2164919 "CZ") # Český Krumlov Castle
+        (wd:Q131330 "AT") # Schönbrunn Palace — Vienna
+        (wd:Q5943 "AT") # St. Stephen's Cathedral — Vienna
+        (wd:Q11819 "HU") # Hungarian Parliament Building — Budapest
+        (wd:Q18820 "PL") # Wawel Castle — Kraków
+        (wd:Q71279 "PL") # Malbork Castle
+        (wd:Q167566 "PL") # Palace of Culture and Science — Warsaw
+        (wd:Q648902 "SI") # Lake Bled
+        (wd:Q931733 "HR") # Walls of Dubrovnik
+        (wd:Q189849 "HR") # Plitvice Lakes
+        (wd:Q188528 "BA") # Stari Most — Mostar
+        (wd:Q131013 "GR") # Acropolis of Athens
+        (wd:Q3125051 "GR") # Meteora
+        (wd:Q75459 "GR") # Delphi
+        (wd:Q173527 "GR") # Knossos
+        (wd:Q80344 "GR") # Mount Olympus
+        (wd:Q207945 "BG") # Rila Monastery
+        (wd:Q43282 "BG") # Alexander Nevsky Cathedral — Sofia
+        (wd:Q390275 "RO") # Bran Castle
+        (wd:Q164150 "RO") # Palace of the Parliament — Bucharest
+        (wd:Q12506 "TR") # Hagia Sophia — Istanbul
+        (wd:Q133274 "RU") # Moscow Kremlin
+        (wd:Q129846 "RU") # Saint Basil's Cathedral — Moscow
+        (wd:Q132783 "RU") # Hermitage Museum — Saint Petersburg
+        (wd:Q38646 "RU") # Peter and Paul Fortress — Saint Petersburg
+        (wd:Q215423 "RU") # Saint Isaac's Cathedral — Saint Petersburg
+        (wd:Q1258473 "RU") # Peterhof Palace
+        (wd:Q477462 "RU") # Kizhi Pogost
+        (wd:Q1601986 "RU") # The Motherland Calls — Volgograd
+        (wd:Q43105 "RU") # Mount Elbrus
+        (wd:Q242711 "UA") # Kyiv Pechersk Lavra
+        (wd:Q209643 "BY") # Mir Castle
+        (wd:Q1374 "CH") # Matterhorn
+        (wd:Q372647 "CH") # Chillon Castle
+      }
+      ?item wdt:P625 ?coord ;
+            wikibase:sitelinks ?sitelinks .
+      ?country wdt:P297 ?countryCode .
+      OPTIONAL { ?item rdfs:label ?nameEn . FILTER(LANG(?nameEn) = "en") }
+      OPTIONAL { ?item rdfs:label ?nameRu . FILTER(LANG(?nameRu) = "ru") }
+      OPTIONAL { ?country rdfs:label ?countryEn . FILTER(LANG(?countryEn) = "en") }
+      OPTIONAL { ?country rdfs:label ?countryRu . FILTER(LANG(?countryRu) = "ru") }
+      # Город для подсказки — только у городских объектов (у природных подсказка = страна)
+      OPTIONAL {
+        VALUES (?item ?city) {
+          (wd:Q243 wd:Q90) # Eiffel Tower — Paris
+          (wd:Q19675 wd:Q90) # Louvre — Paris
+          (wd:Q2981 wd:Q90) # Notre-Dame de Paris
+          (wd:Q64436 wd:Q90) # Arc de Triomphe — Paris
+          (wd:Q28785 wd:Q90) # Sacré-Cœur — Paris
+          (wd:Q2946 wd:Q621) # Palace of Versailles
+          (wd:Q389269 wd:Q6582) # Cité de Carcassonne
+          (wd:Q10285 wd:Q220) # Colosseum — Rome
+          (wd:Q185382 wd:Q220) # Trevi Fountain — Rome
+          (wd:Q99309 wd:Q220) # Pantheon — Rome
+          (wd:Q39054 wd:Q13375) # Leaning Tower of Pisa
+          (wd:Q18068 wd:Q490) # Milan Cathedral
+          (wd:Q172988 wd:Q641) # St Mark's Basilica — Venice
+          (wd:Q191739 wd:Q2044) # Florence Cathedral
+          (wd:Q641556 wd:Q2028) # Verona Arena
+          (wd:Q48435 wd:Q1492) # Sagrada Família — Barcelona
+          (wd:Q212867 wd:Q1492) # Park Güell — Barcelona
+          (wd:Q47476 wd:Q8810) # Alhambra — Granada
+          (wd:Q33200 wd:Q5818) # Mosque–Cathedral of Córdoba
+          (wd:Q231606 wd:Q8717) # Seville Cathedral
+          (wd:Q244947 wd:Q15684) # Aqueduct of Segovia
+          (wd:Q179199 wd:Q8692) # Guggenheim Museum Bilbao
+          (wd:Q205136 wd:Q14314) # Santiago de Compostela Cathedral
+          (wd:Q215003 wd:Q597) # Belém Tower — Lisbon
+          (wd:Q69513 wd:Q190187) # Pena Palace — Sintra
+          (wd:Q41225 wd:Q84) # Big Ben (Elizabeth Tower) — London
+          (wd:Q83125 wd:Q84) # Tower Bridge — London
+          (wd:Q42182 wd:Q84) # Buckingham Palace — London
+          (wd:Q212065 wd:Q23436) # Edinburgh Castle
+          (wd:Q82425 wd:Q64) # Brandenburg Gate — Berlin
+          (wd:Q4176 wd:Q365) # Cologne Cathedral
+          (wd:Q157229 wd:Q1731) # Frauenkirche — Dresden
+          (wd:Q151330 wd:Q1711) # Sanssouci — Potsdam
+          (wd:Q190804 wd:Q9899) # Rijksmuseum — Amsterdam
+          (wd:Q180901 wd:Q239) # Atomium — Brussels
+          (wd:Q215429 wd:Q239) # Grand-Place — Brussels
+          (wd:Q214619 wd:Q1748) # The Little Mermaid — Copenhagen
+          (wd:Q43280 wd:Q585) # Oslo Opera House
+          (wd:Q153430 wd:Q26793) # Bryggen — Bergen
+          (wd:Q901371 wd:Q1754) # Vasa Museum — Stockholm
+          (wd:Q738015 wd:Q1757) # Helsinki Cathedral
+          (wd:Q271466 wd:Q1764) # Hallgrímskirkja — Reykjavík
+          (wd:Q904057 wd:Q1770) # Tallinn Town Hall
+          (wd:Q74736 wd:Q1773) # House of the Blackheads — Riga
+          (wd:Q1482013 wd:Q191015) # Trakai Island Castle
+          (wd:Q204871 wd:Q1085) # Charles Bridge — Prague
+          (wd:Q193369 wd:Q1085) # Prague Castle
+          (wd:Q2164919 wd:Q188082) # Český Krumlov Castle
+          (wd:Q131330 wd:Q1741) # Schönbrunn Palace — Vienna
+          (wd:Q5943 wd:Q1741) # St. Stephen's Cathedral — Vienna
+          (wd:Q11819 wd:Q1781) # Hungarian Parliament Building — Budapest
+          (wd:Q18820 wd:Q31487) # Wawel Castle — Kraków
+          (wd:Q71279 wd:Q146820) # Malbork Castle
+          (wd:Q167566 wd:Q270) # Palace of Culture and Science — Warsaw
+          (wd:Q931733 wd:Q1722) # Walls of Dubrovnik
+          (wd:Q188528 wd:Q93347) # Stari Most — Mostar
+          (wd:Q131013 wd:Q1524) # Acropolis of Athens
+          (wd:Q43282 wd:Q472) # Alexander Nevsky Cathedral — Sofia
+          (wd:Q164150 wd:Q19660) # Palace of the Parliament — Bucharest
+          (wd:Q12506 wd:Q406) # Hagia Sophia — Istanbul
+          (wd:Q133274 wd:Q649) # Moscow Kremlin
+          (wd:Q129846 wd:Q649) # Saint Basil's Cathedral — Moscow
+          (wd:Q132783 wd:Q656) # Hermitage Museum — Saint Petersburg
+          (wd:Q38646 wd:Q656) # Peter and Paul Fortress — Saint Petersburg
+          (wd:Q215423 wd:Q656) # Saint Isaac's Cathedral — Saint Petersburg
+          (wd:Q1258473 wd:Q178310) # Peterhof Palace
+          (wd:Q1601986 wd:Q914) # The Motherland Calls — Volgograd
+          (wd:Q242711 wd:Q1899) # Kyiv Pechersk Lavra
+        }
+        ?city rdfs:label ?cityEn . FILTER(LANG(?cityEn) = "en")
+        ?city rdfs:label ?cityRu . FILTER(LANG(?cityRu) = "ru")
+      }
+      BIND(IF(BOUND(?cityEn), CONCAT(?cityEn, ", ", ?countryEn), ?countryEn) AS ?hintEn)
+      BIND(IF(BOUND(?cityRu), CONCAT(?cityRu, ", ", ?countryRu), ?countryRu) AS ?hintRu)
+    }
+
+# Сложность по числу статей Википедии об объекте: >= 85 — tier 1 (режим easy), >= 55 — tier 2, иначе tier 3
+tiers:
+  by: sitelinks
+  tier1Min: 85
+  tier2Min: 55
+
+# Ручные правки поверх Wikidata (ключ — QID объекта или id цели)
+overrides:
+  # --- Названия: привычнее, чем метки Wikidata ---
+  Q48435:
+    name: { en: Sagrada Família }
+    note: "В Wikidata en — «Basilica and Expiatory Church of the Holy Family»"
+  Q180901:
+    name: { en: Atomium }
+    note: "В Wikidata у Атомиума нет en-метки (только многоязычная mul «Atomium»)"
+  Q18820:
+    name: { ru: Вавельский замок }
+    note: "В Wikidata нет ru-метки; ru-статья Википедии — «Вавель»"
+  Q71279:
+    name: { ru: Мальборкский замок }
+    note: "В Wikidata ru — историческое немецкое «Мариенбург»; город в подсказке — Мальборк"
+  Q738015:
+    name: { ru: Кафедральный собор Хельсинки }
+    note: "В Wikidata ru — «собор Святого Николая» (неоднозначно)"
+  Q1258473:
+    name: { en: Peterhof Palace }
+    note: "В Wikidata en — «Peterhof Palaces and complex» (дворцово-парковый ансамбль)"
+  Q157229:
+    name: { en: Frauenkirche }
+    note: "В Wikidata en — «Church of Our Lady»; подсказка — Дрезден"
+  Q33200:
+    name: { en: Mosque–Cathedral of Córdoba }
+    note: "В Wikidata en — без диакритики «Mosque-Cathedral of Cordoba»"
+  Q2946:
+    name: { ru: Версальский дворец }
+    note: "В Wikidata ru — «Версаль» (совпадает с городом в подсказке)"
+  Q215003:
+    name: { ru: Башня Белен }
+    note: "В Wikidata ru — транслитерация «Торри-ди-Белен»"
+  Q901371:
+    name: { ru: Музей «Васа» }
+    note: "В Wikidata ru — с неверными кавычками"
+  Q239477:
+    name: { ru: Утёсы Мохер }
+    countryName: { en: Ireland }
+    hint: { en: Ireland }
+    note: "Заглавная буква; в Wikidata en страны — «Republic of Ireland»"
+  Q339503:
+    countryName: { en: Ireland }
+    hint: { en: Ireland }
+    note: "В Wikidata en страны — «Republic of Ireland»"
+  Q390275:
+    name: { ru: Замок Бран }
+    note: "В Wikidata ru — просто «Бран» (это и село)"
+  Q477462:
+    name: { ru: Кижский погост }
+    note: "В Wikidata ru — «Кижи» (это остров); объект — архитектурный ансамбль погоста"
+  Q190804:
+    countryName: { en: Netherlands, ru: Нидерланды }
+    hint: { en: "Amsterdam, Netherlands", ru: "Амстердам, Нидерланды" }
+    note: "P297 NL стоит у «Kingdom of the Netherlands»; спрашиваем про страну Нидерланды"
+  Q740066:
+    countryName: { en: Netherlands, ru: Нидерланды }
+    hint: { en: Netherlands, ru: Нидерланды }
+    note: "P297 NL стоит у «Kingdom of the Netherlands»"
+
+  # --- Спорные страны (для подсказки) ---
+  Q583:
+    note: >-
+      Монблан: вершина на границе Франции и Италии, точное прохождение границы у вершины спорно.
+      Подсказка — Франция (код FR задан в запросе); точка ответа — координаты вершины из Wikidata
+  Q1374:
+    note: "Маттерхорн: на границе Швейцарии и Италии; подсказка — Швейцария (Церматт)"
+  Q43105:
+    note: >-
+      Эльбрус: Кавказ — граница Европы условна; по самой распространённой конвенции (водораздел Большого
+      Кавказа) Эльбрус — высшая точка Европы, поэтому включён
+
+  # --- Сложность: tier по sitelinks поправлен вручную ---
+  Q214619:
+    tier: 1
+    note: Русалочка — символ Копенгагена, 84 статьи — на 1 ниже порога
+  Q129846:
+    tier: 1
+    note: Храм Василия Блаженного — символ Москвы и Красной площади
+  Q185382:
+    tier: 1
+    note: Фонтан Треви — один из самых узнаваемых объектов Рима
+  Q75459:
+    tier: 2
+    note: "Дельфы: много статей как об античном городе, но для игрока это не «лёгкий» объект"

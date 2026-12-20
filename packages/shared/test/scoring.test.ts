@@ -14,6 +14,15 @@ import {
   scoreAnswer,
   scoreQuestion,
 } from '../src/scoring.js';
+import {
+  DIFFICULTY_SCORE_MULTIPLIER,
+  DIFFICULTY_TIME_LIMIT_MS,
+  applyDifficultyToScoring,
+  computeScorePercentage,
+  estimateTargetTierFromStats,
+  evaluateQuestionGrade,
+  evaluateRoundGrade,
+} from '../src/ratings.js';
 import type { GeoPoint, Question, ScoringParams } from '../src/types.js';
 import goldenData from './scoring.golden.json';
 
@@ -240,5 +249,95 @@ describe('Гео-утилиты и haversineKm', () => {
     expect(localize({ en: 'London' }, 'ru')).toBe('London');
     expect(targetName({ name: { en: 'Oslo' } }, 'ru')).toBe('Oslo');
     expect(targetHint({ countryName: { en: 'Norway', ru: 'Норвегия' } }, 'ru')).toBe('Норвегия');
+  });
+
+  it('оценка ответа на вопрос (evaluateQuestionGrade) и раунда (evaluateRoundGrade) и динамический tier (D18)', () => {
+    expect(evaluateQuestionGrade(null)).toBe('timeout');
+    expect(evaluateQuestionGrade(80)).toBe('perfect');
+    expect(evaluateQuestionGrade(320)).toBe('excellent');
+    expect(evaluateQuestionGrade(1100)).toBe('good');
+    expect(evaluateQuestionGrade(2800)).toBe('fair');
+    expect(evaluateQuestionGrade(4900)).toBe('poor');
+
+    expect(evaluateRoundGrade(10500, 12000)).toBe('excellent');
+    expect(evaluateRoundGrade(7200, 12000)).toBe('good');
+    expect(evaluateRoundGrade(4200, 12000)).toBe('fair');
+    expect(evaluateRoundGrade(1500, 12000)).toBe('poor');
+    expect(evaluateRoundGrade(0, 0)).toBe('poor');
+
+    // Задел под расчёт сложности по статистике игроков
+    expect(
+      estimateTargetTierFromStats({
+        targetId: 'cap-fr',
+        attemptsCount: 5,
+        medianDistanceKm: 100,
+        p25DistanceKm: 50,
+        p75DistanceKm: 200,
+        timeoutRate: 0.05,
+      }),
+    ).toBe(2);
+    expect(
+      estimateTargetTierFromStats({
+        targetId: 'cap-fr',
+        attemptsCount: 50,
+        medianDistanceKm: 220,
+        p25DistanceKm: 90,
+        p75DistanceKm: 400,
+        timeoutRate: 0.05,
+      }),
+    ).toBe(1);
+    expect(
+      estimateTargetTierFromStats({
+        targetId: 'cap-tv',
+        attemptsCount: 50,
+        medianDistanceKm: 2100,
+        p25DistanceKm: 1200,
+        p75DistanceKm: 3500,
+        timeoutRate: 0.4,
+      }),
+    ).toBe(3);
+
+    // Проверка процента от максимума и множителей сложности (D20):
+    // чем выше сложность, тем больше очков можно получить при прочих равных
+    expect(computeScorePercentage(6000, 12000)).toBe(50);
+    expect(computeScorePercentage(9000, 12000)).toBe(75);
+    expect(computeScorePercentage(0, 0)).toBe(0);
+
+    expect(DIFFICULTY_SCORE_MULTIPLIER.easy).toBeLessThan(DIFFICULTY_SCORE_MULTIPLIER.normal);
+    expect(DIFFICULTY_SCORE_MULTIPLIER.normal).toBeLessThan(DIFFICULTY_SCORE_MULTIPLIER.hard);
+
+    const easyScoring = applyDifficultyToScoring(DEFAULT_SCORING_PARAMS, 'easy');
+    const normalScoring = applyDifficultyToScoring(DEFAULT_SCORING_PARAMS, 'normal');
+    const hardScoring = applyDifficultyToScoring(DEFAULT_SCORING_PARAMS, 'hard');
+
+    // Проверяем при одинаковом расстоянии (например ~350 км) и одинаковом времени ответа (1500 мс)
+    const targetPt = { lat: 0, lon: 0 };
+    const tapPt = pointAtDistanceKmFromOrigin(350);
+    const sameElapsedMs = 1500;
+
+    const easyAns = scoreAnswer(
+      targetPt,
+      tapPt,
+      sameElapsedMs,
+      DIFFICULTY_TIME_LIMIT_MS.easy,
+      easyScoring,
+    );
+    const normalAns = scoreAnswer(
+      targetPt,
+      tapPt,
+      sameElapsedMs,
+      DIFFICULTY_TIME_LIMIT_MS.normal,
+      normalScoring,
+    );
+    const hardAns = scoreAnswer(
+      targetPt,
+      tapPt,
+      sameElapsedMs,
+      DIFFICULTY_TIME_LIMIT_MS.hard,
+      hardScoring,
+    );
+
+    expect(easyAns.points).toBeLessThan(normalAns.points);
+    expect(normalAns.points).toBeLessThan(hardAns.points);
   });
 });

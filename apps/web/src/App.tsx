@@ -1,13 +1,15 @@
-// Корневой компонент приложения Geo Quiz.
+// Корневой компонент приложения GeoDarts.
 // Управляет навигацией между экранами, пользовательскими настройками, темой и хуком window.__geo.
 
 import { getDictionary, roundConfigs } from '@geo/content';
-import type {
-  Answer,
-  Difficulty,
-  RoundPlan,
-  RoundResult,
-  UserSettings,
+import {
+  createSeededRng,
+  type Answer,
+  type Difficulty,
+  type RoundConfig,
+  type RoundPlan,
+  type RoundResult,
+  type UserSettings,
 } from '@geo/shared';
 import { useCallback, useEffect, useState } from 'react';
 import { RotateHint } from './components/RotateHint.js';
@@ -30,12 +32,35 @@ import './styles.css';
 // Регистрируем window.__geo сразу при загрузке модуля
 registerGeoGlobalHook();
 
+const QUICK_PLAY_DIFFICULTY: Difficulty = 'normal';
+
+// Быстрая игра: случайная играбельная тема, генератор засевается текущим временем
+export function pickQuickPlayConfig(
+  playable: readonly RoundConfig[],
+  seed: string = Date.now().toString(36),
+): RoundConfig | null {
+  if (playable.length === 0) return null;
+  const idx = Math.floor(createSeededRng(seed)() * playable.length);
+  return playable[Math.min(idx, playable.length - 1)] ?? null;
+}
+
+function isConfigPlayable(configId: string, difficulty: Difficulty): boolean {
+  return localGameClient.canCreateRound(configId, difficulty);
+}
+
 export function App() {
   const [settings, setSettings] = useState<UserSettings>(() => loadSettings());
   const [screen, setScreen] = useState<ScreenName>('menu');
-  const [selectedConfigId, setSelectedConfigId] = useState<string>(
-    roundConfigs[0]?.id ?? 'capitals',
-  );
+  const [selectedConfigId, setSelectedConfigId] = useState<string>(() => {
+    const playable = localGameClient.playableConfigs(QUICK_PLAY_DIFFICULTY);
+    // Столицы — тема по умолчанию; остальные паки идут в порядке имён файлов
+    return (
+      playable.find((c) => c.id === 'capitals')?.id ??
+      playable[0]?.id ??
+      roundConfigs[0]?.id ??
+      'capitals'
+    );
+  });
   const [selectedDifficulty, setSelectedDifficulty] = useState<Difficulty>('normal');
   const [activePlan, setActivePlan] = useState<RoundPlan | null>(null);
   const [lastResult, setLastResult] = useState<RoundResult | null>(null);
@@ -95,7 +120,13 @@ export function App() {
 
   const startRound = useCallback(
     async (configId: string, difficulty: Difficulty) => {
-      const plan = await localGameClient.createRound(configId, undefined, difficulty);
+      let plan: RoundPlan;
+      try {
+        plan = await localGameClient.createRound(configId, undefined, difficulty);
+      } catch {
+        // Тема без достаточного числа целей не запускается; игрок остаётся на текущем экране
+        return;
+      }
       setSelectedConfigId(configId);
       setSelectedDifficulty(difficulty);
       setActivePlan(plan);
@@ -106,7 +137,10 @@ export function App() {
   );
 
   const handleQuickPlay = useCallback(() => {
-    void startRound('capitals', 'normal');
+    const picked = pickQuickPlayConfig(localGameClient.playableConfigs(QUICK_PLAY_DIFFICULTY));
+    if (picked) {
+      void startRound(picked.id, QUICK_PLAY_DIFFICULTY);
+    }
   }, [startRound]);
 
   const handleStartSelectedRound = useCallback(() => {
@@ -158,6 +192,7 @@ export function App() {
           configs={roundConfigs}
           selectedConfigId={selectedConfigId}
           selectedDifficulty={selectedDifficulty}
+          isPlayable={isConfigPlayable}
           onSelectConfig={setSelectedConfigId}
           onSelectDifficulty={setSelectedDifficulty}
           onStartRound={handleStartSelectedRound}
@@ -181,6 +216,7 @@ export function App() {
           dict={dict}
           locale={settings.locale}
           playerId={settings.playerId}
+          mapStyle={settings.mapStyle}
           plan={activePlan}
           result={lastResult}
           onPlayAgain={handlePlayAgain}
@@ -192,6 +228,7 @@ export function App() {
       {screen === 'leaderboard' && (
         <LeaderboardScreen
           dict={dict}
+          locale={settings.locale}
           onBackToMenu={() => setScreen('menu')}
         />
       )}

@@ -1,0 +1,371 @@
+# Пак «Где родились богатейшие люди» (D24–D27). Как редактировать — docs/LEVELS.md.
+# После правки source/query: `npm run fetch:wikidata -- billionaire-birthplaces`, затем `npm run build:content`.
+# После правки остальных полей достаточно `npm run build:content`.
+# Названия рейтингов и журналов (товарные знаки) в текстах не используем (D27).
+
+# Короткое имя уровня (= имя файла). Не менять: по нему хранится лидерборд.
+id: billionaire-birthplaces
+
+title:
+  en: Where Were the Richest Born?
+  ru: Где родились богатейшие люди
+description:
+  en: >-
+    The richest living people by net worth in Wikidata — find the city where each of them was born.
+    The list is a snapshot on the download date
+  ru: >-
+    Самые богатые из ныне живущих людей по данным Wikidata о состоянии — найдите город, где родился каждый.
+    Список — снимок на дату выгрузки
+
+# Текст задания над вопросом: спрашиваем человека, ответ — место рождения (place), подсказка — компания
+task:
+  en: Find the birthplace
+  ru: Найдите место рождения
+
+kind: birthplace
+region: world
+difficulty: normal
+
+round:
+  questionCount: 12
+  timeLimitMs: 7000
+  pauseBetweenQuestionsMs: 1800
+  order: random
+
+# Карта мира и цели-города — как у столиц, поэтому те же параметры очков (AGENTS.md, раздел 4)
+scoring:
+  maxPoints: 1000
+  perfectRadiusKm: 150
+  zeroRadiusKm: 5000
+  k: 300
+  minTimeFactor: 0.5
+
+allowOcean: false
+
+# id цели = "rich-" + QID человека строчными (rich-q317521). Не менять — сломается лидерборд.
+ids:
+  prefix: rich-
+  from: qid
+
+# Источник: 100 богатейших людей по Wikidata на момент выгрузки.
+# Правила (все — в запросе ниже):
+#  - человек (P31 = Q5), жив (нет даты смерти P570);
+#  - состояние (P2218) только в долларах США; у каждого берётся утверждение с самой поздней датой (P585),
+#    утверждения без даты и deprecated не учитываются; если на одну дату несколько значений — максимальное;
+#  - самая поздняя оценка не старше 2019-01-01 (более старые числа слишком устарели);
+#  - есть место рождения (P19) с координатами, и это не целая страна;
+#  - страна ответа — современное государство места рождения (P17 без даты окончания, государство не упразднено).
+#    Например, Львов — Украина, а не СССР;
+#  - подсказка — компания/организация, связанная с человеком в Wikidata (основатель P112, владелец P1830/P127,
+#    работодатель P108, CEO P169, председатель P488, член совета P3320 и др.). Выбрана вручную в таблице ниже,
+#    чтобы не показывать случайное (картину, яхту, спортивный клуб). Если связей нет — гражданство (P27).
+#    Названия компаний по-русски обычно пишутся латиницей, поэтому ru-подсказка = ru-метка, иначе общая mul/en.
+# Значения состояния в Wikidata обычно взяты из публичных рейтингов и имеют разные даты — это не точный рейтинг.
+# Человека, которого нет в таблице подсказок (появился после новой выгрузки), тест поймает: у цели не будет подсказки.
+source:
+  type: wikidata-sparql
+  snapshot: 100 богатейших живых людей по последней долларовой оценке состояния в Wikidata на дату выгрузки (fetchedAt в кэше)
+  query: |
+    SELECT ?item ?nameEn ?nameRu ?coord ?countryCode ?countryEn ?countryRu ?sitelinks ?placeEn ?placeRu ?hintEn ?hintRu ?netWorth ?netWorthDate ?birthplace
+    WITH {
+      SELECT ?item (MAX(?amount) AS ?netWorth) (SAMPLE(?latest) AS ?netWorthDate) WHERE {
+        {
+          SELECT ?item (MAX(?d) AS ?latest) WHERE {
+            ?item wdt:P31 wd:Q5 ; p:P2218 ?st .
+            ?st psv:P2218 ?v ; pq:P585 ?d ; wikibase:rank ?rank .
+            FILTER(?rank != wikibase:DeprecatedRank)
+            ?v wikibase:quantityUnit wd:Q4917 .
+          } GROUP BY ?item
+        }
+        FILTER(?latest >= "2019-01-01T00:00:00Z"^^xsd:dateTime)
+        ?item p:P2218 ?st2 .
+        ?st2 psv:P2218 ?v2 ; pq:P585 ?latest ; wikibase:rank ?rank2 .
+        FILTER(?rank2 != wikibase:DeprecatedRank)
+        ?v2 wikibase:quantityUnit wd:Q4917 ; wikibase:quantityAmount ?amount .
+        FILTER NOT EXISTS { ?item wdt:P570 ?dateOfDeath . }
+        FILTER EXISTS { ?item wdt:P19 ?b . ?b wdt:P625 ?bc . FILTER NOT EXISTS { ?b wdt:P297 ?bcode . } }
+      } GROUP BY ?item ORDER BY DESC(?netWorth) LIMIT 100
+    } AS %top
+    WHERE {
+      INCLUDE %top
+      ?item wikibase:sitelinks ?sitelinks ; wdt:P19 ?birthplace .
+      FILTER NOT EXISTS { ?birthplace wdt:P297 ?bpcode . }
+      ?birthplace wdt:P625 ?coord ; p:P17 ?cst .
+      ?cst ps:P17 ?country ; wikibase:rank ?crank .
+      FILTER(?crank != wikibase:DeprecatedRank)
+      FILTER NOT EXISTS { ?cst pq:P582 ?cend . }
+      FILTER NOT EXISTS { ?country wdt:P576 ?dissolved . }
+      ?country wdt:P297 ?countryCode .
+      OPTIONAL { ?item rdfs:label ?nameEnL . FILTER(LANG(?nameEnL) = "en") }
+      OPTIONAL { ?item rdfs:label ?nameMul . FILTER(LANG(?nameMul) = "mul") }
+      BIND(COALESCE(?nameEnL, ?nameMul) AS ?nameEn)
+      OPTIONAL { ?item rdfs:label ?nameRu . FILTER(LANG(?nameRu) = "ru") }
+      OPTIONAL { ?birthplace rdfs:label ?placeEn . FILTER(LANG(?placeEn) = "en") }
+      OPTIONAL { ?birthplace rdfs:label ?placeRu . FILTER(LANG(?placeRu) = "ru") }
+      OPTIONAL { ?country rdfs:label ?countryEnL . FILTER(LANG(?countryEnL) = "en") }
+      OPTIONAL { ?country rdfs:label ?countryRuL . FILTER(LANG(?countryRuL) = "ru") }
+      # Короткое имя Китая вместо «People's Republic of China» (как в паке столиц)
+      BIND(IF(?countryCode = "CN", "China", ?countryEnL) AS ?countryEn)
+      BIND(IF(?countryCode = "CN", "Китай", ?countryRuL) AS ?countryRu)
+      OPTIONAL {
+        VALUES (?item ?hintItem) {
+          (wd:Q317521 wd:Q478214) # Elon Musk → Tesla (CEO, владелец)
+          (wd:Q32055 wd:Q504998) # Bernard Arnault → LVMH (CEO)
+          (wd:Q312556 wd:Q3884) # Jeff Bezos → Amazon (основатель)
+          (wd:Q305177 wd:Q182477) # Jensen Huang → Nvidia (основатель, CEO)
+          (wd:Q741784 wd:Q483551) # Jim Walton → Walmart (P108)
+          (wd:Q5284 wd:Q2283) # Bill Gates → Microsoft (основатель)
+          (wd:Q298547 wd:Q908931) # Mukesh Ambani → Reliance Industries (CEO)
+          (wd:Q75088207 wd:Q104704454) # Julia Koch → David H. Koch Foundation (основатель)
+          (wd:Q52714313 wd:Q51403327) # Changpeng Zhao → Binance (основатель)
+          (wd:Q29279 wd:Q147662) # Amancio Ortega → Zara (основатель)
+          (wd:Q516720 wd:Q156077) # Françoise Bettencourt Meyers → L'Oréal (член совета директоров, P3320)
+          (wd:Q36215 wd:Q355) # Mark Zuckerberg → Facebook (основатель)
+          (wd:Q6175302 wd:Q7649307) # Jeff Yass → Susquehanna International Group (основатель)
+          (wd:Q92759 wd:Q19900) # Larry Ellison → Oracle (основатель)
+          (wd:Q10322797 wd:Q130426051) # MacKenzie Scott → Yield Giving (основатель)
+          (wd:Q607 wd:Q13977) # Michael Bloomberg → Bloomberg L.P. (основатель)
+          (wd:Q181162 wd:Q2283) # Steve Ballmer → Microsoft (P108)
+          (wd:Q4934 wd:Q95) # Larry Page → Google (основатель)
+          (wd:Q1066551 wd:Q1496384) # Charles Koch → Koch, Inc. (CEO)
+          (wd:Q92764 wd:Q95) # Sergey Brin → Google (основатель)
+          (wd:Q170419 wd:Q482267) # Carlos Slim → América Móvil (основатель)
+          (wd:Q5527865 wd:Q4680631) # Gautam Adani → Adani Group (основатель)
+          (wd:Q289571 wd:Q17343056) # Alice Walton → Walton Enterprises (владелец, P1830)
+          (wd:Q736477 wd:Q483551) # Rob Walton → Walmart (член совета директоров, P3320)
+          (wd:Q19662125 wd:Q7390019) # Wang Wei → SF Express (основатель)
+          (wd:Q78465 wd:Q212594) # Reinhold Würth → Würth Collection (основатель, владелец)
+          (wd:Q557305 wd:Q483915) # Phil Knight → Nike (основатель)
+          (wd:Q78308 wd:Q151954) # Dieter Schwarz → Lidl (основатель)
+          (wd:Q1739008 wd:Q860580) # Ma Huateng → Tencent (основатель)
+          (wd:Q55950925 wd:Q132893) # Miriam Adelson → Dallas Mavericks (владелец, P127)
+          (wd:Q218630 wd:Q30873) # Michael Dell → Dell (основатель)
+          (wd:Q1137062 wd:Q1359568) # Jack Ma → Alibaba Group (основатель)
+          (wd:Q981262 wd:Q1141267) # David Thomson → Thomson Reuters (председатель, P488)
+          (wd:Q20151 wd:Q19548352) # Li Ka-shing → CK Hutchison Holdings (основатель)
+          (wd:Q15819866 wd:Q19605389) # Idan Ofer → Kenon Holdings (основатель)
+          (wd:Q1451167 wd:Q931207) # François Pinault → Kering (основатель)
+          (wd:Q23799828 wd:Q7311028) # Isha Ambani → Reliance Retail (P108)
+          (wd:Q463877 wd:Q655286) # Melinda French Gates → Gates Foundation (основатель)
+          (wd:Q944937 wd:Q790060) # Henry Samueli → Broadcom (председатель)
+          (wd:Q1395411 wd:Q623591) # Germán Larrea → Grupo México (CEO)
+          (wd:Q3290675 wd:Q2123099) # Dan Gilbert → Rocket Mortgage (основатель)
+          (wd:Q7345956 wd:Q7876533) # Robert Pera → Ubiquiti (основатель)
+          (wd:Q1819424 wd:Q251546) # Leonid Mikhelson → Novatek (основатель)
+          (wd:Q1278705 wd:Q695087) # John Mars → Mars, Incorporated (председатель)
+          (wd:Q705525 wd:Q483959) # Peter Thiel → PayPal (основатель)
+          (wd:Q242982 wd:Q5647056) # Gina Rinehart → Hancock Prospecting (председатель)
+          (wd:Q122286 wd:Q609766) # Jorge Paulo Lemann → 3G Capital (основатель)
+          (wd:Q3195170 wd:Q2974366) # Ken Griffin → Citadel (основатель)
+          (wd:Q2105413 wd:Q5210937) # Wang Jianlin → Wanda Group (основатель)
+          (wd:Q380152 wd:Q1364176) # Azim Premji → Wipro (основатель)
+          (wd:Q3767222 wd:Q269792) # Giovanni Ferrero → Ferrero (CEO)
+          (wd:Q464748 wd:Q5177291) # Yang Huiyan → Country Garden (председатель)
+          (wd:Q7812395 wd:Q7285144) # Todd Graves → Raising Cane's (основатель)
+          (wd:Q717038 wd:Q201653) # Masayoshi Son → SoftBank Group (основатель)
+          (wd:Q945207 wd:Q29438842) # Stan Kroenke → Kroenke Sports & Entertainment (основатель)
+          (wd:Q470975 wd:Q1768082) # Vladimir Lisin → NLMK (председатель)
+          (wd:Q289590 wd:Q26678) # Susanne Klatten → BMW (совладелец, P127)
+          (wd:Q451455 wd:Q329347) # Vagit Alekperov → Lukoil (основатель)
+          (wd:Q1395387 wd:Q638448) # Alexei Mordashov → Severstal (P1037/P1416)
+          (wd:Q1502398 wd:Q15910944) # Gennady Timchenko → Volga Group (владелец)
+          (wd:Q1515641 wd:Q2609533) # He Xiangjian → Midea (основатель)
+          (wd:Q297765 wd:Q30) # Christy Walton → гражданство США (связанной компании в Wikidata нет)
+          (wd:Q1280022 wd:Q204862) # Jerry Jones → Dallas Cowboys (владелец)
+          (wd:Q5726332 wd:Q555925) # Henry Nicholas → Broadcom Corporation (основатель)
+          (wd:Q16120832 wd:Q65089884) # Israel Englander → Millennium Management (основатель)
+          (wd:Q3133593 wd:Q39086631) # Laurene Powell Jobs → Emerson Collective (основатель)
+          (wd:Q22100291 wd:Q28412531) # Qin Yinglin → Muyuan Foods (основатель)
+          (wd:Q2156645 wd:Q806626) # Robert Budi Hartono → Bank Central Asia (P1416)
+          (wd:Q739315 wd:Q1534233) # Vladimir Potanin → Interros (основатель)
+          (wd:Q5387535 wd:Q17065871) # Eric Smidt → Smidt Tech (основатель)
+          (wd:Q164997 wd:Q338920) # Len Blavatnik → Access Industries (основатель)
+          (wd:Q75900 wd:Q26678) # Stefan Quandt → BMW (владелец)
+          (wd:Q981479 wd:Q5985017) # Carl Icahn → Icahn Enterprises (владелец, P127)
+          (wd:Q18704846 wd:Q125054) # Theo Albrecht Jr. → Aldi (P108)
+          (wd:Q107414226 wd:Q27150212) # Adam Foroughi → AppLovin (P1416)
+          (wd:Q7793127 wd:Q20011294) # Thomas Peterffy → Interactive Brokers (основатель)
+          (wd:Q1508188 wd:Q1570773) # George Roberts → KKR (основатель)
+          (wd:Q554822 wd:Q6074318) # Donald Bren → Irvine Company (P3342)
+          (wd:Q11565122 wd:Q17) # Takemitsu Takizaki → гражданство Японии (связанной компании в Wikidata нет)
+          (wd:Q63306804 wd:Q55606242) # Zhang Yiming → ByteDance (основатель)
+          (wd:Q1380459 wd:Q4346838) # John Doerr → Kleiner Perkins (P108)
+          (wd:Q732202 wd:Q188326) # Stefan Persson → H&M (владелец)
+          (wd:Q321125 wd:Q1411292) # Abigail Johnson → Fidelity Investments (CEO)
+          (wd:Q293679 wd:Q1742118) # Alwaleed bin Talal → Kingdom Holding Company (основатель)
+          (wd:Q19757588 wd:Q30) # Robert Duggan → гражданство США (связанной компании в Wikidata нет)
+          (wd:Q4955022 wd:Q8042415) # Brad Jacobs → XPO (основатель)
+          (wd:Q933721 wd:Q1570773) # Henry Kravis → KKR (основатель)
+          (wd:Q92733 wd:Q1473820) # James Goodnight → SAS Institute (основатель)
+          (wd:Q21872814 wd:Q137455497) # Lukas Walton → Builders Vision (основатель)
+          (wd:Q731705 wd:Q611064) # Dhanin Chearavanont → Charoen Pokphand (CEO)
+          (wd:Q1012622 wd:Q1789188) # Kwong Siu-hing → Sun Hung Kai Properties (P1416)
+          (wd:Q732142 wd:Q2004123) # Mikhail Fridman → Alfa Group (основатель)
+          (wd:Q5278137 wd:Q196259) # Ding Lei → NetEase (основатель)
+          (wd:Q557074 wd:Q218115) # Alain Wertheimer → Chanel (P108)
+          (wd:Q732167 wd:Q1090652) # Gérard Wertheimer → Château Rauzan-Ségla (владелец)
+          (wd:Q105338400 wd:Q148) # Zhong Huijuan → гражданство Китая (связанной компании в Wikidata нет)
+          (wd:Q3522726 wd:Q5629103) # Shiv Nadar → HCL Technologies (основатель)
+          (wd:Q15737800 wd:Q1049511) # Jan Koum → WhatsApp (основатель)
+        }
+        OPTIONAL { ?hintItem rdfs:label ?hintEnL . FILTER(LANG(?hintEnL) = "en") }
+        OPTIONAL { ?hintItem rdfs:label ?hintMul . FILTER(LANG(?hintMul) = "mul") }
+        OPTIONAL { ?hintItem rdfs:label ?hintRuL . FILTER(LANG(?hintRuL) = "ru") }
+      }
+      BIND(COALESCE(?hintEnL, ?hintMul) AS ?hintEn)
+      BIND(COALESCE(?hintRuL, ?hintMul, ?hintEnL) AS ?hintRu)
+    }
+
+# Сложность по числу статей Википедии о человеке: >= 44 — tier 1 (режим easy), >= 20 — tier 2, иначе tier 3
+tiers:
+  by: sitelinks
+  tier1Min: 44
+  tier2Min: 20
+
+# Грубые ошибки «самых богатых»: последняя оценка в Wikidata явно не отражает нынешнее состояние
+exclude:
+  - qid: Q1454895
+    reason: >-
+      Хуэй Ка Янь (Evergrande): последняя оценка в Wikidata — $36,2 млрд на 2019 год; после краха Evergrande
+      (суд Гонконга постановил ликвидировать компанию в январе 2024) он давно не входит в число богатейших
+
+# Ручные правки поверх Wikidata (ключ — QID человека или id цели)
+overrides:
+  # --- Место рождения: у человека в Wikidata два P19, фиксируем одно (иначе выбор зависит от порядка строк) ---
+  Q305177:
+    place: { en: Tainan, ru: Тайнань }
+    point: { lat: 22.99, lon: 120.185 }
+    note: "Дженсен Хуанг: в Wikidata P19 — Tainan (Q140631) и Taipei (Q1867); по биографии родился в Тайнане. Координаты — P625 у Q140631"
+  Q1739008:
+    place: { en: "Chaoyang, Shantou", ru: "Чаоян (Шаньтоу)" }
+    point: { lat: 23.26191, lon: 116.59778 }
+    note: >-
+      Ма Хуатэн: в Wikidata P19 — Chaoyang District (Q1062618, Шаньтоу) и Chaozhou (Q59227); по биографии —
+      Чаоян, Шаньтоу. Координаты — P625 у Q1062618. Подпись уточнена: «Chaoyang District» путается с районом Пекина
+  Q2156645:
+    name: { en: Robert Budi Hartono, ru: Роберт Буди Хартоно }
+    place: { en: Kudus, ru: Кудус }
+    point: { lat: -6.8, lon: 110.866667 }
+    note: "В Wikidata P19 — Kudus (Q10620) и Semarang (Q11025); по биографии родился в Кудусе. Нет ru-метки имени"
+
+  # --- Подсказка вручную: в Wikidata нет связи с компанией и нет гражданства ---
+  Q69873545:
+    name: { ru: Джей Чаудри }
+    hint: { en: Zscaler, ru: Zscaler }
+    note: >-
+      Джей Чаудри — основатель и CEO Zscaler (общеизвестно, Википедия); в Wikidata связь не заведена и нет P27.
+      Нет ru-метки имени
+
+  # --- Подсказки: короче и без канцелярита ---
+  Q298547:
+    hint: { en: Reliance Industries }
+    note: "В Wikidata en — «Reliance Industries Limited»"
+  Q741784:
+    hint: { ru: Walmart }
+    note: "В Wikidata ru-метка компании — старое «Wal-Mart Stores»"
+  Q736477:
+    name: { en: Rob Walton }
+    hint: { ru: Walmart }
+    note: "В Wikidata en — «S. Robson Walton»; ru-метка компании — старое «Wal-Mart Stores»"
+  Q321125:
+    hint: { ru: Fidelity Investments }
+    tier: 2
+    note: "В Wikidata ru — «концерн «Фиделити инвестментс»». Tier 2: 45 статей, но широкой публике малоизвестна"
+  Q218630:
+    hint: { en: Dell }
+    note: "В Wikidata en — «Dell Inc.»"
+  Q105338400:
+    name: { en: Zhong Huijuan, ru: Чжун Хуэйцзюань }
+    hint: { en: China }
+    note: "Подсказка — гражданство (P27 = КНР); связанной компании в Wikidata нет. Нет ru-метки имени"
+
+  # --- Имена: короче, чем официальные метки Wikidata ---
+  Q981262:
+    name: { en: David Thomson, ru: Дэвид Томсон }
+    note: "В Wikidata — «David Thomson, 3rd Baron Thomson of Fleet»"
+  Q293679:
+    name: { en: Alwaleed bin Talal, ru: Аль-Валид ибн Талал }
+    note: "В Wikidata — полное имя «Alwaleed Bin Talal Bin Abdulaziz Al Saud»"
+  Q3195170:
+    name: { en: Ken Griffin }
+    note: "В Wikidata — «Kenneth C. Griffin»"
+  Q1278705:
+    name: { en: John Mars, ru: Джон Марс }
+    note: "В Wikidata — «John Franklyn Mars»"
+  Q1395411:
+    name: { en: Germán Larrea, ru: Херман Ларреа }
+    note: "В Wikidata — «Germán Larrea Mota-Velasco», нет ru-метки"
+  Q7345956:
+    name: { en: Robert Pera }
+    note: "В Wikidata — «Robert J. Pera»"
+  Q1508188:
+    name: { en: George Roberts, ru: Джордж Робертс }
+    note: "В Wikidata — «George R. Roberts», нет ru-метки"
+  Q18704846:
+    name: { en: Theo Albrecht Jr., ru: Тео Альбрехт-младший }
+    note: "В Wikidata — «Theo Albrecht, Jr.», нет ru-метки"
+  Q92759:
+    name: { ru: Ларри Эллисон }
+    note: "В Wikidata ru — «Лоуренс Эллисон»; общеупотребимо — Ларри"
+  Q1502398:
+    name: { ru: Геннадий Тимченко }
+    note: "В Wikidata ru — «Тимченко, Геннадий Николаевич»"
+  Q15737800:
+    name: { ru: Ян Кум }
+    note: "В Wikidata ru — «Кум, Ян Борисович»"
+  Q1819424:
+    name: { ru: Леонид Михельсон }
+    note: "В Wikidata ru — с отчеством"
+  Q470975:
+    name: { ru: Владимир Лисин }
+    note: "В Wikidata ru — с отчеством"
+  Q451455:
+    name: { ru: Вагит Алекперов }
+    note: "В Wikidata ru — с отчеством"
+  Q1395387:
+    name: { ru: Алексей Мордашов }
+    note: "В Wikidata ru — с отчеством"
+  Q164997:
+    name: { ru: Лен Блаватник }
+    note: "В Wikidata ru — «Леонид Валентинович Блаватник»; en — Len"
+  Q732142:
+    name: { ru: Михаил Фридман }
+    note: "В Wikidata ru — с отчеством"
+  Q944937:
+    name: { ru: Генри Самуэли }
+    note: "В Wikidata ru — «Генри Самуэль» (фамилия — Samueli)"
+  Q3290675:
+    name: { ru: Дэн Гилберт }
+    note: "В Wikidata ru — «Ден Гилберт»"
+  Q1380459:
+    name: { ru: Джон Доерр }
+    note: "В Wikidata ru — «Джон Доер» (фамилия — Doerr)"
+
+  # --- Нет ru-метки имени в Wikidata: транслитерация ---
+  Q75088207: { name: { ru: Джулия Кох }, note: "Нет ru-метки в Wikidata" }
+  Q6175302: { name: { ru: Джефф Ясс }, note: "Нет ru-метки в Wikidata" }
+  Q7812395: { name: { ru: Тодд Грейвс }, note: "Нет ru-метки в Wikidata" }
+  Q22100291: { name: { ru: Цинь Инлинь }, note: "Нет ru-метки в Wikidata" }
+  Q5387535: { name: { ru: Эрик Смидт }, note: "Нет ru-метки в Wikidata" }
+  Q75900: { name: { ru: Штефан Квандт }, note: "Нет ru-метки в Wikidata" }
+  Q107414226: { name: { ru: Адам Форуги }, note: "Нет ru-метки в Wikidata" }
+  Q7793127: { name: { ru: Томас Петерффи }, note: "Нет ru-метки в Wikidata" }
+  Q554822: { name: { ru: Дональд Брен }, note: "Нет ru-метки в Wikidata" }
+  Q933721: { name: { ru: Генри Кравис }, note: "Нет ru-метки в Wikidata" }
+  Q4955022: { name: { ru: Брэд Джейкобс }, note: "Нет ru-метки в Wikidata" }
+  Q731705: { name: { ru: Танин Чиараванон }, note: "Нет ru-метки в Wikidata" }
+  Q21872814: { name: { ru: Лукас Уолтон }, note: "Нет ru-метки в Wikidata" }
+  Q1012622: { name: { ru: Квон Сиухин }, note: "Нет ru-метки в Wikidata (кантонское имя Kwong Siu-hing)" }
+  Q732167: { name: { ru: Жерар Вертхаймер }, note: "Нет ru-метки в Wikidata" }
+  Q297765:
+    name: { ru: Кристи Уолтон }
+    note: "Нет ru-метки в Wikidata. Подсказка — гражданство (P27 = США): связанной компании в Wikidata нет"
+  Q19757588:
+    note: "Подсказка — гражданство (P27 = США): связанной компании в Wikidata нет"
+  Q11565122:
+    note: "Подсказка — гражданство (P27 = Япония): связь с основанной им Keyence в Wikidata не заведена"
+
+  # --- Сложность ---
+  Q557305:
+    tier: 1
+    note: "Фил Найт — основатель Nike, 36 статей — ниже порога, но широко известен"

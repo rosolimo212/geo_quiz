@@ -1,14 +1,55 @@
 [
   {
+    "id": "billionaire-birthplaces",
+    "title": {
+      "en": "Where Were the Richest Born?",
+      "ru": "Где родились богатейшие люди"
+    },
+    "description": {
+      "en": "The richest living people by net worth in Wikidata — find the city where each of them was born. The list is a snapshot on the download date",
+      "ru": "Самые богатые из ныне живущих людей по данным Wikidata о состоянии — найдите город, где родился каждый. Список — снимок на дату выгрузки"
+    },
+    "task": {
+      "en": "Find the birthplace",
+      "ru": "Найдите место рождения"
+    },
+    "region": "world",
+    "difficulty": "normal",
+    "source": {
+      "dataset": "billionaire-birthplaces",
+      "filter": {
+        "kinds": [
+          "birthplace"
+        ]
+      }
+    },
+    "questionCount": 12,
+    "timeLimitMs": 7000,
+    "order": "random",
+    "scoring": {
+      "maxPoints": 1000,
+      "perfectRadiusKm": 150,
+      "zeroRadiusKm": 5000,
+      "k": 300,
+      "minTimeFactor": 0.5
+    },
+    "pauseBetweenQuestionsMs": 1800
+  },
+  {
     "id": "capitals",
     "title": {
       "en": "World Capitals",
       "ru": "Столицы мира"
     },
     "description": {
-      "en": "Find capitals of sovereign states on a borderless world map",
-      "ru": "Найди столицы независимых государств на карте мира без границ"
+      "en": "Find the capitals of the 193 UN member states and 2 observer states on a borderless world map",
+      "ru": "Найдите столицы 193 государств — членов ООН и 2 государств-наблюдателей на карте мира без границ"
     },
+    "task": {
+      "en": "Find the capital",
+      "ru": "Найдите столицу"
+    },
+    "region": "world",
     "difficulty": "normal",
     "source": {
       "dataset": "capitals",
@@ -20,7 +61,6 @@
     },
     "questionCount": 12,
     "timeLimitMs": 7000,
-    "pauseBetweenQuestionsMs": 1800,
     "order": "random",
     "scoring": {
       "maxPoints": 1000,
@@ -28,6 +68,79 @@
       "zeroRadiusKm": 5000,
       "k": 300,
       "minTimeFactor": 0.5
-    }
+    },
+    "pauseBetweenQuestionsMs": 1800
+  },
+  {
+    "id": "club-stadiums",
+    "title": {
+      "en": "Stadiums of Europe's Top Clubs 2025/26",
+      "ru": "Стадионы топ-клубов Европы 2025/26"
+    },
+    "description": {
+      "en": "The 36 clubs of the league phase of the main European club competition, season 2025/26. Find the stadium where each club played its home matches",
+      "ru": "36 клубов общего этапа главного клубного турнира Европы сезона 2025/26. Найдите стадион, на котором клуб проводил домашние матчи"
+    },
+    "task": {
+      "en": "Find the club's home stadium",
+      "ru": "Найдите домашний стадион клуба"
+    },
+    "region": "uefa",
+    "difficulty": "normal",
+    "source": {
+      "dataset": "club-stadiums",
+      "filter": {
+        "kinds": [
+          "stadium"
+        ]
+      }
+    },
+    "questionCount": 12,
+    "timeLimitMs": 7000,
+    "order": "random",
+    "scoring": {
+      "maxPoints": 1000,
+      "perfectRadiusKm": 35,
+      "zeroRadiusKm": 1500,
+      "k": 70,
+      "minTimeFactor": 0.5
+    },
+    "pauseBetweenQuestionsMs": 1800
+  },
+  {
+    "id": "europe-landmarks",
+    "title": {
+      "en": "Landmarks of Europe",
+      "ru": "Достопримечательности Европы"
+    },
+    "description": {
+      "en": "Find 100 famous European landmarks — towers, cathedrals, castles, ancient ruins and mountains — on a borderless map of Europe",
+      "ru": "Найдите 100 знаменитых достопримечательностей Европы — башни, соборы, замки, древние руины и горы — на карте Европы без границ"
+    },
+    "task": {
+      "en": "Find the landmark",
+      "ru": "Найдите достопримечательность"
+    },
+    "region": "europe",
+    "difficulty": "normal",
+    "source": {
+      "dataset": "europe-landmarks",
+      "filter": {
+        "kinds": [
+          "landmark"
+        ]
+      }
+    },
+    "questionCount": 12,
+    "timeLimitMs": 7000,
+    "order": "random",
+    "scoring": {
+      "maxPoints": 1000,
+      "perfectRadiusKm": 30,
+      "zeroRadiusKm": 1200,
+      "k": 60,
+      "minTimeFactor": 0.5
+    },
+    "pauseBetweenQuestionsMs": 1800
   }
 ]

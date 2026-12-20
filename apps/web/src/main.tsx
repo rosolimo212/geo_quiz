@@ -1,4 +1,4 @@
-// Точка входа браузерного клиента Geo Quiz.
+// Точка входа браузерного клиента GeoDarts.
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

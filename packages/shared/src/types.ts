@@ -18,20 +18,29 @@ export interface Px {
   y: number;
 }
 
-export type TargetKind = 'capital' | 'city' | 'landmark' | 'stadium' | 'battle';
+export type TargetKind = 'capital' | 'city' | 'landmark' | 'stadium' | 'birthplace' | 'battle';
 
 export type TargetTier = 1 | 2 | 3;
+
+// Регион карты: рамка, в которую вписывается проекция (см. regions.ts)
+export type MapRegionId = 'world' | 'europe' | 'uefa';
 
 export interface Target {
   id: string;
   kind: TargetKind;
+  // То, что показывается в вопросе (столица, достопримечательность, клуб, человек)
   name: LocalizedText;
   hint?: LocalizedText;
+  // Подпись правильного ответа, если она отличается от name (стадион клуба, город рождения)
+  place?: LocalizedText;
   point: GeoPoint;
   tier: TargetTier;
   countryCode: string;
   countryName: LocalizedText;
   continent?: string;
+  // Wikidata QID (D25) и число языковых статей Википедии — прокси известности
+  qid?: string;
+  sitelinks?: number;
 }
 
 export interface ScoringParams {
@@ -54,6 +63,9 @@ export interface RoundConfig {
   id: string;
   title: LocalizedText;
   description?: LocalizedText;
+  // Текст задания над вопросом: «Find the capital», «Where was this person born?»
+  task?: LocalizedText;
+  region?: MapRegionId;
   difficulty: Difficulty;
   source: {
     dataset: string;
@@ -71,6 +83,7 @@ export interface Question {
   targetId: string;
   prompt: LocalizedText;
   hint?: LocalizedText;
+  place?: LocalizedText;
   point: GeoPoint;
   timeLimitMs: number;
 }
@@ -80,6 +93,8 @@ export interface RoundPlan {
   seed: string;
   configId: string;
   title: LocalizedText;
+  task?: LocalizedText;
+  region: MapRegionId;
   difficulty: Difficulty;
   scoring: ScoringParams;
   questions: Question[];
@@ -96,6 +111,7 @@ export interface QuestionResult {
   targetId: string;
   prompt: LocalizedText;
   hint?: LocalizedText;
+  place?: LocalizedText;
   targetPoint: GeoPoint;
   tap: GeoPoint | null;
   elapsedMs: number;

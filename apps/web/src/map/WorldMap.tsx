@@ -1,12 +1,14 @@
 // React-обёртка вокруг императивного MapRenderer для экрана игры и превью в настройках.
 
-import type { GeoPoint, MapStyle } from '@geo/shared';
+import type { GeoPoint, MapRegionId, MapStyle } from '@geo/shared';
 import { useEffect, useRef } from 'react';
 import { MapRenderer, type MapMarker, type MapRendererInstance } from './MapRenderer.js';
 
 export interface WorldMapProps {
   style: MapStyle;
   markers?: MapMarker;
+  region?: MapRegionId;
+  perfectRadiusKm?: number;
   interactive?: boolean;
   onMapTap?: (geo: GeoPoint) => void;
   className?: string;
@@ -15,6 +17,8 @@ export interface WorldMapProps {
 export function WorldMap({
   style,
   markers,
+  region = 'world',
+  perfectRadiusKm,
   interactive = true,
   onMapTap,
   className,
@@ -27,13 +31,15 @@ export function WorldMap({
   onMapTapRef.current = onMapTap;
   interactiveRef.current = interactive;
 
-  // Инициализация SVG-рендерера при монтировании
+  // Инициализация SVG-рендерера; при смене региона или радиуса кольца карта пересоздаётся
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
     const instance = MapRenderer.render(container, style, {
       markers,
+      region,
+      perfectRadiusKm,
       onTap: (geo) => {
         if (interactiveRef.current && onMapTapRef.current) {
           onMapTapRef.current(geo);
@@ -48,7 +54,7 @@ export function WorldMap({
     };
     // Стили и маркеры обновляются отдельными эффектами без пересоздания DOM
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [region, perfectRadiusKm]);
 
   // Обновление стиля (проекции и палитры)
   useEffect(() => {

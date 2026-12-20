@@ -7,14 +7,15 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./data/capitals.json": "./data/capitals.json",
     "./data/land-110m.json": "./data/land-110m.json",
     "./data/rounds.json": "./data/rounds.json",
     "./i18n/ru.json": "./i18n/ru.json",
-    "./i18n/en.json": "./i18n/en.json"
+    "./i18n/en.json": "./i18n/en.json",
+    "./data/packs/*": "./data/packs/*"
   },
   "scripts": {
-    "build": "tsx scripts/build-content.ts"
+    "build": "tsx scripts/build-content.ts",
+    "fetch:wikidata": "tsx scripts/fetch-wikidata.ts"
   },
   "dependencies": {
     "@geo/shared": "*",

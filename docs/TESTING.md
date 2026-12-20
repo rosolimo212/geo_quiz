@@ -28,10 +28,13 @@ npm run test:monkey
   - Детерминизм генерации раунда по `seed`, отсутствие повторов вопросов внутри раунда, фильтрация по `kinds` / `tiers` / `continents`.
   - Валидация схем `RoundConfigSchema`, `TargetSchema`, `ScoringParamsSchema`.
 
-### 2. `packages/content/test/content.test.ts`
-- Валидация всех YAML-конфигов (`packages/content/rounds/*.yaml`) и синхронность с `data/rounds.json`.
-- Инвариант длительности раунда: ожидаемая длительность раунда не превышает 7 минут (для MVP `capitals` — ~1.8 мин).
-- Валидация всех 195 столиц в `data/capitals.json`: уникальность `id` и `countryCode`, полнота списка `un_members.yaml` (включая код `NA` для Намибии), проверка координат относительно геометрии суши `land-110m.json`.
+- `pack.test.ts`: схема паков `PackConfigSchema` и компилятор `compilePack` (tier по sitelinks, приоритет `overrides`, `exclude`, `add`, ошибки при неоднозначных объектах, отсутствии `ru` и точках вне региона).
+
+### 2. `packages/content/test/content.test.ts` — тесты «правды» (подробно — `docs/LEVELS.md`)
+- Все `packs/*.yaml` валидны, у каждого есть кэш Wikidata, `data/packs/*.json` и `data/rounds.json` совпадают с результатом компиляции YAML + кэша.
+- Инвариант длительности раунда: ожидаемая длительность раунда не превышает 7 минут (для `capitals` — ~1.8 мин).
+- Для каждого пака: целей ≥ 2 × `questionCount`, в tier 1 и в tiers 2–3 — не меньше 12; у каждой цели `en`+`ru` у названия и страны, уникальные `id` и QID, точка в регионе пака и на суше 1:110m (допуск 60 км у берега; исключения — `allowOcean`).
+- Пак `capitals`: ровно 195 государств, `id = cap-<код>`, точечные проверки (Москва, Канберра, Бразилиа, Анкара, Рамалла и спорные решения).
 - Инвариант отсутствия границ в данных: в `data/land-110m.json` присутствует только `objects.land`.
 - Синхронность ключей локализации `i18n/ru.json` и `i18n/en.json`.
 
