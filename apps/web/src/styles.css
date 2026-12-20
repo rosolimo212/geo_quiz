@@ -28,6 +28,11 @@
   --accent-secondary: #f59e0b;
   --accent-success: #22c55e;
   --accent-danger: #ef4444;
+  --grade-poor: #ef4444;
+  --grade-fair: #f59e0b;
+  --grade-good: #a3e635;
+  --grade-excellent: #22c55e;
+  --grade-perfect: #3b82f6;
   --border-subtle: rgba(148, 163, 184, 0.2);
   --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
@@ -46,6 +51,11 @@
   --accent-secondary: #d97706;
   --accent-success: #16a34a;
   --accent-danger: #dc2626;
+  --grade-poor: #dc2626;
+  --grade-fair: #d97706;
+  --grade-good: #65a30d;
+  --grade-excellent: #16a34a;
+  --grade-perfect: #2563eb;
   --border-subtle: rgba(15, 23, 42, 0.14);
   --shadow-card: 0 6px 20px rgba(15, 23, 42, 0.1);
   color-scheme: light;
@@ -592,6 +602,9 @@ body {
   min-width: min(380px, calc(100% - 32px));
   max-width: calc(100% - 32px - var(--safe-left) - var(--safe-right));
   text-align: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
 }
 
 .question-feedback-modal.dock-left {
@@ -618,22 +631,37 @@ body {
   transform: none;
 }
 
-.question-feedback-modal.grade-perfect,
+.question-feedback-modal.is-dragged,
+.question-feedback-modal.dock-left.is-dragged,
+.question-feedback-modal.dock-right.is-dragged,
+.question-feedback-modal.valign-top.is-dragged,
+.question-feedback-modal.valign-bottom.is-dragged {
+  right: auto;
+  bottom: auto;
+  transform: none;
+  cursor: grabbing;
+  width: min(380px, calc(100% - 32px));
+}
+
+.question-feedback-modal.grade-perfect {
+  border-color: var(--grade-perfect);
+}
+
 .question-feedback-modal.grade-excellent {
-  border-color: var(--accent-success);
+  border-color: var(--grade-excellent);
 }
 
 .question-feedback-modal.grade-good {
-  border-color: var(--accent-primary);
+  border-color: var(--grade-good);
 }
 
 .question-feedback-modal.grade-fair {
-  border-color: var(--accent-secondary);
+  border-color: var(--grade-fair);
 }
 
 .question-feedback-modal.grade-poor,
 .question-feedback-modal.grade-timeout {
-  border-color: var(--accent-danger);
+  border-color: var(--grade-poor);
 }
 
 .feedback-grade-title {
@@ -641,6 +669,27 @@ body {
   font-weight: 800;
   color: var(--text-primary);
   letter-spacing: -0.01em;
+}
+
+.question-feedback-modal.grade-perfect .feedback-grade-title {
+  color: var(--grade-perfect);
+}
+
+.question-feedback-modal.grade-excellent .feedback-grade-title {
+  color: var(--grade-excellent);
+}
+
+.question-feedback-modal.grade-good .feedback-grade-title {
+  color: var(--grade-good);
+}
+
+.question-feedback-modal.grade-fair .feedback-grade-title {
+  color: var(--grade-fair);
+}
+
+.question-feedback-modal.grade-poor .feedback-grade-title,
+.question-feedback-modal.grade-timeout .feedback-grade-title {
+  color: var(--grade-poor);
 }
 
 .feedback-answer-line {
@@ -812,20 +861,24 @@ body {
   color: var(--text-primary);
 }
 
+.result-grade-banner.grade-perfect {
+  color: var(--grade-perfect);
+}
+
 .result-grade-banner.grade-excellent {
-  color: var(--accent-success);
+  color: var(--grade-excellent);
 }
 
 .result-grade-banner.grade-good {
-  color: var(--accent-primary);
+  color: var(--grade-good);
 }
 
 .result-grade-banner.grade-fair {
-  color: var(--accent-secondary);
+  color: var(--grade-fair);
 }
 
 .result-grade-banner.grade-poor {
-  color: var(--accent-danger);
+  color: var(--grade-poor);
 }
 
 .result-map-section {
@@ -897,22 +950,25 @@ body {
   background-color: var(--bg-elevated);
 }
 
-.grade-chip.grade-perfect,
+.grade-chip.grade-perfect {
+  color: var(--grade-perfect);
+}
+
 .grade-chip.grade-excellent {
-  color: var(--accent-success);
+  color: var(--grade-excellent);
 }
 
 .grade-chip.grade-good {
-  color: var(--accent-primary);
+  color: var(--grade-good);
 }
 
 .grade-chip.grade-fair {
-  color: var(--accent-secondary);
+  color: var(--grade-fair);
 }
 
 .grade-chip.grade-poor,
 .grade-chip.grade-timeout {
-  color: var(--accent-danger);
+  color: var(--grade-poor);
 }
 
 /* Таблица лидеров */

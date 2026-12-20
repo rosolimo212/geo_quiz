@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   chooseFeedbackDock,
   chooseFeedbackPlacement,
+  clampFeedbackPosition,
   markerCoveredByPlacement,
 } from '../src/feedback-dock.js';
 
@@ -44,5 +45,21 @@ describe('chooseFeedbackPlacement', () => {
     const placement = chooseFeedbackPlacement(input);
     const target = input.markers[1]!;
     expect(markerCoveredByPlacement(input, placement, target)).toBe(false);
+  });
+});
+
+describe('clampFeedbackPosition', () => {
+  it('не даёт утащить окно за край сцены (D41)', () => {
+    expect(
+      clampFeedbackPosition({
+        left: -40,
+        top: 900,
+        stageWidth: 844,
+        stageHeight: 346,
+        modalWidth: 380,
+        modalHeight: 240,
+        inset: 8,
+      }),
+    ).toEqual({ left: 8, top: 98 });
   });
 });

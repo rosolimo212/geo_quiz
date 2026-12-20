@@ -105,6 +105,27 @@ export function markerCoveredByPlacement(
   return coversMarker(rectFor(input, placement), marker, 0);
 }
 
+export interface ClampFeedbackInput {
+  left: number;
+  top: number;
+  stageWidth: number;
+  stageHeight: number;
+  modalWidth: number;
+  modalHeight: number;
+  inset?: number;
+}
+
+/** Держит перетащенное окно внутри сцены (D41). */
+export function clampFeedbackPosition(input: ClampFeedbackInput): { left: number; top: number } {
+  const inset = input.inset ?? 8;
+  const maxLeft = Math.max(inset, input.stageWidth - inset - input.modalWidth);
+  const maxTop = Math.max(inset, input.stageHeight - inset - input.modalHeight);
+  return {
+    left: Math.min(maxLeft, Math.max(inset, input.left)),
+    top: Math.min(maxTop, Math.max(inset, input.top)),
+  };
+}
+
 /** Совместимость с простым выбором стороны по горизонтали. */
 export function chooseFeedbackDock(input: {
   stageWidth: number;

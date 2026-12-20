@@ -21,6 +21,7 @@ import { formatText } from '../i18n-format.js';
 import type { MapMarker } from '../map/MapRenderer.js';
 import { getMapPalette } from '../map/palettes.js';
 import { WorldMap } from '../map/WorldMap.js';
+import { QUESTION_GRADE_TONE, ROUND_GRADE_TONE } from '../grade-colors.js';
 import { localGameClient } from '../services/local-game-client.js';
 
 export interface ResultScreenProps {
@@ -196,7 +197,7 @@ export function ResultScreen({
           <div
             data-testid="result-round-grade"
             data-grade={roundGrade}
-            className={`result-grade-banner grade-${roundGrade}`}
+            className={`result-grade-banner grade-${ROUND_GRADE_TONE[roundGrade]}`}
           >
             {roundGradeText}
           </div>
@@ -288,7 +289,7 @@ export function ResultScreen({
                     <td data-testid={`result-answer-${item.questionIndex}`}>{answerText}</td>
                     <td>{distLabel}</td>
                     <td>
-                      <span className={`grade-chip grade-${qGrade}`}>{qGradeLabel}</span>
+                      <span className={`grade-chip grade-${QUESTION_GRADE_TONE[qGrade]}`}>{qGradeLabel}</span>
                     </td>
                     <td style={{ fontWeight: 700, color: 'var(--accent-primary)' }}>
                       {pointsLabel}

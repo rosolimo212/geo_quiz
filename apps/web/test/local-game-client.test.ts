@@ -31,7 +31,8 @@ describe('settings-store & LocalGameClient', () => {
       const s1 = loadSettings();
       expect(s1.locale).toBe('en');
       expect(s1.theme).toBe('dark');
-      expect(s1.nickname).toBe('Player');
+      expect(s1.nickname).not.toBe('Player');
+      expect(s1.nickname.length).toBeGreaterThan(1);
       expect(s1.playerId.length).toBeGreaterThan(5);
       expect(s1.mapStyle).toEqual({
         projection: 'naturalEarth1',
@@ -116,15 +117,16 @@ describe('settings-store & LocalGameClient', () => {
       expect(res2.total).toBe(0);
 
       const board = await client.leaderboard();
-      expect(board).toHaveLength(2);
+      expect(board.some((e) => e.nickname === 'Alice')).toBe(true);
+      expect(board.some((e) => e.nickname === 'Bob')).toBe(true);
       expect(board[0]!.nickname).toBe('Alice');
       expect(board[0]!.total).toBe(res1.total);
       expect(board[0]!.avgDistanceKm).toBe(0);
       expect(board[0]!.isLocal).toBe(true);
 
-      expect(board[1]!.nickname).toBe('Bob');
-      expect(board[1]!.total).toBe(0);
-      expect(board[1]!.avgDistanceKm).toBe(5000);
+      const bob = board.find((e) => e.nickname === 'Bob')!;
+      expect(bob.total).toBe(0);
+      expect(bob.avgDistanceKm).toBe(5000);
     });
 
     it('переживает перезагрузку страницы (новый экземпляр LocalGameClient читает данные из localStorage)', async () => {
@@ -144,9 +146,8 @@ describe('settings-store & LocalGameClient', () => {
       // Третий экземпляр читает лидерборд и телеметрию
       const client3 = new LocalGameClient();
       const board = await client3.leaderboard();
-      expect(board).toHaveLength(1);
-      expect(board[0]!.nickname).toBe('Survivor');
-      expect(board[0]!.roundId).toBe(plan.roundId);
+      const survivor = board.find((e) => e.nickname === 'Survivor');
+      expect(survivor?.roundId).toBe(plan.roundId);
 
       const events = client3.getEvents();
       expect(events.map((e) => e.type)).toEqual(['round_started', 'round_completed']);
@@ -167,7 +168,8 @@ describe('settings-store & LocalGameClient', () => {
 
       const client = new LocalGameClient();
       const board = await client.leaderboard();
-      expect(board).toEqual([]);
+      expect(board.length).toBeGreaterThan(0);
+      expect(board.every((e) => e.playerId.startsWith('seed-performer-'))).toBe(true);
 
       const events = client.getEvents();
       expect(events).toEqual([]);
@@ -191,13 +193,16 @@ describe('settings-store & LocalGameClient', () => {
       const sanitized = loadSettings();
       expect(sanitized.locale).toBe('en');
       expect(sanitized.theme).toBe('dark');
-      expect(sanitized.nickname).toBe('Player');
+      expect(sanitized.nickname).not.toBe('Player');
+      expect(sanitized.nickname.length).toBeGreaterThan(1);
       expect(sanitized.mapStyle).toEqual({
         projection: 'naturalEarth1',
         palette: 'midnight',
       });
 
-      expect(await client.leaderboard()).toEqual([]);
+      const recovered = await client.leaderboard();
+      expect(recovered.length).toBeGreaterThan(0);
+      expect(recovered.every((e) => e.playerId.startsWith('seed-performer-'))).toBe(true);
       expect(client.getEvents()).toEqual([]);
     });
   });
@@ -264,18 +269,19 @@ describe('settings-store & LocalGameClient', () => {
       expect(normalRes.total).toBeLessThan(hardRes.total);
 
       const allEntries = await client.leaderboard({ configId: 'capitals' });
-      expect(allEntries).toHaveLength(4);
+      expect(allEntries.filter((e) => !e.playerId.startsWith('seed-performer-'))).toHaveLength(4);
       // В общем зачёте (без фильтра по сложности) на 1-м месте игрок со 100% от максимума (D22),
       // даже если его абсолютная сумма очков на easy (9000) меньше, чем у HardPlayer (~16200 из 18000 = 90%)
       expect(allEntries[0]!.nickname).toBe('Easy100PctPlayer');
 
       const easyOnly = await client.leaderboard({ configId: 'capitals', difficulty: 'easy' });
-      expect(easyOnly).toHaveLength(2);
+      const easyPlayers = easyOnly.filter((e) => !e.playerId.startsWith('seed-performer-'));
+      expect(easyPlayers).toHaveLength(2);
       expect(easyOnly[0]!.nickname).toBe('Easy100PctPlayer');
-      expect(easyOnly[1]!.nickname).toBe('EasyPlayer');
+      expect(easyPlayers[1]!.nickname).toBe('EasyPlayer');
 
       const hardOnly = await client.leaderboard({ configId: 'capitals', difficulty: 'hard' });
-      expect(hardOnly).toHaveLength(1);
+      expect(hardOnly.filter((e) => !e.playerId.startsWith('seed-performer-'))).toHaveLength(1);
       expect(hardOnly[0]!.nickname).toBe('HardPlayer');
 
       const unknownConfig = await client.leaderboard({ configId: 'nonexistent' });
@@ -288,7 +294,9 @@ describe('settings-store & LocalGameClient', () => {
 
       // Очистка данных
       client.clearAll();
-      expect(await client.leaderboard()).toEqual([]);
+      const afterClear = await client.leaderboard();
+      expect(afterClear.length).toBeGreaterThan(0);
+      expect(afterClear.every((e) => e.playerId.startsWith('seed-performer-'))).toBe(true);
       expect(client.getEvents()).toEqual([]);
 
       resetAllLocalData();
@@ -375,6 +383,44 @@ describe('settings-store & LocalGameClient', () => {
       expect(picked).toEqual(new Set(['europe-test', 'empty-test']));
       // Один и тот же seed — один и тот же выбор
       expect(pickQuickPlayConfig(configs, 'fixed')).toBe(pickQuickPlayConfig(configs, 'fixed'));
+    });
+  });
+
+  describe('Смешной ник и шуточный лидерборд (D43, D44)', () => {
+    it('пустой или старый ник Player заменяется на имя животного', () => {
+      const first = loadSettings();
+      expect(first.nickname).not.toBe('Player');
+      expect(first.nickname.length).toBeGreaterThan(1);
+
+      localStorage.setItem(
+        SETTINGS_STORAGE_KEY,
+        JSON.stringify({ ...first, nickname: 'Player' }),
+      );
+      const migrated = loadSettings();
+      expect(migrated.nickname).not.toBe('Player');
+    });
+
+    it('в каждом режиме 3 шуточных результата исполнителей в диапазоне 30–50% от максимума', async () => {
+      const client = new LocalGameClient();
+      const board = await client.leaderboard({ limit: 100 });
+      const jokes = board.filter((e) => e.playerId.startsWith('seed-performer-'));
+      expect(jokes.length).toBe(4 * 3 * 3);
+
+      const names = new Set(jokes.map((e) => e.nickname));
+      expect(names.has('Elvis Presley')).toBe(true);
+      expect([...names].some((n) => /Taylor Swift|Тейлор Свифт/.test(n))).toBe(true);
+      expect([...names].some((n) => /Celine Dion|Селин Дион/.test(n))).toBe(true);
+
+      const modes = new Map<string, number>();
+      for (const entry of jokes) {
+        const key = `${entry.configId}:${entry.difficulty}`;
+        modes.set(key, (modes.get(key) ?? 0) + 1);
+        const pct = Math.round((entry.total / entry.maxPossible) * 100);
+        expect(pct).toBeGreaterThanOrEqual(30);
+        expect(pct).toBeLessThanOrEqual(50);
+      }
+      expect(modes.size).toBe(12);
+      expect([...modes.values()].every((n) => n === 3)).toBe(true);
     });
   });
 });

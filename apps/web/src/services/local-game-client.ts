@@ -29,6 +29,11 @@ import {
   loadSettings,
   resetAllLocalData,
 } from './settings-store.js';
+import {
+  buildJokeLeaderboardEntries,
+  isJokeLeaderboardEntry,
+  localizeJokeNickname,
+} from './joke-leaderboard.js';
 
 const MAX_EVENTS = 500;
 const MAX_ACTIVE_ROUNDS = 30;
@@ -373,6 +378,21 @@ export class LocalGameClient implements GameClient {
     }
   }
 
+  private ensureJokeLeaderboard(): LeaderboardEntry[] {
+    const existing = this.readLeaderboardEntries();
+    if (existing.some(isJokeLeaderboardEntry)) return existing;
+    const next = [...buildJokeLeaderboardEntries(loadSettings().locale), ...existing];
+    const storage = getStorage();
+    if (storage) {
+      try {
+        storage.setItem(LEADERBOARD_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Игнорируем ошибки записи
+      }
+    }
+    return next;
+  }
+
   private appendLeaderboardEntry(entry: LeaderboardEntry): void {
     const storage = getStorage();
     if (!storage) return;
@@ -386,17 +406,24 @@ export class LocalGameClient implements GameClient {
   }
 
   async leaderboard(filter?: LeaderboardFilter): Promise<LeaderboardEntry[]> {
-    const entries = this.readLeaderboardEntries();
+    const entries = this.ensureJokeLeaderboard();
 
-    const filtered = entries.filter((entry) => {
-      if (filter?.configId && entry.configId !== filter.configId) {
-        return false;
-      }
-      if (filter?.difficulty && entry.difficulty !== filter.difficulty) {
-        return false;
-      }
-      return true;
-    });
+    const locale = loadSettings().locale;
+    const filtered = entries
+      .filter((entry) => {
+        if (filter?.configId && entry.configId !== filter.configId) {
+          return false;
+        }
+        if (filter?.difficulty && entry.difficulty !== filter.difficulty) {
+          return false;
+        }
+        return true;
+      })
+      .map((entry) =>
+        isJokeLeaderboardEntry(entry)
+          ? { ...entry, nickname: localizeJokeNickname(entry.nickname, locale) }
+          : entry,
+      );
 
     filtered.sort((a, b) => {
       // В общем виде (без фильтра по конкретной сложности) сортируем сначала по проценту от максимума (D22),

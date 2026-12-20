@@ -17,6 +17,32 @@ import {
 } from './schemas.js';
 import type { LocalizedText, RoundConfig, Target, TargetFact, TargetTier } from './types.js';
 
+function stripCountryPart(text: string | undefined, country: string | undefined): string | undefined {
+  if (!text?.trim()) return undefined;
+  const value = text.trim();
+  const countryName = country?.trim();
+  if (!countryName) return value;
+  if (value.toLowerCase() === countryName.toLowerCase()) return undefined;
+  const suffix = `, ${countryName}`;
+  if (value.toLowerCase().endsWith(suffix.toLowerCase())) {
+    const city = value.slice(0, value.length - suffix.length).trim();
+    return city.length > 0 ? city : undefined;
+  }
+  return value;
+}
+
+/** Убирает страну из подсказки: «Афины, Греция» → «Афины», «Швейцария» → пусто (D40). */
+export function stripCountryFromHint(
+  hint: LocalizedText | undefined,
+  countryName: LocalizedText,
+): LocalizedText | undefined {
+  if (!hint) return undefined;
+  const en = stripCountryPart(hint.en, countryName.en);
+  if (!en) return undefined;
+  const ru = stripCountryPart(hint.ru, countryName.ru ?? countryName.en);
+  return ru ? { en, ru } : { en };
+}
+
 // Короткое имя (slug): строчные латинские буквы, цифры и дефисы — `capitals`, `europe-landmarks`
 export const PackIdSchema = z
   .string()
@@ -682,6 +708,11 @@ export function compilePack(pack: PackConfig, rows: readonly WikidataRow[]): Com
     let facts = withCountryFact(t.facts ?? [], t.countryName);
     if (t.kind === 'landmark') facts = sanitizeLandmarkFacts(facts);
     t.facts = orderFacts(facts);
+    if (pack.countryHint === false) {
+      const hint = stripCountryFromHint(t.hint, t.countryName);
+      if (hint) t.hint = hint;
+      else delete t.hint;
+    }
   }
 
   const targets = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));

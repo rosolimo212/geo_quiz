@@ -116,6 +116,30 @@ describe('RoundEngine: детерминизм и отсутствие повто
     expect(noCountry.questions.every((q) => q.hint === undefined)).toBe(true);
   });
 
+  it('при countryHint === false из своей подсказки убирается страна, город остаётся (D40)', () => {
+    const cityTargets: Target[] = [
+      {
+        ...targets[0]!,
+        hint: { en: 'Athens, Country 1', ru: 'Афины, Страна 1' },
+        countryName: { en: 'Country 1', ru: 'Страна 1' },
+      },
+      {
+        ...targets[1]!,
+        hint: { en: 'Country 2', ru: 'Страна 2' },
+        countryName: { en: 'Country 2', ru: 'Страна 2' },
+      },
+    ];
+    const plan = createRoundPlan(
+      { ...baseConfig, questionCount: 2, countryHint: false },
+      cityTargets,
+      'hint-city-only',
+    );
+    const athens = plan.questions.find((q) => q.targetId === cityTargets[0]!.id);
+    const countryOnly = plan.questions.find((q) => q.targetId === cityTargets[1]!.id);
+    expect(athens?.hint).toEqual({ en: 'Athens', ru: 'Афины' });
+    expect(countryOnly?.hint).toBeUndefined();
+  });
+
   it('deterministicShuffle не мутирует исходный массив', () => {
     const original = [1, 2, 3, 4, 5, 6, 7, 8];
     const copy = [...original];

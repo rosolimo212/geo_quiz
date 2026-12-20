@@ -144,7 +144,7 @@
       "k": 60,
       "minTimeFactor": 0.5
     },
-    "countryHint": true,
+    "countryHint": false,
     "pauseBetweenQuestionsMs": 1800
   }
 ]

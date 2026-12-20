@@ -325,6 +325,39 @@ describe('Региональный раунд (D26) и универсальны�
     await waitFor(() => screen.getByTestId('question-feedback'));
     expect(screen.getByTestId('feedback-answer').textContent).toContain('Гамбург');
 
+    const feedback = screen.getByTestId('question-feedback');
+    const stage = screen.getByTestId('game-map-stage');
+    vi.spyOn(stage, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 44,
+      width: 800,
+      height: 346,
+      right: 800,
+      bottom: 390,
+      x: 0,
+      y: 44,
+      toJSON: () => ({}),
+    });
+    vi.spyOn(feedback, 'getBoundingClientRect').mockReturnValue({
+      left: 412,
+      top: 80,
+      width: 380,
+      height: 240,
+      right: 792,
+      bottom: 320,
+      x: 412,
+      y: 80,
+      toJSON: () => ({}),
+    });
+    act(() => {
+      feedback.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, clientX: 500, clientY: 120 }));
+      window.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX: 220, clientY: 160 }));
+      window.dispatchEvent(new MouseEvent('pointerup', { bubbles: true, clientX: 220, clientY: 160 }));
+    });
+    expect(feedback.getAttribute('data-dragged')).toBe('true');
+    expect(feedback.style.left).toBe('132px');
+    expect(feedback.style.top).toBe('76px');
+
     fireEvent.click(screen.getByTestId('next-question-btn'));
     // Второй вопрос без place и hint: ответ — сам вопрос, подсказки нет
     expect(screen.getByTestId('game-prompt').textContent).toBe('Лиссабон');

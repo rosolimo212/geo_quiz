@@ -156,6 +156,17 @@ describe('compilePack', () => {
     expect(pointwise.allowOceanIds).toEqual(['test-pack-q243']);
   });
 
+  it('при countryHint: false из подсказки убирается страна (D40)', () => {
+    const withHints = rows.map((r, i) => ({
+      ...r,
+      hintEn: i === 0 ? 'Paris, France' : 'France',
+      hintRu: i === 0 ? 'Париж, Франция' : 'Франция',
+    }));
+    const compiled = compilePack(makePack({ countryHint: false }), withHints);
+    expect(compiled.targets.find((t) => t.qid === 'Q243')?.hint).toEqual({ en: 'Paris', ru: 'Париж' });
+    expect(compiled.targets.find((t) => t.qid === 'Q10285')?.hint).toBeUndefined();
+  });
+
   it('устаревшие overrides/exclude дают предупреждение, а не ошибку', () => {
     const { warnings } = compilePack(
       makePack({ overrides: { Q999: { tier: 1 } }, exclude: [{ qid: 'Q998', reason: 'нет такого' }] }),

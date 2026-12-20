@@ -1,9 +1,11 @@
 // Генератор раундов (RoundEngine): детерминированный PRNG по строковому seed,
 // фильтрация целей по конфигу, сборка плана раунда и подсчёт итогового результата.
 
+import { stripCountryFromHint } from './pack.js';
 import { scoreQuestion } from './scoring.js';
 import type {
   Answer,
+  LocalizedText,
   Question,
   RoundConfig,
   RoundPlan,
@@ -11,6 +13,13 @@ import type {
   ScoringParams,
   Target,
 } from './types.js';
+
+function questionHint(target: Target, config: RoundConfig): LocalizedText | undefined {
+  if (config.countryHint === false) {
+    return stripCountryFromHint(target.hint, target.countryName);
+  }
+  return target.hint ?? target.countryName;
+}
 
 /**
  * Хеш строки в 32-битное беззнаковое число (FNV-1a).
@@ -97,7 +106,7 @@ export function createRoundPlan(
     index,
     targetId: target.id,
     prompt: target.name,
-    hint: target.hint ?? (config.countryHint === false ? undefined : target.countryName),
+    hint: questionHint(target, config),
     place: target.place,
     facts: target.facts,
     point: target.point,

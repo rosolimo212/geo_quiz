@@ -16,9 +16,10 @@ import {
   type RoundPlan,
   type UserSettings,
 } from '@geo/shared';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
 import {
   chooseFeedbackPlacement,
+  clampFeedbackPosition,
   type FeedbackDock,
   type FeedbackValign,
 } from '../feedback-dock.js';
@@ -50,9 +51,11 @@ export function GameScreen({
   const [answeredResult, setAnsweredResult] = useState<QuestionResult | null>(null);
   const [feedbackDock, setFeedbackDock] = useState<FeedbackDock>('right');
   const [feedbackValign, setFeedbackValign] = useState<FeedbackValign>('center');
+  const [feedbackDragPos, setFeedbackDragPos] = useState<{ left: number; top: number } | null>(null);
   const mapRef = useRef<WorldMapHandle | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const feedbackRef = useRef<HTMLDivElement | null>(null);
+  const dragOffsetRef = useRef<{ dx: number; dy: number } | null>(null);
 
   const currentQuestion = plan.questions[currentIndex] ?? plan.questions[0]!;
   const timeLimitMs = currentQuestion.timeLimitMs;
@@ -104,6 +107,7 @@ export function GameScreen({
     isAnsweredRef.current = false;
     questionStartRef.current = Date.now();
     setAnsweredResult(null);
+    setFeedbackDragPos(null);
     setRemainingMs(nextQuestion.timeLimitMs);
     setCurrentIndex(nextIdx);
   }, [currentIndex, onFinishRound, plan.questions]);
@@ -229,6 +233,7 @@ export function GameScreen({
     if (answeredResult === null) return;
 
     const placeModal = () => {
+      if (feedbackDragPos) return;
       const stage = stageRef.current;
       const map = mapRef.current;
       const modal = feedbackRef.current;
@@ -260,7 +265,60 @@ export function GameScreen({
     return () => {
       window.removeEventListener('resize', placeModal);
     };
-  }, [answeredResult, currentQuestion.point]);
+  }, [answeredResult, currentQuestion.point, feedbackDragPos]);
+
+  const moveFeedbackToPointer = (clientX: number, clientY: number) => {
+    const offset = dragOffsetRef.current;
+    const stage = stageRef.current;
+    const modal = feedbackRef.current;
+    if (!offset || !stage || !modal) return;
+    const stageRect = stage.getBoundingClientRect();
+    const modalRect = modal.getBoundingClientRect();
+    setFeedbackDragPos(
+      clampFeedbackPosition({
+        left: clientX - stageRect.left - offset.dx,
+        top: clientY - stageRect.top - offset.dy,
+        stageWidth: stageRect.width,
+        stageHeight: stageRect.height,
+        modalWidth: modalRect.width,
+        modalHeight: modalRect.height,
+      }),
+    );
+  };
+
+  const stopFeedbackDrag = () => {
+    dragOffsetRef.current = null;
+  };
+
+  const handleFeedbackPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest('button')) return;
+    const stage = stageRef.current;
+    const modal = feedbackRef.current;
+    if (!stage || !modal) return;
+    const stageRect = stage.getBoundingClientRect();
+    const modalRect = modal.getBoundingClientRect();
+    dragOffsetRef.current = {
+      dx: event.clientX - modalRect.left,
+      dy: event.clientY - modalRect.top,
+    };
+    setFeedbackDragPos({
+      left: modalRect.left - stageRect.left,
+      top: modalRect.top - stageRect.top,
+    });
+    const onMove = (moveEvent: globalThis.PointerEvent) => {
+      moveFeedbackToPointer(moveEvent.clientX, moveEvent.clientY);
+    };
+    const onUp = () => {
+      stopFeedbackDrag();
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    modal.setPointerCapture?.(event.pointerId);
+  };
 
   const markers = answeredResult
     ? {
@@ -351,9 +409,18 @@ export function GameScreen({
             data-grade={questionGrade}
             data-dock={feedbackDock}
             data-valign={feedbackValign}
-            className={`question-feedback-modal grade-${questionGrade} dock-${feedbackDock} valign-${feedbackValign}`}
+            data-dragged={feedbackDragPos ? 'true' : undefined}
+            className={`question-feedback-modal grade-${questionGrade} dock-${feedbackDock} valign-${feedbackValign}${
+              feedbackDragPos ? ' is-dragged' : ''
+            }`}
+            style={
+              feedbackDragPos
+                ? { left: `${feedbackDragPos.left}px`, top: `${feedbackDragPos.top}px` }
+                : undefined
+            }
             role="dialog"
             aria-live="polite"
+            onPointerDown={handleFeedbackPointerDown}
           >
             <div data-testid="feedback-grade" className="feedback-grade-title">
               {questionGradeLabel}

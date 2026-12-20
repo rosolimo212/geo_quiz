@@ -35,6 +35,51 @@ export const DEFAULT_MAP_STYLE: MapStyle = {
   palette: 'midnight',
 };
 
+const FUNNY_NICKNAMES: Record<Locale, readonly string[]> = {
+  ru: [
+    'Выхухоль',
+    'Игуана',
+    'Тушканчик',
+    'Капибара',
+    'Енот',
+    'Ленивец',
+    'Утконос',
+    'Аксолотль',
+    'Квокка',
+    'Нарвал',
+    'Ламантин',
+    'Дикобраз',
+    'Сурикат',
+    'Тапир',
+  ],
+  en: [
+    'Desman',
+    'Iguana',
+    'Jerboa',
+    'Capybara',
+    'Raccoon',
+    'Sloth',
+    'Platypus',
+    'Axolotl',
+    'Quokka',
+    'Narwhal',
+    'Manatee',
+    'Porcupine',
+    'Meerkat',
+    'Tapir',
+  ],
+};
+
+export function pickFunnyNickname(locale: Locale): string {
+  const names = FUNNY_NICKNAMES[locale];
+  const index = Math.floor(Math.random() * names.length);
+  return names[index] ?? names[0]!;
+}
+
+function isPlaceholderNickname(nickname: string): boolean {
+  return nickname.length === 0 || nickname === 'Player';
+}
+
 function generatePlayerId(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID();
@@ -95,7 +140,9 @@ function sanitizeSettings(raw: unknown, fallbackPlayerId?: string): UserSettings
     : 'dark';
 
   const rawNickname = typeof obj.nickname === 'string' ? obj.nickname.trim() : '';
-  const nickname = rawNickname.length > 0 ? rawNickname.slice(0, 32) : 'Player';
+  const nickname = isPlaceholderNickname(rawNickname)
+    ? pickFunnyNickname(locale)
+    : rawNickname.slice(0, 32);
 
   const rawPlayerId = typeof obj.playerId === 'string' ? obj.playerId.trim() : '';
   const playerId =

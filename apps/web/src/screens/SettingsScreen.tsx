@@ -8,7 +8,7 @@ import type {
   ThemeMode,
   UserSettings,
 } from '@geo/shared';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { WorldMap } from '../map/WorldMap.js';
 
 export interface SettingsScreenProps {
@@ -43,6 +43,10 @@ export function SettingsScreen({
   const [nicknameDraft, setNicknameDraft] = useState<string>(settings.nickname);
   const [resetNotice, setResetNotice] = useState<boolean>(false);
 
+  useEffect(() => {
+    setNicknameDraft(settings.nickname);
+  }, [settings.nickname]);
+
   const handleLocaleChange = (locale: Locale) => {
     onUpdateSettings({ locale });
   };
@@ -76,7 +80,7 @@ export function SettingsScreen({
 
   const handleReset = () => {
     onResetLocalData();
-    setNicknameDraft('Player');
+    setNicknameDraft(settings.nickname);
     setResetNotice(true);
   };
 

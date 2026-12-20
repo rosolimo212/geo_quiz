@@ -50,7 +50,7 @@
 | `round.order` | нет (`random`) | `random` или `fixed` |
 | `scoring` | да | `maxPoints`, `perfectRadiusKm`, `zeroRadiusKm`, `k`, `minTimeFactor` (формула — AGENTS.md, раздел 4) |
 | `allowOcean` | нет (`false`) | `true` — все точки могут лежать вне маски суши 1:110m |
-| `countryHint` | нет (`true`) | `false` — не показывать страну в вопросе, если у цели нет своей подсказки (стадионы, D38) |
+| `countryHint` | нет (`true`) | `false` — не показывать страну в вопросе: своей подсказки нет (стадионы, D38) или из «город, страна» остаётся только город (достопримечательности, D40) |
 | `source` | да | Источник фактов (раздел 3) |
 | `ids.prefix`, `ids.from` | нет | Как строится id цели: `prefix` + QID (`q243`) или + код страны (`ru`). По умолчанию `"<id>-"` + QID |
 | `tiers.by` | да | Пока только `sitelinks` |
