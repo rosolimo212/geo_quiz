@@ -1,7 +1,7 @@
 // Игровой экран (GameScreen): компактный HUD (высота от короткой стороны экрана, D32) +
 // карта региона раунда во весь остаток экрана.
 // В HUD — текст задания темы (plan.task), вопрос и подсказка. После клика по карте (или таймаута)
-// показывает центральное окошко с правильным ответом, расстоянием, оценкой (D18) и очками.
+// показывает окошко сбоку (D39) с правильным ответом, расстоянием, оценкой (D18) и очками.
 
 import type { I18nDictionary } from '@geo/content';
 import {
@@ -16,10 +16,15 @@ import {
   type RoundPlan,
   type UserSettings,
 } from '@geo/shared';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  chooseFeedbackPlacement,
+  type FeedbackDock,
+  type FeedbackValign,
+} from '../feedback-dock.js';
 import { formatText } from '../i18n-format.js';
 import { updateGeoRuntimeState } from '../invariants.js';
-import { WorldMap } from '../map/WorldMap.js';
+import { WorldMap, type WorldMapHandle } from '../map/WorldMap.js';
 import { localGameClient } from '../services/local-game-client.js';
 
 const TIMER_TICK_MS = 100;
@@ -43,6 +48,11 @@ export function GameScreen({
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [currentScore, setCurrentScore] = useState<number>(0);
   const [answeredResult, setAnsweredResult] = useState<QuestionResult | null>(null);
+  const [feedbackDock, setFeedbackDock] = useState<FeedbackDock>('right');
+  const [feedbackValign, setFeedbackValign] = useState<FeedbackValign>('center');
+  const mapRef = useRef<WorldMapHandle | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const feedbackRef = useRef<HTMLDivElement | null>(null);
 
   const currentQuestion = plan.questions[currentIndex] ?? plan.questions[0]!;
   const timeLimitMs = currentQuestion.timeLimitMs;
@@ -214,6 +224,44 @@ export function GameScreen({
 
   const isLastQuestion = currentIndex >= plan.questions.length - 1;
 
+  // Окно результата уводим влево или вправо, чтобы были видны точка тапа и точка цели (D39)
+  useLayoutEffect(() => {
+    if (answeredResult === null) return;
+
+    const placeModal = () => {
+      const stage = stageRef.current;
+      const map = mapRef.current;
+      const modal = feedbackRef.current;
+      if (!stage || !map || !modal) return;
+      const stageRect = stage.getBoundingClientRect();
+      const markers: { x: number; y: number; role: 'tap' | 'target' }[] = [];
+      const targetPx = map.toClient(currentQuestion.point);
+      if (targetPx) {
+        markers.push({ x: targetPx.x - stageRect.left, y: targetPx.y - stageRect.top, role: 'target' });
+      }
+      if (answeredResult.tap) {
+        const tapPx = map.toClient(answeredResult.tap);
+        if (tapPx) markers.push({ x: tapPx.x - stageRect.left, y: tapPx.y - stageRect.top, role: 'tap' });
+      }
+      const modalRect = modal.getBoundingClientRect();
+      const next = chooseFeedbackPlacement({
+        stageWidth: stageRect.width,
+        stageHeight: stageRect.height,
+        modalWidth: modalRect.width,
+        modalHeight: modalRect.height,
+        markers,
+      });
+      setFeedbackDock((prev) => (prev === next.dock ? prev : next.dock));
+      setFeedbackValign((prev) => (prev === next.valign ? prev : next.valign));
+    };
+
+    placeModal();
+    window.addEventListener('resize', placeModal);
+    return () => {
+      window.removeEventListener('resize', placeModal);
+    };
+  }, [answeredResult, currentQuestion.point]);
+
   const markers = answeredResult
     ? {
         tap: answeredResult.tap,
@@ -284,8 +332,9 @@ export function GameScreen({
         </div>
       </header>
 
-      <div data-testid="game-map-stage" className="game-map-stage">
+      <div data-testid="game-map-stage" className="game-map-stage" ref={stageRef}>
         <WorldMap
+          ref={mapRef}
           style={settings.mapStyle}
           region={plan.region}
           perfectRadiusKm={plan.scoring.perfectRadiusKm}
@@ -297,9 +346,12 @@ export function GameScreen({
 
         {answeredResult !== null && questionGrade !== null && (
           <div
+            ref={feedbackRef}
             data-testid="question-feedback"
             data-grade={questionGrade}
-            className={`question-feedback-modal grade-${questionGrade}`}
+            data-dock={feedbackDock}
+            data-valign={feedbackValign}
+            className={`question-feedback-modal grade-${questionGrade} dock-${feedbackDock} valign-${feedbackValign}`}
             role="dialog"
             aria-live="polite"
           >
@@ -333,21 +385,29 @@ export function GameScreen({
 
             {answeredResult.facts && answeredResult.facts.length > 0 && (
               <dl data-testid="feedback-facts" className="feedback-facts">
-                {answeredResult.facts.map((fact, index) => (
-                  <div key={`${fact.type}-${index}`} className="feedback-fact">
-                    <dt>{dict.facts[fact.type]}</dt>
-                    <dd>
-                      {formatFactValue(fact, settings.locale)}
-                      {fact.type === 'netWorth' && fact.date ? (
-                        <span className="feedback-fact-source">
-                          {formatText(dict.facts.netWorthSource, {
-                            date: formatFactDate(fact.date, settings.locale),
-                          })}
-                        </span>
-                      ) : null}
-                    </dd>
-                  </div>
-                ))}
+                {[...answeredResult.facts]
+                  .sort((a, b) => Number(b.type === 'blurb') - Number(a.type === 'blurb'))
+                  .map((fact, index) =>
+                    fact.type === 'blurb' ? (
+                      <div key={`${fact.type}-${index}`} className="feedback-fact-blurb">
+                        {formatFactValue(fact, settings.locale)}
+                      </div>
+                    ) : (
+                      <div key={`${fact.type}-${index}`} className="feedback-fact">
+                        <dt>{dict.facts[fact.type]}</dt>
+                        <dd>
+                          {formatFactValue(fact, settings.locale)}
+                          {fact.type === 'netWorth' && fact.date ? (
+                            <span className="feedback-fact-source">
+                              {formatText(dict.facts.netWorthSource, {
+                                date: formatFactDate(fact.date, settings.locale),
+                              })}
+                            </span>
+                          ) : null}
+                        </dd>
+                      </div>
+                    ),
+                  )}
               </dl>
             )}
 

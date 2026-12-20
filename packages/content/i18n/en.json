@@ -161,6 +161,9 @@
     "netWorth": "Net worth",
     "netWorthSource": "according to Wikidata, {date}",
     "homeTeams": "Home teams",
-    "capacity": "Capacity"
+    "capacity": "Capacity",
+    "blurb": "About",
+    "style": "Style",
+    "built": "Built"
   }
 }

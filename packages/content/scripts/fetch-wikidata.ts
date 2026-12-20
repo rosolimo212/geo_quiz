@@ -111,6 +111,45 @@ async function enrichCapitalPopulation(rows: WikidataRow[]): Promise<void> {
   console.log(`[fetch:wikidata] capitals: population filled for ${filled} row(s)`);
 }
 
+// Описание, стиль и год достопримечательностей — отдельным запросом: вместе с основным Wikidata не успевает.
+async function enrichLandmarkFacts(rows: WikidataRow[]): Promise<void> {
+  const qids = [...new Set(rows.map((r) => r.item).filter((id): id is string => Boolean(id)))];
+  const values = qids.map((id) => `wd:${id}`).join(' ');
+  const query = `SELECT ?item ?descEn ?descRu ?styleEn ?styleRu ?builtYear WHERE {
+    VALUES ?item { ${values} }
+    OPTIONAL { ?item schema:description ?descEn FILTER(LANG(?descEn) = "en") }
+    OPTIONAL { ?item schema:description ?descRu FILTER(LANG(?descRu) = "ru") }
+    OPTIONAL {
+      SELECT ?item (SAMPLE(?stEn) AS ?styleEn) (SAMPLE(?stRu) AS ?styleRu) WHERE {
+        ?item wdt:P149 ?style .
+        ?style rdfs:label ?stEn FILTER(LANG(?stEn) = "en")
+        OPTIONAL { ?style rdfs:label ?stRu FILTER(LANG(?stRu) = "ru") }
+      } GROUP BY ?item
+    }
+    OPTIONAL {
+      SELECT ?item (MIN(?y) AS ?builtYear) WHERE {
+        ?item wdt:P571 ?inception .
+        BIND(YEAR(?inception) AS ?y)
+      } GROUP BY ?item
+    }
+  }`;
+  console.log(`[fetch:wikidata] europe-landmarks: descriptions for ${qids.length} places…`);
+  const extra = normalizeBindings(await runSparql(query));
+  const byItem = new Map(extra.map((r) => [r.item, r]));
+  let filled = 0;
+  for (const row of rows) {
+    const found = row.item ? byItem.get(row.item) : undefined;
+    if (!found) continue;
+    if (found.descEn) row.descEn = found.descEn;
+    if (found.descRu) row.descRu = found.descRu;
+    if (found.styleEn) row.styleEn = found.styleEn;
+    if (found.styleRu) row.styleRu = found.styleRu;
+    if (found.builtYear) row.builtYear = found.builtYear;
+    if (found.descEn) filled += 1;
+  }
+  console.log(`[fetch:wikidata] europe-landmarks: descriptions filled for ${filled} row(s)`);
+}
+
 async function fetchPack(pack: PackConfig): Promise<void> {
   const query = buildPackQuery(pack);
   console.log(`[fetch:wikidata] ${pack.id}: querying Wikidata…`);
@@ -118,6 +157,9 @@ async function fetchPack(pack: PackConfig): Promise<void> {
   const rows = normalizeBindings(bindings);
   if (pack.id === 'capitals') {
     await enrichCapitalPopulation(rows);
+  }
+  if (pack.id === 'europe-landmarks') {
+    await enrichLandmarkFacts(rows);
   }
   const cache: WikidataCache = {
     packId: pack.id,

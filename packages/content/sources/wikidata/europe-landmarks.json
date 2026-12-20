@@ -1,7 +1,7 @@
 {
   "packId": "europe-landmarks",
-  "fetchedAt": "2026-12-20T14:24:14.673Z",
-  "queryHash": "c55578a8c911cf73",
+  "fetchedAt": "2026-12-20T16:32:03.532Z",
+  "queryHash": "93b281820278347d",
   "rows": [
     {
       "countryCode": "FR",
@@ -14,7 +14,10 @@
       "lon": "2.294479",
       "nameEn": "Eiffel Tower",
       "nameRu": "Эйфелева башня",
-      "sitelinks": "193"
+      "sitelinks": "193",
+      "descEn": "tower located on the Champ de Mars in Paris, France",
+      "descRu": "архитектурная достопримечательность Парижа",
+      "builtYear": "1887"
     },
     {
       "countryCode": "IT",
@@ -27,7 +30,9 @@
       "lon": "14.42919",
       "nameEn": "Mount Vesuvius",
       "nameRu": "Везувий",
-      "sitelinks": "136"
+      "sitelinks": "136",
+      "descEn": "active stratovolcano in the Gulf of Naples, Italy",
+      "descRu": "вулкан на юге Италии"
     },
     {
       "countryCode": "FR",
@@ -40,7 +45,9 @@
       "lon": "6.865",
       "nameEn": "Mont Blanc",
       "nameRu": "Монблан",
-      "sitelinks": "128"
+      "sitelinks": "128",
+      "descEn": "highest mountain in the Alps",
+      "descRu": "гора в Западных Альпах"
     },
     {
       "countryCode": "CH",
@@ -53,7 +60,9 @@
       "lon": "7.658611111",
       "nameEn": "Matterhorn",
       "nameRu": "Маттерхорн",
-      "sitelinks": "93"
+      "sitelinks": "93",
+      "descEn": "4,478 m mountain between Zermatt (Valais, Switzerland) and Valtournenche (Aosta Valley, Italy)",
+      "descRu": "гора в Альпах"
     },
     {
       "countryCode": "FR",
@@ -66,7 +75,12 @@
       "lon": "2.120277777",
       "nameEn": "Palace of Versailles",
       "nameRu": "Версаль",
-      "sitelinks": "109"
+      "sitelinks": "109",
+      "descEn": "palace in Versailles, France and location of the Museum of the History of France",
+      "descRu": "французский дворцово-парковый ансамбль в пригороде Парижа",
+      "styleEn": "French Baroque architecture",
+      "styleRu": "французская архитектура барокко",
+      "builtYear": "1661"
     },
     {
       "countryCode": "FR",
@@ -79,7 +93,12 @@
       "lon": "2.3498",
       "nameEn": "Notre-Dame de Paris",
       "nameRu": "Собор Парижской Богоматери",
-      "sitelinks": "125"
+      "sitelinks": "125",
+      "descEn": "cathedral in Paris",
+      "descRu": "готический католический собор в Париже",
+      "styleEn": "French Gothic architecture",
+      "styleRu": "готическая архитектура Франции",
+      "builtYear": "1163"
     },
     {
       "countryCode": "DE",
@@ -92,7 +111,12 @@
       "lon": "10.749441807",
       "nameEn": "Neuschwanstein Castle",
       "nameRu": "Нойшванштайн",
-      "sitelinks": "93"
+      "sitelinks": "93",
+      "descEn": "castle in Bavaria, Germany, Europe",
+      "descRu": "замок баварского короля Людвига II около городка Фюссен и замка Хоэншвангау в юго-западной Баварии",
+      "styleEn": "Gothic Revival",
+      "styleRu": "неоготика",
+      "builtYear": "1869"
     },
     {
       "countryCode": "DE",
@@ -105,7 +129,12 @@
       "lon": "6.958333333",
       "nameEn": "Cologne Cathedral",
       "nameRu": "Кёльнский собор",
-      "sitelinks": "86"
+      "sitelinks": "86",
+      "descEn": "Roman-Catholic cathedral in Cologne, Germany",
+      "descRu": "католический храм в Кёльне, Германия",
+      "styleEn": "Gothic architecture",
+      "styleRu": "готическая архитектура",
+      "builtYear": "1248"
     },
     {
       "countryCode": "AT",
@@ -118,7 +147,12 @@
       "lon": "16.373256",
       "nameEn": "St. Stephen's Cathedral",
       "nameRu": "Собор Святого Стефана в Вене",
-      "sitelinks": "60"
+      "sitelinks": "60",
+      "descEn": "church in Vienna, Austria",
+      "descRu": "романо-готический собор в Вене",
+      "styleEn": "Romanesque architecture",
+      "styleRu": "романская архитектура",
+      "builtYear": "1137"
     },
     {
       "countryCode": "IT",
@@ -131,7 +165,12 @@
       "lon": "12.492222222",
       "nameEn": "Colosseum",
       "nameRu": "Колизей",
-      "sitelinks": "148"
+      "sitelinks": "148",
+      "descEn": "ancient Roman amphitheatre, a landmark of Rome, Italy",
+      "descRu": "амфитеатр в Риме, Италия",
+      "styleEn": "ancient Roman architecture",
+      "styleRu": "архитектура Древнего Рима",
+      "builtYear": "82"
     },
     {
       "countryCode": "HU",
@@ -144,7 +183,12 @@
       "lon": "19.045555555",
       "nameEn": "Hungarian Parliament Building",
       "nameRu": "Здание венгерского парламента",
-      "sitelinks": "57"
+      "sitelinks": "57",
+      "descEn": "Neo-Gothic government building and landmark in Budapest, Hungary",
+      "descRu": "памятник архитектуры в Будапеште",
+      "styleEn": "Gothic Revival",
+      "styleRu": "неоготика",
+      "builtYear": "2000"
     },
     {
       "countryCode": "TR",
@@ -157,7 +201,12 @@
       "lon": "28.98",
       "nameEn": "Hagia Sophia",
       "nameRu": "Собор Святой Софии",
-      "sitelinks": "152"
+      "sitelinks": "152",
+      "descEn": "mosque, museum, and former church in Istanbul, Turkey",
+      "descRu": "в прошлом музей, православный собор, ныне мечеть",
+      "styleEn": "Byzantine architecture",
+      "styleRu": "архитектура Византии",
+      "builtYear": "532"
     },
     {
       "countryCode": "VA",
@@ -170,7 +219,12 @@
       "lon": "12.453416666",
       "nameEn": "St. Peter's Basilica",
       "nameRu": "Собор Святого Петра",
-      "sitelinks": "133"
+      "sitelinks": "133",
+      "descEn": "church in Vatican City",
+      "descRu": "католический собор в Ватикане",
+      "styleEn": "Renaissance architecture",
+      "styleRu": "архитектура Возрождения",
+      "builtYear": "1506"
     },
     {
       "countryCode": "IT",
@@ -183,7 +237,10 @@
       "lon": "14.993220288",
       "nameEn": "Mount Etna",
       "nameRu": "Этна",
-      "sitelinks": "125"
+      "sitelinks": "125",
+      "descEn": "active stratovolcano on the east coast of Sicily, Italy",
+      "descRu": "вулкан на острове Сицилия (Италия)",
+      "builtYear": "-300000"
     },
     {
       "countryCode": "IT",
@@ -196,7 +253,11 @@
       "lon": "9.190578",
       "nameEn": "Milan Cathedral",
       "nameRu": "Миланский собор",
-      "sitelinks": "78"
+      "sitelinks": "78",
+      "descEn": "cathedral church of Milan, Italy",
+      "styleEn": "Flamboyant",
+      "styleRu": "пламенеющая готика",
+      "builtYear": "1386"
     },
     {
       "countryCode": "PL",
@@ -208,7 +269,11 @@
       "lat": "50.0544",
       "lon": "19.9366",
       "nameEn": "Wawel Castle",
-      "sitelinks": "33"
+      "sitelinks": "33",
+      "descEn": "castle in Krakow, the former royal seat",
+      "styleEn": "Romanesque architecture",
+      "styleRu": "романская архитектура",
+      "builtYear": "1001"
     },
     {
       "countryCode": "FR",
@@ -221,7 +286,10 @@
       "lon": "2.335833333",
       "nameEn": "Louvre",
       "nameRu": "Лувр",
-      "sitelinks": "171"
+      "sitelinks": "171",
+      "descEn": "art and archeology museum in Paris, France",
+      "descRu": "музей в Париже, Франция",
+      "builtYear": "1793"
     },
     {
       "countryCode": "FR",
@@ -234,7 +302,9 @@
       "lon": "-1.510277777",
       "nameEn": "Mont-Saint-Michel",
       "nameRu": "Мон-Сен-Мишель",
-      "sitelinks": "97"
+      "sitelinks": "97",
+      "descEn": "French commune in the Manche department",
+      "descRu": "коммуна Франции"
     },
     {
       "countryCode": "FR",
@@ -247,7 +317,12 @@
       "lon": "2.34295",
       "nameEn": "Sacré-Cœur",
       "nameRu": "Базилика Сакре-Кёр",
-      "sitelinks": "61"
+      "sitelinks": "61",
+      "descEn": "Roman Catholic church in Paris, France",
+      "descRu": "Римская католическая церковь в Париже, Франция",
+      "styleEn": "Romanesque Revival architecture",
+      "styleRu": "неороманский стиль",
+      "builtYear": "1875"
     },
     {
       "countryCode": "ES",
@@ -260,7 +335,12 @@
       "lon": "-4.779341634",
       "nameEn": "Mosque-Cathedral of Cordoba",
       "nameRu": "Мескита",
-      "sitelinks": "62"
+      "sitelinks": "62",
+      "descEn": "cathedral (former mosque) in Cordoba, Spain",
+      "descRu": "собор Римской католической церкви в Кордобе, в прошлом мечеть Кордовского Эмирата",
+      "styleEn": "Islamic architecture",
+      "styleRu": "исламская архитектура",
+      "builtYear": "786"
     },
     {
       "countryCode": "ES",
@@ -273,7 +353,12 @@
       "lon": "-4.779722222",
       "nameEn": "Mosque-Cathedral of Cordoba",
       "nameRu": "Мескита",
-      "sitelinks": "62"
+      "sitelinks": "62",
+      "descEn": "cathedral (former mosque) in Cordoba, Spain",
+      "descRu": "собор Римской католической церкви в Кордобе, в прошлом мечеть Кордовского Эмирата",
+      "styleEn": "Islamic architecture",
+      "styleRu": "исламская архитектура",
+      "builtYear": "786"
     },
     {
       "countryCode": "RU",
@@ -286,7 +371,10 @@
       "lon": "30.316666666",
       "nameEn": "Peter and Paul Fortress",
       "nameRu": "Петропавловская крепость",
-      "sitelinks": "53"
+      "sitelinks": "53",
+      "descEn": "original citadel of St. Petersburg, Russia",
+      "descRu": "крепость в Санкт-Петербурге",
+      "builtYear": "1703"
     },
     {
       "countryCode": "IT",
@@ -299,7 +387,12 @@
       "lon": "10.396624",
       "nameEn": "Leaning Tower of Pisa",
       "nameRu": "Пизанская башня",
-      "sitelinks": "119"
+      "sitelinks": "119",
+      "descEn": "cathedral bell tower in Pisa, Italy",
+      "descRu": "колокольная башня с заметным углом наклона, достопримечательность итальянского города Пиза",
+      "styleEn": "Romanesque architecture",
+      "styleRu": "романская архитектура",
+      "builtYear": "1173"
     },
     {
       "countryCode": "GB",
@@ -312,7 +405,12 @@
       "lon": "-1.826111111",
       "nameEn": "Stonehenge",
       "nameRu": "Стоунхендж",
-      "sitelinks": "136"
+      "sitelinks": "136",
+      "descEn": "Neolithic henge monument in Amesbury, Wiltshire, England, UK",
+      "descRu": "внесённое в список Всемирного наследия каменное мегалитическое сооружение в графстве Уилтшир (Англия)",
+      "styleEn": "prehistoric Britain",
+      "styleRu": "Доисторические Британские острова",
+      "builtYear": "-3000"
     },
     {
       "countryCode": "GB",
@@ -325,7 +423,12 @@
       "lon": "-0.12457",
       "nameEn": "Big Ben",
       "nameRu": "Биг-Бен",
-      "sitelinks": "88"
+      "sitelinks": "88",
+      "descEn": "tower of the Palace of Westminster, London containing the bell Big Ben",
+      "descRu": "Башня Елизаветы",
+      "styleEn": "Gothic Revival",
+      "styleRu": "неоготика",
+      "builtYear": "1843"
     },
     {
       "countryCode": "GB",
@@ -338,7 +441,12 @@
       "lon": "-0.142",
       "nameEn": "Buckingham Palace",
       "nameRu": "Букингемский дворец",
-      "sitelinks": "95"
+      "sitelinks": "95",
+      "descEn": "official London residence and principal workplace of the British monarch",
+      "descRu": "официальная лондонская резиденция британских монархов",
+      "styleEn": "Neoclassical architecture",
+      "styleRu": "архитектура неоклассицизма",
+      "builtYear": "1703"
     },
     {
       "countryCode": "RU",
@@ -351,7 +459,9 @@
       "lon": "42.437875",
       "nameEn": "Mount Elbrus",
       "nameRu": "Эльбрус",
-      "sitelinks": "113"
+      "sitelinks": "113",
+      "descEn": "highest mountain of the Caucasus and highest mountain in Europe",
+      "descRu": "гора на Кавказе, самая высокая в России и Европе"
     },
     {
       "countryCode": "NO",
@@ -364,7 +474,12 @@
       "lon": "10.753611111",
       "nameEn": "Oslo Opera House",
       "nameRu": "Оперный театр Осло",
-      "sitelinks": "44"
+      "sitelinks": "44",
+      "descEn": "opera house in Oslo, Norway",
+      "descRu": "национальный оперный театр Норвегии, расположенный в центре Осло",
+      "styleEn": "postmodern architecture",
+      "styleRu": "архитектура постмодернизма",
+      "builtYear": "2008"
     },
     {
       "countryCode": "BG",
@@ -377,7 +492,12 @@
       "lon": "23.332969444",
       "nameEn": "Alexander Nevsky Cathedral",
       "nameRu": "Александро-Невский собор",
-      "sitelinks": "52"
+      "sitelinks": "52",
+      "descEn": "Bulgarian Orthodox cathedral in Sofia, Bulgaria",
+      "descRu": "православный собор в Софии, Болгария",
+      "styleEn": "Byzantine Revival architecture",
+      "styleRu": "неовизантийский стиль",
+      "builtYear": "1882"
     },
     {
       "countryCode": "IT",
@@ -390,7 +510,10 @@
       "lon": "14.489722222",
       "nameEn": "Pompeii",
       "nameRu": "Помпеи",
-      "sitelinks": "122"
+      "sitelinks": "122",
+      "descEn": "ancient Roman city near modern Naples, Italy",
+      "descRu": "древнеримский город недалеко от Неаполя, погребённый под слоем вулканического пепла в результате извержения Везувия в 79 году н. э.",
+      "builtYear": "-600"
     },
     {
       "countryCode": "ES",
@@ -403,7 +526,12 @@
       "lon": "-3.58821",
       "nameEn": "Alhambra",
       "nameRu": "Альгамбра",
-      "sitelinks": "96"
+      "sitelinks": "96",
+      "descEn": "palace and fortress complex in Granada, Andalusia, Spain",
+      "descRu": "архитектурно-парковый ансамбль в Испании",
+      "styleEn": "Art of Al-Andalus",
+      "styleRu": "испано-мавританское искусство",
+      "builtYear": "1239"
     },
     {
       "countryCode": "ES",
@@ -416,7 +544,12 @@
       "lon": "2.17433",
       "nameEn": "Basilica and Expiatory Church of the Holy Family",
       "nameRu": "Саграда Фамилия",
-      "sitelinks": "110"
+      "sitelinks": "110",
+      "descEn": "basilica under construction since 1882 in Barcelona, Spain",
+      "descRu": "церковь в Барселоне",
+      "styleEn": "Gothic Revival",
+      "styleRu": "неоготика",
+      "builtYear": "1882"
     },
     {
       "countryCode": "GB",
@@ -429,7 +562,9 @@
       "lon": "-4.45",
       "nameEn": "Loch Ness",
       "nameRu": "Лох-Несс",
-      "sitelinks": "80"
+      "sitelinks": "80",
+      "descEn": "lake in Highland, Scotland, UK, outflows via Loch Dochfour to the River Ness and Caledonian Canal",
+      "descRu": "глубокое пресноводное шотландское озеро"
     },
     {
       "countryCode": "FR",
@@ -442,7 +577,12 @@
       "lon": "2.29504",
       "nameEn": "Arc de Triomphe",
       "nameRu": "Триумфальная арка",
-      "sitelinks": "86"
+      "sitelinks": "86",
+      "descEn": "triumphal arch in Paris",
+      "descRu": "исторический памятник во Франции",
+      "styleEn": "Neoclassical architecture",
+      "styleRu": "архитектура неоклассицизма",
+      "builtYear": "1836"
     },
     {
       "countryCode": "PT",
@@ -455,7 +595,11 @@
       "lon": "-9.390555555",
       "nameEn": "Pena Palace",
       "nameRu": "Дворец Пена",
-      "sitelinks": "41"
+      "sitelinks": "41",
+      "descEn": "palace in Sintra, Portugal",
+      "styleEn": "Moorish Revival architecture",
+      "styleRu": "неомавританский стиль",
+      "builtYear": "1838"
     },
     {
       "countryCode": "PL",
@@ -468,7 +612,12 @@
       "lon": "19.027777777",
       "nameEn": "Malbork Castle",
       "nameRu": "Мариенбург",
-      "sitelinks": "58"
+      "sitelinks": "58",
+      "descEn": "castle built in Prussia (now Poland) by the Teutonic Knights",
+      "descRu": "замок, построенный в Пруссии (ныне Польша) рыцарями Тевтонского ордена",
+      "styleEn": "Gothic architecture",
+      "styleRu": "готическая архитектура",
+      "builtYear": "1270"
     },
     {
       "countryCode": "LV",
@@ -481,7 +630,11 @@
       "lon": "24.10691667",
       "nameEn": "House of the Blackheads",
       "nameRu": "Дом Черноголовых",
-      "sitelinks": "37"
+      "sitelinks": "37",
+      "descEn": "building situated in the old town of Riga, Latvia",
+      "styleEn": "baroque architecture",
+      "styleRu": "архитектура барокко",
+      "builtYear": "1334"
     },
     {
       "countryCode": "GR",
@@ -494,7 +647,9 @@
       "lon": "22.501666666",
       "nameEn": "Delphi",
       "nameRu": "Дельфы",
-      "sitelinks": "88"
+      "sitelinks": "88",
+      "descEn": "ancient town in Fokida, Greece",
+      "descRu": "античный город в Греции"
     },
     {
       "countryCode": "GR",
@@ -507,7 +662,10 @@
       "lon": "22.35",
       "nameEn": "Mount Olympus",
       "nameRu": "Олимп",
-      "sitelinks": "111"
+      "sitelinks": "111",
+      "descEn": "mountain in Elassona municipality, Greece",
+      "descRu": "горный массив в Греции",
+      "builtYear": "1938"
     },
     {
       "countryCode": "DE",
@@ -520,7 +678,12 @@
       "lon": "13.377722222",
       "nameEn": "Brandenburg Gate",
       "nameRu": "Бранденбургские ворота",
-      "sitelinks": "86"
+      "sitelinks": "86",
+      "descEn": "triumphal arch in Berlin, Germany",
+      "descRu": "триумфальная арка, архитектурный памятник в центре Берлина, символ города",
+      "styleEn": "Greek Revival architecture",
+      "styleRu": "неогреческий стиль",
+      "builtYear": "1791"
     },
     {
       "countryCode": "GB",
@@ -533,7 +696,12 @@
       "lon": "-0.075277777",
       "nameEn": "Tower Bridge",
       "nameRu": "Тауэрский мост",
-      "sitelinks": "86"
+      "sitelinks": "86",
+      "descEn": "bascule and suspension bridge in London",
+      "descRu": "мост в Лондоне, Великобритания",
+      "styleEn": "Gothic Revival",
+      "styleRu": "неоготика",
+      "builtYear": "1886"
     },
     {
       "countryCode": "IT",
@@ -546,7 +714,12 @@
       "lon": "12.476944444",
       "nameEn": "Pantheon",
       "nameRu": "Пантеон",
-      "sitelinks": "81"
+      "sitelinks": "81",
+      "descEn": "ancient Roman temple in Rome, Italy",
+      "descRu": "храм всех богов в Древнем Риме",
+      "styleEn": "ancient Roman architecture",
+      "styleRu": "архитектура Древнего Рима",
+      "builtYear": "128"
     },
     {
       "countryCode": "GB",
@@ -559,7 +732,9 @@
       "lon": "-6.511666666",
       "nameEn": "Giant's Causeway",
       "nameRu": "Мостовая гигантов",
-      "sitelinks": "75"
+      "sitelinks": "75",
+      "descEn": "rock formation on the Antrim coast of Northern Ireland",
+      "descRu": "базальтовое образование на побережье Северной Ирландии"
     },
     {
       "countryCode": "RU",
@@ -572,7 +747,12 @@
       "lon": "37.623055555",
       "nameEn": "St. Basil's Cathedral",
       "nameRu": "Храм Василия Блаженного",
-      "sitelinks": "79"
+      "sitelinks": "79",
+      "descEn": "church in Moscow",
+      "descRu": "православный храм в Москве",
+      "styleEn": "Russian architecture",
+      "styleRu": "русская архитектура",
+      "builtYear": "1555"
     },
     {
       "countryCode": "GR",
@@ -585,7 +765,10 @@
       "lon": "23.726111111",
       "nameEn": "Acropolis of Athens",
       "nameRu": "Афинский Акрополь",
-      "sitelinks": "97"
+      "sitelinks": "97",
+      "descEn": "ancient citadel above the city of Athens",
+      "descRu": "античная цитадель в Афинах, Греция",
+      "builtYear": "-500"
     },
     {
       "countryCode": "AT",
@@ -598,7 +781,12 @@
       "lon": "16.31227",
       "nameEn": "Schönbrunn Palace",
       "nameRu": "Шёнбрунн",
-      "sitelinks": "66"
+      "sitelinks": "66",
+      "descEn": "palace in Vienna, Austria",
+      "descRu": "дворец в Вене, Австрия",
+      "styleEn": "Baroque",
+      "styleRu": "барокко",
+      "builtYear": "1638"
     },
     {
       "countryCode": "RU",
@@ -611,7 +799,10 @@
       "lon": "30.313611111",
       "nameEn": "Hermitage Museum",
       "nameRu": "Эрмитаж",
-      "sitelinks": "88"
+      "sitelinks": "88",
+      "descEn": "museum in Saint Petersburg, Russia",
+      "descRu": "российский художественный и культурно-исторический музей",
+      "builtYear": "1764"
     },
     {
       "countryCode": "RU",
@@ -624,7 +815,10 @@
       "lon": "37.617777777",
       "nameEn": "Kremlin",
       "nameRu": "Московский Кремль",
-      "sitelinks": "99"
+      "sitelinks": "99",
+      "descEn": "fortified complex in Moscow, Russia",
+      "descRu": "крепость в центре Москвы",
+      "builtYear": "1420"
     },
     {
       "countryCode": "DE",
@@ -637,7 +831,12 @@
       "lon": "13.038626",
       "nameEn": "Sanssouci",
       "nameRu": "Сан-Суси",
-      "sitelinks": "53"
+      "sitelinks": "53",
+      "descEn": "palace in Potsdam, Brandenburg, Germany",
+      "descRu": "дворец в Потсдаме",
+      "styleEn": "Frederician Rococo",
+      "styleRu": "фридерицианское рококо",
+      "builtYear": "1745"
     },
     {
       "countryCode": "DE",
@@ -650,7 +849,12 @@
       "lon": "13.0384999",
       "nameEn": "Sanssouci",
       "nameRu": "Сан-Суси",
-      "sitelinks": "53"
+      "sitelinks": "53",
+      "descEn": "palace in Potsdam, Brandenburg, Germany",
+      "descRu": "дворец в Потсдаме",
+      "styleEn": "Frederician Rococo",
+      "styleRu": "фридерицианское рококо",
+      "builtYear": "1745"
     },
     {
       "countryCode": "NO",
@@ -663,7 +867,9 @@
       "lon": "5.323333333",
       "nameEn": "Bryggen",
       "nameRu": "Брюгген",
-      "sitelinks": "47"
+      "sitelinks": "47",
+      "descEn": "series of Hanseatic commercial buildings in Bergen, Norway",
+      "descRu": "ганзейские торговые здания в Бергене, Норвегия"
     },
     {
       "countryCode": "DE",
@@ -676,7 +882,12 @@
       "lon": "13.741666666",
       "nameEn": "Church of Our Lady",
       "nameRu": "Фрауэнкирхе",
-      "sitelinks": "48"
+      "sitelinks": "48",
+      "descEn": "Lutheran church in Dresden, Germany",
+      "descRu": "церковь в Дрездене",
+      "styleEn": "baroque architecture",
+      "styleRu": "архитектура барокко",
+      "builtYear": "1726"
     },
     {
       "countryCode": "RO",
@@ -689,7 +900,12 @@
       "lon": "26.0875",
       "nameEn": "Palace of the Parliament",
       "nameRu": "Дворец парламента",
-      "sitelinks": "45"
+      "sitelinks": "45",
+      "descEn": "multi-purpose building in Romania",
+      "descRu": "административное здание в Бухаресте",
+      "styleEn": "Neoclassical architecture",
+      "styleRu": "архитектура неоклассицизма",
+      "builtYear": "1985"
     },
     {
       "countryCode": "PL",
@@ -702,7 +918,12 @@
       "lon": "21.006388888",
       "nameEn": "Palace of Culture and Science",
       "nameRu": "Дворец культуры и науки",
-      "sitelinks": "51"
+      "sitelinks": "51",
+      "descEn": "high-rise building and house of culture in Warsaw, Poland",
+      "descRu": "сталинская высотка в Варшаве",
+      "styleEn": "socialist realism",
+      "styleRu": "социалистический реализм",
+      "builtYear": "1955"
     },
     {
       "countryCode": "IT",
@@ -715,7 +936,12 @@
       "lon": "12.339722222",
       "nameEn": "St Mark's Basilica",
       "nameRu": "Собор Святого Марка",
-      "sitelinks": "65"
+      "sitelinks": "65",
+      "descEn": "church in Venice, Italy",
+      "descRu": "собор в Венеции",
+      "styleEn": "Romanesque architecture",
+      "styleRu": "романская архитектура",
+      "builtYear": "828"
     },
     {
       "countryCode": "GR",
@@ -728,7 +954,10 @@
       "lon": "25.163156",
       "nameEn": "Knossos",
       "nameRu": "Кносс",
-      "sitelinks": "72"
+      "sitelinks": "72",
+      "descEn": "ancient Minoan through Roman administrative center and city",
+      "descRu": "древний минойский город",
+      "builtYear": "-6999"
     },
     {
       "countryCode": "GR",
@@ -741,7 +970,10 @@
       "lon": "25.163155555",
       "nameEn": "Knossos",
       "nameRu": "Кносс",
-      "sitelinks": "72"
+      "sitelinks": "72",
+      "descEn": "ancient Minoan through Roman administrative center and city",
+      "descRu": "древний минойский город",
+      "builtYear": "-6999"
     },
     {
       "countryCode": "ES",
@@ -754,7 +986,10 @@
       "lon": "-2.934099",
       "nameEn": "Guggenheim Museum Bilbao",
       "nameRu": "Музей Гуггенхайма в Бильбао",
-      "sitelinks": "68"
+      "sitelinks": "68",
+      "descEn": "Museum of modern and contemporary art in Bilbao, Spain",
+      "descRu": "музей современного искусства в Бильбао, Испания.",
+      "builtYear": "1997"
     },
     {
       "countryCode": "BE",
@@ -766,7 +1001,12 @@
       "lat": "50.895",
       "lon": "4.341388888",
       "nameRu": "Атомиум",
-      "sitelinks": "53"
+      "sitelinks": "53",
+      "descEn": "architectural landmark originally constructed as the centerpiece for Expo 58 in Brussels, Belgium",
+      "descRu": "сооружение в Брюсселе, достопримечательность города",
+      "styleEn": "surrealism",
+      "styleRu": "сюрреализм",
+      "builtYear": "1958"
     },
     {
       "countryCode": "IT",
@@ -779,7 +1019,11 @@
       "lon": "12.483312638",
       "nameEn": "Trevi Fountain",
       "nameRu": "Фонтан Треви",
-      "sitelinks": "68"
+      "sitelinks": "68",
+      "descEn": "Baroque fountain in Rome, Italy",
+      "styleEn": "Italian Baroque architecture",
+      "styleRu": "итальянская архитектура барокко",
+      "builtYear": "1732"
     },
     {
       "countryCode": "BA",
@@ -792,7 +1036,11 @@
       "lon": "17.815027777",
       "nameEn": "Stari Most",
       "nameRu": "Старый мост",
-      "sitelinks": "61"
+      "sitelinks": "61",
+      "descEn": "bridge in Mostar over the river Neretva",
+      "styleEn": "Ottoman architecture",
+      "styleRu": "османская архитектура",
+      "builtYear": "1566"
     },
     {
       "countryCode": "FR",
@@ -805,7 +1053,10 @@
       "lon": "4.5355",
       "nameEn": "Pont du Gard",
       "nameRu": "Пон-дю-Гар",
-      "sitelinks": "59"
+      "sitelinks": "59",
+      "descEn": "ancient Roman aqueduct bridge that crosses the Gardon River in Vers-Pont-du-Gard, France",
+      "descRu": "самый высокий сохранившийся древнеримский акведук",
+      "builtYear": "50"
     },
     {
       "countryCode": "HR",
@@ -818,7 +1069,10 @@
       "lon": "15.616035",
       "nameEn": "Plitvice Lakes National Park",
       "nameRu": "Плитвицкие озёра",
-      "sitelinks": "71"
+      "sitelinks": "71",
+      "descEn": "national park of Croatia, a UNESCO World Heritage Site",
+      "descRu": "национальный парк в Хорватии; объект всемирного наследия ЮНЕСКО",
+      "builtYear": "1949"
     },
     {
       "countryCode": "NL",
@@ -831,7 +1085,10 @@
       "lon": "4.885277777",
       "nameEn": "Rijksmuseum",
       "nameRu": "Рейксмюсеум",
-      "sitelinks": "70"
+      "sitelinks": "70",
+      "descEn": "museum in Amsterdam, Netherlands",
+      "descRu": "национальный художественный музей в Амстердаме",
+      "builtYear": "1800"
     },
     {
       "countryCode": "IT",
@@ -844,7 +1101,12 @@
       "lon": "11.256944444",
       "nameEn": "Florence Cathedral",
       "nameRu": "Санта-Мария-дель-Фьоре",
-      "sitelinks": "71"
+      "sitelinks": "71",
+      "descEn": "13th-century cathedral in Florence, Italy",
+      "descRu": "собор во Флоренции",
+      "styleEn": "Renaissance architecture",
+      "styleRu": "архитектура Возрождения",
+      "builtYear": "1296"
     },
     {
       "countryCode": "CZ",
@@ -857,7 +1119,12 @@
       "lon": "14.4",
       "nameEn": "Prague Castle",
       "nameRu": "Пражский Град",
-      "sitelinks": "66"
+      "sitelinks": "66",
+      "descEn": "castle complex in Prague, Czech Republic, dating from the 9th century",
+      "descRu": "крупная средневековая крепость в Праге",
+      "styleEn": "Romanesque architecture",
+      "styleRu": "романская архитектура",
+      "builtYear": "900"
     },
     {
       "countryCode": "NO",
@@ -870,7 +1137,9 @@
       "lon": "7.080555555",
       "nameEn": "Geirangerfjord",
       "nameRu": "Гейрангер-фьорд",
-      "sitelinks": "58"
+      "sitelinks": "58",
+      "descEn": "fjord in Norway",
+      "descRu": "фьорд в регионе Суннмёре, расположенный в самой южной части фюльке Мёре-ог-Ромсдал в Норвегии"
     },
     {
       "countryCode": "CZ",
@@ -883,7 +1152,12 @@
       "lon": "14.411944444",
       "nameEn": "Charles Bridge",
       "nameRu": "Карлов мост",
-      "sitelinks": "62"
+      "sitelinks": "62",
+      "descEn": "bridge in Prague, Czech Republic",
+      "descRu": "мост в Праге",
+      "styleEn": "Gothic architecture",
+      "styleRu": "готическая архитектура",
+      "builtYear": "1357"
     },
     {
       "countryCode": "ES",
@@ -896,7 +1170,12 @@
       "lon": "-8.544444444",
       "nameEn": "Santiago de Compostela Cathedral",
       "nameRu": "Собор Святого Иакова",
-      "sitelinks": "66"
+      "sitelinks": "66",
+      "descEn": "Roman Catholic cathedral of the archdiocese of Santiago de Compostela in Galicia, Spain",
+      "descRu": "собор в Испании, Галисия, А-Корунья, Сантьяго-де-Компостела",
+      "styleEn": "Romanesque architecture",
+      "styleRu": "романская архитектура",
+      "builtYear": "801"
     },
     {
       "countryCode": "FR",
@@ -909,7 +1188,12 @@
       "lon": "1.517222222",
       "nameEn": "Château de Chambord",
       "nameRu": "Замок Шамбор",
-      "sitelinks": "55"
+      "sitelinks": "55",
+      "descEn": "castle in Chambord, Centre-Val de Loire, France",
+      "descRu": "замок (достопримечательность)",
+      "styleEn": "Renaissance architecture",
+      "styleRu": "архитектура Возрождения",
+      "builtYear": "1519"
     },
     {
       "countryCode": "BG",
@@ -922,7 +1206,10 @@
       "lon": "23.339551",
       "nameEn": "Rila Monastery",
       "nameRu": "Рильский монастырь",
-      "sitelinks": "51"
+      "sitelinks": "51",
+      "descEn": "Eastern Orthodox monastery in Bulgaria",
+      "descRu": "православный монастырь в Болгарии",
+      "builtYear": "946"
     },
     {
       "countryCode": "BY",
@@ -935,7 +1222,11 @@
       "lon": "26.472894444",
       "nameEn": "Mir Castle Complex",
       "nameRu": "Мирский замок",
-      "sitelinks": "49"
+      "sitelinks": "49",
+      "descEn": "castle in Mir, Belarus",
+      "descRu": "замок на западе Беларуси",
+      "styleEn": "Gothic architecture",
+      "styleRu": "готическая архитектура"
     },
     {
       "countryCode": "GB",
@@ -948,7 +1239,10 @@
       "lon": "-3.20073",
       "nameEn": "Edinburgh Castle",
       "nameRu": "Эдинбургский замок",
-      "sitelinks": "58"
+      "sitelinks": "58",
+      "descEn": "castle in Edinburgh, Scotland, UK",
+      "descRu": "замок в Эдинбурге, Шотландия, Великобритания",
+      "builtYear": "1200"
     },
     {
       "countryCode": "ES",
@@ -961,7 +1255,11 @@
       "lon": "2.152777777",
       "nameEn": "Park Güell",
       "nameRu": "Парк Гуэль",
-      "sitelinks": "55"
+      "sitelinks": "55",
+      "descEn": "public park system in Barcelona, Spain",
+      "descRu": "система общественных парков в Барселоне, Испания",
+      "styleEn": "Catalan modernism",
+      "styleRu": "каталонский модерн"
     },
     {
       "countryCode": "DK",
@@ -974,7 +1272,10 @@
       "lon": "12.59926",
       "nameEn": "The Little Mermaid",
       "nameRu": "Русалочка",
-      "sitelinks": "84"
+      "sitelinks": "84",
+      "descEn": "1913 bronze statue by Edvard Eriksen in Copenhagen, Denmark",
+      "descRu": "памятник в Копенгагене",
+      "builtYear": "1913"
     },
     {
       "countryCode": "PT",
@@ -987,7 +1288,12 @@
       "lon": "-9.215833333",
       "nameEn": "Belém Tower",
       "nameRu": "Торри-ди-Белен",
-      "sitelinks": "57"
+      "sitelinks": "57",
+      "descEn": "fortified tower located in the civil parish of Santa Maria de Belém in the municipality of Lisbon, Portugal",
+      "descRu": "башня в Лиссабоне, Португалия",
+      "styleEn": "Manueline",
+      "styleRu": "мануэлино",
+      "builtYear": "1515"
     },
     {
       "countryCode": "RU",
@@ -1000,7 +1306,12 @@
       "lon": "30.30595",
       "nameEn": "Saint Isaac's Cathedral",
       "nameRu": "Исаакиевский собор",
-      "sitelinks": "57"
+      "sitelinks": "57",
+      "descEn": "Russian Orthodox cathedral in St. Petersburg, Russia",
+      "descRu": "православный собор в Санкт-Петербурге, государственный музей",
+      "styleEn": "Neoclassical architecture in Russia",
+      "styleRu": "русский классицизм",
+      "builtYear": "1818"
     },
     {
       "countryCode": "BE",
@@ -1013,7 +1324,11 @@
       "lon": "4.35253815",
       "nameEn": "Grand-Place",
       "nameRu": "Гран-Плас",
-      "sitelinks": "56"
+      "sitelinks": "56",
+      "descEn": "main square in Brussels, Belgium",
+      "descRu": "историческая площадь в Брюсселе",
+      "styleEn": "Gothic architecture",
+      "styleRu": "готическая архитектура"
     },
     {
       "countryCode": "IS",
@@ -1026,7 +1341,9 @@
       "lon": "-20.299494",
       "nameEn": "Great Geysir",
       "nameRu": "Большой гейзер",
-      "sitelinks": "38"
+      "sitelinks": "38",
+      "descEn": "geyser in southwestern Iceland",
+      "descRu": "гейзер в Исландии"
     },
     {
       "countryCode": "ES",
@@ -1039,7 +1356,12 @@
       "lon": "-5.993095562",
       "nameEn": "Seville Cathedral",
       "nameRu": "Севильский собор",
-      "sitelinks": "63"
+      "sitelinks": "63",
+      "descEn": "Catholic cathedral in Seville, Spain, formerly a mosque",
+      "descRu": "католический кафедральный собор в Севилье",
+      "styleEn": "Gothic architecture",
+      "styleRu": "готическая архитектура",
+      "builtYear": "1402"
     },
     {
       "countryCode": "IE",
@@ -1052,7 +1374,9 @@
       "lon": "-9.470833333",
       "nameEn": "Cliffs of Moher",
       "nameRu": "утёсы Мохер",
-      "sitelinks": "48"
+      "sitelinks": "48",
+      "descEn": "cliffs in Western Ireland, on the Atlantic shore",
+      "descRu": "клиф (обрыв) на западе Ирландии, на берегу Атлантического океана"
     },
     {
       "countryCode": "UA",
@@ -1065,7 +1389,12 @@
       "lon": "30.558323",
       "nameEn": "Kyiv Pechersk Lavra",
       "nameRu": "Киево-Печерская лавра",
-      "sitelinks": "68"
+      "sitelinks": "68",
+      "descEn": "historic Orthodox Christian monastery in Kyiv",
+      "descRu": "монастырь в Киеве",
+      "styleEn": "Ukrainian Baroque",
+      "styleRu": "украинское барокко",
+      "builtYear": "1051"
     },
     {
       "countryCode": "ES",
@@ -1078,7 +1407,10 @@
       "lon": "-4.117805555",
       "nameEn": "Aqueduct of Segovia",
       "nameRu": "Акведук в Сеговии",
-      "sitelinks": "58"
+      "sitelinks": "58",
+      "descEn": "aqueduct bridge in Segovia, Spain",
+      "descRu": "Акведу́к в Сего́вии — древнеримский акведук, по которому вода поступала в испанский город Сеговия. Самый длинный акведук, сохранившийся в Западной Европе. Построен, вероятно, около 50 г. н. э. Наиболее заметной частью, а потому и знаменитой, является",
+      "builtYear": "200"
     },
     {
       "countryCode": "IS",
@@ -1091,7 +1423,12 @@
       "lon": "-21.926944444",
       "nameEn": "Hallgrímskirkja",
       "nameRu": "Хадльгримскиркья",
-      "sitelinks": "43"
+      "sitelinks": "43",
+      "descEn": "church in Reykjavík, Iceland",
+      "descRu": "церковь в Рейкьявике, главная достопримечательность города",
+      "styleEn": "Gothic Revival",
+      "styleRu": "неоготика",
+      "builtYear": "1986"
     },
     {
       "countryCode": "IT",
@@ -1104,7 +1441,9 @@
       "lon": "9.709444",
       "nameEn": "Cinque Terre",
       "nameRu": "Чинкве-Терре",
-      "sitelinks": "67"
+      "sitelinks": "67",
+      "descEn": "rugged portion of coast on the Italian Riviera, Liguria",
+      "descRu": "национальный парк в Италии, Лигурия"
     },
     {
       "countryCode": "IE",
@@ -1117,7 +1456,9 @@
       "lon": "-6.4755655",
       "nameEn": "Newgrange",
       "nameRu": "Ньюгрейндж",
-      "sitelinks": "48"
+      "sitelinks": "48",
+      "descEn": "neolithic monument in County Meath, Ireland",
+      "descRu": "мегалитическое культовое сооружение в Ирландии"
     },
     {
       "countryCode": "CH",
@@ -1130,7 +1471,12 @@
       "lon": "6.9275",
       "nameEn": "Chillon Castle",
       "nameRu": "Шильонский замок",
-      "sitelinks": "48"
+      "sitelinks": "48",
+      "descEn": "moated castle in Veytaux in the canton of Vaud, Switzerland",
+      "descRu": "замок в Швейцарии",
+      "styleEn": "Romanesque architecture",
+      "styleRu": "романская архитектура",
+      "builtYear": "1160"
     },
     {
       "countryCode": "FR",
@@ -1143,7 +1489,9 @@
       "lon": "2.363788",
       "nameEn": "Cité de Carcassonne",
       "nameRu": "Крепость Каркасон",
-      "sitelinks": "38"
+      "sitelinks": "38",
+      "descEn": "medieval citadel in Carcassonne, France",
+      "descRu": "средневековый архитектурный ансамбль близ города Каркассон"
     },
     {
       "countryCode": "RO",
@@ -1156,7 +1504,12 @@
       "lon": "25.3671",
       "nameEn": "Bran Castle",
       "nameRu": "Бран",
-      "sitelinks": "50"
+      "sitelinks": "50",
+      "descEn": "Medieval castle in Braşov county, Romania",
+      "descRu": "замок в Румынии",
+      "styleEn": "Gothic Revival",
+      "styleRu": "неоготика",
+      "builtYear": "1289"
     },
     {
       "countryCode": "RU",
@@ -1169,7 +1522,10 @@
       "lon": "35.22345",
       "nameEn": "Kizhi Pogost",
       "nameRu": "Кижи",
-      "sitelinks": "35"
+      "sitelinks": "35",
+      "descEn": "museum in Russia",
+      "descRu": "архитектурный ансамбль на острове Кижи Онежского озера в Карелии России",
+      "builtYear": "1714"
     },
     {
       "countryCode": "IT",
@@ -1182,7 +1538,12 @@
       "lon": "10.994444444",
       "nameEn": "Verona Arena",
       "nameRu": "Арена ди Верона",
-      "sitelinks": "44"
+      "sitelinks": "44",
+      "descEn": "Roman amphitheatre in Verona, Italy",
+      "descRu": "римский амфитеатр в Вероне",
+      "styleEn": "ancient Roman architecture",
+      "styleRu": "архитектура Древнего Рима",
+      "builtYear": "30"
     },
     {
       "countryCode": "SI",
@@ -1195,7 +1556,9 @@
       "lon": "14.094722222",
       "nameEn": "Lake Bled",
       "nameRu": "Бледское озеро",
-      "sitelinks": "55"
+      "sitelinks": "55",
+      "descEn": "lake in Slovenia",
+      "descRu": "озеро в Словении"
     },
     {
       "countryCode": "FI",
@@ -1208,7 +1571,12 @@
       "lon": "24.952177",
       "nameEn": "Helsinki Cathedral",
       "nameRu": "собор Святого Николая",
-      "sitelinks": "51"
+      "sitelinks": "51",
+      "descEn": "cathedral in Helsinki, Church of Finland",
+      "descRu": "кафедральный собор Хельсинкской епархии Евангелическо-лютеранской церкви Финляндии",
+      "styleEn": "Neoclassical architecture",
+      "styleRu": "архитектура неоклассицизма",
+      "builtYear": "1818"
     },
     {
       "countryCode": "FI",
@@ -1221,7 +1589,12 @@
       "lon": "24.95212383",
       "nameEn": "Helsinki Cathedral",
       "nameRu": "собор Святого Николая",
-      "sitelinks": "51"
+      "sitelinks": "51",
+      "descEn": "cathedral in Helsinki, Church of Finland",
+      "descRu": "кафедральный собор Хельсинкской епархии Евангелическо-лютеранской церкви Финляндии",
+      "styleEn": "Neoclassical architecture",
+      "styleRu": "архитектура неоклассицизма",
+      "builtYear": "1818"
     },
     {
       "countryCode": "NL",
@@ -1234,7 +1607,9 @@
       "lon": "4.633333333",
       "nameEn": "Kinderdijk",
       "nameRu": "Киндердейк",
-      "sitelinks": "46"
+      "sitelinks": "46",
+      "descEn": "farm village in the Netherlands",
+      "descRu": "деревня в Нидерландах"
     },
     {
       "countryCode": "NO",
@@ -1247,7 +1622,8 @@
       "lon": "6.18748",
       "nameEn": "Preikestolen",
       "nameRu": "Прекестулен",
-      "sitelinks": "39"
+      "sitelinks": "39",
+      "descEn": "steep cliff in Norway"
     },
     {
       "countryCode": "SE",
@@ -1260,7 +1636,10 @@
       "lon": "18.09139",
       "nameEn": "Vasa Museum",
       "nameRu": "Музей ”Васа”",
-      "sitelinks": "40"
+      "sitelinks": "40",
+      "descEn": "museum in Stockholm, Sweden",
+      "descRu": "музей в Стокгольме, Швеция",
+      "builtYear": "1990"
     },
     {
       "countryCode": "EE",
@@ -1273,7 +1652,12 @@
       "lon": "24.745309",
       "nameEn": "Tallinn Town Hall",
       "nameRu": "Таллинская ратуша",
-      "sitelinks": "28"
+      "sitelinks": "28",
+      "descEn": "municipal building in Tallinn, Estonia",
+      "descRu": "Ратуша на Ратушной площади в Ревеле",
+      "styleEn": "Gothic architecture",
+      "styleRu": "готическая архитектура",
+      "builtYear": "1404"
     },
     {
       "countryCode": "HR",
@@ -1286,7 +1670,8 @@
       "lon": "18.108",
       "nameEn": "Walls of Dubrovnik",
       "nameRu": "Городские стены Дубровника",
-      "sitelinks": "28"
+      "sitelinks": "28",
+      "descEn": "defensive wall"
     },
     {
       "countryCode": "RU",
@@ -1299,7 +1684,12 @@
       "lon": "29.909722",
       "nameEn": "Peterhof Palaces and complex",
       "nameRu": "Петергоф",
-      "sitelinks": "48"
+      "sitelinks": "48",
+      "descEn": "Peterhof Palace & Park ensemble",
+      "descRu": "дворцово-парковый ансамбль",
+      "styleEn": "Classicism",
+      "styleRu": "классицизм",
+      "builtYear": "1711"
     },
     {
       "countryCode": "LT",
@@ -1312,7 +1702,10 @@
       "lon": "24.933055555",
       "nameEn": "Trakai Island Castle",
       "nameRu": "Тракайский замок",
-      "sitelinks": "37"
+      "sitelinks": "37",
+      "descEn": "island castle in Trakai, Lithuania",
+      "styleEn": "Gothic architecture",
+      "styleRu": "готическая архитектура"
     },
     {
       "countryCode": "RU",
@@ -1325,7 +1718,10 @@
       "lon": "44.537083333",
       "nameEn": "The Motherland Calls",
       "nameRu": "Родина-мать",
-      "sitelinks": "54"
+      "sitelinks": "54",
+      "descEn": "Volgograd monumental sculpture for heroes of the Battle of Stalingrad",
+      "descRu": "памятник Героям Сталинградской битвы",
+      "builtYear": "1959"
     },
     {
       "countryCode": "CZ",
@@ -1338,7 +1734,11 @@
       "lon": "14.315277777",
       "nameEn": "Český Krumlov Castle",
       "nameRu": "Крумловский замок",
-      "sitelinks": "29"
+      "sitelinks": "29",
+      "descEn": "castle in the Czech Republic",
+      "styleEn": "Gothic architecture",
+      "styleRu": "готическая архитектура",
+      "builtYear": "1300"
     },
     {
       "countryCode": "GR",
@@ -1351,7 +1751,9 @@
       "lon": "21.626666666",
       "nameEn": "Meteora",
       "nameRu": "Метеора",
-      "sitelinks": "71"
+      "sitelinks": "71",
+      "descEn": "rock formation with cluster of Greek Orthodox monasteries",
+      "descRu": "скальный комплекс с православными монастырями в Греции"
     }
   ]
 }

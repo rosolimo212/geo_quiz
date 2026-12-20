@@ -74,6 +74,9 @@ export const PackOverrideKeySchema = z
  *   ?netWorth ?netWorthDate — состояние в USD и дата
  *   ?homeTeams — «en¦ru|en¦ru» команд стадиона
  *   ?capacity — вместимость
+ *   ?descEn ?descRu — короткое описание Wikidata (schema:description)
+ *   ?styleEn ?styleRu — архитектурный стиль (P149)
+ *   ?builtYear — год постройки (P571), может быть отрицательным (до н. э.)
  * Страна в карточку добавляется из ?countryEn/?countryRu, отдельная переменная не нужна.
  */
 export const PACK_SPARQL_REQUIRED_VARS = [
@@ -102,6 +105,11 @@ export const PACK_SPARQL_OPTIONAL_VARS = [
   'netWorthDate',
   'homeTeams',
   'capacity',
+  'descEn',
+  'descRu',
+  'styleEn',
+  'styleRu',
+  'builtYear',
 ] as const;
 
 // Строка кэша Wikidata после нормализации скриптом выгрузки: все значения — строки,
@@ -237,6 +245,8 @@ export const PackConfigSchema = z
     scoring: ScoringParamsSchema,
     // true — все точки могут лежать вне маски суши 1:110m (например, морские объекты)
     allowOcean: z.boolean().default(false),
+    // false — в вопросе нет страны, если у цели нет своей подсказки (стадионы, D38)
+    countryHint: z.boolean().default(true),
     // Откуда берутся факты
     source: PackSourceSchema,
     // Как строится id цели: prefix + qid (q649) или prefix + countryCode (ru).
@@ -443,6 +453,22 @@ export function factsFromRow(row: WikidataRow): TargetFact[] {
   if (homeTeams.length > 0) facts.push({ type: 'homeTeams', value: homeTeams });
   const capacity = parsePositive(row.capacity);
   if (capacity) facts.push({ type: 'capacity', value: Math.round(capacity) });
+  const descEn = row.descEn?.trim();
+  if (descEn) {
+    const descRu = row.descRu?.trim();
+    facts.push(descRu ? { type: 'blurb', value: { en: descEn, ru: descRu } } : { type: 'blurb', value: { en: descEn } });
+  }
+  const styleEn = row.styleEn?.trim();
+  if (styleEn) {
+    const styleRu = row.styleRu?.trim();
+    facts.push(styleRu ? { type: 'style', value: { en: styleEn, ru: styleRu } } : { type: 'style', value: { en: styleEn } });
+  }
+  if (row.builtYear?.trim()) {
+    const year = Number.parseInt(row.builtYear, 10);
+    if (Number.isFinite(year) && year !== 0 && year >= -10000 && year <= 2100) {
+      facts.push({ type: 'built', year });
+    }
+  }
   return facts;
 }
 
@@ -450,6 +476,46 @@ function withCountryFact(facts: TargetFact[], countryName: LocalizedText): Targe
   if (!countryName.en.trim()) return facts;
   const rest = facts.filter((f) => f.type !== 'country');
   return [{ type: 'country', value: countryName }, ...rest];
+}
+
+const FACT_ORDER: TargetFact['type'][] = [
+  'blurb',
+  'country',
+  'nativeName',
+  'population',
+  'style',
+  'built',
+  'founded',
+  'netWorth',
+  'homeTeams',
+  'capacity',
+];
+
+// Природный объект: P571 часто дата парка или заповедника, а не «постройка» (D37)
+const NATURAL_LANDMARK_RE =
+  /\b(mountains?|volcano(?:es)?|lakes?|cliffs?|fjords?|geysers?|rock formation|national park)\b|гора|горы|горный массив|вулкан|озеро|озёра|утёс|утесы|фьорд|гейзер|национальный парк|базальтовое образование/i;
+
+function factSortKey(type: TargetFact['type']): number {
+  const index = FACT_ORDER.indexOf(type);
+  return index === -1 ? FACT_ORDER.length : index;
+}
+
+function orderFacts(facts: TargetFact[]): TargetFact[] {
+  return [...facts].sort((a, b) => factSortKey(a.type) - factSortKey(b.type));
+}
+
+function sanitizeLandmarkFacts(facts: TargetFact[]): TargetFact[] {
+  const blurb = facts.find((fact) => fact.type === 'blurb');
+  const blurbText =
+    blurb && blurb.type === 'blurb' ? `${blurb.value.en} ${blurb.value.ru ?? ''}` : '';
+  const natural = NATURAL_LANDMARK_RE.test(blurbText);
+  return facts.filter((fact) => {
+    if (natural && (fact.type === 'built' || fact.type === 'style')) return false;
+    if (fact.type === 'style' && /prehistoric|доисторическ/i.test(`${fact.value.en} ${fact.value.ru ?? ''}`)) {
+      return false;
+    }
+    return true;
+  });
 }
 
 function mergeFacts(base: TargetFact[] | undefined, patch: TargetFact[] | undefined): TargetFact[] {
@@ -613,7 +679,9 @@ export function compilePack(pack: PackConfig, rows: readonly WikidataRow[]): Com
   }
 
   for (const t of byId.values()) {
-    t.facts = withCountryFact(t.facts ?? [], t.countryName);
+    let facts = withCountryFact(t.facts ?? [], t.countryName);
+    if (t.kind === 'landmark') facts = sanitizeLandmarkFacts(facts);
+    t.facts = orderFacts(facts);
   }
 
   const targets = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
@@ -665,6 +733,7 @@ export function compilePack(pack: PackConfig, rows: readonly WikidataRow[]): Com
     timeLimitMs: pack.round.timeLimitMs,
     order: pack.round.order,
     scoring: pack.scoring,
+    countryHint: pack.countryHint,
   };
   if (pack.round.pauseBetweenQuestionsMs !== undefined) {
     config.pauseBetweenQuestionsMs = pack.round.pauseBetweenQuestionsMs;

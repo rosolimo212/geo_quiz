@@ -161,6 +161,9 @@
     "netWorth": "Состояние",
     "netWorthSource": "по данным Wikidata, {date}",
     "homeTeams": "Команды",
-    "capacity": "Вместимость"
+    "capacity": "Вместимость",
+    "blurb": "Кратко",
+    "style": "Стиль",
+    "built": "Построен"
   }
 }

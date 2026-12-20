@@ -33,7 +33,10 @@ export type TargetFact =
   | { type: 'founded'; value: LocalizedText[] }
   | { type: 'netWorth'; usd: number; date?: string }
   | { type: 'homeTeams'; value: LocalizedText[] }
-  | { type: 'capacity'; value: number };
+  | { type: 'capacity'; value: number }
+  | { type: 'blurb'; value: LocalizedText }
+  | { type: 'style'; value: LocalizedText }
+  | { type: 'built'; year: number };
 
 export interface Target {
   id: string;
@@ -87,6 +90,8 @@ export interface RoundConfig {
   pauseBetweenQuestionsMs?: number;
   order: 'random' | 'fixed';
   scoring: ScoringParams;
+  // false — не подставлять страну, если у цели нет своей подсказки (стадионы, D38)
+  countryHint?: boolean;
 }
 
 export interface Question {

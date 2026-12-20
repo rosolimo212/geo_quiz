@@ -244,6 +244,8 @@ source:
       }
       BIND(IF(BOUND(?cityEn), CONCAT(?cityEn, ", ", ?countryEn), ?countryEn) AS ?hintEn)
       BIND(IF(BOUND(?cityRu), CONCAT(?cityRu, ", ", ?countryRu), ?countryRu) AS ?hintRu)
+      # Описание, стиль и год в этот запрос не входят: вместе с остальным Wikidata не успевает.
+      # Их дописывает fetch-wikidata отдельным запросом (D36).
     }
 
 # Сложность по числу статей Википедии об объекте: >= 85 — tier 1 (режим easy), >= 55 — tier 2, иначе tier 3
@@ -257,34 +259,58 @@ overrides:
   # --- Названия: привычнее, чем метки Wikidata ---
   Q48435:
     name: { en: Sagrada Família }
-    note: "В Wikidata en — «Basilica and Expiatory Church of the Holy Family»"
+    facts:
+      - type: blurb
+        value: { en: "basilica under construction since 1882 in Barcelona, Spain", ru: "базилика в Барселоне, строится с 1882 года" }
+    note: "В Wikidata en — «Basilica and Expiatory Church of the Holy Family»; ru описания слишком общее"
   Q180901:
     name: { en: Atomium }
-    note: "В Wikidata у Атомиума нет en-метки (только многоязычная mul «Atomium»)"
+    facts:
+      - type: blurb
+        value: { en: "landmark built for Expo 58 in Brussels, Belgium", ru: "достопримечательность, построенная к Экспо-58 в Брюсселе" }
+    note: "В Wikidata у Атомиума нет en-метки (только многоязычная mul «Atomium»); ru описания слишком общее"
   Q18820:
     name: { ru: Вавельский замок }
-    note: "В Wikidata нет ru-метки; ru-статья Википедии — «Вавель»"
+    facts:
+      - type: blurb
+        value: { en: "castle in Krakow, the former royal seat", ru: "замок в Кракове, бывшая королевская резиденция" }
+    note: "В Wikidata нет ru-метки; ru-статья Википедии — «Вавель». Русского описания тоже нет"
   Q71279:
     name: { ru: Мальборкский замок }
     note: "В Wikidata ru — историческое немецкое «Мариенбург»; город в подсказке — Мальборк"
   Q738015:
     name: { ru: Кафедральный собор Хельсинки }
-    note: "В Wikidata ru — «собор Святого Николая» (неоднозначно)"
+    facts:
+      - type: blurb
+        value: { en: "white neoclassical cathedral in Helsinki, Finland", ru: "белый неоклассический собор в Хельсинки, Финляндия" }
+    note: "В Wikidata ru — «собор Святого Николая» (неоднозначно); ru описания слишком канцелярское"
   Q1258473:
     name: { en: Peterhof Palace }
-    note: "В Wikidata en — «Peterhof Palaces and complex» (дворцово-парковый ансамбль)"
+    facts:
+      - type: blurb
+        value: { en: "palace and park ensemble in Peterhof near Saint Petersburg, Russia", ru: "дворцово-парковый ансамбль в Петергофе под Санкт-Петербургом" }
+    note: "В Wikidata en — «Peterhof Palaces and complex»; в описаниях не было города"
   Q157229:
     name: { en: Frauenkirche }
     note: "В Wikidata en — «Church of Our Lady»; подсказка — Дрезден"
   Q33200:
     name: { en: Mosque–Cathedral of Córdoba }
-    note: "В Wikidata en — без диакритики «Mosque-Cathedral of Cordoba»"
+    facts:
+      - type: blurb
+        value: { en: "cathedral, formerly a mosque, in Córdoba, Spain", ru: "собор, в прошлом мечеть, в Кордове, Испания" }
+    note: "В Wikidata en — без диакритики «Mosque-Cathedral of Cordoba»; ru описания обрезано"
   Q2946:
     name: { ru: Версальский дворец }
-    note: "В Wikidata ru — «Версаль» (совпадает с городом в подсказке)"
+    facts:
+      - type: blurb
+        value: { en: "royal palace and gardens in Versailles, France", ru: "королевский дворец и парк в Версале, Франция" }
+    note: "В Wikidata ru — «Версаль» (совпадает с городом в подсказке); en описания слишком длинное"
   Q215003:
     name: { ru: Башня Белен }
-    note: "В Wikidata ru — транслитерация «Торри-ди-Белен»"
+    facts:
+      - type: blurb
+        value: { en: "fortified tower in Belém, Lisbon, Portugal", ru: "укреплённая башня в Белене, Лиссабон, Португалия" }
+    note: "В Wikidata ru — транслитерация «Торри-ди-Белен»; описания en/ru были неравнозначны"
   Q901371:
     name: { ru: Музей «Васа» }
     note: "В Wikidata ru — с неверными кавычками"
@@ -299,10 +325,16 @@ overrides:
     note: "В Wikidata en страны — «Republic of Ireland»"
   Q390275:
     name: { ru: Замок Бран }
-    note: "В Wikidata ru — просто «Бран» (это и село)"
+    facts:
+      - type: blurb
+        value: { en: "medieval castle in Transylvania, Romania", ru: "средневековый замок в Трансильвании, Румыния" }
+    note: "В Wikidata ru — просто «Бран» (это и село); ru описания было слишком общим"
   Q477462:
     name: { ru: Кижский погост }
-    note: "В Wikidata ru — «Кижи» (это остров); объект — архитектурный ансамбль погоста"
+    facts:
+      - type: blurb
+        value: { en: "wooden church ensemble on Kizhi island in Lake Onega, Russia", ru: "ансамбль деревянных церквей на острове Кижи в Онежском озере, Россия" }
+    note: "В Wikidata ru — «Кижи» (это остров); en описания ошибочно «museum in Russia»"
   Q190804:
     countryName: { en: Netherlands, ru: Нидерланды }
     hint: { en: "Amsterdam, Netherlands", ru: "Амстердам, Нидерланды" }
@@ -310,15 +342,27 @@ overrides:
   Q740066:
     countryName: { en: Netherlands, ru: Нидерланды }
     hint: { en: Netherlands, ru: Нидерланды }
-    note: "P297 NL стоит у «Kingdom of the Netherlands»"
+    facts:
+      - type: blurb
+        value: { en: "village of historic windmills in the Netherlands", ru: "деревня исторических ветряных мельниц в Нидерландах" }
+    note: "P297 NL стоит у «Kingdom of the Netherlands»; в Wikidata описания слишком общие"
 
   # --- Спорные страны (для подсказки) ---
   Q583:
+    facts:
+      - type: blurb
+        value: { en: "highest mountain in the Alps, on the border of France and Italy", ru: "высочайшая гора Альп на границе Франции и Италии" }
     note: >-
       Монблан: вершина на границе Франции и Италии, точное прохождение границы у вершины спорно.
-      Подсказка — Франция (код FR задан в запросе); точка ответа — координаты вершины из Wikidata
+      Подсказка — Франция (код FR задан в запросе); точка ответа — координаты вершины из Wikidata.
+      В Wikidata ru слишком общее «гора в Западных Альпах»
   Q1374:
-    note: "Маттерхорн: на границе Швейцарии и Италии; подсказка — Швейцария (Церматт)"
+    facts:
+      - type: blurb
+        value:
+          en: "4,478 m Alpine mountain on the border of Switzerland and Italy"
+          ru: "альпийская гора высотой 4478 м на границе Швейцарии и Италии"
+    note: "Маттерхорн: на границе Швейцарии и Италии; подсказка — Швейцария. В Wikidata ru слишком общее «гора в Альпах»"
   Q43105:
     note: >-
       Эльбрус: Кавказ — граница Европы условна; по самой распространённой конвенции (водораздел Большого
@@ -327,13 +371,188 @@ overrides:
   # --- Сложность: tier по sitelinks поправлен вручную ---
   Q214619:
     tier: 1
-    note: Русалочка — символ Копенгагена, 84 статьи — на 1 ниже порога
+    facts:
+      - type: blurb
+        value: { en: "bronze mermaid statue in Copenhagen, Denmark", ru: "бронзовая статуя русалочки в Копенгагене, Дания" }
+    note: Русалочка — символ Копенгагена, 84 статьи — на 1 ниже порога; ru описания было слишком общим
   Q129846:
     tier: 1
     note: Храм Василия Блаженного — символ Москвы и Красной площади
   Q185382:
     tier: 1
-    note: Фонтан Треви — один из самых узнаваемых объектов Рима
+    facts:
+      - type: blurb
+        value: { en: "Baroque fountain in Rome, Italy", ru: "барочный фонтан в Риме, Италия" }
+    note: Фонтан Треви — один из самых узнаваемых объектов Рима; в Wikidata нет ru-описания
   Q75459:
     tier: 2
     note: "Дельфы: много статей как об античном городе, но для игрока это не «лёгкий» объект"
+
+  # --- Краткие описания: в Wikidata ru пустое, слишком общее или про другой объект (D36) ---
+  Q64436:
+    facts:
+      - type: blurb
+        value: { en: "triumphal arch in Paris", ru: "триумфальная арка в Париже" }
+    note: "В Wikidata ru — слишком общее «исторический памятник во Франции»"
+  Q20892:
+    facts:
+      - type: blurb
+        value: { en: "tidal island and abbey in Normandy, France", ru: "скалистый остров и аббатство в Нормандии" }
+    note: "В Wikidata описание про коммуну, а не про аббатство"
+  Q41225:
+    facts:
+      - type: blurb
+        value:
+          en: "tower of the Palace of Westminster, London containing the bell Big Ben"
+          ru: "часовая башня Вестминстерского дворца в Лондоне"
+    note: "В Wikidata ru описания совпадает с названием башни"
+  Q1482013:
+    facts:
+      - type: blurb
+        value: { en: "island castle in Trakai, Lithuania", ru: "островной замок в Тракае, Литва" }
+  Q18068:
+    facts:
+      - type: blurb
+        value: { en: "cathedral church of Milan, Italy", ru: "кафедральный собор Милана, Италия" }
+  Q188528:
+    facts:
+      - type: blurb
+        value: { en: "bridge in Mostar over the river Neretva", ru: "мост в Мостаре через реку Неретву" }
+  Q2164919:
+    facts:
+      - type: blurb
+        value: { en: "castle in Český Krumlov, Czech Republic", ru: "замок в Чески-Крумлове, Чехия" }
+  Q69513:
+    facts:
+      - type: blurb
+        value: { en: "palace in Sintra, Portugal", ru: "дворец в Синтре, Португалия" }
+  Q746223:
+    facts:
+      - type: blurb
+        value: { en: "steep cliff above Lysefjord in Norway", ru: "утёс над Люсе-фьордом в Норвегии" }
+  Q74736:
+    facts:
+      - type: blurb
+        value: { en: "historic guild house in the old town of Riga, Latvia", ru: "исторический дом гильдии в Старой Риге, Латвия" }
+  Q931733:
+    facts:
+      - type: blurb
+        value: { en: "medieval city walls of Dubrovnik, Croatia", ru: "крепостные стены Дубровника, Хорватия" }
+  Q131013:
+    facts:
+      - type: blurb
+        value: { en: "ancient Acropolis on the hill above Athens", ru: "древний Акрополь на холме над Афинами" }
+    note: "В Wikidata «citadel / цитадель» звучит как замок; для игрока понятнее Акрополь"
+  Q244947:
+    facts:
+      - type: blurb
+        value: { en: "Roman aqueduct bridge in Segovia, Spain", ru: "древнеримский акведук в Сеговии, Испания" }
+    note: "В Wikidata ru — обрезанный энциклопедический абзац"
+  Q205367:
+    facts:
+      - type: blurb
+        value: { en: "Renaissance castle in Chambord, France", ru: "замок эпохи Возрождения в Шамборе, Франция" }
+    note: "В Wikidata ru — пустое «замок (достопримечательность)»"
+  Q243:
+    facts:
+      - type: blurb
+        value: { en: "iron lattice tower on the Champ de Mars in Paris, France", ru: "железная башня на Марсовом поле в Париже, Франция" }
+    note: "В Wikidata ru слишком общее «архитектурная достопримечательность Парижа»"
+  Q904057:
+    facts:
+      - type: blurb
+        value: { en: "Gothic town hall in Tallinn, Estonia", ru: "готическая ратуша в Таллине, Эстония" }
+    note: "В Wikidata ru — устаревшее «Ревель»"
+  Q47476:
+    facts:
+      - type: blurb
+        value: { en: "palace and fortress complex in Granada, Spain", ru: "дворцово-крепостной комплекс в Гранаде, Испания" }
+  Q372647:
+    facts:
+      - type: blurb
+        value: { en: "moated castle on Lake Geneva in Switzerland", ru: "замок с рвом на Женевском озере в Швейцарии" }
+  Q193989:
+    facts:
+      - type: blurb
+        value: { en: "fjord in western Norway", ru: "фьорд на западе Норвегии" }
+    note: "В Wikidata ru — длинная административная фраза, en слишком короткое"
+  Q39054:
+    facts:
+      - type: blurb
+        value: { en: "leaning bell tower of the cathedral in Pisa, Italy", ru: "наклонная колокольня собора в Пизе, Италия" }
+  Q39671:
+    facts:
+      - type: blurb
+        value: { en: "prehistoric stone circle in Wiltshire, England", ru: "доисторический каменный круг в Уилтшире, Англия" }
+  Q4152:
+    facts:
+      - type: blurb
+        value: { en: "19th-century castle of King Ludwig II in Bavaria, Germany", ru: "замок XIX века короля Людвига II в Баварии, Германия" }
+    note: "В Wikidata en слишком общее «castle in Bavaria»"
+  Q43332:
+    facts:
+      - type: blurb
+        value: { en: "ancient Roman city buried by Vesuvius near Naples, Italy", ru: "древнеримский город у Неаполя, засыпанный пеплом Везувия" }
+  Q49650:
+    facts:
+      - type: blurb
+        value: { en: "deep freshwater lake in the Scottish Highlands, UK", ru: "глубокое пресноводное озеро в Шотландском высокогорье, Великобритания" }
+    note: "В Wikidata en — гидрографическая справка, ru слишком короткое"
+  Q164150:
+    facts:
+      - type: blurb
+        value: { en: "huge parliament palace in Bucharest, Romania", ru: "огромный дворец парламента в Бухаресте, Румыния" }
+    note: "В Wikidata en — «multi-purpose building in Romania»"
+  Q11819:
+    facts:
+      - type: blurb
+        value: { en: "Neo-Gothic parliament building on the Danube in Budapest, Hungary", ru: "неоготическое здание парламента на Дунае в Будапеште, Венгрия" }
+  Q132783:
+    facts:
+      - type: blurb
+        value: { en: "art museum in the Winter Palace in Saint Petersburg, Russia", ru: "художественный музей в Зимнем дворце в Санкт-Петербурге" }
+  Q173527:
+    facts:
+      - type: blurb
+        value: { en: "ancient Minoan palace complex on Crete, Greece", ru: "древний минойский дворцовый комплекс на Крите, Греция" }
+  Q189764:
+    facts:
+      - type: blurb
+        value: { en: "ancient Roman aqueduct bridge over the Gardon river in France", ru: "древнеримский акведук через реку Гардон во Франции" }
+    note: "В Wikidata en обрезано на «Vers-Po»"
+  Q205136:
+    facts:
+      - type: blurb
+        value: { en: "cathedral at the end of the Camino in Santiago de Compostela, Spain", ru: "собор в конце пути Святого Иакова в Сантьяго-де-Компостела, Испания" }
+  Q212867:
+    facts:
+      - type: blurb
+        value: { en: "public park designed by Gaudí in Barcelona, Spain", ru: "общественный парк по проекту Гауди в Барселоне, Испания" }
+  Q275639:
+    facts:
+      - type: blurb
+        value: { en: "coastal villages on the Italian Riviera in Liguria", ru: "прибрежные деревни на Итальянской Ривьере в Лигурии" }
+    note: "В Wikidata ru называет объект национальным парком, en — участком побережья"
+  Q28785:
+    facts:
+      - type: blurb
+        value: { en: "white basilica on Montmartre in Paris, France", ru: "белая базилика на Монмартре в Париже, Франция" }
+  Q38646:
+    facts:
+      - type: blurb
+        value: { en: "original fortress of Saint Petersburg, Russia", ru: "историческая крепость Санкт-Петербурга" }
+    note: "В Wikidata en — «citadel», как у Акрополя"
+  Q389269:
+    facts:
+      - type: blurb
+        value: { en: "medieval fortified city in Carcassonne, France", ru: "средневековый укреплённый город в Каркассоне, Франция" }
+    note: "В Wikidata en — «medieval citadel»"
+  Q80344:
+    facts:
+      - type: blurb
+        value: { en: "highest mountain in Greece", ru: "высочайшая гора Греции" }
+    note: "В Wikidata en — административное «mountain in Elassona municipality»"
+  Q83125:
+    facts:
+      - type: blurb
+        value: { en: "bascule bridge over the Thames in London, UK", ru: "разводной мост через Темзу в Лондоне, Великобритания" }

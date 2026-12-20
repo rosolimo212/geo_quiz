@@ -97,7 +97,7 @@ export function createRoundPlan(
     index,
     targetId: target.id,
     prompt: target.name,
-    hint: target.hint ?? target.countryName,
+    hint: target.hint ?? (config.countryHint === false ? undefined : target.countryName),
     place: target.place,
     facts: target.facts,
     point: target.point,

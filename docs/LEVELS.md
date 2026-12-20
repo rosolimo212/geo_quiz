@@ -50,6 +50,7 @@
 | `round.order` | нет (`random`) | `random` или `fixed` |
 | `scoring` | да | `maxPoints`, `perfectRadiusKm`, `zeroRadiusKm`, `k`, `minTimeFactor` (формула — AGENTS.md, раздел 4) |
 | `allowOcean` | нет (`false`) | `true` — все точки могут лежать вне маски суши 1:110m |
+| `countryHint` | нет (`true`) | `false` — не показывать страну в вопросе, если у цели нет своей подсказки (стадионы, D38) |
 | `source` | да | Источник фактов (раздел 3) |
 | `ids.prefix`, `ids.from` | нет | Как строится id цели: `prefix` + QID (`q243`) или + код страны (`ru`). По умолчанию `"<id>-"` + QID |
 | `tiers.by` | да | Пока только `sitelinks` |
@@ -93,6 +94,9 @@ source:
 | `?netWorth`, `?netWorthDate` | нет | Состояние в USD и дата |
 | `?homeTeams` | нет | «en¦ru\|…» команд стадиона |
 | `?capacity` | нет | Вместимость стадиона |
+| `?descEn`, `?descRu` | нет | Короткое описание Wikidata → характеристика |
+| `?styleEn`, `?styleRu` | нет | Архитектурный стиль |
+| `?builtYear` | нет | Год постройки (может быть отрицательным) |
 
 Страна в карточку фактов добавляется сама из `?countryEn` / `?countryRu`.
 

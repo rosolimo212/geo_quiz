@@ -569,7 +569,7 @@ body {
   overflow: hidden;
 }
 
-/* Центральное окошко результата вопроса поверх карты (не раздвигает высоту страницы);
+/* Окошко результата вопроса поверх карты, слева или справа (D39);
    не заходит под индикатор «домой» и скругления экрана */
 .question-feedback-modal {
   position: absolute;
@@ -589,9 +589,33 @@ body {
   gap: 8px;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(8px);
-  min-width: min(240px, calc(100% - 32px));
+  min-width: min(380px, calc(100% - 32px));
   max-width: calc(100% - 32px - var(--safe-left) - var(--safe-right));
   text-align: center;
+}
+
+.question-feedback-modal.dock-left {
+  left: calc(8px + var(--safe-left));
+  right: auto;
+  transform: translate(0, -50%);
+}
+
+.question-feedback-modal.dock-right {
+  left: auto;
+  right: calc(8px + var(--safe-right));
+  transform: translate(0, -50%);
+}
+
+.question-feedback-modal.valign-top {
+  top: calc(8px + var(--safe-top));
+  bottom: auto;
+  transform: none;
+}
+
+.question-feedback-modal.valign-bottom {
+  top: auto;
+  bottom: calc(8px + var(--safe-bottom));
+  transform: none;
 }
 
 .question-feedback-modal.grade-perfect,
@@ -652,13 +676,14 @@ body {
   display: grid;
   gap: 4px;
   text-align: left;
-  max-height: 9em;
+  width: 100%;
+  max-height: 12em;
   overflow-y: auto;
 }
 
 .feedback-fact {
   display: grid;
-  grid-template-columns: minmax(72px, 34%) 1fr;
+  grid-template-columns: minmax(68px, 28%) 1fr;
   gap: 8px;
   font-size: 12px;
   line-height: 1.3;
@@ -672,6 +697,7 @@ body {
   margin: 0;
   color: var(--text-primary);
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .feedback-fact-source {
@@ -679,6 +705,16 @@ body {
   font-weight: 400;
   color: var(--text-muted);
   font-size: 11px;
+}
+
+.feedback-fact-blurb {
+  margin: 0 0 2px;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
 .feedback-stat-value {

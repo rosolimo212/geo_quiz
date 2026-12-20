@@ -201,11 +201,10 @@ test.describe('GeoDarts E2E (mobile landscape 844×390 & portrait 390×844)', ()
       const box = await svg.boundingBox();
       expect(box).not.toBeNull();
 
-      // Тапаем по карте
-      await page.mouse.click(
-        (box?.x ?? 100) + (box?.width ?? 600) * (0.3 + (i % 5) * 0.1),
-        (box?.y ?? 50) + (box?.height ?? 300) * (0.35 + (i % 3) * 0.12),
-      );
+      // Тапаем рядом с целью, чтобы на карте были обе точки
+      const targetPoint = await page.evaluate(() => window.__geo?.targetClientPoint() ?? null);
+      expect(targetPoint).not.toBeNull();
+      await page.mouse.click(targetPoint!.x + 18, targetPoint!.y + 10);
 
       // Появляется центральное окошко результата вопроса (оценка + расстояние + очки) и маркеры на карте
       await expect(page.getByTestId('question-feedback')).toBeVisible();
@@ -216,6 +215,20 @@ test.describe('GeoDarts E2E (mobile landscape 844×390 & portrait 390×844)', ()
       await expect(page.getByTestId('feedback-facts')).toContainText('Country');
       await expect(svg.locator('[data-marker="tap"]')).toHaveCount(1);
       await expect(svg.locator('[data-marker="target"]')).toHaveCount(1);
+
+      // Окно результата не закрывает красную и зелёную точки (D39)
+      const feedbackBox = await page.getByTestId('question-feedback').boundingBox();
+      const tapBox = await svg.locator('[data-marker="tap"]').boundingBox();
+      const targetBox = await svg.locator('[data-marker="target"]').boundingBox();
+      expect(feedbackBox).not.toBeNull();
+      expect(tapBox).not.toBeNull();
+      expect(targetBox).not.toBeNull();
+      const overlaps = (
+        a: { x: number; y: number; width: number; height: number },
+        b: { x: number; y: number; width: number; height: number },
+      ) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+      expect(overlaps(feedbackBox!, tapBox!), 'окно закрывает точку тапа').toBe(false);
+      expect(overlaps(feedbackBox!, targetBox!), 'окно закрывает точку цели').toBe(false);
 
       // Проверяем инварианты после каждого вопроса
       const inv = await page.evaluate(() => window.__geo?.invariants());
@@ -259,6 +272,17 @@ test.describe('GeoDarts E2E (mobile landscape 844×390 & portrait 390×844)', ()
     await expect(page.getByTestId('lb-row-percent-0')).toContainText('%');
     await page.getByTestId(`lb-theme-${configId}`).click();
     await expect(page.getByTestId('leaderboard-table')).toBeVisible();
+  });
+
+  test('стадион: в вопросе нет страны (D38)', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.goto('/');
+    await page.getByTestId('btn-choose-theme').click();
+    await page.getByTestId('round-card-club-stadiums').click();
+    await page.getByTestId('btn-start-round').click();
+    await expect(page.getByTestId('screen-game')).toBeVisible();
+    await expect(page.getByTestId('game-prompt')).not.toHaveText('');
+    await expect(page.getByTestId('game-hint')).toHaveCount(0);
   });
 
   test('настройки: смена языка EN/RU, темы, палитры, проекции и сохранение после перезагрузки', async ({

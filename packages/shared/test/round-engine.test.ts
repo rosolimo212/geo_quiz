@@ -108,6 +108,14 @@ describe('RoundEngine: детерминизм и отсутствие повто
     expect(plan1.questions).toEqual(plan2.questions);
   });
 
+  it('без своей подсказки страна попадает в вопрос только при countryHint !== false (D38)', () => {
+    const withCountry = createRoundPlan(baseConfig, targets, 'hint-country');
+    expect(withCountry.questions[0]?.hint?.en).toMatch(/^Country /);
+
+    const noCountry = createRoundPlan({ ...baseConfig, countryHint: false }, targets, 'hint-country');
+    expect(noCountry.questions.every((q) => q.hint === undefined)).toBe(true);
+  });
+
   it('deterministicShuffle не мутирует исходный массив', () => {
     const original = [1, 2, 3, 4, 5, 6, 7, 8];
     const copy = [...original];

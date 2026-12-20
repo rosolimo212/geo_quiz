@@ -24,11 +24,29 @@
     "sitelinks": 148,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "ancient Roman amphitheatre, a landmark of Rome, Italy",
+          "ru": "амфитеатр в Риме, Италия"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Italy",
           "ru": "Италия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "ancient Roman architecture",
+          "ru": "архитектура Древнего Рима"
+        }
+      },
+      {
+        "type": "built",
+        "year": 82
       }
     ]
   },
@@ -56,6 +74,13 @@
     },
     "sitelinks": 75,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "rock formation on the Antrim coast of Northern Ireland",
+          "ru": "базальтовое образование на побережье Северной Ирландии"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -90,11 +115,29 @@
     "sitelinks": 57,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "Neo-Gothic parliament building on the Danube in Budapest, Hungary",
+          "ru": "неоготическое здание парламента на Дунае в Будапеште, Венгрия"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Hungary",
           "ru": "Венгрия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic Revival",
+          "ru": "неоготика"
+        }
+      },
+      {
+        "type": "built",
+        "year": 2000
       }
     ]
   },
@@ -123,11 +166,29 @@
     "sitelinks": 152,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "mosque, museum, and former church in Istanbul, Turkey",
+          "ru": "в прошлом музей, православный собор, ныне мечеть"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Turkey",
           "ru": "Турция"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Byzantine architecture",
+          "ru": "архитектура Византии"
+        }
+      },
+      {
+        "type": "built",
+        "year": 532
       }
     ]
   },
@@ -156,11 +217,29 @@
     "sitelinks": 133,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "church in Vatican City",
+          "ru": "католический собор в Ватикане"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Vatican City",
           "ru": "Ватикан"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Renaissance architecture",
+          "ru": "архитектура Возрождения"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1506
       }
     ]
   },
@@ -189,11 +268,29 @@
     "sitelinks": 48,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "palace and park ensemble in Peterhof near Saint Petersburg, Russia",
+          "ru": "дворцово-парковый ансамбль в Петергофе под Санкт-Петербургом"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Russia",
           "ru": "Россия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Classicism",
+          "ru": "классицизм"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1711
       }
     ]
   },
@@ -222,11 +319,29 @@
     "sitelinks": 79,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "church in Moscow",
+          "ru": "православный храм в Москве"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Russia",
           "ru": "Россия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Russian architecture",
+          "ru": "русская архитектура"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1555
       }
     ]
   },
@@ -255,11 +370,22 @@
     "sitelinks": 97,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "ancient Acropolis on the hill above Athens",
+          "ru": "древний Акрополь на холме над Афинами"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Greece",
           "ru": "Греция"
         }
+      },
+      {
+        "type": "built",
+        "year": -500
       }
     ]
   },
@@ -288,11 +414,29 @@
     "sitelinks": 66,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "palace in Vienna, Austria",
+          "ru": "дворец в Вене, Австрия"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Austria",
           "ru": "Австрия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Baroque",
+          "ru": "барокко"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1638
       }
     ]
   },
@@ -321,11 +465,22 @@
     "sitelinks": 88,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "art museum in the Winter Palace in Saint Petersburg, Russia",
+          "ru": "художественный музей в Зимнем дворце в Санкт-Петербурге"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Russia",
           "ru": "Россия"
         }
+      },
+      {
+        "type": "built",
+        "year": 1764
       }
     ]
   },
@@ -354,11 +509,22 @@
     "sitelinks": 99,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "fortified complex in Moscow, Russia",
+          "ru": "крепость в центре Москвы"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Russia",
           "ru": "Россия"
         }
+      },
+      {
+        "type": "built",
+        "year": 1420
       }
     ]
   },
@@ -386,6 +552,13 @@
     },
     "sitelinks": 93,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "4,478 m Alpine mountain on the border of Switzerland and Italy",
+          "ru": "альпийская гора высотой 4478 м на границе Швейцарии и Италии"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -420,10 +593,24 @@
     "sitelinks": 37,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "island castle in Trakai, Lithuania",
+          "ru": "островной замок в Тракае, Литва"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Lithuania",
           "ru": "Литва"
+        }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic architecture",
+          "ru": "готическая архитектура"
         }
       }
     ]
@@ -453,11 +640,29 @@
     "sitelinks": 53,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "palace in Potsdam, Brandenburg, Germany",
+          "ru": "дворец в Потсдаме"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Germany",
           "ru": "Германия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Frederician Rococo",
+          "ru": "фридерицианское рококо"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1745
       }
     ]
   },
@@ -485,6 +690,13 @@
     },
     "sitelinks": 47,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "series of Hanseatic commercial buildings in Bergen, Norway",
+          "ru": "ганзейские торговые здания в Бергене, Норвегия"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -519,11 +731,29 @@
     "sitelinks": 48,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "Lutheran church in Dresden, Germany",
+          "ru": "церковь в Дрездене"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Germany",
           "ru": "Германия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "baroque architecture",
+          "ru": "архитектура барокко"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1726
       }
     ]
   },
@@ -552,11 +782,22 @@
     "sitelinks": 54,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "Volgograd monumental sculpture for heroes of the Battle of Stalingrad",
+          "ru": "памятник Героям Сталинградской битвы"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Russia",
           "ru": "Россия"
         }
+      },
+      {
+        "type": "built",
+        "year": 1959
       }
     ]
   },
@@ -585,11 +826,29 @@
     "sitelinks": 45,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "huge parliament palace in Bucharest, Romania",
+          "ru": "огромный дворец парламента в Бухаресте, Румыния"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Romania",
           "ru": "Румыния"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Neoclassical architecture",
+          "ru": "архитектура неоклассицизма"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1985
       }
     ]
   },
@@ -618,11 +877,29 @@
     "sitelinks": 51,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "high-rise building and house of culture in Warsaw, Poland",
+          "ru": "сталинская высотка в Варшаве"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Poland",
           "ru": "Польша"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "socialist realism",
+          "ru": "социалистический реализм"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1955
       }
     ]
   },
@@ -650,6 +927,13 @@
     },
     "sitelinks": 125,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "active stratovolcano on the east coast of Sicily, Italy",
+          "ru": "вулкан на острове Сицилия (Италия)"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -684,11 +968,29 @@
     "sitelinks": 65,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "church in Venice, Italy",
+          "ru": "собор в Венеции"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Italy",
           "ru": "Италия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Romanesque architecture",
+          "ru": "романская архитектура"
+        }
+      },
+      {
+        "type": "built",
+        "year": 828
       }
     ]
   },
@@ -717,11 +1019,22 @@
     "sitelinks": 72,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "ancient Minoan palace complex on Crete, Greece",
+          "ru": "древний минойский дворцовый комплекс на Крите, Греция"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Greece",
           "ru": "Греция"
         }
+      },
+      {
+        "type": "built",
+        "year": -6999
       }
     ]
   },
@@ -750,11 +1063,22 @@
     "sitelinks": 68,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "Museum of modern and contemporary art in Bilbao, Spain",
+          "ru": "музей современного искусства в Бильбао, Испания."
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Spain",
           "ru": "Испания"
         }
+      },
+      {
+        "type": "built",
+        "year": 1997
       }
     ]
   },
@@ -783,11 +1107,29 @@
     "sitelinks": 78,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "cathedral church of Milan, Italy",
+          "ru": "кафедральный собор Милана, Италия"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Italy",
           "ru": "Италия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Flamboyant",
+          "ru": "пламенеющая готика"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1386
       }
     ]
   },
@@ -816,11 +1158,29 @@
     "sitelinks": 53,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "landmark built for Expo 58 in Brussels, Belgium",
+          "ru": "достопримечательность, построенная к Экспо-58 в Брюсселе"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Belgium",
           "ru": "Бельгия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "surrealism",
+          "ru": "сюрреализм"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1958
       }
     ]
   },
@@ -849,11 +1209,29 @@
     "sitelinks": 68,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "Baroque fountain in Rome, Italy",
+          "ru": "барочный фонтан в Риме, Италия"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Italy",
           "ru": "Италия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Italian Baroque architecture",
+          "ru": "итальянская архитектура барокко"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1732
       }
     ]
   },
@@ -882,11 +1260,29 @@
     "sitelinks": 33,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "castle in Krakow, the former royal seat",
+          "ru": "замок в Кракове, бывшая королевская резиденция"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Poland",
           "ru": "Польша"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Romanesque architecture",
+          "ru": "романская архитектура"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1001
       }
     ]
   },
@@ -915,11 +1311,29 @@
     "sitelinks": 61,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "bridge in Mostar over the river Neretva",
+          "ru": "мост в Мостаре через реку Неретву"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Bosnia and Herzegovina",
           "ru": "Босния и Герцеговина"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Ottoman architecture",
+          "ru": "османская архитектура"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1566
       }
     ]
   },
@@ -948,11 +1362,22 @@
     "sitelinks": 59,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "ancient Roman aqueduct bridge over the Gardon river in France",
+          "ru": "древнеримский акведук через реку Гардон во Франции"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "France",
           "ru": "Франция"
         }
+      },
+      {
+        "type": "built",
+        "year": 50
       }
     ]
   },
@@ -980,6 +1405,13 @@
     },
     "sitelinks": 71,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "national park of Croatia, a UNESCO World Heritage Site",
+          "ru": "национальный парк в Хорватии; объект всемирного наследия ЮНЕСКО"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -1014,11 +1446,22 @@
     "sitelinks": 70,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "museum in Amsterdam, Netherlands",
+          "ru": "национальный художественный музей в Амстердаме"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Netherlands",
           "ru": "Нидерланды"
         }
+      },
+      {
+        "type": "built",
+        "year": 1800
       }
     ]
   },
@@ -1047,11 +1490,29 @@
     "sitelinks": 71,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "13th-century cathedral in Florence, Italy",
+          "ru": "собор во Флоренции"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Italy",
           "ru": "Италия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Renaissance architecture",
+          "ru": "архитектура Возрождения"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1296
       }
     ]
   },
@@ -1080,11 +1541,29 @@
     "sitelinks": 66,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "castle complex in Prague, Czech Republic, dating from the 9th century",
+          "ru": "крупная средневековая крепость в Праге"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Czech Republic",
           "ru": "Чехия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Romanesque architecture",
+          "ru": "романская архитектура"
+        }
+      },
+      {
+        "type": "built",
+        "year": 900
       }
     ]
   },
@@ -1112,6 +1591,13 @@
     },
     "sitelinks": 58,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "fjord in western Norway",
+          "ru": "фьорд на западе Норвегии"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -1146,11 +1632,22 @@
     "sitelinks": 171,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "art and archeology museum in Paris, France",
+          "ru": "музей в Париже, Франция"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "France",
           "ru": "Франция"
         }
+      },
+      {
+        "type": "built",
+        "year": 1793
       }
     ]
   },
@@ -1179,11 +1676,29 @@
     "sitelinks": 62,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "bridge in Prague, Czech Republic",
+          "ru": "мост в Праге"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Czech Republic",
           "ru": "Чехия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic architecture",
+          "ru": "готическая архитектура"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1357
       }
     ]
   },
@@ -1212,11 +1727,29 @@
     "sitelinks": 66,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "cathedral at the end of the Camino in Santiago de Compostela, Spain",
+          "ru": "собор в конце пути Святого Иакова в Сантьяго-де-Компостела, Испания"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Spain",
           "ru": "Испания"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Romanesque architecture",
+          "ru": "романская архитектура"
+        }
+      },
+      {
+        "type": "built",
+        "year": 801
       }
     ]
   },
@@ -1245,11 +1778,29 @@
     "sitelinks": 55,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "Renaissance castle in Chambord, France",
+          "ru": "замок эпохи Возрождения в Шамборе, Франция"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "France",
           "ru": "Франция"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Renaissance architecture",
+          "ru": "архитектура Возрождения"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1519
       }
     ]
   },
@@ -1278,11 +1829,22 @@
     "sitelinks": 51,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "Eastern Orthodox monastery in Bulgaria",
+          "ru": "православный монастырь в Болгарии"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Bulgaria",
           "ru": "Болгария"
         }
+      },
+      {
+        "type": "built",
+        "year": 946
       }
     ]
   },
@@ -1310,6 +1872,13 @@
     },
     "sitelinks": 97,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "tidal island and abbey in Normandy, France",
+          "ru": "скалистый остров и аббатство в Нормандии"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -1344,10 +1913,24 @@
     "sitelinks": 49,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "castle in Mir, Belarus",
+          "ru": "замок на западе Беларуси"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Belarus",
           "ru": "Беларусь"
+        }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic architecture",
+          "ru": "готическая архитектура"
         }
       }
     ]
@@ -1377,11 +1960,22 @@
     "sitelinks": 58,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "castle in Edinburgh, Scotland, UK",
+          "ru": "замок в Эдинбурге, Шотландия, Великобритания"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "United Kingdom",
           "ru": "Великобритания"
         }
+      },
+      {
+        "type": "built",
+        "year": 1200
       }
     ]
   },
@@ -1410,10 +2004,24 @@
     "sitelinks": 55,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "public park designed by Gaudí in Barcelona, Spain",
+          "ru": "общественный парк по проекту Гауди в Барселоне, Испания"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Spain",
           "ru": "Испания"
+        }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Catalan modernism",
+          "ru": "каталонский модерн"
         }
       }
     ]
@@ -1443,11 +2051,22 @@
     "sitelinks": 84,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "bronze mermaid statue in Copenhagen, Denmark",
+          "ru": "бронзовая статуя русалочки в Копенгагене, Дания"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Denmark",
           "ru": "Дания"
         }
+      },
+      {
+        "type": "built",
+        "year": 1913
       }
     ]
   },
@@ -1476,11 +2095,29 @@
     "sitelinks": 57,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "fortified tower in Belém, Lisbon, Portugal",
+          "ru": "укреплённая башня в Белене, Лиссабон, Португалия"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Portugal",
           "ru": "Португалия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Manueline",
+          "ru": "мануэлино"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1515
       }
     ]
   },
@@ -1509,11 +2146,29 @@
     "sitelinks": 57,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "Russian Orthodox cathedral in St. Petersburg, Russia",
+          "ru": "православный собор в Санкт-Петербурге, государственный музей"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Russia",
           "ru": "Россия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Neoclassical architecture in Russia",
+          "ru": "русский классицизм"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1818
       }
     ]
   },
@@ -1542,10 +2197,24 @@
     "sitelinks": 56,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "main square in Brussels, Belgium",
+          "ru": "историческая площадь в Брюсселе"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Belgium",
           "ru": "Бельгия"
+        }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic architecture",
+          "ru": "готическая архитектура"
         }
       }
     ]
@@ -1575,11 +2244,29 @@
     "sitelinks": 29,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "castle in Český Krumlov, Czech Republic",
+          "ru": "замок в Чески-Крумлове, Чехия"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Czech Republic",
           "ru": "Чехия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic architecture",
+          "ru": "готическая архитектура"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1300
       }
     ]
   },
@@ -1607,6 +2294,13 @@
     },
     "sitelinks": 38,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "geyser in southwestern Iceland",
+          "ru": "гейзер в Исландии"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -1641,11 +2335,29 @@
     "sitelinks": 63,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "Catholic cathedral in Seville, Spain, formerly a mosque",
+          "ru": "католический кафедральный собор в Севилье"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Spain",
           "ru": "Испания"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic architecture",
+          "ru": "готическая архитектура"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1402
       }
     ]
   },
@@ -1673,6 +2385,13 @@
     },
     "sitelinks": 48,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "cliffs in Western Ireland, on the Atlantic shore",
+          "ru": "клиф (обрыв) на западе Ирландии, на берегу Атлантического океана"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -1707,11 +2426,29 @@
     "sitelinks": 68,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "historic Orthodox Christian monastery in Kyiv",
+          "ru": "монастырь в Киеве"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Ukraine",
           "ru": "Украина"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Ukrainian Baroque",
+          "ru": "украинское барокко"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1051
       }
     ]
   },
@@ -1740,11 +2477,22 @@
     "sitelinks": 193,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "iron lattice tower on the Champ de Mars in Paris, France",
+          "ru": "железная башня на Марсовом поле в Париже, Франция"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "France",
           "ru": "Франция"
         }
+      },
+      {
+        "type": "built",
+        "year": 1887
       }
     ]
   },
@@ -1773,11 +2521,22 @@
     "sitelinks": 58,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "Roman aqueduct bridge in Segovia, Spain",
+          "ru": "древнеримский акведук в Сеговии, Испания"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Spain",
           "ru": "Испания"
         }
+      },
+      {
+        "type": "built",
+        "year": 200
       }
     ]
   },
@@ -1806,11 +2565,29 @@
     "sitelinks": 43,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "church in Reykjavík, Iceland",
+          "ru": "церковь в Рейкьявике, главная достопримечательность города"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Iceland",
           "ru": "Исландия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic Revival",
+          "ru": "неоготика"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1986
       }
     ]
   },
@@ -1838,6 +2615,13 @@
     },
     "sitelinks": 67,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "coastal villages on the Italian Riviera in Liguria",
+          "ru": "прибрежные деревни на Итальянской Ривьере в Лигурии"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -1872,11 +2656,29 @@
     "sitelinks": 61,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "white basilica on Montmartre in Paris, France",
+          "ru": "белая базилика на Монмартре в Париже, Франция"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "France",
           "ru": "Франция"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Romanesque Revival architecture",
+          "ru": "неороманский стиль"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1875
       }
     ]
   },
@@ -1905,11 +2707,29 @@
     "sitelinks": 109,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "royal palace and gardens in Versailles, France",
+          "ru": "королевский дворец и парк в Версале, Франция"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "France",
           "ru": "Франция"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "French Baroque architecture",
+          "ru": "французская архитектура барокко"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1661
       }
     ]
   },
@@ -1938,11 +2758,29 @@
     "sitelinks": 125,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "cathedral in Paris",
+          "ru": "готический католический собор в Париже"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "France",
           "ru": "Франция"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "French Gothic architecture",
+          "ru": "готическая архитектура Франции"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1163
       }
     ]
   },
@@ -1970,6 +2808,13 @@
     },
     "sitelinks": 71,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "rock formation with cluster of Greek Orthodox monasteries",
+          "ru": "скальный комплекс с православными монастырями в Греции"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -2004,11 +2849,29 @@
     "sitelinks": 62,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "cathedral, formerly a mosque, in Córdoba, Spain",
+          "ru": "собор, в прошлом мечеть, в Кордове, Испания"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Spain",
           "ru": "Испания"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Islamic architecture",
+          "ru": "исламская архитектура"
+        }
+      },
+      {
+        "type": "built",
+        "year": 786
       }
     ]
   },
@@ -2036,6 +2899,13 @@
     },
     "sitelinks": 48,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "neolithic monument in County Meath, Ireland",
+          "ru": "мегалитическое культовое сооружение в Ирландии"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -2070,6 +2940,13 @@
     "sitelinks": 48,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "moated castle on Lake Geneva in Switzerland",
+          "ru": "замок с рвом на Женевском озере в Швейцарии"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Switzerland",
@@ -2103,11 +2980,22 @@
     "sitelinks": 53,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "original fortress of Saint Petersburg, Russia",
+          "ru": "историческая крепость Санкт-Петербурга"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Russia",
           "ru": "Россия"
         }
+      },
+      {
+        "type": "built",
+        "year": 1703
       }
     ]
   },
@@ -2135,6 +3023,13 @@
     },
     "sitelinks": 38,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "medieval fortified city in Carcassonne, France",
+          "ru": "средневековый укреплённый город в Каркассоне, Франция"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -2169,11 +3064,29 @@
     "sitelinks": 50,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "medieval castle in Transylvania, Romania",
+          "ru": "средневековый замок в Трансильвании, Румыния"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Romania",
           "ru": "Румыния"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic Revival",
+          "ru": "неоготика"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1289
       }
     ]
   },
@@ -2202,11 +3115,29 @@
     "sitelinks": 119,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "leaning bell tower of the cathedral in Pisa, Italy",
+          "ru": "наклонная колокольня собора в Пизе, Италия"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Italy",
           "ru": "Италия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Romanesque architecture",
+          "ru": "романская архитектура"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1173
       }
     ]
   },
@@ -2235,11 +3166,22 @@
     "sitelinks": 136,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "prehistoric stone circle in Wiltshire, England",
+          "ru": "доисторический каменный круг в Уилтшире, Англия"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "United Kingdom",
           "ru": "Великобритания"
         }
+      },
+      {
+        "type": "built",
+        "year": -3000
       }
     ]
   },
@@ -2268,11 +3210,29 @@
     "sitelinks": 88,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "tower of the Palace of Westminster, London containing the bell Big Ben",
+          "ru": "часовая башня Вестминстерского дворца в Лондоне"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "United Kingdom",
           "ru": "Великобритания"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic Revival",
+          "ru": "неоготика"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1843
       }
     ]
   },
@@ -2301,11 +3261,29 @@
     "sitelinks": 93,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "19th-century castle of King Ludwig II in Bavaria, Germany",
+          "ru": "замок XIX века короля Людвига II в Баварии, Германия"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Germany",
           "ru": "Германия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic Revival",
+          "ru": "неоготика"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1869
       }
     ]
   },
@@ -2334,11 +3312,29 @@
     "sitelinks": 86,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "Roman-Catholic cathedral in Cologne, Germany",
+          "ru": "католический храм в Кёльне, Германия"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Germany",
           "ru": "Германия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic architecture",
+          "ru": "готическая архитектура"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1248
       }
     ]
   },
@@ -2367,11 +3363,29 @@
     "sitelinks": 95,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "official London residence and principal workplace of the British monarch",
+          "ru": "официальная лондонская резиденция британских монархов"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "United Kingdom",
           "ru": "Великобритания"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Neoclassical architecture",
+          "ru": "архитектура неоклассицизма"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1703
       }
     ]
   },
@@ -2399,6 +3413,13 @@
     },
     "sitelinks": 113,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "highest mountain of the Caucasus and highest mountain in Europe",
+          "ru": "гора на Кавказе, самая высокая в России и Европе"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -2433,11 +3454,29 @@
     "sitelinks": 44,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "opera house in Oslo, Norway",
+          "ru": "национальный оперный театр Норвегии, расположенный в центре Осло"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Norway",
           "ru": "Норвегия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "postmodern architecture",
+          "ru": "архитектура постмодернизма"
+        }
+      },
+      {
+        "type": "built",
+        "year": 2008
       }
     ]
   },
@@ -2466,11 +3505,29 @@
     "sitelinks": 52,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "Bulgarian Orthodox cathedral in Sofia, Bulgaria",
+          "ru": "православный собор в Софии, Болгария"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Bulgaria",
           "ru": "Болгария"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Byzantine Revival architecture",
+          "ru": "неовизантийский стиль"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1882
       }
     ]
   },
@@ -2499,11 +3556,22 @@
     "sitelinks": 122,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "ancient Roman city buried by Vesuvius near Naples, Italy",
+          "ru": "древнеримский город у Неаполя, засыпанный пеплом Везувия"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Italy",
           "ru": "Италия"
         }
+      },
+      {
+        "type": "built",
+        "year": -600
       }
     ]
   },
@@ -2532,11 +3600,29 @@
     "sitelinks": 96,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "palace and fortress complex in Granada, Spain",
+          "ru": "дворцово-крепостной комплекс в Гранаде, Испания"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Spain",
           "ru": "Испания"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Art of Al-Andalus",
+          "ru": "испано-мавританское искусство"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1239
       }
     ]
   },
@@ -2564,6 +3650,13 @@
     },
     "sitelinks": 35,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "wooden church ensemble on Kizhi island in Lake Onega, Russia",
+          "ru": "ансамбль деревянных церквей на острове Кижи в Онежском озере, Россия"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -2598,11 +3691,29 @@
     "sitelinks": 110,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "basilica under construction since 1882 in Barcelona, Spain",
+          "ru": "базилика в Барселоне, строится с 1882 года"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Spain",
           "ru": "Испания"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic Revival",
+          "ru": "неоготика"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1882
       }
     ]
   },
@@ -2630,6 +3741,13 @@
     },
     "sitelinks": 80,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "deep freshwater lake in the Scottish Highlands, UK",
+          "ru": "глубокое пресноводное озеро в Шотландском высокогорье, Великобритания"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -2664,6 +3782,13 @@
     "sitelinks": 136,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "active stratovolcano in the Gulf of Naples, Italy",
+          "ru": "вулкан на юге Италии"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Italy",
@@ -2696,6 +3821,13 @@
     },
     "sitelinks": 128,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "highest mountain in the Alps, on the border of France and Italy",
+          "ru": "высочайшая гора Альп на границе Франции и Италии"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -2730,11 +3862,29 @@
     "sitelinks": 60,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "church in Vienna, Austria",
+          "ru": "романо-готический собор в Вене"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Austria",
           "ru": "Австрия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Romanesque architecture",
+          "ru": "романская архитектура"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1137
       }
     ]
   },
@@ -2763,11 +3913,29 @@
     "sitelinks": 44,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "Roman amphitheatre in Verona, Italy",
+          "ru": "римский амфитеатр в Вероне"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Italy",
           "ru": "Италия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "ancient Roman architecture",
+          "ru": "архитектура Древнего Рима"
+        }
+      },
+      {
+        "type": "built",
+        "year": 30
       }
     ]
   },
@@ -2796,11 +3964,29 @@
     "sitelinks": 86,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "triumphal arch in Paris",
+          "ru": "триумфальная арка в Париже"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "France",
           "ru": "Франция"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Neoclassical architecture",
+          "ru": "архитектура неоклассицизма"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1836
       }
     ]
   },
@@ -2828,6 +4014,13 @@
     },
     "sitelinks": 55,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "lake in Slovenia",
+          "ru": "озеро в Словении"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -2862,11 +4055,29 @@
     "sitelinks": 41,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "palace in Sintra, Portugal",
+          "ru": "дворец в Синтре, Португалия"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Portugal",
           "ru": "Португалия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Moorish Revival architecture",
+          "ru": "неомавританский стиль"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1838
       }
     ]
   },
@@ -2895,11 +4106,29 @@
     "sitelinks": 58,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "castle built in Prussia (now Poland) by the Teutonic Knights",
+          "ru": "замок, построенный в Пруссии (ныне Польша) рыцарями Тевтонского ордена"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Poland",
           "ru": "Польша"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic architecture",
+          "ru": "готическая архитектура"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1270
       }
     ]
   },
@@ -2928,11 +4157,29 @@
     "sitelinks": 51,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "white neoclassical cathedral in Helsinki, Finland",
+          "ru": "белый неоклассический собор в Хельсинки, Финляндия"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Finland",
           "ru": "Финляндия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Neoclassical architecture",
+          "ru": "архитектура неоклассицизма"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1818
       }
     ]
   },
@@ -2960,6 +4207,13 @@
     },
     "sitelinks": 46,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "village of historic windmills in the Netherlands",
+          "ru": "деревня исторических ветряных мельниц в Нидерландах"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -2994,6 +4248,13 @@
     "sitelinks": 39,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "steep cliff above Lysefjord in Norway",
+          "ru": "утёс над Люсе-фьордом в Норвегии"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Norway",
@@ -3027,11 +4288,29 @@
     "sitelinks": 37,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "historic guild house in the old town of Riga, Latvia",
+          "ru": "исторический дом гильдии в Старой Риге, Латвия"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Latvia",
           "ru": "Латвия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "baroque architecture",
+          "ru": "архитектура барокко"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1334
       }
     ]
   },
@@ -3059,6 +4338,13 @@
     },
     "sitelinks": 88,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "ancient town in Fokida, Greece",
+          "ru": "античный город в Греции"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -3093,6 +4379,13 @@
     "sitelinks": 111,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "highest mountain in Greece",
+          "ru": "высочайшая гора Греции"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Greece",
@@ -3126,11 +4419,29 @@
     "sitelinks": 86,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "triumphal arch in Berlin, Germany",
+          "ru": "триумфальная арка, архитектурный памятник в центре Берлина, символ города"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Germany",
           "ru": "Германия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Greek Revival architecture",
+          "ru": "неогреческий стиль"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1791
       }
     ]
   },
@@ -3159,11 +4470,29 @@
     "sitelinks": 86,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "bascule bridge over the Thames in London, UK",
+          "ru": "разводной мост через Темзу в Лондоне, Великобритания"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "United Kingdom",
           "ru": "Великобритания"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic Revival",
+          "ru": "неоготика"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1886
       }
     ]
   },
@@ -3192,11 +4521,22 @@
     "sitelinks": 40,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "museum in Stockholm, Sweden",
+          "ru": "музей в Стокгольме, Швеция"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Sweden",
           "ru": "Швеция"
         }
+      },
+      {
+        "type": "built",
+        "year": 1990
       }
     ]
   },
@@ -3225,11 +4565,29 @@
     "sitelinks": 28,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "Gothic town hall in Tallinn, Estonia",
+          "ru": "готическая ратуша в Таллине, Эстония"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Estonia",
           "ru": "Эстония"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "Gothic architecture",
+          "ru": "готическая архитектура"
+        }
+      },
+      {
+        "type": "built",
+        "year": 1404
       }
     ]
   },
@@ -3257,6 +4615,13 @@
     },
     "sitelinks": 28,
     "facts": [
+      {
+        "type": "blurb",
+        "value": {
+          "en": "medieval city walls of Dubrovnik, Croatia",
+          "ru": "крепостные стены Дубровника, Хорватия"
+        }
+      },
       {
         "type": "country",
         "value": {
@@ -3291,11 +4656,29 @@
     "sitelinks": 81,
     "facts": [
       {
+        "type": "blurb",
+        "value": {
+          "en": "ancient Roman temple in Rome, Italy",
+          "ru": "храм всех богов в Древнем Риме"
+        }
+      },
+      {
         "type": "country",
         "value": {
           "en": "Italy",
           "ru": "Италия"
         }
+      },
+      {
+        "type": "style",
+        "value": {
+          "en": "ancient Roman architecture",
+          "ru": "архитектура Древнего Рима"
+        }
+      },
+      {
+        "type": "built",
+        "year": 128
       }
     ]
   }

@@ -53,6 +53,14 @@ export const TargetFactSchema = z.discriminatedUnion('type', [
     .strict(),
   z.object({ type: z.literal('homeTeams'), value: z.array(LocalizedTextSchema).min(1) }).strict(),
   z.object({ type: z.literal('capacity'), value: z.number().positive() }).strict(),
+  z.object({ type: z.literal('blurb'), value: LocalizedTextSchema }).strict(),
+  z.object({ type: z.literal('style'), value: LocalizedTextSchema }).strict(),
+  z
+    .object({
+      type: z.literal('built'),
+      year: z.number().int().min(-10000).max(2100).refine((y) => y !== 0, { message: 'year 0 does not exist' }),
+    })
+    .strict(),
 ]);
 
 export const TargetSchema = z.object({
@@ -107,6 +115,7 @@ export const RoundConfigSchema = z.object({
   pauseBetweenQuestionsMs: z.number().int().min(0).max(15000).optional(),
   order: z.enum(['random', 'fixed']),
   scoring: ScoringParamsSchema,
+  countryHint: z.boolean().optional(),
 });
 
 export const AnswerSchema = z.object({

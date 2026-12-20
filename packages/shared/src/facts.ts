@@ -51,7 +51,43 @@ export function formatFactValue(fact: TargetFact, locale: Locale): string {
       return formatCompactUsd(fact.usd, locale);
     case 'capacity':
       return formatNumber(fact.value, locale);
+    case 'blurb':
+    case 'style':
+      return localize(fact.value, locale);
+    case 'built':
+      return formatBuiltYear(fact.year, locale);
   }
+}
+
+const ROMAN: Array<[number, string]> = [
+  [10, 'X'],
+  [9, 'IX'],
+  [5, 'V'],
+  [4, 'IV'],
+  [1, 'I'],
+];
+
+function toRoman(value: number): string {
+  let n = value;
+  let out = '';
+  for (const [arabic, roman] of ROMAN) {
+    while (n >= arabic) {
+      out += roman;
+      n -= arabic;
+    }
+  }
+  return out || String(value);
+}
+
+/** Год постройки и век: «1836 (XIX век)», «3000 BC (XXX century BC)». */
+export function formatBuiltYear(year: number, locale: Locale): string {
+  const abs = Math.abs(year);
+  const century = Math.max(1, Math.ceil(abs / 100));
+  const roman = toRoman(century);
+  if (year < 0) {
+    return locale === 'ru' ? `${abs} до н. э. (${roman} век до н. э.)` : `${abs} BC (${roman} century BC)`;
+  }
+  return locale === 'ru' ? `${year} (${roman} век)` : `${year} (${roman} century)`;
 }
 
 /** Дата оценки состояния для строки «по данным Wikidata, март 2025». */

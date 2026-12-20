@@ -282,6 +282,64 @@ describe('Пак europe-landmarks: правда о достопримечате�
     expect(expectNear('europe-landmarks', 'lm-q18820', 50.054, 19.937, 1).name.ru).toBe('Вавельский замок');
   });
 
+  it('карточка фактов: краткая характеристика, у арки в Париже — стиль и год', () => {
+    for (const t of targets) {
+      const blurb = t.facts?.find((f) => f.type === 'blurb');
+      expect(blurb && blurb.type === 'blurb' ? blurb.value.en.trim().length : 0, t.id).toBeGreaterThan(8);
+    }
+    const arc = findTarget('europe-landmarks', 'lm-q64436');
+    const blurb = arc?.facts?.find((f) => f.type === 'blurb');
+    expect(blurb && blurb.type === 'blurb' ? blurb.value.en : '').toMatch(/Paris|triumphal/i);
+    expect(blurb && blurb.type === 'blurb' ? blurb.value.ru : '').toMatch(/Париж/);
+    const style = arc?.facts?.find((f) => f.type === 'style');
+    expect(style && style.type === 'style' ? style.value.en : '').toMatch(/Neoclassical/i);
+    const built = arc?.facts?.find((f) => f.type === 'built');
+    expect(built && built.type === 'built' ? built.year : 0).toBe(1836);
+    expect(arc?.facts?.[0]?.type).toBe('blurb');
+    const olympus = findTarget('europe-landmarks', 'lm-q80344');
+    expect(olympus?.facts?.some((f) => f.type === 'built')).toBe(false);
+    const plitvice = findTarget('europe-landmarks', 'lm-q189849');
+    expect(plitvice?.facts?.some((f) => f.type === 'built')).toBe(false);
+    const stonehenge = findTarget('europe-landmarks', 'lm-q39671');
+    expect(stonehenge?.facts?.some((f) => f.type === 'style')).toBe(false);
+  });
+
+  it('характеристики RU/EN равнозначны и без обрезанных энциклопедических фраз', () => {
+    const blurbOf = (id: string) => {
+      const fact = findTarget('europe-landmarks', id)?.facts?.find((f) => f.type === 'blurb');
+      expect(fact?.type).toBe('blurb');
+      if (!fact || fact.type !== 'blurb') return { en: '', ru: '' };
+      return { en: fact.value.en, ru: fact.value.ru ?? '' };
+    };
+    for (const t of targets) {
+      const blurb = t.facts?.find((f) => f.type === 'blurb');
+      const ru = blurb && blurb.type === 'blurb' ? (blurb.value.ru ?? '') : '';
+      expect(ru.length, t.id).toBeGreaterThan(8);
+      expect(ru, t.id).not.toMatch(/является$/);
+      expect(ru, t.id).not.toMatch(/Ревеле/);
+      expect(ru, t.id).not.toMatch(/цитадел/i);
+      const en = blurb && blurb.type === 'blurb' ? blurb.value.en : '';
+      expect(en, t.id).not.toMatch(/citadel/i);
+      expect(en, t.id).not.toMatch(/Vers-Po/);
+    }
+    expect(blurbOf('lm-q131013').ru).toMatch(/Акропол/);
+    expect(blurbOf('lm-q1374').ru).toMatch(/4478|4.?478/);
+    expect(blurbOf('lm-q1374').en).toMatch(/4478|4,?478/);
+    expect(blurbOf('lm-q215003').ru).toMatch(/укрепл|крепост/i);
+    expect(blurbOf('lm-q215003').en.length).toBeLessThan(80);
+    expect(blurbOf('lm-q244947').ru).toMatch(/Сегови/);
+    expect(blurbOf('lm-q244947').ru.length).toBeLessThan(80);
+    expect(blurbOf('lm-q205367').ru).toMatch(/Шамбор|Франц/);
+    expect(blurbOf('lm-q243').ru).toMatch(/Эйфел|башн/i);
+    expect(blurbOf('lm-q904057').ru).toMatch(/Таллин/);
+    expect(blurbOf('lm-q477462').en).not.toMatch(/museum in Russia/i);
+    expect(blurbOf('lm-q477462').ru).toMatch(/Киж/);
+    expect(blurbOf('lm-q193989').ru.length).toBeLessThan(40);
+    expect(blurbOf('lm-q189764').en).toMatch(/Gardon|aqueduct/i);
+    expect(blurbOf('lm-q33200').ru).toMatch(/Кордов/);
+    expect(blurbOf('lm-q164150').en).toMatch(/Bucharest|parliament/i);
+  });
+
   it('нет двух объектов в одной точке (дубли одного места)', () => {
     for (let i = 0; i < targets.length; i++) {
       for (let j = i + 1; j < targets.length; j++) {
@@ -295,13 +353,19 @@ describe('Пак europe-landmarks: правда о достопримечате�
 describe('Пак club-stadiums: правда о стадионах сезона 2025/26', () => {
   const targets = getPackTargets('club-stadiums');
 
-  it('ровно 36 стадионов, вопрос — название стадиона, без города и клуба в подсказке', () => {
+  it('ровно 36 стадионов, вопрос — название стадиона, без города, клуба и страны в подсказке', () => {
     expect(targets).toHaveLength(36);
     for (const t of targets) {
       expect(t.place, t.id).toBeUndefined();
       expect(t.hint, t.id).toBeUndefined();
       expect(t.name.en.toLowerCase(), t.id).not.toMatch(/liverpool|barcelona|real madrid/);
     }
+    const plan = createRoundPlan(getRoundConfig('club-stadiums'), targets, 'stadium-no-country');
+    for (const q of plan.questions) {
+      expect(q.hint, q.targetId).toBeUndefined();
+    }
+    const capitalPlan = createRoundPlan(getRoundConfig('capitals'), getPackTargets('capitals'), 'capital-country');
+    expect(capitalPlan.questions[0]?.hint?.en).toBeTruthy();
     const countries = new Set(targets.map((t) => t.countryCode));
     for (const code of ['GB', 'ES', 'DE', 'IT', 'FR', 'KZ', 'AZ', 'CY', 'NO']) expect(countries.has(code), code).toBe(true);
   });

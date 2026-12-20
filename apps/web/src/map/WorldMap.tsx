@@ -1,9 +1,13 @@
 // React-обёртка вокруг императивного MapRenderer для экрана игры и превью в настройках.
 
-import type { GeoPoint, MapRegionId, MapStyle } from '@geo/shared';
-import { useEffect, useRef } from 'react';
+import type { GeoPoint, MapRegionId, MapStyle, Px } from '@geo/shared';
+import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import { setActiveGameMap } from '../invariants.js';
 import { MapRenderer, type MapMarker, type MapRendererInstance } from './MapRenderer.js';
+
+export interface WorldMapHandle {
+  toClient(geo: GeoPoint): Px | null;
+}
 
 export interface WorldMapProps {
   style: MapStyle;
@@ -17,16 +21,19 @@ export interface WorldMapProps {
   isGameMap?: boolean;
 }
 
-export function WorldMap({
-  style,
-  markers,
-  region = 'world',
-  perfectRadiusKm,
-  interactive = true,
-  onMapTap,
-  className,
-  isGameMap = false,
-}: WorldMapProps) {
+export const WorldMap = forwardRef<WorldMapHandle, WorldMapProps>(function WorldMap(
+  {
+    style,
+    markers,
+    region = 'world',
+    perfectRadiusKm,
+    interactive = true,
+    onMapTap,
+    className,
+    isGameMap = false,
+  },
+  ref,
+) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const rendererRef = useRef<MapRendererInstance | null>(null);
   const onMapTapRef = useRef<WorldMapProps['onMapTap']>(onMapTap);
@@ -34,6 +41,12 @@ export function WorldMap({
 
   onMapTapRef.current = onMapTap;
   interactiveRef.current = interactive;
+
+  useImperativeHandle(ref, () => ({
+    toClient(geo: GeoPoint): Px | null {
+      return rendererRef.current?.toClient(geo) ?? null;
+    },
+  }));
 
   // Инициализация SVG-рендерера; при смене региона или радиуса кольца карта пересоздаётся
   useEffect(() => {
@@ -85,4 +98,4 @@ export function WorldMap({
       }}
     />
   );
-}
+});

@@ -22,6 +22,15 @@ describe('formatFactValue', () => {
     expect(formatFactDate('2025-03-01', 'en')).toMatch(/March 2025/);
     expect(formatFactDate('2025-03-01', 'ru')).toMatch(/2025/);
   });
+
+  it('год постройки показывает век', () => {
+    expect(formatFactValue({ type: 'built', year: 1836 }, 'ru')).toBe('1836 (XIX век)');
+    expect(formatFactValue({ type: 'built', year: 1836 }, 'en')).toBe('1836 (XIX century)');
+    expect(formatFactValue({ type: 'built', year: -3000 }, 'en')).toBe('3000 BC (XXX century BC)');
+    expect(
+      formatFactValue({ type: 'blurb', value: { en: 'triumphal arch in Paris', ru: 'триумфальная арка в Париже' } }, 'ru'),
+    ).toBe('триумфальная арка в Париже');
+  });
 });
 
 describe('factsFromRow', () => {
@@ -35,6 +44,11 @@ describe('factsFromRow', () => {
       homeTeams:
         'Inter Milan¦Интер|AC Milan¦Милан|Italy national football team¦сборная Италии|Borussia Dortmund II¦Боруссия II|Arsenal W.F.C.¦Арсенал',
       capacity: '75817',
+      descEn: 'triumphal arch in Paris',
+      descRu: 'триумфальная арка в Париже',
+      styleEn: 'Neoclassical architecture',
+      styleRu: 'архитектура неоклассицизма',
+      builtYear: '1836',
     });
     expect(facts).toEqual([
       { type: 'population', value: 8908081, year: 2023 },
@@ -49,6 +63,9 @@ describe('factsFromRow', () => {
         ],
       },
       { type: 'capacity', value: 75817 },
+      { type: 'blurb', value: { en: 'triumphal arch in Paris', ru: 'триумфальная арка в Париже' } },
+      { type: 'style', value: { en: 'Neoclassical architecture', ru: 'архитектура неоклассицизма' } },
+      { type: 'built', year: 1836 },
     ]);
     expect(factsFromRow({})).toEqual([]);
   });
