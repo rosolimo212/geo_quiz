@@ -50,7 +50,7 @@ source:
   type: wikidata-sparql
   snapshot: Действующие столицы по Wikidata на дату выгрузки (fetchedAt в кэше)
   query: |
-    SELECT ?item ?nameEn ?nameRu ?coord ?countryCode ?countryEn ?countryRu ?continent ?sitelinks ?country WHERE {
+    SELECT ?item ?nameEn ?nameRu ?coord ?countryCode ?countryEn ?countryRu ?continent ?sitelinks ?country ?nativeNames WHERE {
       VALUES (?countryCode ?continent) {
         ("AD" "Europe") # Andorra
         ("AE" "Asia") # United Arab Emirates
@@ -260,6 +260,14 @@ source:
       OPTIONAL { ?item rdfs:label ?nameRu . FILTER(LANG(?nameRu) = "ru") }
       OPTIONAL { ?country rdfs:label ?countryEn . FILTER(LANG(?countryEn) = "en") }
       OPTIONAL { ?country rdfs:label ?countryRu . FILTER(LANG(?countryRu) = "ru") }
+      # Население в этот запрос не входит: вместе с остальным Wikidata не успевает
+      # и отвечает ошибкой. Его дописывает fetch-wikidata отдельным запросом.
+      OPTIONAL {
+        SELECT ?item (GROUP_CONCAT(DISTINCT CONCAT(STR(?nn), "@", LANG(?nn)); separator="|") AS ?nativeNames) WHERE {
+          ?item wdt:P1705 ?nn .
+          FILTER(LANG(?nn) != "")
+        } GROUP BY ?item
+      }
     }
 
 # Сложность по числу статей Википедии о столице: >= 225 — tier 1 (режим easy), >= 160 — tier 2, иначе tier 3

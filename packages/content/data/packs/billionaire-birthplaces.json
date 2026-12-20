@@ -25,7 +25,21 @@
       "en": "Huadu District",
       "ru": "Хуаду"
     },
-    "sitelinks": 11
+    "sitelinks": 11,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "China",
+          "ru": "Китай"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 15100000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q10322797",
@@ -53,7 +67,21 @@
       "en": "San Francisco",
       "ru": "Сан-Франциско"
     },
-    "sitelinks": 44
+    "sitelinks": 44,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 59400000000,
+        "date": "2021-04-09"
+      }
+    ]
   },
   {
     "id": "rich-q105338400",
@@ -81,7 +109,21 @@
       "en": "Lianyungang",
       "ru": "Ляньюньган"
     },
-    "sitelinks": 3
+    "sitelinks": 3,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "China",
+          "ru": "Китай"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 14600000000,
+        "date": "2020-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q1066551",
@@ -109,7 +151,30 @@
       "en": "Wichita",
       "ru": "Уичито"
     },
-    "sitelinks": 34
+    "sitelinks": 34,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Cato Institute",
+            "ru": "Институт Катона"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 50500000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q107414226",
@@ -137,7 +202,21 @@
       "en": "Sardasht",
       "ru": "Сердешт"
     },
-    "sitelinks": 2
+    "sitelinks": 2,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Iran",
+          "ru": "Иран"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 17400000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q1137062",
@@ -165,7 +244,54 @@
       "en": "Hangzhou",
       "ru": "Ханчжоу"
     },
-    "sitelinks": 95
+    "sitelinks": 95,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "China",
+          "ru": "Китай"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Alipay",
+            "ru": "Alipay"
+          },
+          {
+            "en": "alibaba.com",
+            "ru": "Alibaba.com"
+          },
+          {
+            "en": "Alibaba Group",
+            "ru": "Alibaba Group"
+          },
+          {
+            "en": "Taobao",
+            "ru": "Taobao"
+          },
+          {
+            "en": "Cainiao",
+            "ru": "Цайняо"
+          },
+          {
+            "en": "Breakthrough Prize in Mathematics",
+            "ru": "Премия за прорыв в математике"
+          },
+          {
+            "en": "Ant Group",
+            "ru": "Ant Financial"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 37300000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q11565122",
@@ -193,7 +319,21 @@
       "en": "Ashiya",
       "ru": "Асия"
     },
-    "sitelinks": 8
+    "sitelinks": 8,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Japan",
+          "ru": "Япония"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 16300000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q122286",
@@ -221,7 +361,30 @@
       "en": "Rio de Janeiro",
       "ru": "Рио-де-Жанейро"
     },
-    "sitelinks": 19
+    "sitelinks": 19,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Brazil",
+          "ru": "Бразилия"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "3G Capital",
+            "ru": "3G Capital"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 22800000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q1278705",
@@ -249,7 +412,21 @@
       "en": "Arlington County",
       "ru": "Арлингтон"
     },
-    "sitelinks": 12
+    "sitelinks": 12,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 23900000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q1280022",
@@ -277,7 +454,21 @@
       "en": "Los Angeles",
       "ru": "Лос-Анджелес"
     },
-    "sitelinks": 19
+    "sitelinks": 19,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 19600000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q1380459",
@@ -305,7 +496,21 @@
       "en": "St. Louis",
       "ru": "Сент-Луис"
     },
-    "sitelinks": 14
+    "sitelinks": 14,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 16100000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q1395387",
@@ -333,7 +538,30 @@
       "en": "Cherepovets",
       "ru": "Череповец"
     },
-    "sitelinks": 26
+    "sitelinks": 26,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "National Media Group",
+            "ru": "Национальная Медиа Группа"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 20500000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q1395411",
@@ -361,7 +589,21 @@
       "en": "Mexico City",
       "ru": "Мехико"
     },
-    "sitelinks": 9
+    "sitelinks": 9,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Mexico",
+          "ru": "Мексика"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 27110000000,
+        "date": "2021-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q1451167",
@@ -389,7 +631,38 @@
       "en": "Les Champs-Géraux",
       "ru": "Ле-Шан-Жеро"
     },
-    "sitelinks": 30
+    "sitelinks": 30,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Kering",
+            "ru": "Kering"
+          },
+          {
+            "en": "Groupe Artémis",
+            "ru": "Groupe Artémis"
+          },
+          {
+            "en": "Pinault Collection",
+            "ru": "Pinault Collection"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 29700000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q1502398",
@@ -417,7 +690,30 @@
       "en": "Gyumri",
       "ru": "Гюмри"
     },
-    "sitelinks": 25
+    "sitelinks": 25,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Armenia",
+          "ru": "Армения"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Centalion",
+            "ru": "Centalion"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 20100000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q1508188",
@@ -445,7 +741,30 @@
       "en": "Houston",
       "ru": "Хьюстон"
     },
-    "sitelinks": 8
+    "sitelinks": 8,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Kohlberg Kravis Roberts",
+            "ru": "Kohlberg Kravis Roberts"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 16800000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q1515641",
@@ -473,7 +792,30 @@
       "en": "Shunde District",
       "ru": "Шуньдэ"
     },
-    "sitelinks": 13
+    "sitelinks": 13,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "China",
+          "ru": "Китай"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Midea",
+            "ru": "Midea"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 19800000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q15737800",
@@ -501,7 +843,21 @@
       "en": "Kyiv",
       "ru": "Киев"
     },
-    "sitelinks": 34
+    "sitelinks": 34,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Ukraine",
+          "ru": "Украина"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 16100000000,
+        "date": "2024-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q15819866",
@@ -529,7 +885,30 @@
       "en": "Haifa",
       "ru": "Хайфа"
     },
-    "sitelinks": 16
+    "sitelinks": 16,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Israel",
+          "ru": "Израиль"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Kenon Holdings Ltd",
+            "ru": "Kenon Holdings Ltd"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 31100000000,
+        "date": "2026-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q16120832",
@@ -557,7 +936,21 @@
       "en": "New York City",
       "ru": "Нью-Йорк"
     },
-    "sitelinks": 9
+    "sitelinks": 9,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 18900000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q164997",
@@ -585,7 +978,30 @@
       "en": "Odesa",
       "ru": "Одесса"
     },
-    "sitelinks": 24
+    "sitelinks": 24,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Ukraine",
+          "ru": "Украина"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Access Industries",
+            "ru": "Access Industries"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 17700000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q170419",
@@ -613,7 +1029,42 @@
       "en": "Mexico City",
       "ru": "Мехико"
     },
-    "sitelinks": 81
+    "sitelinks": 81,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Mexico",
+          "ru": "Мексика"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "América Móvil",
+            "ru": "América Móvil"
+          },
+          {
+            "en": "Grupo Carso",
+            "ru": "Grupo Carso"
+          },
+          {
+            "en": "Museo Soumaya",
+            "ru": "Музей Соумайя"
+          },
+          {
+            "en": "Telcel",
+            "ru": "Telcel"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 48000000000,
+        "date": "2020-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q1739008",
@@ -641,7 +1092,30 @@
       "en": "Chaoyang, Shantou",
       "ru": "Чаоян (Шаньтоу)"
     },
-    "sitelinks": 44
+    "sitelinks": 44,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "China",
+          "ru": "Китай"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Tencent",
+            "ru": "Tencent"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 38800000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q181162",
@@ -669,7 +1143,21 @@
       "en": "Detroit",
       "ru": "Детройт"
     },
-    "sitelinks": 76
+    "sitelinks": 76,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 51900000000,
+        "date": "2019-10-01"
+      }
+    ]
   },
   {
     "id": "rich-q1819424",
@@ -697,7 +1185,30 @@
       "en": "Kaspiysk",
       "ru": "Каспийск"
     },
-    "sitelinks": 19
+    "sitelinks": 19,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Novatek",
+            "ru": "Новатэк"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 24000000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q18704846",
@@ -725,7 +1236,21 @@
       "en": "Essen",
       "ru": "Эссен"
     },
-    "sitelinks": 4
+    "sitelinks": 4,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 17400000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q19662125",
@@ -753,7 +1278,30 @@
       "en": "Shanghai",
       "ru": "Шанхай"
     },
-    "sitelinks": 9
+    "sitelinks": 9,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "China",
+          "ru": "Китай"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "SF Express",
+            "ru": "SF Holding"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 44100000000,
+        "date": "2021-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q19757588",
@@ -781,7 +1329,21 @@
       "en": "Oakland",
       "ru": "Окленд"
     },
-    "sitelinks": 3
+    "sitelinks": 3,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 15400000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q20151",
@@ -809,7 +1371,46 @@
       "en": "Chao'an District",
       "ru": "Чаоань"
     },
-    "sitelinks": 46
+    "sitelinks": 46,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "China",
+          "ru": "Китай"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Cheung Kong Holdings",
+            "ru": "Cheung Kong Holdings"
+          },
+          {
+            "en": "Li Ka Shing Foundation",
+            "ru": "Фонд Ли Кашина"
+          },
+          {
+            "en": "CK Hutchison Holdings",
+            "ru": "CK Hutchison Holdings"
+          },
+          {
+            "en": "Orange UK",
+            "ru": "Orange UK"
+          },
+          {
+            "en": "JioStar",
+            "ru": "JioStar"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 31700000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q2105413",
@@ -837,7 +1438,30 @@
       "en": "Mianyang",
       "ru": "Мяньян"
     },
-    "sitelinks": 25
+    "sitelinks": 25,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "China",
+          "ru": "Китай"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Wanda Group",
+            "ru": "Wanda Group"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 22600000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q2156645",
@@ -865,7 +1489,21 @@
       "en": "Kudus",
       "ru": "Кудус"
     },
-    "sitelinks": 8
+    "sitelinks": 8,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Indonesia",
+          "ru": "Индонезия"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 18600000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q218630",
@@ -893,7 +1531,30 @@
       "en": "Houston",
       "ru": "Хьюстон"
     },
-    "sitelinks": 58
+    "sitelinks": 58,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Dell Technologies",
+            "ru": "Dell Technologies"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 37600000000,
+        "date": "2020-11-01"
+      }
+    ]
   },
   {
     "id": "rich-q21872814",
@@ -921,7 +1582,21 @@
       "en": "San Diego",
       "ru": "Сан-Диего"
     },
-    "sitelinks": 4
+    "sitelinks": 4,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 15200000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q22100291",
@@ -949,7 +1624,30 @@
       "en": "Neixiang County",
       "ru": "Нэйсян"
     },
-    "sitelinks": 5
+    "sitelinks": 5,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "China",
+          "ru": "Китай"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Muyuan Foods",
+            "ru": "Muyuan Foods"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 18600000000,
+        "date": "2020-05-01"
+      }
+    ]
   },
   {
     "id": "rich-q23799828",
@@ -977,7 +1675,21 @@
       "en": "Mumbai",
       "ru": "Мумбаи"
     },
-    "sitelinks": 6
+    "sitelinks": 6,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "India",
+          "ru": "Индия"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 29675000000,
+        "date": "2026-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q242982",
@@ -1005,7 +1717,21 @@
       "en": "Perth",
       "ru": "Перт"
     },
-    "sitelinks": 28
+    "sitelinks": 28,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Australia",
+          "ru": "Австралия"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 23600000000,
+        "date": "2021-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q289571",
@@ -1033,7 +1759,30 @@
       "en": "Newport",
       "ru": "Ньюпорт"
     },
-    "sitelinks": 41
+    "sitelinks": 41,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Crystal Bridges Museum of American Art",
+            "ru": "Crystal Bridges Museum of American Art"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 44400000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q289590",
@@ -1061,7 +1810,21 @@
       "en": "Bad Homburg vor der Höhe",
       "ru": "Бад-Хомбург"
     },
-    "sitelinks": 28
+    "sitelinks": 28,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 21000000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q29279",
@@ -1089,7 +1852,42 @@
       "en": "Busdongo de Arbas",
       "ru": "Бусдонго де Арбас"
     },
-    "sitelinks": 58
+    "sitelinks": 58,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Spain",
+          "ru": "Испания"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Zara",
+            "ru": "Zara"
+          },
+          {
+            "en": "Bershka",
+            "ru": "Bershka"
+          },
+          {
+            "en": "Uterqüe",
+            "ru": "Uterqüe"
+          },
+          {
+            "en": "Inditex",
+            "ru": "Inditex"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 77000000000,
+        "date": "2021-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q293679",
@@ -1117,7 +1915,30 @@
       "en": "Jeddah",
       "ru": "Джидда"
     },
-    "sitelinks": 40
+    "sitelinks": 40,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Saudi Arabia",
+          "ru": "Саудовская Аравия"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Kingdom Holding Company",
+            "ru": "Kingdom Holding Company"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 15500000000,
+        "date": "2022-11-26"
+      }
+    ]
   },
   {
     "id": "rich-q297765",
@@ -1145,7 +1966,21 @@
       "en": "Jackson",
       "ru": "Джэксон"
     },
-    "sitelinks": 23
+    "sitelinks": 23,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 19700000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q298547",
@@ -1173,7 +2008,50 @@
       "en": "Aden",
       "ru": "Аден"
     },
-    "sitelinks": 82
+    "sitelinks": 82,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Yemen",
+          "ru": "Йемен"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Jio",
+            "ru": "Reliance Jio"
+          },
+          {
+            "en": "Reliance Retail",
+            "ru": "Reliance Retail"
+          },
+          {
+            "en": "Jio Platforms",
+            "ru": "Jio Platforms"
+          },
+          {
+            "en": "Reliance Foundation",
+            "ru": "Reliance Foundation"
+          },
+          {
+            "en": "LYF",
+            "ru": "LYF"
+          },
+          {
+            "en": "Jio Payments Bank Limited",
+            "ru": "Jio Payments Bank Limited"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 83600000000,
+        "date": "2023-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q305177",
@@ -1201,7 +2079,30 @@
       "en": "Tainan",
       "ru": "Тайнань"
     },
-    "sitelinks": 75
+    "sitelinks": 75,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Taiwan",
+          "ru": "Китайская Республика"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Nvidia",
+            "ru": "Nvidia"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 144700000000,
+        "date": "2026-11-13"
+      }
+    ]
   },
   {
     "id": "rich-q312556",
@@ -1229,7 +2130,34 @@
       "en": "Albuquerque",
       "ru": "Альбукерке"
     },
-    "sitelinks": 118
+    "sitelinks": 118,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Blue Origin",
+            "ru": "Blue Origin"
+          },
+          {
+            "en": "Amazon",
+            "ru": "Amazon"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 204600000000,
+        "date": "2020-08-26"
+      }
+    ]
   },
   {
     "id": "rich-q3133593",
@@ -1257,7 +2185,30 @@
       "en": "West Milford",
       "ru": "Уэст-Милфорд"
     },
-    "sitelinks": 38
+    "sitelinks": 38,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Emerson Collective",
+            "ru": "Emerson Collective"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 18600000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q317521",
@@ -1285,7 +2236,70 @@
       "en": "Pretoria",
       "ru": "Претория"
     },
-    "sitelinks": 204
+    "sitelinks": 204,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "South Africa",
+          "ru": "ЮАР"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "PayPal",
+            "ru": "PayPal"
+          },
+          {
+            "en": "SpaceX",
+            "ru": "SpaceX"
+          },
+          {
+            "en": "OpenAI",
+            "ru": "OpenAI"
+          },
+          {
+            "en": "America Party",
+            "ru": "Партии Америка"
+          },
+          {
+            "en": "The Boring Company",
+            "ru": "The Boring Company"
+          },
+          {
+            "en": "Zip2",
+            "ru": "Zip2"
+          },
+          {
+            "en": "Neuralink",
+            "ru": "Neuralink"
+          },
+          {
+            "en": "X.com",
+            "ru": "X.com"
+          },
+          {
+            "en": "X Corp.",
+            "ru": "X Corp."
+          },
+          {
+            "en": "SpaceX Super Intelligence",
+            "ru": "SpaceXAI"
+          },
+          {
+            "en": "Hyperloop One",
+            "ru": "Hyperloop One"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 790000000000,
+        "date": "2026-06-12"
+      }
+    ]
   },
   {
     "id": "rich-q3195170",
@@ -1313,7 +2327,30 @@
       "en": "Daytona Beach",
       "ru": "Дейтона-Бич"
     },
-    "sitelinks": 17
+    "sitelinks": 17,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Citadel LLC",
+            "ru": "Citadel LLC"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 22700000000,
+        "date": "2021-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q32055",
@@ -1341,7 +2378,21 @@
       "en": "Roubaix",
       "ru": "Рубе"
     },
-    "sitelinks": 71
+    "sitelinks": 71,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 207800000000,
+        "date": "2024-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q321125",
@@ -1369,7 +2420,21 @@
       "en": "Boston",
       "ru": "Бостон"
     },
-    "sitelinks": 45
+    "sitelinks": 45,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 15600000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q3290675",
@@ -1397,7 +2462,34 @@
       "en": "Detroit",
       "ru": "Детройт"
     },
-    "sitelinks": 16
+    "sitelinks": 16,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Rocket Mortgage",
+            "ru": "Rocket Mortgage"
+          },
+          {
+            "en": "100 Thieves",
+            "ru": "100 Thieves"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 26700000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q3522726",
@@ -1425,7 +2517,34 @@
       "en": "Thoothukudi",
       "ru": "Тутикорин"
     },
-    "sitelinks": 17
+    "sitelinks": 17,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "India",
+          "ru": "Индия"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "HCL Enterprise",
+            "ru": "HCL Enterprise"
+          },
+          {
+            "en": "HCL Technologies",
+            "ru": "HCL Technologies"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 14600000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q36215",
@@ -1453,7 +2572,42 @@
       "en": "White Plains",
       "ru": "Уайт-Плейнс"
     },
-    "sitelinks": 170
+    "sitelinks": 170,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Breakthrough Prize in Mathematics",
+            "ru": "Премия за прорыв в математике"
+          },
+          {
+            "en": "Chan Zuckerberg Initiative",
+            "ru": "Chan Zuckerberg Initiative"
+          },
+          {
+            "en": "Facebook",
+            "ru": "Facebook"
+          },
+          {
+            "en": "Meta Platforms",
+            "ru": "Meta Platforms"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 69800000000,
+        "date": "2019-10-05"
+      }
+    ]
   },
   {
     "id": "rich-q3767222",
@@ -1481,7 +2635,21 @@
       "en": "Farigliano",
       "ru": "Фарильяно"
     },
-    "sitelinks": 14
+    "sitelinks": 14,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 22400000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q380152",
@@ -1509,7 +2677,30 @@
       "en": "Mumbai",
       "ru": "Мумбаи"
     },
-    "sitelinks": 41
+    "sitelinks": 41,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "India",
+          "ru": "Индия"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Wipro",
+            "ru": "Wipro"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 22600000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q451455",
@@ -1537,7 +2728,34 @@
       "en": "Baku",
       "ru": "Баку"
     },
-    "sitelinks": 36
+    "sitelinks": 36,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Azerbaijan",
+          "ru": "Азербайджан"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Lukoil",
+            "ru": "Лукойл"
+          },
+          {
+            "en": "Our Future",
+            "ru": "Наше будущее"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 20700000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q463877",
@@ -1565,7 +2783,30 @@
       "en": "Dallas",
       "ru": "Даллас"
     },
-    "sitelinks": 87
+    "sitelinks": 87,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Gates Foundation",
+            "ru": "Фонд Билла и Мелинды Гейтс"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 29000000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q464748",
@@ -1593,7 +2834,21 @@
       "en": "Shunde District",
       "ru": "Шуньдэ"
     },
-    "sitelinks": 22
+    "sitelinks": 22,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "China",
+          "ru": "Китай"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 22100000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q470975",
@@ -1621,7 +2876,21 @@
       "en": "Ivanovo",
       "ru": "Иваново"
     },
-    "sitelinks": 27
+    "sitelinks": 27,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 21300000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q4934",
@@ -1649,7 +2918,46 @@
       "en": "East Lansing",
       "ru": "Ист-Лансинг"
     },
-    "sitelinks": 104
+    "sitelinks": 104,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Google Summer of Code",
+            "ru": "Google Summer of Code"
+          },
+          {
+            "en": "Google Photos",
+            "ru": "Google Фото"
+          },
+          {
+            "en": "Alphabet Inc.",
+            "ru": "Alphabet Inc."
+          },
+          {
+            "en": "Google Search",
+            "ru": "Поиск Google"
+          },
+          {
+            "en": "Google",
+            "ru": "Google"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 50800000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q4955022",
@@ -1677,7 +2985,34 @@
       "en": "Providence",
       "ru": "Провиденс"
     },
-    "sitelinks": 4
+    "sitelinks": 4,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "United Rentals",
+            "ru": "United Rentals"
+          },
+          {
+            "en": "XPO, Inc.",
+            "ru": "XPO, Inc."
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 15400000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q516720",
@@ -1705,7 +3040,21 @@
       "en": "Neuilly-sur-Seine",
       "ru": "Нёйи-сюр-Сен"
     },
-    "sitelinks": 28
+    "sitelinks": 28,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 74800000000,
+        "date": "2022-03-11"
+      }
+    ]
   },
   {
     "id": "rich-q52714313",
@@ -1733,7 +3082,30 @@
       "en": "Ganyu District",
       "ru": "Ганьюй"
     },
-    "sitelinks": 26
+    "sitelinks": 26,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "China",
+          "ru": "Китай"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Binance",
+            "ru": "Binance"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 78800000000,
+        "date": "2026-02-02"
+      }
+    ]
   },
   {
     "id": "rich-q5278137",
@@ -1761,7 +3133,30 @@
       "en": "Ningbo",
       "ru": "Нинбо"
     },
-    "sitelinks": 13
+    "sitelinks": 13,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "China",
+          "ru": "Китай"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "NetEase",
+            "ru": "NetEase"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 14700000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q5284",
@@ -1789,7 +3184,74 @@
       "en": "Seattle",
       "ru": "Сиэтл"
     },
-    "sitelinks": 247
+    "sitelinks": 247,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Branded Entertainment Network",
+            "ru": "Corbis"
+          },
+          {
+            "en": "Gates Foundation",
+            "ru": "Фонд Билла и Мелинды Гейтс"
+          },
+          {
+            "en": "bgC3",
+            "ru": "BgC3"
+          },
+          {
+            "en": "The Giving Pledge",
+            "ru": "Клятва дарения"
+          },
+          {
+            "en": "TerraPower",
+            "ru": "TerraPower"
+          },
+          {
+            "en": "Cascade Investment",
+            "ru": "Cascade Investment"
+          },
+          {
+            "en": "Xbox Game Studios",
+            "ru": "Xbox Game Studios"
+          },
+          {
+            "en": "Microsoft Research",
+            "ru": "Microsoft Research"
+          },
+          {
+            "en": "DATA",
+            "ru": "DATA"
+          },
+          {
+            "en": "Traf-O-Data",
+            "ru": "Traf-O-Data"
+          },
+          {
+            "en": "Breakthrough Energy Coalition",
+            "ru": "Breakthrough Energy Coalition"
+          },
+          {
+            "en": "Microsoft",
+            "ru": "Microsoft"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 96500000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q5387535",
@@ -1817,7 +3279,21 @@
       "en": "Los Angeles",
       "ru": "Лос-Анджелес"
     },
-    "sitelinks": 4
+    "sitelinks": 4,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 17900000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q5527865",
@@ -1845,7 +3321,42 @@
       "en": "Ahmedabad",
       "ru": "Ахмадабад"
     },
-    "sitelinks": 44
+    "sitelinks": 44,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "India",
+          "ru": "Индия"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Adani Group",
+            "ru": "Adani Group"
+          },
+          {
+            "en": "Adani Ports & SEZ",
+            "ru": "Adani Ports & SEZ"
+          },
+          {
+            "en": "Adani Green Energy",
+            "ru": "Adani Green Energy"
+          },
+          {
+            "en": "Adani Enterprises",
+            "ru": "Adani Enterprises"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 47100000000,
+        "date": "2023-05-15"
+      }
+    ]
   },
   {
     "id": "rich-q554822",
@@ -1873,7 +3384,21 @@
       "en": "Los Angeles",
       "ru": "Лос-Анджелес"
     },
-    "sitelinks": 12
+    "sitelinks": 12,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 16399999999.999998,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q557074",
@@ -1901,7 +3426,21 @@
       "en": "Paris",
       "ru": "Париж"
     },
-    "sitelinks": 11
+    "sitelinks": 11,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 14600000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q557305",
@@ -1929,7 +3468,34 @@
       "en": "Portland",
       "ru": "Портленд"
     },
-    "sitelinks": 36
+    "sitelinks": 36,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Nike",
+            "ru": "Nike"
+          },
+          {
+            "en": "Laika",
+            "ru": "Laika"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 40800000000,
+        "date": "2020-06-08"
+      }
+    ]
   },
   {
     "id": "rich-q55950925",
@@ -1957,7 +3523,21 @@
       "en": "Tel Aviv",
       "ru": "Тель-Авив"
     },
-    "sitelinks": 23
+    "sitelinks": 23,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Israel",
+          "ru": "Израиль"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 37900000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q5726332",
@@ -1985,7 +3565,30 @@
       "en": "Cincinnati",
       "ru": "Цинциннати"
     },
-    "sitelinks": 10
+    "sitelinks": 10,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Broadcom",
+            "ru": "Broadcom Corporation"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 19600000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q607",
@@ -2013,7 +3616,30 @@
       "en": "Boston",
       "ru": "Бостон"
     },
-    "sitelinks": 86
+    "sitelinks": 86,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Bloomberg L.P.",
+            "ru": "Bloomberg"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 55500000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q6175302",
@@ -2041,7 +3667,30 @@
       "en": "The Bronx",
       "ru": "Бронкс"
     },
-    "sitelinks": 11
+    "sitelinks": 11,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Susquehanna International Group",
+            "ru": "Susquehanna International Group"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 65700000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q63306804",
@@ -2069,7 +3718,30 @@
       "en": "Longyan",
       "ru": "Лунъянь"
     },
-    "sitelinks": 23
+    "sitelinks": 23,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "China",
+          "ru": "Китай"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "ByteDance",
+            "ru": "ByteDance"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 16200000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q69873545",
@@ -2094,6 +3766,20 @@
       "ru": "Уна"
     },
     "sitelinks": 4,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "India",
+          "ru": "Индия"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 15700000000,
+        "date": "2025-01-01"
+      }
+    ],
     "hint": {
       "en": "Zscaler",
       "ru": "Zscaler"
@@ -2125,7 +3811,46 @@
       "en": "Frankfurt",
       "ru": "Франкфурт-на-Майне"
     },
-    "sitelinks": 53
+    "sitelinks": 53,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "PayPal",
+            "ru": "PayPal"
+          },
+          {
+            "en": "Palantir Technologies",
+            "ru": "Palantir"
+          },
+          {
+            "en": "Dialog",
+            "ru": "Диалог"
+          },
+          {
+            "en": "Founders Fund",
+            "ru": "Founders Fund"
+          },
+          {
+            "en": "Confinity",
+            "ru": "Confinity"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 23900000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q717038",
@@ -2153,7 +3878,34 @@
       "en": "Tosu",
       "ru": "Тосу"
     },
-    "sitelinks": 46
+    "sitelinks": 46,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Japan",
+          "ru": "Япония"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "SoftBank Group",
+            "ru": "SoftBank"
+          },
+          {
+            "en": "SoftBank Vision Fund",
+            "ru": "SoftBank Vision Fund"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 21600000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q731705",
@@ -2181,7 +3933,34 @@
       "en": "Bangkok",
       "ru": "Бангкок"
     },
-    "sitelinks": 11
+    "sitelinks": 11,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Thailand",
+          "ru": "Таиланд"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Charoen Pokphand Foods",
+            "ru": "Charoen Pokphand Foods"
+          },
+          {
+            "en": "True Corporation",
+            "ru": "True Corporation"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 15200000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q732142",
@@ -2209,7 +3988,34 @@
       "en": "Lviv",
       "ru": "Львов"
     },
-    "sitelinks": 35
+    "sitelinks": 35,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Ukraine",
+          "ru": "Украина"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Alfa Group",
+            "ru": "Альфа-Групп"
+          },
+          {
+            "en": "LetterOne",
+            "ru": "LetterOne"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 15000000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q732167",
@@ -2237,7 +4043,21 @@
       "en": "Paris",
       "ru": "Париж"
     },
-    "sitelinks": 8
+    "sitelinks": 8,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 14600000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q732202",
@@ -2265,7 +4085,21 @@
       "en": "Stockholm",
       "ru": "Стокгольм"
     },
-    "sitelinks": 23
+    "sitelinks": 23,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Sweden",
+          "ru": "Швеция"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 15600000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q7345956",
@@ -2293,7 +4127,30 @@
       "en": "San Carlos",
       "ru": "Сан-Карлос"
     },
-    "sitelinks": 4
+    "sitelinks": 4,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Ubiquiti",
+            "ru": "Ubiquiti Networks"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 24000000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q736477",
@@ -2321,7 +4178,21 @@
       "en": "Tulsa",
       "ru": "Талса"
     },
-    "sitelinks": 27
+    "sitelinks": 27,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 44300000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q739315",
@@ -2349,7 +4220,30 @@
       "en": "Moscow",
       "ru": "Москва"
     },
-    "sitelinks": 33
+    "sitelinks": 33,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Interros",
+            "ru": "Интеррос"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 18100000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q741784",
@@ -2377,7 +4271,21 @@
       "en": "Newport",
       "ru": "Ньюпорт"
     },
-    "sitelinks": 29
+    "sitelinks": 29,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 138800000000,
+        "date": "2026-10-19"
+      }
+    ]
   },
   {
     "id": "rich-q75088207",
@@ -2405,7 +4313,21 @@
       "en": "Des Moines",
       "ru": "Де-Мойн"
     },
-    "sitelinks": 20
+    "sitelinks": 20,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 81200000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q75900",
@@ -2433,7 +4355,21 @@
       "en": "Bad Homburg vor der Höhe",
       "ru": "Бад-Хомбург"
     },
-    "sitelinks": 12
+    "sitelinks": 12,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 17500000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q7793127",
@@ -2461,7 +4397,30 @@
       "en": "Budapest",
       "ru": "Будапешт"
     },
-    "sitelinks": 10
+    "sitelinks": 10,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Hungary",
+          "ru": "Венгрия"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Interactive Brokers",
+            "ru": "Interactive Brokers"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 17100000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q7812395",
@@ -2489,7 +4448,30 @@
       "en": "New Orleans",
       "ru": "Новый Орлеан"
     },
-    "sitelinks": 4
+    "sitelinks": 4,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Raising Cane's Chicken Fingers",
+            "ru": "Raising Cane's Chicken Fingers"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 22000000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q78308",
@@ -2517,7 +4499,30 @@
       "en": "Heilbronn",
       "ru": "Хайльбронн"
     },
-    "sitelinks": 19
+    "sitelinks": 19,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Lidl",
+            "ru": "Lidl"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 40600000000,
+        "date": "2026-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q78465",
@@ -2545,7 +4550,30 @@
       "en": "Öhringen",
       "ru": "Эринген"
     },
-    "sitelinks": 8
+    "sitelinks": 8,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Kunsthalle Würth",
+            "ru": "Кунстхалле Вюрт"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 41300000000,
+        "date": "2026-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q92733",
@@ -2573,7 +4601,30 @@
       "en": "Salisbury",
       "ru": "Солсбери"
     },
-    "sitelinks": 9
+    "sitelinks": 9,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "SAS Institute",
+            "ru": "SAS Institute"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 15300000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q92759",
@@ -2601,7 +4652,38 @@
       "en": "The Bronx",
       "ru": "Бронкс"
     },
-    "sitelinks": 78
+    "sitelinks": 78,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Oracle Cloud",
+            "ru": "Oracle Cloud"
+          },
+          {
+            "en": "Oracle Corporation",
+            "ru": "Oracle"
+          },
+          {
+            "en": "SailGP",
+            "ru": "SailGP"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 62500000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q92764",
@@ -2629,7 +4711,46 @@
       "en": "Moscow",
       "ru": "Москва"
     },
-    "sitelinks": 99
+    "sitelinks": 99,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Google Summer of Code",
+            "ru": "Google Summer of Code"
+          },
+          {
+            "en": "Alphabet Inc.",
+            "ru": "Alphabet Inc."
+          },
+          {
+            "en": "Breakthrough Prize in Mathematics",
+            "ru": "Премия за прорыв в математике"
+          },
+          {
+            "en": "Google Search",
+            "ru": "Поиск Google"
+          },
+          {
+            "en": "Google",
+            "ru": "Google"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 49800000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q933721",
@@ -2657,7 +4778,30 @@
       "en": "Tulsa",
       "ru": "Талса"
     },
-    "sitelinks": 13
+    "sitelinks": 13,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Kohlberg Kravis Roberts",
+            "ru": "Kohlberg Kravis Roberts"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 15400000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q944937",
@@ -2685,7 +4829,30 @@
       "en": "Buffalo",
       "ru": "Буффало"
     },
-    "sitelinks": 12
+    "sitelinks": 12,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Broadcom",
+            "ru": "Broadcom Corporation"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 27700000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q945207",
@@ -2713,7 +4880,30 @@
       "en": "Columbia",
       "ru": "Колумбия"
     },
-    "sitelinks": 24
+    "sitelinks": 24,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "founded",
+        "value": [
+          {
+            "en": "Kroenke Sports & Entertainment",
+            "ru": "Kroenke Sports & Entertainment"
+          }
+        ]
+      },
+      {
+        "type": "netWorth",
+        "usd": 21300000000,
+        "date": "2025-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q981262",
@@ -2741,7 +4931,21 @@
       "en": "Toronto",
       "ru": "Торонто"
     },
-    "sitelinks": 14
+    "sitelinks": 14,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Canada",
+          "ru": "Канада"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 32500000000,
+        "date": "2019-01-01"
+      }
+    ]
   },
   {
     "id": "rich-q981479",
@@ -2769,6 +4973,20 @@
       "en": "Far Rockaway",
       "ru": "Фар-Рокавей"
     },
-    "sitelinks": 23
+    "sitelinks": 23,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "netWorth",
+        "usd": 17400000000,
+        "date": "2019-01-01"
+      }
+    ]
   }
 ]

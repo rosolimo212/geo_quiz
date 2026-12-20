@@ -27,6 +27,34 @@ export const MapRegionIdSchema = z.enum(['world', 'europe', 'uefa']);
 
 export const QidSchema = z.string().regex(/^Q[1-9]\d*$/, 'expected Wikidata QID like Q649');
 
+export const TargetFactSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('country'), value: LocalizedTextSchema }).strict(),
+  z
+    .object({
+      type: z.literal('population'),
+      value: z.number().positive(),
+      year: z.number().int().min(1000).max(2100).optional(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('nativeName'),
+      value: z.string().min(1),
+      lang: z.string().min(2).max(16).optional(),
+    })
+    .strict(),
+  z.object({ type: z.literal('founded'), value: z.array(LocalizedTextSchema).min(1) }).strict(),
+  z
+    .object({
+      type: z.literal('netWorth'),
+      usd: z.number().positive(),
+      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+    })
+    .strict(),
+  z.object({ type: z.literal('homeTeams'), value: z.array(LocalizedTextSchema).min(1) }).strict(),
+  z.object({ type: z.literal('capacity'), value: z.number().positive() }).strict(),
+]);
+
 export const TargetSchema = z.object({
   id: z.string().min(1),
   kind: TargetKindSchema,
@@ -40,6 +68,7 @@ export const TargetSchema = z.object({
   continent: z.string().optional(),
   qid: QidSchema.optional(),
   sitelinks: z.number().int().nonnegative().optional(),
+  facts: z.array(TargetFactSchema).optional(),
 });
 
 export const ScoringParamsSchema = z

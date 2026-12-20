@@ -33,7 +33,7 @@ npm run dev
 # Все unit- и интеграционные тесты (Vitest: shared, content, web)
 npm test
 
-# E2E-тесты (Playwright, мобильный landscape 844×390 + portrait 390×844)
+# E2E-тесты (Playwright, мобильный landscape 844×390 + portrait 390×844 + матрица устройств D32)
 npm run test:e2e
 
 # Monkey-кликер (стресс-тест случайными действиями + проверка инвариантов)

@@ -7,3 +7,4 @@ export * from './round-engine.js';
 export * from './ratings.js';
 export * from './regions.js';
 export * from './pack.js';
+export * from './facts.js';

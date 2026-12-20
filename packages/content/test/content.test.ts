@@ -212,6 +212,20 @@ describe('Пак capitals: правда о столицах', () => {
     const names = capitals.map((c) => c.name.en);
     expect(new Set(names).size).toBe(names.length);
   });
+
+  it('карточка фактов: страна у всех, население почти у всех, местное имя где оно отличается', () => {
+    for (const c of capitals) {
+      expect(c.facts?.some((f) => f.type === 'country'), c.id).toBe(true);
+    }
+    const withPop = capitals.filter((c) => c.facts?.some((f) => f.type === 'population'));
+    expect(withPop.length).toBeGreaterThanOrEqual(190);
+    const moscow = findTarget('capitals', 'cap-ru');
+    expect(moscow?.facts?.some((f) => f.type === 'population')).toBe(true);
+    const abuDhabi = findTarget('capitals', 'cap-ae');
+    expect(abuDhabi?.facts?.some((f) => f.type === 'nativeName')).toBe(true);
+    const withNative = capitals.filter((c) => c.facts?.some((f) => f.type === 'nativeName'));
+    expect(withNative.length).toBeGreaterThanOrEqual(80);
+  });
 });
 
 function expectNear(packId: string, id: string, lat: number, lon: number, km: number) {
@@ -281,31 +295,51 @@ describe('Пак europe-landmarks: правда о достопримечате�
 describe('Пак club-stadiums: правда о стадионах сезона 2025/26', () => {
   const targets = getPackTargets('club-stadiums');
 
-  it('ровно 36 клубов общего этапа, у каждого стадион (place) и город (hint)', () => {
+  it('ровно 36 стадионов, вопрос — название стадиона, без города и клуба в подсказке', () => {
     expect(targets).toHaveLength(36);
     for (const t of targets) {
-      expect(t.place, t.id).toBeDefined();
-      expect(t.hint, t.id).toBeDefined();
+      expect(t.place, t.id).toBeUndefined();
+      expect(t.hint, t.id).toBeUndefined();
+      expect(t.name.en.toLowerCase(), t.id).not.toMatch(/liverpool|barcelona|real madrid/);
     }
     const countries = new Set(targets.map((t) => t.countryCode));
     for (const code of ['GB', 'ES', 'DE', 'IT', 'FR', 'KZ', 'AZ', 'CY', 'NO']) expect(countries.has(code), code).toBe(true);
   });
 
-  it('точечные проверки клубов и стадионов', () => {
-    const liverpool = expectNear('club-stadiums', 'club-q1130849', 53.4308, -2.9608, 1);
-    expect(liverpool.place?.en).toBe('Anfield');
-    expect(liverpool.hint?.en).toBe('Liverpool');
-    expect(expectNear('club-stadiums', 'club-q8682', 40.453, -3.688, 1).place?.en).toBe('Santiago Bernabéu Stadium');
-    expect(expectNear('club-stadiums', 'club-q7156', 41.381, 2.123, 1).place?.en).toBe('Camp Nou');
-    expect(expectNear('club-stadiums', 'club-q15789', 48.219, 11.625, 1).place?.en).toBe('Allianz Arena');
-    const kairat = expectNear('club-stadiums', 'club-q420594', 43.238, 76.924, 2);
-    expect(kairat.countryCode).toBe('KZ');
-    expect(kairat.hint?.en).toBe('Almaty');
-    const qarabag = expectNear('club-stadiums', 'club-q723476', 40.42, 50.0, 5);
-    expect(qarabag.hint?.en).toBe('Baku');
-    expect(expectNear('club-stadiums', 'club-q478167', 67.28, 14.38, 2).hint).toEqual({ en: 'Bodø', ru: 'Будё' });
-    expect(expectNear('club-stadiums', 'club-q81888', 52.314, 4.942, 1).countryName.en).toBe('Netherlands');
-    expect(findTarget('club-stadiums', 'club-q41420')?.name.ru).toBe('Боруссия Дортмунд');
+  it('точечные проверки стадионов', () => {
+    const anfield = expectNear('club-stadiums', 'stadium-q45671', 53.4308, -2.9608, 1);
+    expect(anfield.name.en).toMatch(/Anfield/);
+    expect(expectNear('club-stadiums', 'stadium-q164027', 40.453, -3.688, 1).name.en).toBe('Santiago Bernabéu Stadium');
+    expect(expectNear('club-stadiums', 'stadium-q159848', 41.381, 2.123, 1).name.en).toMatch(/Camp Nou/);
+    expect(expectNear('club-stadiums', 'stadium-q127429', 48.219, 11.625, 1).name.en).toMatch(/Allianz Arena/);
+    const central = expectNear('club-stadiums', 'stadium-q190788', 43.238, 76.924, 2);
+    expect(central.countryCode).toBe('KZ');
+    const baku = expectNear('club-stadiums', 'stadium-q18126330', 40.42, 50.0, 5);
+    expect(baku.countryCode).toBe('AZ');
+    expect(expectNear('club-stadiums', 'stadium-q207109', 52.314, 4.942, 1).countryName.en).toBe('Netherlands');
+    const sanSiro = findTarget('club-stadiums', 'stadium-q133566');
+    expect(sanSiro?.name.en).toMatch(/San Siro/);
+    const teams = sanSiro?.facts?.find((f) => f.type === 'homeTeams');
+    expect(teams && teams.type === 'homeTeams' ? teams.value.map((v) => v.en).join(' ') : '').toMatch(/Inter/);
+    expect(teams && teams.type === 'homeTeams' ? teams.value.map((v) => v.en).join(' ') : '').toMatch(/Milan/);
+    const capacity = anfield.facts?.find((f) => f.type === 'capacity');
+    expect(capacity && capacity.type === 'capacity' ? capacity.value : 0).toBeGreaterThan(10000);
+  });
+
+  it('в карточке стадиона — клубы и вместимость, без сборных и резерва', () => {
+    for (const t of targets) {
+      const teams = t.facts?.find((f) => f.type === 'homeTeams');
+      const capacity = t.facts?.find((f) => f.type === 'capacity');
+      expect(teams, `${t.id}: нет команд`).toBeDefined();
+      expect(capacity && capacity.type === 'capacity' ? capacity.value : 0, t.id).toBeGreaterThan(1000);
+      const names = teams && teams.type === 'homeTeams' ? teams.value.map((v) => `${v.en} ${v.ru ?? ''}`).join(' | ') : '';
+      expect(names, t.id).not.toMatch(/national|сборн|\bII\b|\sB$|W\.F\.C|Development Squad|Academy/i);
+    }
+    const parken = findTarget('club-stadiums', 'stadium-q33003');
+    const parkenTeams = parken?.facts?.find((f) => f.type === 'homeTeams');
+    expect(parkenTeams && parkenTeams.type === 'homeTeams' ? parkenTeams.value.map((v) => v.en).join(' ') : '').toMatch(
+      /Copenhagen/,
+    );
   });
 });
 
@@ -337,6 +371,16 @@ describe('Пак billionaire-birthplaces: правда о местах рожд�
     // Современная страна места рождения, а не СССР
     expect(expectNear('billionaire-birthplaces', 'rich-q732142', 49.84, 24.03, 15).countryCode).toBe('UA');
     expect(findTarget('billionaire-birthplaces', 'rich-q36215')?.place?.en).toBe('White Plains');
+    const muskWorth = musk.facts?.find((f) => f.type === 'netWorth');
+    expect(muskWorth && muskWorth.type === 'netWorth' ? muskWorth.usd : 0).toBeGreaterThan(1_000_000_000);
+  });
+
+  it('у каждого человека есть оценка состояния; основание компаний — где Wikidata знает', () => {
+    for (const t of targets) {
+      expect(t.facts?.some((f) => f.type === 'netWorth'), t.id).toBe(true);
+    }
+    const withFounded = targets.filter((t) => t.facts?.some((f) => f.type === 'founded'));
+    expect(withFounded.length).toBeGreaterThanOrEqual(50);
   });
 
   it('исключённые и умершие не попадают в пак', () => {

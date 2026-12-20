@@ -7,8 +7,15 @@ import {
   type Locale,
   type MapRegionId,
   type MapStyle,
+  type Px,
   type ThemeMode,
 } from '@geo/shared';
+import {
+  checkLayoutInvariants,
+  collectLayoutSnapshot,
+  type GeoLayoutSnapshot,
+} from './layout-probe.js';
+import type { MapRendererInstance } from './map/MapRenderer.js';
 
 export type ScreenName =
   | 'menu'
@@ -46,6 +53,26 @@ export interface InvariantCheckResult {
 export interface GeoGlobalHook {
   invariants(): InvariantCheckResult;
   getState(): GeoRuntimeState;
+  // Геометрия окна, оболочки, HUD, сцены и карты (D32), те же числа, что в оверлее ?debug=1
+  layout(): GeoLayoutSnapshot;
+  // Экранная точка текущей цели на карте игры — e2e тапает ровно в неё
+  targetClientPoint(): Px | null;
+}
+
+let activeGameMap: MapRendererInstance | null = null;
+
+// expected: снимаем регистрацию, только если на карте игры всё ещё этот экземпляр
+export function setActiveGameMap(
+  instance: MapRendererInstance | null,
+  expected?: MapRendererInstance,
+): void {
+  if (instance === null && expected && activeGameMap !== expected) return;
+  activeGameMap = instance;
+}
+
+function getTargetClientPoint(): Px | null {
+  if (!activeGameMap || !currentState.targetPoint) return null;
+  return activeGameMap.toClient(currentState.targetPoint);
 }
 
 declare global {
@@ -183,6 +210,9 @@ export function checkGeoInvariants(): InvariantCheckResult {
     }
   }
 
+  // 5. Геометрия (D32): оболочка = окно, карта заполняет сцену до низа, нет пустой полосы под HUD
+  violations.push(...checkLayoutInvariants(collectLayoutSnapshot(), isGameScreenInDom));
+
   return {
     ok: violations.length === 0,
     violations,
@@ -193,6 +223,8 @@ export function registerGeoGlobalHook(): GeoGlobalHook {
   const hook: GeoGlobalHook = {
     invariants: checkGeoInvariants,
     getState: getGeoRuntimeState,
+    layout: () => collectLayoutSnapshot(),
+    targetClientPoint: getTargetClientPoint,
   };
 
   if (typeof window !== 'undefined') {

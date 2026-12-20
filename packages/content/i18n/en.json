@@ -152,5 +152,15 @@
     "title": "PvP Battle",
     "comingSoon": "Real-time duels with other players are coming in a future update!",
     "backToMenu": "Main Menu"
+  },
+  "facts": {
+    "country": "Country",
+    "population": "Population",
+    "nativeName": "Local name",
+    "founded": "Founded",
+    "netWorth": "Net worth",
+    "netWorthSource": "according to Wikidata, {date}",
+    "homeTeams": "Home teams",
+    "capacity": "Capacity"
   }
 }

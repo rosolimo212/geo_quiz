@@ -13,6 +13,7 @@ import {
   geoConicConformal,
   geoEquirectangular,
   geoNaturalEarth1,
+  geoPath,
   type GeoProjection,
 } from 'd3-geo';
 // В d3-geo-projection нет официальных @types, поэтому описываем сигнатуру конструктора явно
@@ -24,6 +25,18 @@ const geoRobinson = rawGeoRobinson as () => GeoProjection;
 // Шаг уплотнения рамки региона в градусах: прямые стороны bbox на конической проекции
 // становятся дугами, поэтому вписываем не 4 угла, а точки вдоль всех сторон
 const REGION_EDGE_STEP_DEG = 2.5;
+
+// Поле вокруг карты — 2% короткой стороны, но не меньше 4 и не больше 10 px
+const MIN_MAP_PADDING_PX = 4;
+const MAX_MAP_PADDING_PX = 10;
+const MAP_PADDING_SHARE = 0.02;
+
+export function defaultMapPadding(width: number, height: number): number {
+  const byShortSide = Math.round(Math.min(width, height) * MAP_PADDING_SHARE);
+  return Math.max(MIN_MAP_PADDING_PX, Math.min(MAX_MAP_PADDING_PX, byShortSide));
+}
+
+const SPHERE: { type: 'Sphere' } = { type: 'Sphere' };
 
 export interface MapProjectionAdapter {
   projection: GeoProjection;
@@ -80,11 +93,15 @@ function buildRegionProjection(regionId: MapRegionId): GeoProjection {
   return geoConicConformal().rotate([-centerLon, 0]).parallels(parallels);
 }
 
+// Проекция вписывается в прямоугольник width×height в реальных CSS px контейнера (D32).
+// Мир: земной шар целиком, по горизонтали по центру, а по вертикали прижат к верху —
+// если шар упирается в ширину (экран выше 2:1), свободное место остаётся снизу, а не
+// пустой полосой между HUD и картой. Регион: рамка вписана, суша и океан до краёв.
 export function createMapProjection(
   projectionName: ProjectionName,
   width: number,
   height: number,
-  padding = 8,
+  padding = defaultMapPadding(width, height),
   regionId: MapRegionId = 'world',
 ): MapProjectionAdapter {
   const isWorld = regionId === 'world';
@@ -96,8 +113,14 @@ export function createMapProjection(
         [padding, padding],
         [width - padding, height - padding],
       ],
-      { type: 'Sphere' },
+      SPHERE,
     );
+    const [[, sphereTop]] = geoPath(projection).bounds(SPHERE);
+    const shiftY = padding - sphereTop;
+    if (Number.isFinite(shiftY) && Math.abs(shiftY) > 0.01) {
+      const [tx, ty] = projection.translate();
+      projection.translate([tx, ty + shiftY]);
+    }
   } else {
     projection.fitExtent(
       [

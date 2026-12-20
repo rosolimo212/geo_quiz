@@ -2,6 +2,7 @@
 
 import type { GeoPoint, MapRegionId, MapStyle } from '@geo/shared';
 import { useEffect, useRef } from 'react';
+import { setActiveGameMap } from '../invariants.js';
 import { MapRenderer, type MapMarker, type MapRendererInstance } from './MapRenderer.js';
 
 export interface WorldMapProps {
@@ -12,6 +13,8 @@ export interface WorldMapProps {
   interactive?: boolean;
   onMapTap?: (geo: GeoPoint) => void;
   className?: string;
+  // Карта экрана игры: доступна тестам через window.__geo.targetClientPoint()
+  isGameMap?: boolean;
 }
 
 export function WorldMap({
@@ -22,6 +25,7 @@ export function WorldMap({
   interactive = true,
   onMapTap,
   className,
+  isGameMap = false,
 }: WorldMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const rendererRef = useRef<MapRendererInstance | null>(null);
@@ -47,14 +51,16 @@ export function WorldMap({
       },
     });
     rendererRef.current = instance;
+    if (isGameMap) setActiveGameMap(instance);
 
     return () => {
+      if (isGameMap) setActiveGameMap(null, instance);
       instance.destroy();
       rendererRef.current = null;
     };
     // Стили и маркеры обновляются отдельными эффектами без пересоздания DOM
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [region, perfectRadiusKm]);
+  }, [region, perfectRadiusKm, isGameMap]);
 
   // Обновление стиля (проекции и палитры)
   useEffect(() => {

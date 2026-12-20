@@ -1,4 +1,6 @@
 // Баннер-подсказка поворота телефона в горизонтальную ориентацию (landscape).
+// Только для телефонов: у планшетов и раскладных устройств короткая сторона ≥ 600 CSS px,
+// и в портрете карта мира достаточно широкая, чтобы играть без поворота (D32).
 
 import type { I18nDictionary } from '@geo/content';
 import { useEffect, useState } from 'react';
@@ -7,17 +9,24 @@ export interface RotateHintProps {
   dict: I18nDictionary;
 }
 
-function isPortraitViewport(): boolean {
+// Граница «телефон / планшет» по короткой стороне (как compact width в Material Design)
+export const PHONE_MAX_SHORT_SIDE_PX = 600;
+
+export function isPortraitPhoneViewport(width: number, height: number): boolean {
+  return height > width && Math.min(width, height) < PHONE_MAX_SHORT_SIDE_PX;
+}
+
+function readIsPortraitPhone(): boolean {
   if (typeof window === 'undefined') return false;
-  return window.innerHeight > window.innerWidth;
+  return isPortraitPhoneViewport(window.innerWidth, window.innerHeight);
 }
 
 export function RotateHint({ dict }: RotateHintProps) {
-  const [isPortrait, setIsPortrait] = useState<boolean>(isPortraitViewport);
+  const [isPortrait, setIsPortrait] = useState<boolean>(readIsPortraitPhone);
 
   useEffect(() => {
     function handleResize(): void {
-      setIsPortrait(isPortraitViewport());
+      setIsPortrait(readIsPortraitPhone());
     }
 
     handleResize();

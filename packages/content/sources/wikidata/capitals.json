@@ -1,7 +1,7 @@
 {
   "packId": "capitals",
-  "fetchedAt": "2026-12-20T13:46:50.040Z",
-  "queryHash": "14ad928b4563b586",
+  "fetchedAt": "2026-12-20T16:04:28.441Z",
+  "queryHash": "1a6f16c2909bf16e",
   "rows": [
     {
       "continent": "North America",
@@ -14,7 +14,10 @@
       "lon": "-77.036666666",
       "nameEn": "Washington, D.C.",
       "nameRu": "Вашингтон",
-      "sitelinks": "299"
+      "nativeNames": "Washington@en",
+      "sitelinks": "299",
+      "population": "802178",
+      "populationYear": "2020"
     },
     {
       "continent": "Europe",
@@ -27,7 +30,10 @@
       "lon": "13.383333333",
       "nameEn": "Berlin",
       "nameRu": "Берлин",
-      "sitelinks": "334"
+      "nativeNames": "Berlin@de",
+      "sitelinks": "334",
+      "population": "4332834",
+      "populationYear": "2025"
     },
     {
       "continent": "Europe",
@@ -40,7 +46,10 @@
       "lon": "13.383333333",
       "nameEn": "Berlin",
       "nameRu": "Берлин",
-      "sitelinks": "334"
+      "nativeNames": "Berlin@de",
+      "sitelinks": "334",
+      "population": "4332834",
+      "populationYear": "2025"
     },
     {
       "continent": "Europe",
@@ -53,7 +62,10 @@
       "lon": "13.383333333",
       "nameEn": "Berlin",
       "nameRu": "Берлин",
-      "sitelinks": "334"
+      "nativeNames": "Berlin@de",
+      "sitelinks": "334",
+      "population": "4332834",
+      "populationYear": "2025"
     },
     {
       "continent": "Europe",
@@ -66,7 +78,10 @@
       "lon": "7.44743",
       "nameEn": "Bern",
       "nameRu": "Берн",
-      "sitelinks": "207"
+      "nativeNames": "Berna@it|Berne@fr|Bern@de|Berna@rm",
+      "sitelinks": "207",
+      "population": "201800",
+      "populationYear": "2025"
     },
     {
       "continent": "Europe",
@@ -79,7 +94,10 @@
       "lon": "-0.1275",
       "nameEn": "London",
       "nameRu": "Лондон",
-      "sitelinks": "357"
+      "nativeNames": "London@en-gb",
+      "sitelinks": "357",
+      "population": "8908081",
+      "populationYear": "2021"
     },
     {
       "continent": "Africa",
@@ -92,7 +110,10 @@
       "lon": "31.235833333",
       "nameEn": "Cairo",
       "nameRu": "Каир",
-      "sitelinks": "262"
+      "nativeNames": "القاهرة@ar",
+      "sitelinks": "262",
+      "population": "10248385",
+      "populationYear": "2023"
     },
     {
       "continent": "Europe",
@@ -105,7 +126,10 @@
       "lon": "2.352222222",
       "nameEn": "Paris",
       "nameRu": "Париж",
-      "sitelinks": "367"
+      "nativeNames": "Paris@fr",
+      "sitelinks": "367",
+      "population": "2243739",
+      "populationYear": "2025"
     },
     {
       "continent": "Europe",
@@ -118,7 +142,10 @@
       "lon": "25.28",
       "nameEn": "Vilnius",
       "nameRu": "Вильнюс",
-      "sitelinks": "230"
+      "nativeNames": "Vilnius@lt",
+      "sitelinks": "230",
+      "population": "644600",
+      "populationYear": "2026"
     },
     {
       "continent": "Europe",
@@ -131,7 +158,10 @@
       "lon": "12.482777777",
       "nameEn": "Rome",
       "nameRu": "Рим",
-      "sitelinks": "344"
+      "nativeNames": "Roma@it",
+      "sitelinks": "344",
+      "population": "2873494",
+      "populationYear": "2026"
     },
     {
       "continent": "Europe",
@@ -144,7 +174,10 @@
       "lon": "7.42",
       "nameEn": "Monaco",
       "nameRu": "Монако",
-      "sitelinks": "321"
+      "nativeNames": "Monaco@fr|Principauté de Monaco@fr|Prinçipato de Mónego@lij|Prinçipatu de Mu̍negu@lij-mc|Principat de Mónegue@oc",
+      "sitelinks": "321",
+      "population": "39150",
+      "populationYear": "2025"
     },
     {
       "continent": "Europe",
@@ -157,7 +190,10 @@
       "lon": "12.453",
       "nameEn": "Vatican City",
       "nameRu": "Ватикан",
-      "sitelinks": "345"
+      "nativeNames": "Civitas Vaticana@la",
+      "sitelinks": "345",
+      "population": "949",
+      "populationYear": "2024"
     },
     {
       "continent": "Europe",
@@ -170,7 +206,10 @@
       "lon": "4.351666666",
       "nameEn": "Brussels",
       "nameRu": "Брюссель",
-      "sitelinks": "241"
+      "nativeNames": "Brussel@nl|Bruxelles@fr|Brussele@wa",
+      "sitelinks": "241",
+      "population": "195546",
+      "populationYear": "2024"
     },
     {
       "continent": "Asia",
@@ -183,7 +222,10 @@
       "lon": "69.279722222",
       "nameEn": "Tashkent",
       "nameRu": "Ташкент",
-      "sitelinks": "195"
+      "nativeNames": "Тошкент@uz-cyrl|Toshkent@uz-latn",
+      "sitelinks": "195",
+      "population": "2956384",
+      "populationYear": "2023"
     },
     {
       "continent": "Europe",
@@ -196,7 +238,10 @@
       "lon": "21.011111111",
       "nameEn": "Warsaw",
       "nameRu": "Варшава",
-      "sitelinks": "289"
+      "nativeNames": "Warszawa@pl",
+      "sitelinks": "289",
+      "population": "1862402",
+      "populationYear": "2024"
     },
     {
       "continent": "Asia",
@@ -209,7 +254,10 @@
       "lon": "103.8",
       "nameEn": "Singapore",
       "nameRu": "Сингапур",
-      "sitelinks": "333"
+      "nativeNames": "Republic of Singapore@en|Republik Singapura@ms|சிங்கப்பூர் குடியரசு@ta|新加坡共和国@zh",
+      "sitelinks": "333",
+      "population": "5888926",
+      "populationYear": "2021"
     },
     {
       "continent": "Europe",
@@ -222,7 +270,10 @@
       "lon": "21.431666666",
       "nameEn": "Skopje",
       "nameRu": "Скопье",
-      "sitelinks": "197"
+      "nativeNames": "Скопје@mk|mak. Скопје alb. Shkup@az",
+      "sitelinks": "197",
+      "population": "509900",
+      "populationYear": "2021"
     },
     {
       "continent": "Europe",
@@ -235,7 +286,10 @@
       "lon": "14.506111111",
       "nameEn": "Ljubljana",
       "nameRu": "Любляна",
-      "sitelinks": "206"
+      "nativeNames": "Ljubljana@sl",
+      "sitelinks": "206",
+      "population": "286745",
+      "populationYear": "2022"
     },
     {
       "continent": "Europe",
@@ -248,7 +302,10 @@
       "lon": "23.321726",
       "nameEn": "Sofia",
       "nameRu": "София",
-      "sitelinks": "228"
+      "nativeNames": "София@bg",
+      "sitelinks": "228",
+      "population": "1242568",
+      "populationYear": "2025"
     },
     {
       "continent": "Europe",
@@ -261,7 +318,10 @@
       "lon": "10.738888888",
       "nameEn": "Oslo",
       "nameRu": "Осло",
-      "sitelinks": "245"
+      "nativeNames": "Oslo@no",
+      "sitelinks": "245",
+      "population": "717710",
+      "populationYear": "2024"
     },
     {
       "continent": "Europe",
@@ -274,7 +334,10 @@
       "lon": "-9.139016",
       "nameEn": "Lisbon",
       "nameRu": "Лиссабон",
-      "sitelinks": "267"
+      "nativeNames": "Lisboa@pt",
+      "sitelinks": "267",
+      "population": "545796",
+      "populationYear": "2021"
     },
     {
       "continent": "Europe",
@@ -287,7 +350,10 @@
       "lon": "37.6175",
       "nameEn": "Moscow",
       "nameRu": "Москва",
-      "sitelinks": "339"
+      "nativeNames": "Москва@ru",
+      "sitelinks": "339",
+      "population": "13274285",
+      "populationYear": "2025"
     },
     {
       "continent": "Europe",
@@ -300,7 +366,10 @@
       "lon": "4.883333333",
       "nameEn": "Amsterdam",
       "nameRu": "Амстердам",
-      "sitelinks": "286"
+      "nativeNames": "Amsterdam@nl",
+      "sitelinks": "286",
+      "population": "921468",
+      "populationYear": "2023"
     },
     {
       "continent": "Asia",
@@ -313,7 +382,10 @@
       "lon": "116.407526",
       "nameEn": "Beijing",
       "nameRu": "Пекин",
-      "sitelinks": "307"
+      "nativeNames": "北京市@zh-cn",
+      "sitelinks": "307",
+      "population": "21893095",
+      "populationYear": "2020"
     },
     {
       "continent": "Asia",
@@ -326,7 +398,10 @@
       "lon": "77.208888888",
       "nameEn": "New Delhi",
       "nameRu": "Нью-Дели",
-      "sitelinks": "223"
+      "nativeNames": "ਨਵੀਂ ਦਿੱਲੀ@pa|नई दिल्ली@hi|نئی دہلی@ur",
+      "sitelinks": "223",
+      "population": "249998",
+      "populationYear": "2011"
     },
     {
       "continent": "Europe",
@@ -339,7 +414,10 @@
       "lon": "44.7925",
       "nameEn": "Tbilisi",
       "nameRu": "Тбилиси",
-      "sitelinks": "229"
+      "nativeNames": "თბილისი@ka",
+      "sitelinks": "229",
+      "population": "1400000",
+      "populationYear": "2024"
     },
     {
       "continent": "Europe",
@@ -352,7 +430,10 @@
       "lon": "14.421388888",
       "nameEn": "Prague",
       "nameRu": "Прага",
-      "sitelinks": "271"
+      "nativeNames": "Praha@cs",
+      "sitelinks": "271",
+      "population": "1397880",
+      "populationYear": "2025"
     },
     {
       "continent": "Asia",
@@ -365,7 +446,10 @@
       "lon": "35.234156",
       "nameEn": "Jerusalem",
       "nameRu": "Иерусалим",
-      "sitelinks": "300"
+      "nativeNames": "ירושלים@he|القدس@ar",
+      "sitelinks": "300",
+      "population": "1050151",
+      "populationYear": "2024"
     },
     {
       "continent": "South America",
@@ -378,7 +462,10 @@
       "lon": "-56.191311111",
       "nameEn": "Montevideo",
       "nameRu": "Монтевидео",
-      "sitelinks": "206"
+      "nativeNames": "San Felipe y Santiago de Montevideo@es",
+      "sitelinks": "206",
+      "population": "1344839",
+      "populationYear": "2023"
     },
     {
       "continent": "Asia",
@@ -391,7 +478,10 @@
       "lon": "90.394444444",
       "nameEn": "Dhaka",
       "nameRu": "Дакка",
-      "sitelinks": "225"
+      "nativeNames": "ঢাকা@bn|ڈھاکہ@ur",
+      "sitelinks": "225",
+      "population": "16800000",
+      "populationYear": "2017"
     },
     {
       "continent": "Asia",
@@ -404,7 +494,10 @@
       "lon": "73.036944444",
       "nameEn": "Islamabad",
       "nameRu": "Исламабад",
-      "sitelinks": "197"
+      "nativeNames": "اسلام آباد@ur",
+      "sitelinks": "197",
+      "population": "1365000",
+      "populationYear": "2017"
     },
     {
       "continent": "Europe",
@@ -417,7 +510,10 @@
       "lon": "15.977222222",
       "nameEn": "Zagreb",
       "nameRu": "Загреб",
-      "sitelinks": "218"
+      "nativeNames": "Zagreb@hr",
+      "sitelinks": "218",
+      "population": "809268",
+      "populationYear": "2021"
     },
     {
       "continent": "Asia",
@@ -430,7 +526,10 @@
       "lon": "120.977222222",
       "nameEn": "Manila",
       "nameRu": "Манила",
-      "sitelinks": "210"
+      "nativeNames": "City of Manila@en|Lungsod ng Maynila@tl",
+      "sitelinks": "210",
+      "population": "1902590",
+      "populationYear": "2024"
     },
     {
       "continent": "South America",
@@ -443,7 +542,10 @@
       "lon": "-58.381944444",
       "nameEn": "Buenos Aires",
       "nameRu": "Буэнос-Айрес",
-      "sitelinks": "276"
+      "nativeNames": "Ciudad Autónoma de Buenos Aires@es",
+      "sitelinks": "276",
+      "population": "3121707",
+      "populationYear": "2022"
     },
     {
       "continent": "North America",
@@ -456,7 +558,10 @@
       "lon": "-99.13589",
       "nameEn": "Mexico City",
       "nameRu": "Мехико",
-      "sitelinks": "260"
+      "nativeNames": "Ciudad de México@es",
+      "sitelinks": "260",
+      "population": "9209944",
+      "populationYear": "2020"
     },
     {
       "continent": "Asia",
@@ -469,7 +574,10 @@
       "lon": "139.691666666",
       "nameEn": "Tokyo",
       "nameRu": "Токио",
-      "sitelinks": "305"
+      "nativeNames": "東京都@ja|とうきょうと@ja|Tōkyō-to@ja",
+      "sitelinks": "305",
+      "population": "14264798",
+      "populationYear": "2022"
     },
     {
       "continent": "South America",
@@ -482,7 +590,10 @@
       "lon": "-68.133333333",
       "nameEn": "La Paz",
       "nameRu": "Ла-Пас",
-      "sitelinks": "158"
+      "nativeNames": "La Paz@es|Chuqiyapu@ay",
+      "sitelinks": "158",
+      "population": "2867504",
+      "populationYear": "2024"
     },
     {
       "continent": "Asia",
@@ -495,7 +606,10 @@
       "lon": "54.396944444",
       "nameEn": "Abu Dhabi",
       "nameRu": "Абу-Даби",
-      "sitelinks": "189"
+      "nativeNames": "ابوظبي@ar",
+      "sitelinks": "189",
+      "population": "1570000",
+      "populationYear": "2023"
     },
     {
       "continent": "Asia",
@@ -508,7 +622,10 @@
       "lon": "71.433333333",
       "nameEn": "Astana",
       "nameRu": "Астана",
-      "sitelinks": "220"
+      "nativeNames": "Астана@kk",
+      "sitelinks": "220",
+      "population": "1239744",
+      "populationYear": "2022"
     },
     {
       "continent": "Europe",
@@ -521,7 +638,10 @@
       "lon": "23.728055555",
       "nameEn": "Athens",
       "nameRu": "Афины",
-      "sitelinks": "289"
+      "nativeNames": "Αθήνα@el",
+      "sitelinks": "289",
+      "population": "816556",
+      "populationYear": "2021"
     },
     {
       "continent": "Europe",
@@ -534,7 +654,10 @@
       "lon": "23.728055555",
       "nameEn": "Athens",
       "nameRu": "Афины",
-      "sitelinks": "289"
+      "nativeNames": "Αθήνα@el",
+      "sitelinks": "289",
+      "population": "816556",
+      "populationYear": "2021"
     },
     {
       "continent": "Asia",
@@ -547,7 +670,10 @@
       "lon": "44.366111111",
       "nameEn": "Baghdad",
       "nameRu": "Багдад",
-      "sitelinks": "252"
+      "nativeNames": "بغداد@ar",
+      "sitelinks": "252",
+      "population": "8126755",
+      "populationYear": "2018"
     },
     {
       "continent": "South America",
@@ -560,7 +686,10 @@
       "lon": "-66.914444444",
       "nameEn": "Caracas",
       "nameRu": "Каракас",
-      "sitelinks": "216"
+      "nativeNames": "Caracas@es",
+      "sitelinks": "216",
+      "population": "2245744",
+      "populationYear": "2017"
     },
     {
       "continent": "North America",
@@ -573,7 +702,10 @@
       "lon": "-90.513333333",
       "nameEn": "Guatemala City",
       "nameRu": "Гватемала",
-      "sitelinks": "156"
+      "nativeNames": "Ciudad de Guatemala@es",
+      "sitelinks": "156",
+      "population": "1213651",
+      "populationYear": "2025"
     },
     {
       "continent": "North America",
@@ -586,7 +718,10 @@
       "lon": "-82.358888888",
       "nameEn": "Havana",
       "nameRu": "Гавана",
-      "sitelinks": "199"
+      "nativeNames": "La Habana@es",
+      "sitelinks": "199",
+      "population": "2492618",
+      "populationYear": "2022"
     },
     {
       "continent": "Europe",
@@ -599,7 +734,10 @@
       "lon": "16.3725",
       "nameEn": "Vienna",
       "nameRu": "Вена",
-      "sitelinks": "296"
+      "nativeNames": "Wien@de-at",
+      "sitelinks": "296",
+      "population": "2083630",
+      "populationYear": "2025"
     },
     {
       "continent": "Europe",
@@ -612,7 +750,10 @@
       "lon": "12.568888888",
       "nameEn": "Copenhagen",
       "nameRu": "Копенгаген",
-      "sitelinks": "246"
+      "nativeNames": "København@da",
+      "sitelinks": "246",
+      "population": "768105",
+      "populationYear": "2025"
     },
     {
       "continent": "Europe",
@@ -625,7 +766,10 @@
       "lon": "18.068611111",
       "nameEn": "Stockholm",
       "nameRu": "Стокгольм",
-      "sitelinks": "279"
+      "nativeNames": "Stockholm@sv",
+      "sitelinks": "279",
+      "population": "984748",
+      "populationYear": "2022"
     },
     {
       "continent": "Europe",
@@ -638,7 +782,10 @@
       "lon": "24.9375",
       "nameEn": "Helsinki",
       "nameRu": "Хельсинки",
-      "sitelinks": "293"
+      "nativeNames": "Helsingfors@sv|Helsinki@fi",
+      "sitelinks": "293",
+      "population": "694392",
+      "populationYear": "2025"
     },
     {
       "continent": "Europe",
@@ -651,7 +798,10 @@
       "lon": "-6.260277777",
       "nameEn": "Dublin",
       "nameRu": "Дублин",
-      "sitelinks": "239"
+      "nativeNames": "Dublin@en|Baile Átha Cliath@ga",
+      "sitelinks": "239",
+      "population": "592713",
+      "populationYear": "2022"
     },
     {
       "continent": "Europe",
@@ -664,7 +814,10 @@
       "lon": "-21.935",
       "nameEn": "Reykjavík",
       "nameRu": "Рейкьявик",
-      "sitelinks": "218"
+      "nativeNames": "Reykjavík@is",
+      "sitelinks": "218",
+      "population": "138772",
+      "populationYear": "2025"
     },
     {
       "continent": "Europe",
@@ -677,7 +830,10 @@
       "lon": "24.745",
       "nameEn": "Tallinn",
       "nameRu": "Таллин",
-      "sitelinks": "231"
+      "nativeNames": "Tallinn@et",
+      "sitelinks": "231",
+      "population": "478000",
+      "populationYear": "2024"
     },
     {
       "continent": "Europe",
@@ -690,7 +846,10 @@
       "lon": "24.106944444",
       "nameEn": "Riga",
       "nameRu": "Рига",
-      "sitelinks": "226"
+      "nativeNames": "Rīga@lv",
+      "sitelinks": "226",
+      "population": "701977",
+      "populationYear": "2026"
     },
     {
       "continent": "Europe",
@@ -703,7 +862,10 @@
       "lon": "17.1093063",
       "nameEn": "Bratislava",
       "nameRu": "Братислава",
-      "sitelinks": "226"
+      "nativeNames": "Bratislava@sk",
+      "sitelinks": "226",
+      "population": "480902",
+      "populationYear": "2025"
     },
     {
       "continent": "Europe",
@@ -716,7 +878,10 @@
       "lon": "19.040833333",
       "nameEn": "Budapest",
       "nameRu": "Будапешт",
-      "sitelinks": "260"
+      "nativeNames": "Budapest@hu",
+      "sitelinks": "260",
+      "population": "1757618",
+      "populationYear": "2026"
     },
     {
       "continent": "Europe",
@@ -729,7 +894,9 @@
       "lon": "6.13",
       "nameEn": "Luxembourg",
       "nameRu": "Люксембург",
-      "sitelinks": "176"
+      "sitelinks": "176",
+      "population": "137678",
+      "populationYear": "2026"
     },
     {
       "continent": "Europe",
@@ -742,7 +909,10 @@
       "lon": "9.522222222",
       "nameEn": "Vaduz",
       "nameRu": "Вадуц",
-      "sitelinks": "188"
+      "nativeNames": "Vaduz@de",
+      "sitelinks": "188",
+      "population": "5668",
+      "populationYear": "2019"
     },
     {
       "continent": "Europe",
@@ -755,7 +925,10 @@
       "lon": "12.44845",
       "nameEn": "San Marino",
       "nameRu": "Сан-Марино",
-      "sitelinks": "143"
+      "nativeNames": "Città di San Marino@it",
+      "sitelinks": "143",
+      "population": "4429",
+      "populationYear": "2020"
     },
     {
       "continent": "Asia",
@@ -768,7 +941,10 @@
       "lon": "104.921027777",
       "nameEn": "Phnom Penh",
       "nameRu": "Пномпень",
-      "sitelinks": "182"
+      "nativeNames": "ភ្នំពេញ@km",
+      "sitelinks": "182",
+      "population": "2129371",
+      "populationYear": "2019"
     },
     {
       "continent": "Asia",
@@ -781,7 +957,10 @@
       "lon": "105.84117",
       "nameEn": "Hanoi",
       "nameRu": "Ханой",
-      "sitelinks": "203"
+      "nativeNames": "Hà Nội@vi",
+      "sitelinks": "203",
+      "population": "8717600",
+      "populationYear": "2024"
     },
     {
       "continent": "Asia",
@@ -794,7 +973,10 @@
       "lon": "100.516666666",
       "nameEn": "Bangkok",
       "nameRu": "Бангкок",
-      "sitelinks": "265"
+      "nativeNames": "กรุงเทพมหานคร@th",
+      "sitelinks": "265",
+      "population": "8280925",
+      "populationYear": "2018"
     },
     {
       "continent": "Europe",
@@ -807,7 +989,10 @@
       "lon": "1.522222222",
       "nameEn": "Andorra la Vella",
       "nameRu": "Андорра-ла-Велья",
-      "sitelinks": "194"
+      "nativeNames": "Andorra la Vella@ca",
+      "sitelinks": "194",
+      "population": "24042",
+      "populationYear": "2023"
     },
     {
       "continent": "Asia",
@@ -820,7 +1005,9 @@
       "lon": "101.695277777",
       "nameEn": "Kuala Lumpur",
       "nameRu": "Куала-Лумпур",
-      "sitelinks": "214"
+      "sitelinks": "214",
+      "population": "9000280",
+      "populationYear": "2025"
     },
     {
       "continent": "Europe",
@@ -833,7 +1020,10 @@
       "lon": "30.523611111",
       "nameEn": "Kyiv",
       "nameRu": "Киев",
-      "sitelinks": "277"
+      "nativeNames": "Київ@uk",
+      "sitelinks": "277",
+      "population": "2967360",
+      "populationYear": "2022"
     },
     {
       "continent": "North America",
@@ -846,7 +1036,10 @@
       "lon": "-75.695",
       "nameEn": "Ottawa",
       "nameRu": "Оттава",
-      "sitelinks": "235"
+      "nativeNames": "Ottawa@en",
+      "sitelinks": "235",
+      "population": "1017449",
+      "populationYear": "2021"
     },
     {
       "continent": "Africa",
@@ -859,7 +1052,10 @@
       "lon": "31.5825",
       "nameEn": "Juba",
       "nameRu": "Джуба",
-      "sitelinks": "153"
+      "nativeNames": "Juba@en",
+      "sitelinks": "153",
+      "population": "525953",
+      "populationYear": "2025"
     },
     {
       "continent": "Europe",
@@ -872,7 +1068,10 @@
       "lon": "44.514444444",
       "nameEn": "Yerevan",
       "nameRu": "Ереван",
-      "sitelinks": "214"
+      "nativeNames": "Երևան@hy",
+      "sitelinks": "214",
+      "population": "1106300",
+      "populationYear": "2024"
     },
     {
       "continent": "Africa",
@@ -885,7 +1084,10 @@
       "lon": "32.52654",
       "nameEn": "Khartoum",
       "nameRu": "Хартум",
-      "sitelinks": "186"
+      "nativeNames": "الخرطوم@ar",
+      "sitelinks": "186",
+      "population": "6527500",
+      "populationYear": "2018"
     },
     {
       "continent": "Europe",
@@ -898,7 +1100,10 @@
       "lon": "27.561837",
       "nameEn": "Minsk",
       "nameRu": "Минск",
-      "sitelinks": "232"
+      "nativeNames": "Мінск@be",
+      "sitelinks": "232",
+      "population": "2020600",
+      "populationYear": "2026"
     },
     {
       "continent": "Africa",
@@ -911,7 +1116,10 @@
       "lon": "45.341944444",
       "nameEn": "Mogadishu",
       "nameRu": "Могадишо",
-      "sitelinks": "172"
+      "nativeNames": "مقديشو@so",
+      "sitelinks": "172",
+      "population": "2330708",
+      "populationYear": "2019"
     },
     {
       "continent": "North America",
@@ -924,7 +1132,10 @@
       "lon": "-77.338611111",
       "nameEn": "Nassau",
       "nameRu": "Нассау",
-      "sitelinks": "143"
+      "nativeNames": "Nassau@en",
+      "sitelinks": "143",
+      "population": "274400",
+      "populationYear": "2025"
     },
     {
       "continent": "Asia",
@@ -937,7 +1148,10 @@
       "lon": "44.2",
       "nameEn": "Sanaa",
       "nameRu": "Сана",
-      "sitelinks": "173"
+      "nativeNames": "صنعاء@ar",
+      "sitelinks": "173",
+      "population": "2957000",
+      "populationYear": "2015"
     },
     {
       "continent": "Europe",
@@ -950,7 +1164,10 @@
       "lon": "-3.703333333",
       "nameEn": "Madrid",
       "nameRu": "Мадрид",
-      "sitelinks": "307"
+      "nativeNames": "Madrid@es",
+      "sitelinks": "307",
+      "population": "3506730",
+      "populationYear": "2025"
     },
     {
       "continent": "South America",
@@ -963,7 +1180,10 @@
       "lon": "-74.08175",
       "nameEn": "Bogotá",
       "nameRu": "Богота",
-      "sitelinks": "285"
+      "nativeNames": "Bogotá@es",
+      "sitelinks": "285",
+      "population": "8034649",
+      "populationYear": "2024"
     },
     {
       "continent": "South America",
@@ -976,7 +1196,10 @@
       "lon": "-47.882777777",
       "nameEn": "Brasília",
       "nameRu": "Бразилиа",
-      "sitelinks": "226"
+      "nativeNames": "Brasília@pt-br",
+      "sitelinks": "226",
+      "population": "3094325",
+      "populationYear": "2025"
     },
     {
       "continent": "South America",
@@ -989,7 +1212,10 @@
       "lon": "-77.0375",
       "nameEn": "Lima",
       "nameRu": "Лима",
-      "sitelinks": "220"
+      "nativeNames": "Lima@es",
+      "sitelinks": "220",
+      "population": "9943800",
+      "populationYear": "2022"
     },
     {
       "continent": "South America",
@@ -1002,7 +1228,10 @@
       "lon": "-70.65",
       "nameEn": "Santiago",
       "nameRu": "Сантьяго",
-      "sitelinks": "276"
+      "nativeNames": "Santiago de Chile@es",
+      "sitelinks": "276",
+      "population": "6257516",
+      "populationYear": "2017"
     },
     {
       "continent": "South America",
@@ -1015,7 +1244,9 @@
       "lon": "-78.5125",
       "nameEn": "Quito",
       "nameRu": "Кито",
-      "sitelinks": "181"
+      "sitelinks": "181",
+      "population": "2011388",
+      "populationYear": "2022"
     },
     {
       "continent": "South America",
@@ -1028,7 +1259,10 @@
       "lon": "-65.26",
       "nameEn": "Sucre",
       "nameRu": "Сукре",
-      "sitelinks": "152"
+      "nativeNames": "Sucre@es|Sukri@ay|Sucre@gn|Chuqichaka@qu",
+      "sitelinks": "152",
+      "population": "360544",
+      "populationYear": "2021"
     },
     {
       "continent": "South America",
@@ -1041,7 +1275,10 @@
       "lon": "-57.634444444",
       "nameEn": "Asunción",
       "nameRu": "Асунсьон",
-      "sitelinks": "177"
+      "nativeNames": "Nuestra Señora Santa María de la Asunción@es",
+      "sitelinks": "177",
+      "population": "462241",
+      "populationYear": "2022"
     },
     {
       "continent": "South America",
@@ -1054,7 +1291,10 @@
       "lon": "-55.166666666",
       "nameEn": "Paramaribo",
       "nameRu": "Парамарибо",
-      "sitelinks": "161"
+      "nativeNames": "Paramaribo@nl",
+      "sitelinks": "161",
+      "population": "242946",
+      "populationYear": "2019"
     },
     {
       "continent": "Asia",
@@ -1067,7 +1307,10 @@
       "lon": "85.32",
       "nameEn": "Kathmandu",
       "nameRu": "Катманду",
-      "sitelinks": "199"
+      "nativeNames": "काठमांडौ@hi|𑐫𑐾𑑃 𑐡𑐾𑐫𑑂 / येँ देय्@new",
+      "sitelinks": "199",
+      "population": "845767",
+      "populationYear": "2021"
     },
     {
       "continent": "North America",
@@ -1080,7 +1323,10 @@
       "lon": "-88.7675",
       "nameEn": "Belmopan",
       "nameRu": "Бельмопан",
-      "sitelinks": "147"
+      "nativeNames": "Belmopan@en",
+      "sitelinks": "147",
+      "population": "20754",
+      "populationYear": "2022"
     },
     {
       "continent": "North America",
@@ -1093,7 +1339,10 @@
       "lon": "-84.079613888",
       "nameEn": "San José",
       "nameRu": "Сан-Хосе",
-      "sitelinks": "151"
+      "nativeNames": "San José@es",
+      "sitelinks": "151",
+      "population": "342188",
+      "populationYear": "2025"
     },
     {
       "continent": "North America",
@@ -1106,7 +1355,10 @@
       "lon": "-89.191155555",
       "nameEn": "San Salvador",
       "nameRu": "Сан-Сальвадор",
-      "sitelinks": "151"
+      "nativeNames": "San Salvador@es",
+      "sitelinks": "151",
+      "population": "415346",
+      "populationYear": "2024"
     },
     {
       "continent": "Oceania",
@@ -1119,7 +1371,10 @@
       "lon": "149.126944444",
       "nameEn": "Canberra",
       "nameRu": "Канберра",
-      "sitelinks": "213"
+      "nativeNames": "Canberra@en",
+      "sitelinks": "213",
+      "population": "473855",
+      "populationYear": "2024"
     },
     {
       "continent": "North America",
@@ -1132,7 +1387,10 @@
       "lon": "-87.204705555",
       "nameEn": "Tegucigalpa",
       "nameRu": "Тегусигальпа",
-      "sitelinks": "159"
+      "nativeNames": "Tegucigalpa@es",
+      "sitelinks": "159",
+      "population": "1199136",
+      "populationYear": "2025"
     },
     {
       "continent": "North America",
@@ -1145,7 +1403,10 @@
       "lon": "-79.534722222",
       "nameEn": "Panama City",
       "nameRu": "Панама",
-      "sitelinks": "160"
+      "nativeNames": "Panamá@es",
+      "sitelinks": "160",
+      "population": "1540000",
+      "populationYear": "2026"
     },
     {
       "continent": "Africa",
@@ -1158,7 +1419,9 @@
       "lon": "-6.841388888",
       "nameEn": "Rabat",
       "nameRu": "Рабат",
-      "sitelinks": "191"
+      "sitelinks": "191",
+      "population": "621480",
+      "populationYear": "2024"
     },
     {
       "continent": "Africa",
@@ -1171,7 +1434,10 @@
       "lon": "3.058611111",
       "nameEn": "Algiers",
       "nameRu": "Алжир",
-      "sitelinks": "217"
+      "nativeNames": "Alger@fr|الجزائر@ar|Lezzayer@kab|Dzayer@arq",
+      "sitelinks": "217",
+      "population": "3415811",
+      "populationYear": "2011"
     },
     {
       "continent": "Africa",
@@ -1184,7 +1450,10 @@
       "lon": "10.18",
       "nameEn": "Tunis",
       "nameRu": "Тунис",
-      "sitelinks": "184"
+      "nativeNames": "تونس@ar",
+      "sitelinks": "184",
+      "population": "693486",
+      "populationYear": "2022"
     },
     {
       "continent": "Africa",
@@ -1197,7 +1466,10 @@
       "lon": "13.1875",
       "nameEn": "Tripoli",
       "nameRu": "Триполи",
-      "sitelinks": "189"
+      "nativeNames": "طرابلس@ar",
+      "sitelinks": "189",
+      "population": "1780000",
+      "populationYear": "2022"
     },
     {
       "continent": "Africa",
@@ -1210,7 +1482,10 @@
       "lon": "43.148055555",
       "nameEn": "Djibouti",
       "nameRu": "Джибути",
-      "sitelinks": "150"
+      "nativeNames": "جيبوتي@ar|Ville de Djibouti@fr",
+      "sitelinks": "150",
+      "population": "647000",
+      "populationYear": "2018"
     },
     {
       "continent": "Asia",
@@ -1223,7 +1498,10 @@
       "lon": "51.389722222",
       "nameEn": "Tehran",
       "nameRu": "Тегеран",
-      "sitelinks": "242"
+      "nativeNames": "تهران@fa",
+      "sitelinks": "242",
+      "population": "8846782",
+      "populationYear": "2016"
     },
     {
       "continent": "Africa",
@@ -1236,7 +1514,10 @@
       "lon": "38.7525",
       "nameEn": "Addis Ababa",
       "nameRu": "Аддис-Абеба",
-      "sitelinks": "200"
+      "nativeNames": "አዲስ አበባ@am|Finfinne@om|Tungga@wal",
+      "sitelinks": "200",
+      "population": "5704000",
+      "populationYear": "2024"
     },
     {
       "continent": "Asia",
@@ -1249,7 +1530,10 @@
       "lon": "106.826944444",
       "nameEn": "Jakarta",
       "nameRu": "Джакарта",
-      "sitelinks": "252"
+      "nativeNames": "Jakarta@id|Jakarta@jv",
+      "sitelinks": "252",
+      "population": "11135191",
+      "populationYear": "2024"
     },
     {
       "continent": "Europe",
@@ -1262,7 +1546,10 @@
       "lon": "32.83869",
       "nameEn": "Ankara",
       "nameRu": "Анкара",
-      "sitelinks": "245"
+      "nativeNames": "Ankara@tr",
+      "sitelinks": "245",
+      "population": "5803482",
+      "populationYear": "2023"
     },
     {
       "continent": "Africa",
@@ -1275,7 +1562,10 @@
       "lon": "38.916666666",
       "nameEn": "Asmara",
       "nameRu": "Асмэра",
-      "sitelinks": "167"
+      "nativeNames": "ኣስመራ@ti",
+      "sitelinks": "167",
+      "population": "963000",
+      "populationYear": "2020"
     },
     {
       "continent": "Africa",
@@ -1288,7 +1578,10 @@
       "lon": "15.05",
       "nameEn": "N'Djamena",
       "nameRu": "Нджамена",
-      "sitelinks": "166"
+      "nativeNames": "N’Djaména@fr|انجمينا@ar",
+      "sitelinks": "166",
+      "population": "1092066",
+      "populationYear": "2012"
     },
     {
       "continent": "Africa",
@@ -1301,7 +1594,10 @@
       "lon": "2.1175",
       "nameEn": "Niamey",
       "nameRu": "Ниамей",
-      "sitelinks": "164"
+      "nativeNames": "Yamai@ha|ⵏⵉⴰⵎⵢ@mis|Ɲamay@dje",
+      "sitelinks": "164",
+      "population": "1496260",
+      "populationYear": "2024"
     },
     {
       "continent": "Africa",
@@ -1314,7 +1610,10 @@
       "lon": "-15.9785",
       "nameEn": "Nouakchott",
       "nameRu": "Нуакшот",
-      "sitelinks": "157"
+      "nativeNames": "Nuwasooto@snk|Nuwaaksoot@wo|Nuwaasoot@fuf|نواكشوط@mey",
+      "sitelinks": "157",
+      "population": "1446761",
+      "populationYear": "2023"
     },
     {
       "continent": "Asia",
@@ -1327,7 +1626,10 @@
       "lon": "46.715",
       "nameEn": "Riyadh",
       "nameRu": "Эр-Рияд",
-      "sitelinks": "197"
+      "nativeNames": "الرياض@ar",
+      "sitelinks": "197",
+      "population": "7676655",
+      "populationYear": "2022"
     },
     {
       "continent": "Africa",
@@ -1340,7 +1642,10 @@
       "lon": "-7.992222222",
       "nameEn": "Bamako",
       "nameRu": "Бамако",
-      "sitelinks": "177"
+      "nativeNames": "ߓߡߊ߬ߞߐ߬@bm|𞤄𞤢𞤥𞤢𞤳𞤮@ff",
+      "sitelinks": "177",
+      "population": "4227569",
+      "populationYear": "2023"
     },
     {
       "continent": "Europe",
@@ -1353,7 +1658,10 @@
       "lon": "20.456944444",
       "nameEn": "Belgrade",
       "nameRu": "Белград",
-      "sitelinks": "230"
+      "nativeNames": "Београд@sr-cyrl|Beograd@sr-latn",
+      "sitelinks": "230",
+      "population": "1378682",
+      "populationYear": "2022"
     },
     {
       "continent": "Africa",
@@ -1366,7 +1674,10 @@
       "lon": "-17.432",
       "nameEn": "Dakar",
       "nameRu": "Дакар",
-      "sitelinks": "177"
+      "nativeNames": "Ville de Dakar@fr|Ndakaaru@wo",
+      "sitelinks": "177",
+      "population": "1438725",
+      "populationYear": "2021"
     },
     {
       "continent": "Africa",
@@ -1379,7 +1690,9 @@
       "lon": "-16.5775",
       "nameEn": "Banjul",
       "nameRu": "Банжул",
-      "sitelinks": "165"
+      "sitelinks": "165",
+      "population": "44188",
+      "populationYear": "2013"
     },
     {
       "continent": "Africa",
@@ -1392,7 +1705,10 @@
       "lon": "-13.712222222",
       "nameEn": "Conakry",
       "nameRu": "Конакри",
-      "sitelinks": "164"
+      "nativeNames": "ߞߐߣߊߞߙߌ߫@nqo|Kɔnakiri@sus|𞤑𞤮𞤲𞤢𞥄𞤳𞤭𞤪𞤭@ff|Conakry@fr",
+      "sitelinks": "164",
+      "population": "2160000",
+      "populationYear": "2014"
     },
     {
       "continent": "Africa",
@@ -1405,7 +1721,9 @@
       "lon": "-15.583333333",
       "nameEn": "Bissau",
       "nameRu": "Бисау",
-      "sitelinks": "170"
+      "sitelinks": "170",
+      "population": "492004",
+      "populationYear": "2015"
     },
     {
       "continent": "Africa",
@@ -1418,7 +1736,10 @@
       "lon": "-10.804722222",
       "nameEn": "Monrovia",
       "nameRu": "Монровия",
-      "sitelinks": "164"
+      "nativeNames": "Monrovia@en",
+      "sitelinks": "164",
+      "population": "1761032",
+      "populationYear": "2022"
     },
     {
       "continent": "Africa",
@@ -1431,7 +1752,10 @@
       "lon": "-23.509155555",
       "nameEn": "Praia",
       "nameRu": "Прая",
-      "sitelinks": "158"
+      "nativeNames": "Praia@pt",
+      "sitelinks": "158",
+      "population": "159050",
+      "populationYear": "2017"
     },
     {
       "continent": "Africa",
@@ -1444,7 +1768,10 @@
       "lon": "-0.1969",
       "nameEn": "Accra",
       "nameRu": "Аккра",
-      "sitelinks": "202"
+      "nativeNames": "Accra@en",
+      "sitelinks": "202",
+      "population": "2291352",
+      "populationYear": "2021"
     },
     {
       "continent": "Asia",
@@ -1457,7 +1784,10 @@
       "lon": "36.292",
       "nameEn": "Damascus",
       "nameRu": "Дамаск",
-      "sitelinks": "243"
+      "nativeNames": "دمشق@ar",
+      "sitelinks": "243",
+      "population": "2685360",
+      "populationYear": "2024"
     },
     {
       "continent": "Asia",
@@ -1470,7 +1800,10 @@
       "lon": "36.291944444",
       "nameEn": "Damascus",
       "nameRu": "Дамаск",
-      "sitelinks": "243"
+      "nativeNames": "دمشق@ar",
+      "sitelinks": "243",
+      "population": "2685360",
+      "populationYear": "2024"
     },
     {
       "continent": "Africa",
@@ -1483,7 +1816,9 @@
       "lon": "-5.274166666",
       "nameEn": "Yamoussoukro",
       "nameRu": "Ямусукро",
-      "sitelinks": "156"
+      "sitelinks": "156",
+      "population": "340234",
+      "populationYear": "2021"
     },
     {
       "continent": "Africa",
@@ -1496,7 +1831,10 @@
       "lon": "-1.5275",
       "nameEn": "Ouagadougou",
       "nameRu": "Уагадугу",
-      "sitelinks": "171"
+      "nativeNames": "Ouagadougou@fr",
+      "sitelinks": "171",
+      "population": "2453496",
+      "populationYear": "2019"
     },
     {
       "continent": "Africa",
@@ -1509,7 +1847,10 @@
       "lon": "-13.235555555",
       "nameEn": "Freetown",
       "nameRu": "Фритаун",
-      "sitelinks": "157"
+      "nativeNames": "Freetown@en",
+      "sitelinks": "157",
+      "population": "1055964",
+      "populationYear": "2015"
     },
     {
       "continent": "Africa",
@@ -1522,7 +1863,10 @@
       "lon": "7.491388888",
       "nameEn": "Abuja",
       "nameRu": "Абуджа",
-      "sitelinks": "201"
+      "nativeNames": "Abuja@en",
+      "sitelinks": "201",
+      "population": "1693400",
+      "populationYear": "2022"
     },
     {
       "continent": "Africa",
@@ -1535,7 +1879,9 @@
       "lon": "1.215833333",
       "nameEn": "Lomé",
       "nameRu": "Ломе",
-      "sitelinks": "165"
+      "sitelinks": "165",
+      "population": "2188376",
+      "populationYear": "2023"
     },
     {
       "continent": "Africa",
@@ -1548,7 +1894,9 @@
       "lon": "2.616666666",
       "nameEn": "Porto-Novo",
       "nameRu": "Порто-Ново",
-      "sitelinks": "160"
+      "sitelinks": "160",
+      "population": "267191",
+      "populationYear": "2025"
     },
     {
       "continent": "Asia",
@@ -1561,7 +1909,10 @@
       "lon": "35.926084",
       "nameEn": "Amman",
       "nameRu": "Амман",
-      "sitelinks": "195"
+      "nativeNames": "عَمَّان@ar",
+      "sitelinks": "195",
+      "population": "4007526",
+      "populationYear": "2015"
     },
     {
       "continent": "Asia",
@@ -1574,7 +1925,10 @@
       "lon": "35.933333333",
       "nameEn": "Amman",
       "nameRu": "Амман",
-      "sitelinks": "195"
+      "nativeNames": "عَمَّان@ar",
+      "sitelinks": "195",
+      "population": "4007526",
+      "populationYear": "2015"
     },
     {
       "continent": "Africa",
@@ -1587,7 +1941,10 @@
       "lon": "11.518055555",
       "nameEn": "Yaoundé",
       "nameRu": "Яунде",
-      "sitelinks": "166"
+      "nativeNames": "Yaoundé@fr",
+      "sitelinks": "166",
+      "population": "2440462",
+      "populationYear": "2012"
     },
     {
       "continent": "Asia",
@@ -1600,7 +1957,10 @@
       "lon": "35.513055555",
       "nameEn": "Beirut",
       "nameRu": "Бейрут",
-      "sitelinks": "214"
+      "nativeNames": "بيروت@ar",
+      "sitelinks": "214",
+      "population": "2421354",
+      "populationYear": "2023"
     },
     {
       "continent": "Africa",
@@ -1613,7 +1973,9 @@
       "lon": "9.440277777",
       "nameEn": "Libreville",
       "nameRu": "Либревиль",
-      "sitelinks": "162"
+      "sitelinks": "162",
+      "population": "899000",
+      "populationYear": "2025"
     },
     {
       "continent": "Asia",
@@ -1626,7 +1988,10 @@
       "lon": "58.592222222",
       "nameEn": "Muscat",
       "nameRu": "Маскат",
-      "sitelinks": "159"
+      "nativeNames": "مسقط@ar",
+      "sitelinks": "159",
+      "population": "1421409",
+      "populationYear": "2019"
     },
     {
       "continent": "Africa",
@@ -1639,7 +2004,10 @@
       "lon": "18.562833333",
       "nameEn": "Bangui",
       "nameRu": "Банги",
-      "sitelinks": "159"
+      "nativeNames": "Bangui@fr|Kötä gbätä tî Bangî@sg",
+      "sitelinks": "159",
+      "population": "889231",
+      "populationYear": "2020"
     },
     {
       "continent": "Africa",
@@ -1652,7 +2020,10 @@
       "lon": "15.311944444",
       "nameEn": "Kinshasa",
       "nameRu": "Киншаса",
-      "sitelinks": "209"
+      "nativeNames": "Kinshasa@fr",
+      "sitelinks": "209",
+      "population": "14565700",
+      "populationYear": "2020"
     },
     {
       "continent": "Africa",
@@ -1665,7 +2036,10 @@
       "lon": "15.271111111",
       "nameEn": "Brazzaville",
       "nameRu": "Браззавиль",
-      "sitelinks": "173"
+      "nativeNames": "Brazzaville@fr",
+      "sitelinks": "173",
+      "population": "2145783",
+      "populationYear": "2023"
     },
     {
       "continent": "Europe",
@@ -1678,7 +2052,10 @@
       "lon": "33.365",
       "nameEn": "Nicosia",
       "nameRu": "Никосия",
-      "sitelinks": "204"
+      "nativeNames": "Lefkoşa@tr|Λευκωσία@el",
+      "sitelinks": "204",
+      "population": "330000",
+      "populationYear": "2021"
     },
     {
       "continent": "Europe",
@@ -1691,7 +2068,10 @@
       "lon": "33.365",
       "nameEn": "Nicosia",
       "nameRu": "Никосия",
-      "sitelinks": "204"
+      "nativeNames": "Lefkoşa@tr|Λευκωσία@el",
+      "sitelinks": "204",
+      "population": "330000",
+      "populationYear": "2021"
     },
     {
       "continent": "Africa",
@@ -1704,7 +2084,10 @@
       "lon": "30.115",
       "nameEn": "Kigali",
       "nameRu": "Кигали",
-      "sitelinks": "165"
+      "nativeNames": "Kigali@rw",
+      "sitelinks": "165",
+      "population": "1745555",
+      "populationYear": "2022"
     },
     {
       "continent": "Asia",
@@ -1717,7 +2100,10 @@
       "lon": "51.529444444",
       "nameEn": "Doha",
       "nameRu": "Доха",
-      "sitelinks": "189"
+      "nativeNames": "الدوحة@ar",
+      "sitelinks": "189",
+      "population": "1312947",
+      "populationYear": "2020"
     },
     {
       "continent": "Africa",
@@ -1730,7 +2116,10 @@
       "lon": "35.746",
       "nameEn": "Dodoma",
       "nameRu": "Додома",
-      "sitelinks": "159"
+      "nativeNames": "Dodoma@en",
+      "sitelinks": "159",
+      "population": "213636",
+      "populationYear": "2020"
     },
     {
       "continent": "Africa",
@@ -1743,7 +2132,10 @@
       "lon": "36.817222222",
       "nameEn": "Nairobi",
       "nameRu": "Найроби",
-      "sitelinks": "239"
+      "nativeNames": "Nairobi@sw",
+      "sitelinks": "239",
+      "population": "5545000",
+      "populationYear": "2016"
     },
     {
       "continent": "Africa",
@@ -1756,7 +2148,10 @@
       "lon": "33.768055555",
       "nameEn": "Lilongwe",
       "nameRu": "Лилонгве",
-      "sitelinks": "157"
+      "nativeNames": "Lilongwe@en",
+      "sitelinks": "157",
+      "population": "989318",
+      "populationYear": "2018"
     },
     {
       "continent": "Africa",
@@ -1769,7 +2164,10 @@
       "lon": "28.283333333",
       "nameEn": "Lusaka",
       "nameRu": "Лусака",
-      "sitelinks": "166"
+      "nativeNames": "Lusaka@en",
+      "sitelinks": "166",
+      "population": "2467563",
+      "populationYear": "2022"
     },
     {
       "continent": "Asia",
@@ -1782,7 +2180,9 @@
       "lon": "50.583333333",
       "nameEn": "Manama",
       "nameRu": "Манама",
-      "sitelinks": "170"
+      "sitelinks": "170",
+      "population": "297502",
+      "populationYear": "2012"
     },
     {
       "continent": "Africa",
@@ -1795,7 +2195,10 @@
       "lon": "32.573333333",
       "nameEn": "Maputo",
       "nameRu": "Мапуту",
-      "sitelinks": "166"
+      "nativeNames": "Maputo@pt",
+      "sitelinks": "166",
+      "population": "1191613",
+      "populationYear": "2023"
     },
     {
       "continent": "Africa",
@@ -1808,7 +2211,9 @@
       "lon": "32.581111111",
       "nameEn": "Kampala",
       "nameRu": "Кампала",
-      "sitelinks": "184"
+      "sitelinks": "184",
+      "population": "1797722",
+      "populationYear": "2024"
     },
     {
       "continent": "Africa",
@@ -1821,7 +2226,10 @@
       "lon": "13.23",
       "nameEn": "Luanda",
       "nameRu": "Луанда",
-      "sitelinks": "187"
+      "nativeNames": "Luanda@pt",
+      "sitelinks": "187",
+      "population": "2584000",
+      "populationYear": "2018"
     },
     {
       "continent": "Africa",
@@ -1834,7 +2242,9 @@
       "lon": "43.253611111",
       "nameEn": "Moroni",
       "nameRu": "Морони",
-      "sitelinks": "145"
+      "sitelinks": "145",
+      "population": "85400",
+      "populationYear": "2025"
     },
     {
       "continent": "Africa",
@@ -1847,7 +2257,10 @@
       "lon": "31.133333333",
       "nameEn": "Mbabane",
       "nameRu": "Мбабане",
-      "sitelinks": "144"
+      "nativeNames": "Mbabane@ss",
+      "sitelinks": "144",
+      "population": "76218",
+      "populationYear": "2025"
     },
     {
       "continent": "Africa",
@@ -1860,7 +2273,9 @@
       "lon": "27.48",
       "nameEn": "Maseru",
       "nameRu": "Масеру",
-      "sitelinks": "154"
+      "sitelinks": "154",
+      "population": "343541",
+      "populationYear": "2016"
     },
     {
       "continent": "Africa",
@@ -1873,7 +2288,10 @@
       "lon": "47.525",
       "nameEn": "Antananarivo",
       "nameRu": "Антананариву",
-      "sitelinks": "165"
+      "nativeNames": "Tananarive@fr",
+      "sitelinks": "165",
+      "population": "2610000",
+      "populationYear": "2018"
     },
     {
       "continent": "Africa",
@@ -1886,7 +2304,10 @@
       "lon": "25.908611111",
       "nameEn": "Gaborone",
       "nameRu": "Габороне",
-      "sitelinks": "164"
+      "nativeNames": "Gaborone@en|Gaborone@de|Gaborone@fr|Gaborone@tn",
+      "sitelinks": "164",
+      "population": "246325",
+      "populationYear": "2022"
     },
     {
       "continent": "Africa",
@@ -1899,7 +2320,10 @@
       "lon": "31.052222222",
       "nameEn": "Harare",
       "nameRu": "Хараре",
-      "sitelinks": "175"
+      "nativeNames": "Harare@en",
+      "sitelinks": "175",
+      "population": "2150000",
+      "populationYear": "2012"
     },
     {
       "continent": "Africa",
@@ -1912,7 +2336,10 @@
       "lon": "28.188055555",
       "nameEn": "Pretoria",
       "nameRu": "Претория",
-      "sitelinks": "194"
+      "nativeNames": "Pretoria@af",
+      "sitelinks": "194",
+      "population": "741651",
+      "populationYear": "2011"
     },
     {
       "continent": "Africa",
@@ -1925,7 +2352,9 @@
       "lon": "57.498888888",
       "nameEn": "Port Louis",
       "nameRu": "Порт-Луи",
-      "sitelinks": "155"
+      "sitelinks": "155",
+      "population": "149194",
+      "populationYear": "2012"
     },
     {
       "continent": "Africa",
@@ -1938,7 +2367,10 @@
       "lon": "6.728333333",
       "nameEn": "São Tomé",
       "nameRu": "Сан-Томе",
-      "sitelinks": "141"
+      "nativeNames": "São Tomé@pt",
+      "sitelinks": "141",
+      "population": "71868",
+      "populationYear": "2015"
     },
     {
       "continent": "Africa",
@@ -1951,7 +2383,10 @@
       "lon": "17.083611111",
       "nameEn": "Windhoek",
       "nameRu": "Виндхук",
-      "sitelinks": "174"
+      "nativeNames": "Windhoek@en|Windhuk@de|Windhoek@af|Otjomuise@hz|ǀAi-ǁGams@naq",
+      "sitelinks": "174",
+      "population": "486169",
+      "populationYear": "2023"
     },
     {
       "continent": "Africa",
@@ -1964,7 +2399,9 @@
       "lon": "55.454444444",
       "nameEn": "Victoria",
       "nameRu": "Виктория",
-      "sitelinks": "147"
+      "sitelinks": "147",
+      "population": "26450",
+      "populationYear": "2014"
     },
     {
       "continent": "Africa",
@@ -1977,7 +2414,10 @@
       "lon": "18.423888888",
       "nameEn": "Cape Town",
       "nameRu": "Кейптаун",
-      "sitelinks": "220"
+      "nativeNames": "Cape Town@en|iKapa@xh|Kaapstad@af|Motse Kapa@st",
+      "sitelinks": "220",
+      "population": "3776313",
+      "populationYear": "2021"
     },
     {
       "continent": "Asia",
@@ -1990,7 +2430,10 @@
       "lon": "69.165833333",
       "nameEn": "Kabul",
       "nameRu": "Кабул",
-      "sitelinks": "227"
+      "nativeNames": "کابل@fa",
+      "sitelinks": "227",
+      "population": "5333284",
+      "populationYear": "2025"
     },
     {
       "continent": "Asia",
@@ -2003,7 +2446,10 @@
       "lon": "126.99",
       "nameEn": "Seoul",
       "nameRu": "Сеул",
-      "sitelinks": "260"
+      "nativeNames": "서울@ko",
+      "sitelinks": "260",
+      "population": "10627790",
+      "populationYear": "2020"
     },
     {
       "continent": "Europe",
@@ -2016,7 +2462,10 @@
       "lon": "49.835183333",
       "nameEn": "Baku",
       "nameRu": "Баку",
-      "sitelinks": "250"
+      "nativeNames": "Bakı@az",
+      "sitelinks": "250",
+      "population": "2300500",
+      "populationYear": "2021"
     },
     {
       "continent": "Asia",
@@ -2029,7 +2478,10 @@
       "lon": "89.63367",
       "nameEn": "Thimphu",
       "nameRu": "Тхимпху",
-      "sitelinks": "170"
+      "nativeNames": "ཐིམ་ཕུ@dz",
+      "sitelinks": "170",
+      "population": "114551",
+      "populationYear": "2017"
     },
     {
       "continent": "Asia",
@@ -2042,7 +2494,9 @@
       "lon": "114.916666666",
       "nameEn": "Bandar Seri Begawan",
       "nameRu": "Бандар-Сери-Бегаван",
-      "sitelinks": "165"
+      "sitelinks": "165",
+      "population": "50000",
+      "populationYear": "2015"
     },
     {
       "continent": "Asia",
@@ -2055,7 +2509,10 @@
       "lon": "125.578333333",
       "nameEn": "Dili",
       "nameRu": "Дили",
-      "sitelinks": "160"
+      "nativeNames": "Dili@tet|Díli@pt",
+      "sitelinks": "160",
+      "population": "222323",
+      "populationYear": "2015"
     },
     {
       "continent": "Asia",
@@ -2068,7 +2525,10 @@
       "lon": "102.63",
       "nameEn": "Vientiane",
       "nameRu": "Вьентьян",
-      "sitelinks": "175"
+      "nativeNames": "ວຽງຈັນ@lo",
+      "sitelinks": "175",
+      "population": "1003004",
+      "populationYear": "2023"
     },
     {
       "continent": "Asia",
@@ -2081,7 +2541,10 @@
       "lon": "73.508333333",
       "nameEn": "Malé",
       "nameRu": "Мале",
-      "sitelinks": "155"
+      "nativeNames": "މާލެ@dv",
+      "sitelinks": "155",
+      "population": "252768",
+      "populationYear": "2021"
     },
     {
       "continent": "Asia",
@@ -2094,7 +2557,10 @@
       "lon": "74.566666666",
       "nameEn": "Bishkek",
       "nameRu": "Бишкек",
-      "sitelinks": "188"
+      "nativeNames": "Бишкек@ky",
+      "sitelinks": "188",
+      "population": "1191000",
+      "populationYear": "2025"
     },
     {
       "continent": "Asia",
@@ -2107,7 +2573,10 @@
       "lon": "68.786388888",
       "nameEn": "Dushanbe",
       "nameRu": "Душанбе",
-      "sitelinks": "179"
+      "nativeNames": "دوشنبه@fa|Душанбе@tg",
+      "sitelinks": "179",
+      "population": "1201800",
+      "populationYear": "2022"
     },
     {
       "continent": "South America",
@@ -2120,7 +2589,10 @@
       "lon": "-58.150833333",
       "nameEn": "Georgetown",
       "nameRu": "Джорджтаун",
-      "sitelinks": "147"
+      "nativeNames": "Georgetown@en",
+      "sitelinks": "147",
+      "population": "235017",
+      "populationYear": "2024"
     },
     {
       "continent": "Europe",
@@ -2133,7 +2605,10 @@
       "lon": "18.413055555",
       "nameEn": "Sarajevo",
       "nameRu": "Сараево",
-      "sitelinks": "218"
+      "nativeNames": "Сарајево@sr|Sarajevo@bs|Sarajevo@hr",
+      "sitelinks": "218",
+      "population": "350000",
+      "populationYear": "2013"
     },
     {
       "continent": "Oceania",
@@ -2146,7 +2621,9 @@
       "lon": "171.3802",
       "nameEn": "Majuro",
       "nameRu": "Маджуро",
-      "sitelinks": "124"
+      "sitelinks": "124",
+      "population": "30000",
+      "populationYear": "2008"
     },
     {
       "continent": "Asia",
@@ -2159,7 +2636,10 @@
       "lon": "125.7475",
       "nameEn": "Pyongyang",
       "nameRu": "Пхеньян",
-      "sitelinks": "202"
+      "nativeNames": "평양직할시@ko-kp",
+      "sitelinks": "202",
+      "population": "4138187",
+      "populationYear": "2015"
     },
     {
       "continent": "Europe",
@@ -2172,7 +2652,10 @@
       "lon": "26.097777777",
       "nameEn": "Bucharest",
       "nameRu": "Бухарест",
-      "sitelinks": "238"
+      "nativeNames": "București@ro",
+      "sitelinks": "238",
+      "population": "2067000",
+      "populationYear": "2021"
     },
     {
       "continent": "Europe",
@@ -2185,7 +2668,10 @@
       "lon": "19.818055555",
       "nameEn": "Tirana",
       "nameRu": "Тирана",
-      "sitelinks": "280"
+      "nativeNames": "Tirana@sq|Tiranë@sq|Tirona@aln",
+      "sitelinks": "280",
+      "population": "418495",
+      "populationYear": "2023"
     },
     {
       "continent": "Europe",
@@ -2198,7 +2684,10 @@
       "lon": "28.835277777",
       "nameEn": "Chișinău",
       "nameRu": "Кишинёв",
-      "sitelinks": "195"
+      "nativeNames": "Chișinău@ro",
+      "sitelinks": "195",
+      "population": "685900",
+      "populationYear": "2024"
     },
     {
       "continent": "Asia",
@@ -2211,7 +2700,10 @@
       "lon": "106.905515",
       "nameEn": "Ulaanbaatar",
       "nameRu": "Улан-Батор",
-      "sitelinks": "191"
+      "nativeNames": "Улаанбаатар@mn|ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ@mn",
+      "sitelinks": "191",
+      "population": "1515593",
+      "populationYear": "2019"
     },
     {
       "continent": "Asia",
@@ -2224,7 +2716,10 @@
       "lon": "58.383333333",
       "nameEn": "Ashgabat",
       "nameRu": "Ашхабад",
-      "sitelinks": "189"
+      "nativeNames": "Aşgabat@tk",
+      "sitelinks": "189",
+      "population": "1030063",
+      "populationYear": "2022"
     },
     {
       "continent": "Europe",
@@ -2237,7 +2732,10 @@
       "lon": "19.262777777",
       "nameEn": "Podgorica",
       "nameRu": "Подгорица",
-      "sitelinks": "192"
+      "nativeNames": "Podgorica@cnr|Подгорица@cnr-cyrl",
+      "sitelinks": "192",
+      "population": "163000",
+      "populationYear": "2011"
     },
     {
       "continent": "Oceania",
@@ -2250,7 +2748,10 @@
       "lon": "174.777222222",
       "nameEn": "Wellington",
       "nameRu": "Веллингтон",
-      "sitelinks": "187"
+      "nativeNames": "Wellington@en|Te Whanga-nui-a-Tara@mi",
+      "sitelinks": "187",
+      "population": "216200",
+      "populationYear": "2023"
     },
     {
       "continent": "Europe",
@@ -2263,7 +2764,10 @@
       "lon": "14.5125",
       "nameEn": "Valletta",
       "nameRu": "Валлетта",
-      "sitelinks": "181"
+      "nativeNames": "Belt Valletta@mt",
+      "sitelinks": "181",
+      "population": "6444",
+      "populationYear": "2021"
     },
     {
       "continent": "Oceania",
@@ -2276,7 +2780,10 @@
       "lon": "166.920867",
       "nameEn": "Yaren District",
       "nameRu": "Ярен",
-      "sitelinks": "116"
+      "nativeNames": "Yaren@na",
+      "sitelinks": "116",
+      "population": "747",
+      "populationYear": "2011"
     },
     {
       "continent": "Oceania",
@@ -2289,7 +2796,9 @@
       "lon": "179.117361111",
       "nameEn": "Funafuti",
       "nameRu": "Фунафути",
-      "sitelinks": "125"
+      "sitelinks": "125",
+      "population": "6025",
+      "populationYear": "2012"
     },
     {
       "continent": "North America",
@@ -2302,7 +2811,10 @@
       "lon": "-72.340277777",
       "nameEn": "Port-au-Prince",
       "nameRu": "Порт-о-Пренс",
-      "sitelinks": "158"
+      "nativeNames": "Pòtoprens@ht",
+      "sitelinks": "158",
+      "population": "987310",
+      "populationYear": "2015"
     },
     {
       "continent": "North America",
@@ -2315,7 +2827,10 @@
       "lon": "-76.793055555",
       "nameEn": "Kingston",
       "nameRu": "Кингстон",
-      "sitelinks": "160"
+      "nativeNames": "Kingston@en",
+      "sitelinks": "160",
+      "population": "937700",
+      "populationYear": "2025"
     },
     {
       "continent": "North America",
@@ -2328,7 +2843,10 @@
       "lon": "-69.936111111",
       "nameEn": "Santo Domingo",
       "nameRu": "Санто-Доминго",
-      "sitelinks": "153"
+      "nativeNames": "Santo Domingo de Guzmán@es",
+      "sitelinks": "153",
+      "population": "2201941",
+      "populationYear": "2025"
     },
     {
       "continent": "Asia",
@@ -2341,7 +2859,10 @@
       "lon": "47.98",
       "nameEn": "Kuwait City",
       "nameRu": "Эль-Кувейт",
-      "sitelinks": "169"
+      "nativeNames": "الكويت@ar",
+      "sitelinks": "169",
+      "population": "2989000",
+      "populationYear": "2018"
     },
     {
       "continent": "Asia",
@@ -2354,7 +2875,10 @@
       "lon": "79.860555555",
       "nameEn": "Colombo",
       "nameRu": "Коломбо",
-      "sitelinks": "153"
+      "nativeNames": "කොළඹ@si|كٗۻُمْبُ@ta",
+      "sitelinks": "153",
+      "population": "752993",
+      "populationYear": "2025"
     },
     {
       "continent": "North America",
@@ -2367,7 +2891,10 @@
       "lon": "-59.616666666",
       "nameEn": "Bridgetown",
       "nameRu": "Бриджтаун",
-      "sitelinks": "146"
+      "nativeNames": "Bridgetown@en",
+      "sitelinks": "146",
+      "population": "110000",
+      "populationYear": "2025"
     },
     {
       "continent": "Oceania",
@@ -2380,7 +2907,10 @@
       "lon": "-171.833333333",
       "nameEn": "Apia",
       "nameRu": "Апиа",
-      "sitelinks": "143"
+      "nativeNames": "Apia@en",
+      "sitelinks": "143",
+      "population": "37708",
+      "populationYear": "2006"
     },
     {
       "continent": "North America",
@@ -2393,7 +2923,10 @@
       "lon": "-61.844722222",
       "nameEn": "St. John's",
       "nameRu": "Сент-Джонс",
-      "sitelinks": "137"
+      "nativeNames": "St. John's@en|Sen Jaan@aig",
+      "sitelinks": "137",
+      "population": "24451",
+      "populationYear": "2025"
     },
     {
       "continent": "North America",
@@ -2406,7 +2939,10 @@
       "lon": "-61.383333333",
       "nameEn": "Roseau",
       "nameRu": "Розо",
-      "sitelinks": "126"
+      "nativeNames": "Roseau@en|Wozo@lou",
+      "sitelinks": "126",
+      "population": "16571",
+      "populationYear": "2025"
     },
     {
       "continent": "Oceania",
@@ -2419,7 +2955,10 @@
       "lon": "147.149444444",
       "nameEn": "Port Moresby",
       "nameRu": "Порт-Морсби",
-      "sitelinks": "155"
+      "nativeNames": "Pot Mosbi@tpi",
+      "sitelinks": "155",
+      "population": "364125",
+      "populationYear": "2012"
     },
     {
       "continent": "Asia",
@@ -2432,7 +2971,10 @@
       "lon": "96.115",
       "nameEn": "Naypyidaw",
       "nameRu": "Нейпьидо",
-      "sitelinks": "158"
+      "nativeNames": "နေပြည်တော်@my",
+      "sitelinks": "158",
+      "population": "1160242",
+      "populationYear": "2014"
     },
     {
       "continent": "Africa",
@@ -2445,7 +2987,10 @@
       "lon": "26.216666666",
       "nameEn": "Bloemfontein",
       "nameRu": "Блумфонтейн",
-      "sitelinks": "144"
+      "nativeNames": "Bloemfontein@af",
+      "sitelinks": "144",
+      "population": "256185",
+      "populationYear": "2011"
     },
     {
       "continent": "Oceania",
@@ -2458,7 +3003,9 @@
       "lon": "168.316667",
       "nameEn": "Port Vila",
       "nameRu": "Порт-Вила",
-      "sitelinks": "137"
+      "sitelinks": "137",
+      "population": "51437",
+      "populationYear": "2020"
     },
     {
       "continent": "Oceania",
@@ -2471,7 +3018,10 @@
       "lon": "178.44",
       "nameEn": "Suva",
       "nameRu": "Сува",
-      "sitelinks": "142"
+      "nativeNames": "Suva@en|Suva@fj|सुवा@hif",
+      "sitelinks": "142",
+      "population": "88271",
+      "populationYear": "2009"
     },
     {
       "continent": "Oceania",
@@ -2484,7 +3034,10 @@
       "lon": "-175.201808",
       "nameEn": "Nukuʻalofa",
       "nameRu": "Нукуалофа",
-      "sitelinks": "126"
+      "nativeNames": "Nukuʻalofa@to",
+      "sitelinks": "126",
+      "population": "24571",
+      "populationYear": "2016"
     },
     {
       "continent": "North America",
@@ -2497,7 +3050,10 @@
       "lon": "-61.516666666",
       "nameEn": "Port of Spain",
       "nameRu": "Порт-оф-Спейн",
-      "sitelinks": "140"
+      "nativeNames": "Port of Spain@en",
+      "sitelinks": "140",
+      "population": "49031",
+      "populationYear": "2025"
     },
     {
       "continent": "Oceania",
@@ -2510,7 +3066,10 @@
       "lon": "159.95",
       "nameEn": "Honiara",
       "nameRu": "Хониара",
-      "sitelinks": "130"
+      "nativeNames": "Honiara@en",
+      "sitelinks": "130",
+      "population": "92344",
+      "populationYear": "2017"
     },
     {
       "continent": "North America",
@@ -2523,7 +3082,9 @@
       "lon": "-62.734166666",
       "nameEn": "Basseterre",
       "nameRu": "Бастер",
-      "sitelinks": "124"
+      "sitelinks": "124",
+      "population": "13220",
+      "populationYear": "2025"
     },
     {
       "continent": "North America",
@@ -2536,7 +3097,10 @@
       "lon": "-61.22742",
       "nameEn": "Kingstown",
       "nameRu": "Кингстаун",
-      "sitelinks": "120"
+      "nativeNames": "Kingstown@en",
+      "sitelinks": "120",
+      "population": "24518",
+      "populationYear": "2025"
     },
     {
       "continent": "North America",
@@ -2549,7 +3113,10 @@
       "lon": "-61.753055555",
       "nameEn": "St. George's",
       "nameRu": "Сент-Джорджес",
-      "sitelinks": "130"
+      "nativeNames": "St. George's@en",
+      "sitelinks": "130",
+      "population": "33734",
+      "populationYear": "2025"
     },
     {
       "continent": "North America",
@@ -2562,7 +3129,10 @@
       "lon": "-60.989444444",
       "nameEn": "Castries",
       "nameRu": "Кастри",
-      "sitelinks": "133"
+      "nativeNames": "Castries@en",
+      "sitelinks": "133",
+      "population": "70000",
+      "populationYear": "2025"
     },
     {
       "continent": "Asia",
@@ -2575,7 +3145,10 @@
       "lon": "79.916388888",
       "nameEn": "Sri Jayawardenepura Kotte",
       "nameRu": "Шри-Джаяварденепура-Котте",
-      "sitelinks": "127"
+      "nativeNames": "ශ්රී ජයවර්ධනපුර කෝට්ටේ@si",
+      "sitelinks": "127",
+      "population": "115826",
+      "populationYear": "2025"
     },
     {
       "continent": "Oceania",
@@ -2588,7 +3161,9 @@
       "lon": "158.185",
       "nameEn": "Palikir",
       "nameRu": "Паликир",
-      "sitelinks": "121"
+      "nativeNames": "Palikir@en",
+      "sitelinks": "121",
+      "population": "6227"
     },
     {
       "continent": "Africa",
@@ -2601,7 +3176,10 @@
       "lon": "2.416666666",
       "nameEn": "Cotonou",
       "nameRu": "Котону",
-      "sitelinks": "113"
+      "nativeNames": "Kútɔ̀nú@fon",
+      "sitelinks": "113",
+      "population": "780000",
+      "populationYear": "2025"
     },
     {
       "continent": "Africa",
@@ -2614,7 +3192,9 @@
       "lon": "31.206411",
       "nameEn": "Lobamba",
       "nameRu": "Лобамба",
-      "sitelinks": "99"
+      "sitelinks": "99",
+      "population": "114585",
+      "populationYear": "2025"
     },
     {
       "continent": "Oceania",
@@ -2627,7 +3207,10 @@
       "lon": "172.966666666",
       "nameEn": "South Tarawa",
       "nameRu": "Южная Тарава",
-      "sitelinks": "100"
+      "nativeNames": "South Tarawa@en",
+      "sitelinks": "100",
+      "population": "63439",
+      "populationYear": "2020"
     },
     {
       "continent": "Asia",
@@ -2640,7 +3223,10 @@
       "lon": "45.033333333",
       "nameEn": "Aden",
       "nameRu": "Аден",
-      "sitelinks": "112"
+      "nativeNames": "عَدَن@ar",
+      "sitelinks": "112",
+      "population": "1154410",
+      "populationYear": "2025"
     },
     {
       "continent": "Asia",
@@ -2653,7 +3239,10 @@
       "lon": "35.201666666",
       "nameEn": "Ramallah",
       "nameRu": "Рамалла",
-      "sitelinks": "130"
+      "nativeNames": "רמאללה@he|رام الله@ar",
+      "sitelinks": "130",
+      "population": "43880",
+      "populationYear": "2024"
     },
     {
       "continent": "Africa",
@@ -2666,7 +3255,10 @@
       "lon": "29.925",
       "nameEn": "Gitega",
       "nameRu": "Гитега",
-      "sitelinks": "98"
+      "nativeNames": "Gitega@rn",
+      "sitelinks": "98",
+      "population": "135467",
+      "populationYear": "2020"
     },
     {
       "continent": "Asia",
@@ -2679,7 +3271,9 @@
       "lon": "101.69",
       "nameEn": "Putrajaya",
       "nameRu": "Путраджая",
-      "sitelinks": "102"
+      "sitelinks": "102",
+      "population": "109202",
+      "populationYear": "2020"
     },
     {
       "continent": "Asia",
@@ -2692,7 +3286,9 @@
       "lon": "35.23388",
       "nameEn": "East Jerusalem",
       "nameRu": "Восточный Иерусалим",
-      "sitelinks": "82"
+      "sitelinks": "82",
+      "population": "236000",
+      "populationYear": "2021"
     },
     {
       "continent": "Oceania",
@@ -2705,7 +3301,9 @@
       "lon": "134.624167",
       "nameEn": "Ngerulmud",
       "nameRu": "Нгерулмуд",
-      "sitelinks": "89"
+      "nativeNames": "Ngerulmud@en",
+      "sitelinks": "89",
+      "population": "0"
     },
     {
       "continent": "Africa",
@@ -2718,7 +3316,10 @@
       "lon": "10.822222222",
       "nameEn": "Ciudad de la Paz",
       "nameRu": "Сьюдад-де-ла-Пас",
-      "sitelinks": "68"
+      "nativeNames": "Ciudad de la Paz@es",
+      "sitelinks": "68",
+      "population": "2000",
+      "populationYear": "2022"
     },
     {
       "continent": "North America",
@@ -2731,7 +3332,8 @@
       "lon": "-86.273725",
       "nameEn": "Managua",
       "nameRu": "Манагуа",
-      "sitelinks": "1"
+      "sitelinks": "1",
+      "population": "937489"
     }
   ]
 }

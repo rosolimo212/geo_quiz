@@ -1,4 +1,18 @@
-/* Глобальные стили GeoDarts: mobile-first landscape (844×390 CSS px), тёмная тема по умолчанию (D12). */
+/* Глобальные стили GeoDarts: mobile-first landscape (844×390 CSS px), тёмная тема по умолчанию (D12).
+   Вёрстка по системе (D32): оболочка position: fixed по размеру окна, без 100vh/dvh и высоты из JS;
+   размеры HUD — от короткой стороны экрана (vmin почти не меняется при повороте); отступы safe-area. */
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --hud-height: clamp(36px, 11vmin, 56px);
+  --hud-font-xs: clamp(9px, 2.6vmin, 13px);
+  --hud-font-sm: clamp(11px, 3.2vmin, 16px);
+  --hud-font-lg: clamp(14px, 4.4vmin, 24px);
+  --screen-pad-top: max(12px, var(--safe-top));
+}
 
 :root,
 [data-theme='dark'] {
@@ -62,23 +76,35 @@ body,
   -webkit-font-smoothing: antialiased;
 }
 
+/* Страница никогда не прокручивается: прокрутка только внутри экранов */
+html,
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Оболочка = видимая область окна. Размер задаёт сам браузер (как для любого fixed-элемента),
+   поэтому он не может «застрять» на портретной высоте после поворота */
 .app-root {
-  width: 100%;
-  height: 100vh;
-  height: var(--app-height, 100dvh);
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  position: relative;
 }
 
 /* Баннер-подсказка поворота телефона в портретном режиме */
 .rotate-hint-banner {
   background: linear-gradient(90deg, #b45309, #d97706);
   color: #ffffff;
-  padding: 6px 12px;
+  padding: max(6px, var(--safe-top)) max(12px, var(--safe-right)) 6px max(12px, var(--safe-left));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -96,13 +122,15 @@ body,
 
 /* Общий контейнер неигровых экранов */
 .screen-container {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: 0;
   width: 100%;
-  max-width: 920px;
+  max-width: calc(920px + var(--safe-left) + var(--safe-right));
   margin: 0 auto;
-  padding: 12px 16px;
+  padding: var(--screen-pad-top) max(16px, var(--safe-right)) max(12px, var(--safe-bottom))
+    max(16px, var(--safe-left));
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -284,7 +312,7 @@ body,
 
 .theme-toolbar {
   position: sticky;
-  top: -12px;
+  top: calc(-1 * var(--screen-pad-top));
   z-index: 5;
   display: flex;
   align-items: center;
@@ -373,23 +401,23 @@ body,
   color: var(--text-muted);
 }
 
-/* Экран игры (Game): жёстко вписан в 100dvh без прокрутки в landscape 844×390 */
+/* Экран игры (Game): HUD + сцена карты на весь остаток оболочки, без прокрутки */
 .game-screen {
+  flex: 1 1 0;
+  min-height: 0;
   width: 100%;
-  height: 100%;
-  max-height: var(--app-height, 100dvh);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   background-color: var(--bg-primary);
 }
 
+/* Высота HUD — от короткой стороны экрана (36 px на телефоне 320 px, до 56 px на планшете);
+   сверху и по бокам — отступы от выреза камеры и скруглений экрана */
 .game-hud {
-  height: 44px;
-  min-height: 44px;
-  max-height: 44px;
-  flex: 0 0 44px;
-  padding: 0 10px;
+  flex: 0 0 auto;
+  height: calc(var(--hud-height) + var(--safe-top));
+  padding: var(--safe-top) max(10px, var(--safe-right)) 0 max(10px, var(--safe-left));
   background-color: var(--bg-secondary);
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
@@ -400,12 +428,30 @@ body,
   z-index: 10;
 }
 
+/* Баннер поворота уже отступил от выреза — HUD под ним второй отступ не добавляет */
+.rotate-hint-banner + .game-screen .game-hud {
+  height: var(--hud-height);
+  padding-top: 0;
+}
+
 .game-hud-left,
 .game-hud-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: clamp(4px, 1.6vmin, 10px);
   flex-shrink: 0;
+}
+
+/* На узком экране сжимается в первую очередь счётчик вопросов, а не кнопки справа */
+.game-hud-left {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.game-hud .btn-sm {
+  font-size: var(--hud-font-sm);
+  padding: 0.3em 0.75em;
+  white-space: nowrap;
 }
 
 .game-hud-center {
@@ -423,7 +469,7 @@ body,
 /* Текст задания темы над вопросом: «Find the capital», «Where was this person born?» */
 .game-task-text {
   max-width: 100%;
-  font-size: 10px;
+  font-size: var(--hud-font-xs);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -451,8 +497,17 @@ body,
   border-radius: 6px;
 }
 
+.game-hud .game-progress-badge {
+  font-size: var(--hud-font-sm);
+  padding: 0.25em 0.6em;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .game-prompt-text {
-  font-size: 17px;
+  font-size: var(--hud-font-lg);
   font-weight: 800;
   color: var(--text-primary);
   overflow: hidden;
@@ -460,27 +515,29 @@ body,
 }
 
 .game-hint-text {
-  font-size: 12px;
+  font-size: var(--hud-font-sm);
   color: var(--text-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .game-timer-pill {
-  font-size: 13px;
+  font-size: var(--hud-font-sm);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  padding: 3px 8px;
+  white-space: nowrap;
+  padding: 0.25em 0.6em;
   border-radius: 6px;
   background-color: var(--bg-elevated);
   color: var(--accent-secondary);
 }
 
 .game-score-pill {
-  font-size: 13px;
+  font-size: var(--hud-font-sm);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  padding: 3px 8px;
+  white-space: nowrap;
+  padding: 0.25em 0.6em;
   border-radius: 6px;
   background-color: var(--bg-elevated);
   color: var(--accent-primary);
@@ -502,24 +559,25 @@ body,
   transition: width 0.1s linear;
 }
 
+/* Сцена карты: всё место под HUD до низа оболочки. Карта внутри сама меряет сцену
+   (ResizeObserver) и вписывает проекцию в её реальный размер — без центрирования */
 .game-map-stage {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: 0;
   width: 100%;
-  height: calc(100% - 44px);
   position: relative;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-/* Центральное окошко результата вопроса поверх карты (не раздвигает высоту страницы) */
+/* Центральное окошко результата вопроса поверх карты (не раздвигает высоту страницы);
+   не заходит под индикатор «домой» и скругления экрана */
 .question-feedback-modal {
   position: absolute;
-  top: 50%;
+  top: calc(50% - var(--safe-bottom) / 2);
   left: 50%;
   transform: translate(-50%, -50%);
+  max-height: calc(100% - 12px - var(--safe-bottom));
+  overflow-y: auto;
   z-index: 25;
   background-color: var(--bg-overlay);
   border: 1.5px solid var(--accent-primary);
@@ -531,8 +589,8 @@ body,
   gap: 8px;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(8px);
-  min-width: 240px;
-  max-width: calc(100% - 32px);
+  min-width: min(240px, calc(100% - 32px));
+  max-width: calc(100% - 32px - var(--safe-left) - var(--safe-right));
   text-align: center;
 }
 
@@ -587,6 +645,40 @@ body,
 
 .feedback-stat-label {
   color: var(--text-secondary);
+}
+
+.feedback-facts {
+  margin: 4px 0 0;
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  max-height: 9em;
+  overflow-y: auto;
+}
+
+.feedback-fact {
+  display: grid;
+  grid-template-columns: minmax(72px, 34%) 1fr;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.feedback-fact dt {
+  color: var(--text-secondary);
+}
+
+.feedback-fact dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.feedback-fact-source {
+  display: block;
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 11px;
 }
 
 .feedback-stat-value {
@@ -737,8 +829,9 @@ body,
 }
 
 .result-map-box {
+  flex-shrink: 0;
   width: 100%;
-  height: 240px;
+  height: clamp(200px, 60vmin, 480px);
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
@@ -877,4 +970,22 @@ body,
   padding: 4px 8px;
   border-radius: 6px;
   background-color: rgba(34, 197, 94, 0.14);
+}
+
+/* Оверлей диагностики ?debug=1 (D32): поверх всего, тапы проходят насквозь */
+.debug-overlay {
+  position: fixed;
+  top: var(--safe-top);
+  left: var(--safe-left);
+  z-index: 1000;
+  margin: 0;
+  max-width: min(520px, 70vw);
+  padding: 4px 6px;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.6);
+  color: #a7f3d0;
+  font: 10px/1.25 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+  border-bottom-right-radius: 6px;
 }

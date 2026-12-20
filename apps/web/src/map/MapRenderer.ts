@@ -1,6 +1,8 @@
 // Императивный рендерер карты (мир или регион, D26) поверх SVG + d3-geo.
 // Жёсткий инвариант (ограничение №1): рендерит ТОЛЬКО береговую линию суши (objects.land),
 // никаких государственных границ или слоёв стран.
+// Стратегия «expand» (D32): SVG всегда размером с контейнер (ResizeObserver), viewBox — в реальных
+// CSS px, проекция вписывается в этот прямоугольник заново при каждом изменении размера.
 
 import { land110m } from '@geo/content';
 import { getMapRegion, type GeoPoint, type MapRegionId, type MapStyle, type Px } from '@geo/shared';
@@ -17,24 +19,33 @@ import { getMapPalette } from './palettes.js';
 import { createMapProjection, type MapProjectionAdapter } from './projections.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
+// Запасной размер, пока контейнер не размечен (jsdom, скрытый элемент)
 export const DEFAULT_MAP_WIDTH = 800;
 export const DEFAULT_MAP_HEIGHT = 400;
 
-// Региональная карта подстраивает ширину viewBox под пропорции контейнера, чтобы суша
-// заполняла экран до краёв (без пустых полос по бокам); высота viewBox постоянна
-const MIN_REGION_ASPECT = 1;
-const MAX_REGION_ASPECT = 4;
+export interface MapSize {
+  width: number;
+  height: number;
+}
 
-function regionViewBoxWidth(container: HTMLElement, height: number, fallback: number): number {
-  const w = container.clientWidth;
-  const h = container.clientHeight;
-  if (!(w > 0 && h > 0)) return fallback;
-  const aspect = Math.min(MAX_REGION_ASPECT, Math.max(MIN_REGION_ASPECT, w / h));
-  return Math.round(height * aspect);
+function roundPx(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
+export function measureMapContainer(container: HTMLElement, fallback: MapSize): MapSize {
+  const rect = container.getBoundingClientRect();
+  let w = rect.width;
+  let h = rect.height;
+  if (!(w > 0 && h > 0)) {
+    w = container.clientWidth;
+    h = container.clientHeight;
+  }
+  if (!(w > 0 && h > 0)) return { ...fallback };
+  return { width: roundPx(w), height: roundPx(h) };
 }
 
 // Извлекаем геометрию суши один раз при инициализации модуля (без границ государств!)
-const LAND_FEATURE: GeoPermissibleObjects = feature(
+export const LAND_FEATURE: GeoPermissibleObjects = feature(
   land110m as unknown as Topology,
   land110m.objects.land as unknown as Topology['objects'][string],
 ) as unknown as GeoPermissibleObjects;
@@ -93,6 +104,9 @@ export interface MapRenderOptions {
 export interface MapRendererInstance {
   toGeo(px: Px): GeoPoint | null;
   toPx(geo: GeoPoint): Px | null;
+  // Точка на экране (clientX/clientY) — для e2e-тапа ровно в цель
+  toClient(geo: GeoPoint): Px | null;
+  getSize(): MapSize;
   setMarkers(markers: MapMarker): void;
   updateStyle(style: MapStyle): void;
   destroy(): void;
@@ -116,10 +130,11 @@ export const MapRenderer = {
     options: MapRenderOptions = {},
   ): MapRendererInstance {
     const region: MapRegionId = options.region ?? 'world';
-    const isRegionMap = region !== 'world';
-    const baseWidth = options.width ?? DEFAULT_MAP_WIDTH;
-    const height = options.height ?? DEFAULT_MAP_HEIGHT;
-    let width = isRegionMap ? regionViewBoxWidth(container, height, baseWidth) : baseWidth;
+    const fallbackSize: MapSize = {
+      width: options.width ?? DEFAULT_MAP_WIDTH,
+      height: options.height ?? DEFAULT_MAP_HEIGHT,
+    };
+    let { width, height } = measureMapContainer(container, fallbackSize);
     let currentStyle: MapStyle = { ...initialStyle };
     let currentMarkers: MapMarker = options.markers ? { ...options.markers } : {};
     const graticuleGeometry = buildGraticule(region);
@@ -138,14 +153,19 @@ export const MapRenderer = {
 
     container.innerHTML = '';
 
+    // preserveAspectRatio="none": viewBox всегда совпадает с размером SVG, без вписывания и центрирования.
+    // Абсолютное позиционирование — чтобы размер SVG не влиял на размер контейнера (иначе петля ResizeObserver)
     const svg = createSvgElement('svg', {
       'data-testid': 'world-map-svg',
       'data-region': region,
-      viewBox: `0 0 ${width} ${height}`,
-      preserveAspectRatio: 'xMidYMid meet',
+      preserveAspectRatio: 'none',
       role: 'img',
       'aria-label': 'Map without political borders',
     });
+    svg.style.position = 'absolute';
+    svg.style.top = '0';
+    svg.style.left = '0';
+    // Пока ResizeObserver не перевписал viewBox после поворота, SVG всё равно заполняет сцену
     svg.style.width = '100%';
     svg.style.height = '100%';
     svg.style.display = 'block';
@@ -360,29 +380,22 @@ export const MapRenderer = {
       }
     }
 
-    function clientEventToViewBoxPx(event: MouseEvent): Px {
+    // Обычно масштаб 1:1 (SVG размером с viewBox); деление по осям — на случай, если
+    // размер на экране ещё не догнал viewBox (кадр между resize и перевписыванием)
+    function clientToMapPx(clientX: number, clientY: number): Px {
       const rect = svg.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) {
-        return { x: event.clientX, y: event.clientY };
+        return { x: clientX, y: clientY };
       }
-
-      // Учитываем preserveAspectRatio="xMidYMid meet" при переводе экранных координат во внутренние viewBox
-      const scaleX = width / rect.width;
-      const scaleY = height / rect.height;
-      const scale = Math.max(scaleX, scaleY);
-      const renderedWidth = width / scale;
-      const renderedHeight = height / scale;
-      const offsetX = (rect.width - renderedWidth) / 2;
-      const offsetY = (rect.height - renderedHeight) / 2;
-
-      const x = (event.clientX - rect.left - offsetX) * scale;
-      const y = (event.clientY - rect.top - offsetY) * scale;
-      return { x, y };
+      return {
+        x: (clientX - rect.left) * (width / rect.width),
+        y: (clientY - rect.top) * (height / rect.height),
+      };
     }
 
     function handleClick(event: MouseEvent): void {
       if (!options.onTap) return;
-      const px = clientEventToViewBoxPx(event);
+      const px = clientToMapPx(event.clientX, event.clientY);
       const geo = adapter.toGeo(px);
       if (geo) {
         options.onTap(geo, px);
@@ -391,23 +404,55 @@ export const MapRenderer = {
 
     svg.addEventListener('click', handleClick);
 
-    // Пересчёт проекции региональной карты при изменении пропорций контейнера (поворот, resize)
-    let resizeObserver: ResizeObserver | null = null;
-    if (isRegionMap && typeof ResizeObserver !== 'undefined') {
-      resizeObserver = new ResizeObserver(() => {
-        const nextWidth = regionViewBoxWidth(container, height, baseWidth);
-        if (nextWidth === width) return;
-        width = nextWidth;
-        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-        adapter = createMapProjection(currentStyle.projection, width, height, undefined, region);
-        renderPathsAndColors();
-        renderMarkers();
-      });
-      resizeObserver.observe(container);
+    function applySize(next: MapSize): void {
+      width = next.width;
+      height = next.height;
+      svg.setAttribute('width', String(width));
+      svg.setAttribute('height', String(height));
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      adapter = createMapProjection(currentStyle.projection, width, height, undefined, region);
+      renderPathsAndColors();
+      renderMarkers();
     }
 
-    renderPathsAndColors();
-    renderMarkers();
+    function refitIfResized(): void {
+      const next = measureMapContainer(container, { width, height });
+      if (next.width === width && next.height === height) return;
+      applySize(next);
+    }
+
+    // ResizeObserver сам схлопывает «шторм» изменений (поворот, адресная строка, клавиатура)
+    // до одного вызова за кадр и срабатывает после раскладки, до отрисовки — карта
+    // перевписывается в том же кадре, без мигания. Состояние (маркеры, стиль) не теряется.
+    // Дополнительно слушаем window.resize: после поворота баннер «поверните телефон»
+    // снимается следующим кадром React, и одного колбэка ResizeObserver иногда мало.
+    let resizeObserver: ResizeObserver | null = null;
+    let pendingFrame: number | null = null;
+    const scheduleRefit = (): void => {
+      if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') {
+        refitIfResized();
+        return;
+      }
+      if (pendingFrame !== null) return;
+      pendingFrame = window.requestAnimationFrame(() => {
+        pendingFrame = null;
+        refitIfResized();
+        // Второй кадр — контейнер уже без баннера поворота
+        window.requestAnimationFrame(() => {
+          refitIfResized();
+        });
+      });
+    };
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(scheduleRefit);
+      resizeObserver.observe(container);
+    }
+    if (typeof window !== 'undefined') {
+      window.addEventListener('resize', scheduleRefit);
+      window.visualViewport?.addEventListener('resize', scheduleRefit);
+    }
+
+    applySize({ width, height });
 
     return {
       toGeo(px: Px): GeoPoint | null {
@@ -415,6 +460,19 @@ export const MapRenderer = {
       },
       toPx(geo: GeoPoint): Px | null {
         return adapter.toPx(geo);
+      },
+      toClient(geo: GeoPoint): Px | null {
+        const px = adapter.toPx(geo);
+        if (!px) return null;
+        const rect = svg.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return null;
+        return {
+          x: rect.left + px.x * (rect.width / width),
+          y: rect.top + px.y * (rect.height / height),
+        };
+      },
+      getSize(): MapSize {
+        return { width, height };
       },
       setMarkers(markers: MapMarker): void {
         currentMarkers = { ...markers };
@@ -437,6 +495,11 @@ export const MapRenderer = {
       },
       destroy(): void {
         resizeObserver?.disconnect();
+        if (typeof window !== 'undefined') {
+          window.removeEventListener('resize', scheduleRefit);
+          window.visualViewport?.removeEventListener('resize', scheduleRefit);
+          if (pendingFrame !== null) window.cancelAnimationFrame(pendingFrame);
+        }
         svg.removeEventListener('click', handleClick);
         if (svg.parentNode === container) {
           container.removeChild(svg);

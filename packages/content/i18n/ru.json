@@ -152,5 +152,15 @@
     "title": "PvP Баттл",
     "comingSoon": "Дуэли с другими игроками в реальном времени появятся в следующем обновлении!",
     "backToMenu": "В меню"
+  },
+  "facts": {
+    "country": "Страна",
+    "population": "Население",
+    "nativeName": "На местном языке",
+    "founded": "Основал(а)",
+    "netWorth": "Состояние",
+    "netWorthSource": "по данным Wikidata, {date}",
+    "homeTeams": "Команды",
+    "capacity": "Вместимость"
   }
 }

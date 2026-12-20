@@ -168,6 +168,7 @@ describe('GeoDarts Web App — экраны, настройки, раунд и �
       expect(screen.getByTestId('feedback-answer').textContent).toContain('Answer');
       expect(screen.getByTestId('feedback-distance').textContent).toContain('km');
       expect(screen.getByTestId('feedback-points').textContent).toContain('pts');
+      expect(screen.getByTestId('feedback-facts').textContent?.length).toBeGreaterThan(3);
 
       // Повторный клик по карте во время показа обратной связи не должен ломать состояние
       fireEvent.click(svg, { clientX: 250, clientY: 150 });

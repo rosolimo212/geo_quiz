@@ -12,6 +12,7 @@ import {
   type UserSettings,
 } from '@geo/shared';
 import { useCallback, useEffect, useState } from 'react';
+import { DebugOverlay, isDebugOverlayEnabled } from './components/DebugOverlay.js';
 import { RotateHint } from './components/RotateHint.js';
 import {
   registerGeoGlobalHook,
@@ -64,6 +65,9 @@ export function App() {
   const [selectedDifficulty, setSelectedDifficulty] = useState<Difficulty>('normal');
   const [activePlan, setActivePlan] = useState<RoundPlan | null>(null);
   const [lastResult, setLastResult] = useState<RoundResult | null>(null);
+  const [showDebugOverlay] = useState<boolean>(
+    () => typeof window !== 'undefined' && isDebugOverlayEnabled(),
+  );
 
   const dict = getDictionary(settings.locale);
 
@@ -168,7 +172,8 @@ export function App() {
   }, [activePlan, selectedConfigId, selectedDifficulty, startRound]);
 
   return (
-    <div className="app-root" data-theme={settings.theme}>
+    <div className="app-root" data-testid="app-shell" data-theme={settings.theme}>
+      {showDebugOverlay && <DebugOverlay />}
       <RotateHint dict={dict} />
 
       {screen === 'menu' && (

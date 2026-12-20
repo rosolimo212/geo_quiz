@@ -102,7 +102,7 @@ describe('Региональные карты (D26): europe и uefa', () => {
     ],
   };
 
-  it('региональная карта подстраивает ширину viewBox под контейнер 844×346, карта мира — нет', () => {
+  it('карта мира и региона вписываются в реальный размер контейнера 844×346 (D32)', () => {
     const makeContainer = () => {
       const el = document.createElement('div');
       Object.defineProperty(el, 'clientWidth', { configurable: true, value: 844 });
@@ -111,29 +111,47 @@ describe('Региональные карты (D26): europe и uefa', () => {
     };
     const style = { projection: 'naturalEarth1' as const, palette: 'midnight' as const };
 
-    const regionContainer = makeContainer();
-    const regionMap = MapRenderer.render(regionContainer, style, { region: 'europe' });
-    const expectedWidth = Math.round(400 * (844 / 346));
-    expect(regionContainer.querySelector('svg')!.getAttribute('viewBox')).toBe(
-      `0 0 ${expectedWidth} 400`,
-    );
-    expect(regionContainer.querySelector('[data-layer="sphere"]')!.getAttribute('d')).toBe(
-      `M0,0L${expectedWidth},0L${expectedWidth},400L0,400Z`,
-    );
-    // Roundtrip остаётся точным и в расширенном viewBox
-    const paris = { lat: 48.8566, lon: 2.3522 };
-    const px = regionMap.toPx(paris)!;
-    expect(px.x).toBeGreaterThan(0);
-    expect(px.x).toBeLessThan(expectedWidth);
-    const back = regionMap.toGeo(px)!;
-    expect(Math.abs(back.lat - paris.lat)).toBeLessThan(0.01);
-    expect(Math.abs(back.lon - paris.lon)).toBeLessThan(0.01);
-    regionMap.destroy();
+    for (const region of ['world', 'europe'] as const) {
+      const container = makeContainer();
+      const map = MapRenderer.render(container, style, { region });
+      const svg = container.querySelector('svg')!;
+      expect(svg.getAttribute('viewBox')).toBe('0 0 844 346');
+      expect(svg.getAttribute('width')).toBe('844');
+      expect(svg.getAttribute('height')).toBe('346');
+      expect(container.querySelector('[data-layer="sphere"]')!.getAttribute('d')!.length).toBeGreaterThan(10);
+      const paris = { lat: 48.8566, lon: 2.3522 };
+      const px = map.toPx(paris)!;
+      expect(px.x).toBeGreaterThan(0);
+      expect(px.x).toBeLessThan(844);
+      const back = map.toGeo(px)!;
+      expect(Math.abs(back.lat - paris.lat)).toBeLessThan(0.01);
+      expect(Math.abs(back.lon - paris.lon)).toBeLessThan(0.01);
+      map.destroy();
+    }
+  });
 
-    const worldContainer = makeContainer();
-    const worldMap = MapRenderer.render(worldContainer, style);
-    expect(worldContainer.querySelector('svg')!.getAttribute('viewBox')).toBe('0 0 800 400');
-    worldMap.destroy();
+  it('проекция вписывается в разные пропорции контейнера: 21:9, 16:9, 4:3 и почти квадрат', () => {
+    const sizes: Array<[number, number]> = [
+      [960, 412],
+      [844, 390],
+      [1024, 768],
+      [884, 1104],
+    ];
+    const paris = { lat: 48.8566, lon: 2.3522 };
+    for (const [width, height] of sizes) {
+      for (const region of ['world', 'europe'] as const) {
+        const adapter = createMapProjection('naturalEarth1', width, height, undefined, region);
+        const px = adapter.toPx(paris);
+        expect(px, `${region} ${width}x${height}`).not.toBeNull();
+        expect(px!.x).toBeGreaterThanOrEqual(0);
+        expect(px!.x).toBeLessThanOrEqual(width);
+        expect(px!.y).toBeGreaterThanOrEqual(0);
+        expect(px!.y).toBeLessThanOrEqual(height);
+        const back = adapter.toGeo(px!);
+        expect(Math.abs(back!.lat - paris.lat)).toBeLessThan(0.05);
+        expect(Math.abs(back!.lon - paris.lon)).toBeLessThan(0.05);
+      }
+    }
   });
 
   for (const region of ['europe', 'uefa'] as const) {

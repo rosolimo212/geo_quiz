@@ -99,6 +99,7 @@ export function createRoundPlan(
     prompt: target.name,
     hint: target.hint ?? target.countryName,
     place: target.place,
+    facts: target.facts,
     point: target.point,
     timeLimitMs: config.timeLimitMs,
   }));

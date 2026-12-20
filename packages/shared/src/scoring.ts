@@ -83,6 +83,7 @@ export function scoreQuestion(
     prompt: question.prompt,
     hint: question.hint,
     place: question.place,
+    facts: question.facts,
     targetPoint: question.point,
     tap: isValidGeoPoint(tap) ? tap : null,
     elapsedMs,

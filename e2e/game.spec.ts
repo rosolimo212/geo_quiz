@@ -212,6 +212,8 @@ test.describe('GeoDarts E2E (mobile landscape 844×390 & portrait 390×844)', ()
       await expect(page.getByTestId('feedback-grade')).toBeVisible();
       await expect(page.getByTestId('feedback-distance')).toBeVisible();
       await expect(page.getByTestId('feedback-answer')).toContainText('Answer');
+      await expect(page.getByTestId('feedback-facts')).toBeVisible();
+      await expect(page.getByTestId('feedback-facts')).toContainText('Country');
       await expect(svg.locator('[data-marker="tap"]')).toHaveCount(1);
       await expect(svg.locator('[data-marker="target"]')).toHaveCount(1);
 

@@ -21,7 +21,16 @@
       "en": "Rome, Italy",
       "ru": "Рим, Италия"
     },
-    "sitelinks": 148
+    "sitelinks": 148,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q106187",
@@ -45,7 +54,16 @@
       "en": "United Kingdom",
       "ru": "Великобритания"
     },
-    "sitelinks": 75
+    "sitelinks": 75,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United Kingdom",
+          "ru": "Великобритания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q11819",
@@ -69,7 +87,16 @@
       "en": "Budapest, Hungary",
       "ru": "Будапешт, Венгрия"
     },
-    "sitelinks": 57
+    "sitelinks": 57,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Hungary",
+          "ru": "Венгрия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q12506",
@@ -93,7 +120,16 @@
       "en": "Istanbul, Turkey",
       "ru": "Стамбул, Турция"
     },
-    "sitelinks": 152
+    "sitelinks": 152,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Turkey",
+          "ru": "Турция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q12512",
@@ -117,7 +153,16 @@
       "en": "Vatican City",
       "ru": "Ватикан"
     },
-    "sitelinks": 133
+    "sitelinks": 133,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Vatican City",
+          "ru": "Ватикан"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q1258473",
@@ -141,7 +186,16 @@
       "en": "Peterhof, Russia",
       "ru": "Петергоф, Россия"
     },
-    "sitelinks": 48
+    "sitelinks": 48,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q129846",
@@ -165,7 +219,16 @@
       "en": "Moscow, Russia",
       "ru": "Москва, Россия"
     },
-    "sitelinks": 79
+    "sitelinks": 79,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q131013",
@@ -189,7 +252,16 @@
       "en": "Athens, Greece",
       "ru": "Афины, Греция"
     },
-    "sitelinks": 97
+    "sitelinks": 97,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Greece",
+          "ru": "Греция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q131330",
@@ -213,7 +285,16 @@
       "en": "Vienna, Austria",
       "ru": "Вена, Австрия"
     },
-    "sitelinks": 66
+    "sitelinks": 66,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Austria",
+          "ru": "Австрия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q132783",
@@ -237,7 +318,16 @@
       "en": "Saint Petersburg, Russia",
       "ru": "Санкт-Петербург, Россия"
     },
-    "sitelinks": 88
+    "sitelinks": 88,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q133274",
@@ -261,7 +351,16 @@
       "en": "Moscow, Russia",
       "ru": "Москва, Россия"
     },
-    "sitelinks": 99
+    "sitelinks": 99,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q1374",
@@ -285,7 +384,16 @@
       "en": "Switzerland",
       "ru": "Швейцария"
     },
-    "sitelinks": 93
+    "sitelinks": 93,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Switzerland",
+          "ru": "Швейцария"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q1482013",
@@ -309,7 +417,16 @@
       "en": "Trakai, Lithuania",
       "ru": "Тракай, Литва"
     },
-    "sitelinks": 37
+    "sitelinks": 37,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Lithuania",
+          "ru": "Литва"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q151330",
@@ -333,7 +450,16 @@
       "en": "Potsdam, Germany",
       "ru": "Потсдам, Германия"
     },
-    "sitelinks": 53
+    "sitelinks": 53,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q153430",
@@ -357,7 +483,16 @@
       "en": "Bergen, Norway",
       "ru": "Берген, Норвегия"
     },
-    "sitelinks": 47
+    "sitelinks": 47,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Norway",
+          "ru": "Норвегия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q157229",
@@ -381,7 +516,16 @@
       "en": "Dresden, Germany",
       "ru": "Дрезден, Германия"
     },
-    "sitelinks": 48
+    "sitelinks": 48,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q1601986",
@@ -405,7 +549,16 @@
       "en": "Volgograd, Russia",
       "ru": "Волгоград, Россия"
     },
-    "sitelinks": 54
+    "sitelinks": 54,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q164150",
@@ -429,7 +582,16 @@
       "en": "Bucharest, Romania",
       "ru": "Бухарест, Румыния"
     },
-    "sitelinks": 45
+    "sitelinks": 45,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Romania",
+          "ru": "Румыния"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q167566",
@@ -453,7 +615,16 @@
       "en": "Warsaw, Poland",
       "ru": "Варшава, Польша"
     },
-    "sitelinks": 51
+    "sitelinks": 51,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Poland",
+          "ru": "Польша"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q16990",
@@ -477,7 +648,16 @@
       "en": "Italy",
       "ru": "Италия"
     },
-    "sitelinks": 125
+    "sitelinks": 125,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q172988",
@@ -501,7 +681,16 @@
       "en": "Venice, Italy",
       "ru": "Венеция, Италия"
     },
-    "sitelinks": 65
+    "sitelinks": 65,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q173527",
@@ -525,7 +714,16 @@
       "en": "Greece",
       "ru": "Греция"
     },
-    "sitelinks": 72
+    "sitelinks": 72,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Greece",
+          "ru": "Греция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q179199",
@@ -549,7 +747,16 @@
       "en": "Bilbao, Spain",
       "ru": "Бильбао, Испания"
     },
-    "sitelinks": 68
+    "sitelinks": 68,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Spain",
+          "ru": "Испания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q18068",
@@ -573,7 +780,16 @@
       "en": "Milan, Italy",
       "ru": "Милан, Италия"
     },
-    "sitelinks": 78
+    "sitelinks": 78,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q180901",
@@ -597,7 +813,16 @@
       "en": "Brussels, Belgium",
       "ru": "Брюссель, Бельгия"
     },
-    "sitelinks": 53
+    "sitelinks": 53,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Belgium",
+          "ru": "Бельгия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q185382",
@@ -621,7 +846,16 @@
       "en": "Rome, Italy",
       "ru": "Рим, Италия"
     },
-    "sitelinks": 68
+    "sitelinks": 68,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q18820",
@@ -645,7 +879,16 @@
       "en": "Kraków, Poland",
       "ru": "Краков, Польша"
     },
-    "sitelinks": 33
+    "sitelinks": 33,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Poland",
+          "ru": "Польша"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q188528",
@@ -669,7 +912,16 @@
       "en": "Mostar, Bosnia and Herzegovina",
       "ru": "Мостар, Босния и Герцеговина"
     },
-    "sitelinks": 61
+    "sitelinks": 61,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Bosnia and Herzegovina",
+          "ru": "Босния и Герцеговина"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q189764",
@@ -693,7 +945,16 @@
       "en": "France",
       "ru": "Франция"
     },
-    "sitelinks": 59
+    "sitelinks": 59,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q189849",
@@ -717,7 +978,16 @@
       "en": "Croatia",
       "ru": "Хорватия"
     },
-    "sitelinks": 71
+    "sitelinks": 71,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Croatia",
+          "ru": "Хорватия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q190804",
@@ -741,7 +1011,16 @@
       "en": "Amsterdam, Netherlands",
       "ru": "Амстердам, Нидерланды"
     },
-    "sitelinks": 70
+    "sitelinks": 70,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Netherlands",
+          "ru": "Нидерланды"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q191739",
@@ -765,7 +1044,16 @@
       "en": "Florence, Italy",
       "ru": "Флоренция, Италия"
     },
-    "sitelinks": 71
+    "sitelinks": 71,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q193369",
@@ -789,7 +1077,16 @@
       "en": "Prague, Czech Republic",
       "ru": "Прага, Чехия"
     },
-    "sitelinks": 66
+    "sitelinks": 66,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Czech Republic",
+          "ru": "Чехия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q193989",
@@ -813,7 +1110,16 @@
       "en": "Norway",
       "ru": "Норвегия"
     },
-    "sitelinks": 58
+    "sitelinks": 58,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Norway",
+          "ru": "Норвегия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q19675",
@@ -837,7 +1143,16 @@
       "en": "Paris, France",
       "ru": "Париж, Франция"
     },
-    "sitelinks": 171
+    "sitelinks": 171,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q204871",
@@ -861,7 +1176,16 @@
       "en": "Prague, Czech Republic",
       "ru": "Прага, Чехия"
     },
-    "sitelinks": 62
+    "sitelinks": 62,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Czech Republic",
+          "ru": "Чехия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q205136",
@@ -885,7 +1209,16 @@
       "en": "Santiago de Compostela, Spain",
       "ru": "Сантьяго-де-Компостела, Испания"
     },
-    "sitelinks": 66
+    "sitelinks": 66,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Spain",
+          "ru": "Испания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q205367",
@@ -909,7 +1242,16 @@
       "en": "France",
       "ru": "Франция"
     },
-    "sitelinks": 55
+    "sitelinks": 55,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q207945",
@@ -933,7 +1275,16 @@
       "en": "Bulgaria",
       "ru": "Болгария"
     },
-    "sitelinks": 51
+    "sitelinks": 51,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Bulgaria",
+          "ru": "Болгария"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q20892",
@@ -957,7 +1308,16 @@
       "en": "France",
       "ru": "Франция"
     },
-    "sitelinks": 97
+    "sitelinks": 97,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q209643",
@@ -981,7 +1341,16 @@
       "en": "Belarus",
       "ru": "Беларусь"
     },
-    "sitelinks": 49
+    "sitelinks": 49,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Belarus",
+          "ru": "Беларусь"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q212065",
@@ -1005,7 +1374,16 @@
       "en": "Edinburgh, United Kingdom",
       "ru": "Эдинбург, Великобритания"
     },
-    "sitelinks": 58
+    "sitelinks": 58,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United Kingdom",
+          "ru": "Великобритания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q212867",
@@ -1029,7 +1407,16 @@
       "en": "Barcelona, Spain",
       "ru": "Барселона, Испания"
     },
-    "sitelinks": 55
+    "sitelinks": 55,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Spain",
+          "ru": "Испания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q214619",
@@ -1053,7 +1440,16 @@
       "en": "Copenhagen, Denmark",
       "ru": "Копенгаген, Дания"
     },
-    "sitelinks": 84
+    "sitelinks": 84,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Denmark",
+          "ru": "Дания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q215003",
@@ -1077,7 +1473,16 @@
       "en": "Lisbon, Portugal",
       "ru": "Лиссабон, Португалия"
     },
-    "sitelinks": 57
+    "sitelinks": 57,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Portugal",
+          "ru": "Португалия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q215423",
@@ -1101,7 +1506,16 @@
       "en": "Saint Petersburg, Russia",
       "ru": "Санкт-Петербург, Россия"
     },
-    "sitelinks": 57
+    "sitelinks": 57,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q215429",
@@ -1125,7 +1539,16 @@
       "en": "Brussels, Belgium",
       "ru": "Брюссель, Бельгия"
     },
-    "sitelinks": 56
+    "sitelinks": 56,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Belgium",
+          "ru": "Бельгия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q2164919",
@@ -1149,7 +1572,16 @@
       "en": "Český Krumlov, Czech Republic",
       "ru": "Чески-Крумлов, Чехия"
     },
-    "sitelinks": 29
+    "sitelinks": 29,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Czech Republic",
+          "ru": "Чехия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q216846",
@@ -1173,7 +1605,16 @@
       "en": "Iceland",
       "ru": "Исландия"
     },
-    "sitelinks": 38
+    "sitelinks": 38,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Iceland",
+          "ru": "Исландия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q231606",
@@ -1197,7 +1638,16 @@
       "en": "Seville, Spain",
       "ru": "Севилья, Испания"
     },
-    "sitelinks": 63
+    "sitelinks": 63,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Spain",
+          "ru": "Испания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q239477",
@@ -1221,7 +1671,16 @@
       "en": "Ireland",
       "ru": "Ирландия"
     },
-    "sitelinks": 48
+    "sitelinks": 48,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Ireland",
+          "ru": "Ирландия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q242711",
@@ -1245,7 +1704,16 @@
       "en": "Kyiv, Ukraine",
       "ru": "Киев, Украина"
     },
-    "sitelinks": 68
+    "sitelinks": 68,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Ukraine",
+          "ru": "Украина"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q243",
@@ -1269,7 +1737,16 @@
       "en": "Paris, France",
       "ru": "Париж, Франция"
     },
-    "sitelinks": 193
+    "sitelinks": 193,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q244947",
@@ -1293,7 +1770,16 @@
       "en": "Segovia, Spain",
       "ru": "Сеговия, Испания"
     },
-    "sitelinks": 58
+    "sitelinks": 58,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Spain",
+          "ru": "Испания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q271466",
@@ -1317,7 +1803,16 @@
       "en": "Reykjavík, Iceland",
       "ru": "Рейкьявик, Исландия"
     },
-    "sitelinks": 43
+    "sitelinks": 43,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Iceland",
+          "ru": "Исландия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q275639",
@@ -1341,7 +1836,16 @@
       "en": "Italy",
       "ru": "Италия"
     },
-    "sitelinks": 67
+    "sitelinks": 67,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q28785",
@@ -1365,7 +1869,16 @@
       "en": "Paris, France",
       "ru": "Париж, Франция"
     },
-    "sitelinks": 61
+    "sitelinks": 61,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q2946",
@@ -1389,7 +1902,16 @@
       "en": "Versailles, France",
       "ru": "Версаль, Франция"
     },
-    "sitelinks": 109
+    "sitelinks": 109,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q2981",
@@ -1413,7 +1935,16 @@
       "en": "Paris, France",
       "ru": "Париж, Франция"
     },
-    "sitelinks": 125
+    "sitelinks": 125,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q3125051",
@@ -1437,7 +1968,16 @@
       "en": "Greece",
       "ru": "Греция"
     },
-    "sitelinks": 71
+    "sitelinks": 71,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Greece",
+          "ru": "Греция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q33200",
@@ -1461,7 +2001,16 @@
       "en": "Córdoba, Spain",
       "ru": "Кордова, Испания"
     },
-    "sitelinks": 62
+    "sitelinks": 62,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Spain",
+          "ru": "Испания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q339503",
@@ -1485,7 +2034,16 @@
       "en": "Ireland",
       "ru": "Ирландия"
     },
-    "sitelinks": 48
+    "sitelinks": 48,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Ireland",
+          "ru": "Ирландия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q372647",
@@ -1509,7 +2067,16 @@
       "en": "Switzerland",
       "ru": "Швейцария"
     },
-    "sitelinks": 48
+    "sitelinks": 48,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Switzerland",
+          "ru": "Швейцария"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q38646",
@@ -1533,7 +2100,16 @@
       "en": "Saint Petersburg, Russia",
       "ru": "Санкт-Петербург, Россия"
     },
-    "sitelinks": 53
+    "sitelinks": 53,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q389269",
@@ -1557,7 +2133,16 @@
       "en": "Carcassonne, France",
       "ru": "Каркасон, Франция"
     },
-    "sitelinks": 38
+    "sitelinks": 38,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q390275",
@@ -1581,7 +2166,16 @@
       "en": "Romania",
       "ru": "Румыния"
     },
-    "sitelinks": 50
+    "sitelinks": 50,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Romania",
+          "ru": "Румыния"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q39054",
@@ -1605,7 +2199,16 @@
       "en": "Pisa, Italy",
       "ru": "Пиза, Италия"
     },
-    "sitelinks": 119
+    "sitelinks": 119,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q39671",
@@ -1629,7 +2232,16 @@
       "en": "United Kingdom",
       "ru": "Великобритания"
     },
-    "sitelinks": 136
+    "sitelinks": 136,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United Kingdom",
+          "ru": "Великобритания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q41225",
@@ -1653,7 +2265,16 @@
       "en": "London, United Kingdom",
       "ru": "Лондон, Великобритания"
     },
-    "sitelinks": 88
+    "sitelinks": 88,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United Kingdom",
+          "ru": "Великобритания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q4152",
@@ -1677,7 +2298,16 @@
       "en": "Germany",
       "ru": "Германия"
     },
-    "sitelinks": 93
+    "sitelinks": 93,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q4176",
@@ -1701,7 +2331,16 @@
       "en": "Cologne, Germany",
       "ru": "Кёльн, Германия"
     },
-    "sitelinks": 86
+    "sitelinks": 86,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q42182",
@@ -1725,7 +2364,16 @@
       "en": "London, United Kingdom",
       "ru": "Лондон, Великобритания"
     },
-    "sitelinks": 95
+    "sitelinks": 95,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United Kingdom",
+          "ru": "Великобритания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q43105",
@@ -1749,7 +2397,16 @@
       "en": "Russia",
       "ru": "Россия"
     },
-    "sitelinks": 113
+    "sitelinks": 113,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q43280",
@@ -1773,7 +2430,16 @@
       "en": "Oslo, Norway",
       "ru": "Осло, Норвегия"
     },
-    "sitelinks": 44
+    "sitelinks": 44,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Norway",
+          "ru": "Норвегия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q43282",
@@ -1797,7 +2463,16 @@
       "en": "Sofia, Bulgaria",
       "ru": "София, Болгария"
     },
-    "sitelinks": 52
+    "sitelinks": 52,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Bulgaria",
+          "ru": "Болгария"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q43332",
@@ -1821,7 +2496,16 @@
       "en": "Italy",
       "ru": "Италия"
     },
-    "sitelinks": 122
+    "sitelinks": 122,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q47476",
@@ -1845,7 +2529,16 @@
       "en": "Granada, Spain",
       "ru": "Гранада, Испания"
     },
-    "sitelinks": 96
+    "sitelinks": 96,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Spain",
+          "ru": "Испания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q477462",
@@ -1869,7 +2562,16 @@
       "en": "Russia",
       "ru": "Россия"
     },
-    "sitelinks": 35
+    "sitelinks": 35,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q48435",
@@ -1893,7 +2595,16 @@
       "en": "Barcelona, Spain",
       "ru": "Барселона, Испания"
     },
-    "sitelinks": 110
+    "sitelinks": 110,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Spain",
+          "ru": "Испания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q49650",
@@ -1917,7 +2628,16 @@
       "en": "United Kingdom",
       "ru": "Великобритания"
     },
-    "sitelinks": 80
+    "sitelinks": 80,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United Kingdom",
+          "ru": "Великобритания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q524",
@@ -1941,7 +2661,16 @@
       "en": "Italy",
       "ru": "Италия"
     },
-    "sitelinks": 136
+    "sitelinks": 136,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q583",
@@ -1965,7 +2694,16 @@
       "en": "France",
       "ru": "Франция"
     },
-    "sitelinks": 128
+    "sitelinks": 128,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q5943",
@@ -1989,7 +2727,16 @@
       "en": "Vienna, Austria",
       "ru": "Вена, Австрия"
     },
-    "sitelinks": 60
+    "sitelinks": 60,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Austria",
+          "ru": "Австрия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q641556",
@@ -2013,7 +2760,16 @@
       "en": "Verona, Italy",
       "ru": "Верона, Италия"
     },
-    "sitelinks": 44
+    "sitelinks": 44,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q64436",
@@ -2037,7 +2793,16 @@
       "en": "Paris, France",
       "ru": "Париж, Франция"
     },
-    "sitelinks": 86
+    "sitelinks": 86,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q648902",
@@ -2061,7 +2826,16 @@
       "en": "Slovenia",
       "ru": "Словения"
     },
-    "sitelinks": 55
+    "sitelinks": 55,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Slovenia",
+          "ru": "Словения"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q69513",
@@ -2085,7 +2859,16 @@
       "en": "Sintra, Portugal",
       "ru": "Синтра, Португалия"
     },
-    "sitelinks": 41
+    "sitelinks": 41,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Portugal",
+          "ru": "Португалия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q71279",
@@ -2109,7 +2892,16 @@
       "en": "Malbork, Poland",
       "ru": "Мальборк, Польша"
     },
-    "sitelinks": 58
+    "sitelinks": 58,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Poland",
+          "ru": "Польша"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q738015",
@@ -2133,7 +2925,16 @@
       "en": "Helsinki, Finland",
       "ru": "Хельсинки, Финляндия"
     },
-    "sitelinks": 51
+    "sitelinks": 51,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Finland",
+          "ru": "Финляндия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q740066",
@@ -2157,7 +2958,16 @@
       "en": "Netherlands",
       "ru": "Нидерланды"
     },
-    "sitelinks": 46
+    "sitelinks": 46,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Netherlands",
+          "ru": "Нидерланды"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q746223",
@@ -2181,7 +2991,16 @@
       "en": "Norway",
       "ru": "Норвегия"
     },
-    "sitelinks": 39
+    "sitelinks": 39,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Norway",
+          "ru": "Норвегия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q74736",
@@ -2205,7 +3024,16 @@
       "en": "Riga, Latvia",
       "ru": "Рига, Латвия"
     },
-    "sitelinks": 37
+    "sitelinks": 37,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Latvia",
+          "ru": "Латвия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q75459",
@@ -2229,7 +3057,16 @@
       "en": "Greece",
       "ru": "Греция"
     },
-    "sitelinks": 88
+    "sitelinks": 88,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Greece",
+          "ru": "Греция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q80344",
@@ -2253,7 +3090,16 @@
       "en": "Greece",
       "ru": "Греция"
     },
-    "sitelinks": 111
+    "sitelinks": 111,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Greece",
+          "ru": "Греция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q82425",
@@ -2277,7 +3123,16 @@
       "en": "Berlin, Germany",
       "ru": "Берлин, Германия"
     },
-    "sitelinks": 86
+    "sitelinks": 86,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q83125",
@@ -2301,7 +3156,16 @@
       "en": "London, United Kingdom",
       "ru": "Лондон, Великобритания"
     },
-    "sitelinks": 86
+    "sitelinks": 86,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United Kingdom",
+          "ru": "Великобритания"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q901371",
@@ -2325,7 +3189,16 @@
       "en": "Stockholm, Sweden",
       "ru": "Стокгольм, Швеция"
     },
-    "sitelinks": 40
+    "sitelinks": 40,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Sweden",
+          "ru": "Швеция"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q904057",
@@ -2349,7 +3222,16 @@
       "en": "Tallinn, Estonia",
       "ru": "Таллин, Эстония"
     },
-    "sitelinks": 28
+    "sitelinks": 28,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Estonia",
+          "ru": "Эстония"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q931733",
@@ -2373,7 +3255,16 @@
       "en": "Dubrovnik, Croatia",
       "ru": "Дубровник, Хорватия"
     },
-    "sitelinks": 28
+    "sitelinks": 28,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Croatia",
+          "ru": "Хорватия"
+        }
+      }
+    ]
   },
   {
     "id": "lm-q99309",
@@ -2397,6 +3288,15 @@
       "en": "Rome, Italy",
       "ru": "Рим, Италия"
     },
-    "sitelinks": 81
+    "sitelinks": 81,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      }
+    ]
   }
 ]

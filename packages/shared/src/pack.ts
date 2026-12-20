@@ -11,10 +11,11 @@ import {
   QidSchema,
   ScoringParamsSchema,
   TargetKindSchema,
+  TargetFactSchema,
   TargetSchema,
   TargetTierSchema,
 } from './schemas.js';
-import type { LocalizedText, RoundConfig, Target, TargetTier } from './types.js';
+import type { LocalizedText, RoundConfig, Target, TargetFact, TargetTier } from './types.js';
 
 // Короткое имя (slug): строчные латинские буквы, цифры и дефисы — `capitals`, `europe-landmarks`
 export const PackIdSchema = z
@@ -66,6 +67,14 @@ export const PackOverrideKeySchema = z
  *   ?hintEn ?hintRu   — дополнительная подсказка к вопросу → Target.hint
  *                       (если нет — игра подсказывает названием страны)
  *   ?continent        — континент (англ. слово: Europe, Asia, Africa, North America, South America, Oceania)
+ * Факты для карточки (D34), все необязательные:
+ *   ?population ?populationYear — население и год
+ *   ?nativeNames — «название@язык|название@язык» (P1705)
+ *   ?founded — «en¦ru|en¦ru» организаций, которые основал человек
+ *   ?netWorth ?netWorthDate — состояние в USD и дата
+ *   ?homeTeams — «en¦ru|en¦ru» команд стадиона
+ *   ?capacity — вместимость
+ * Страна в карточку добавляется из ?countryEn/?countryRu, отдельная переменная не нужна.
  */
 export const PACK_SPARQL_REQUIRED_VARS = [
   'item',
@@ -85,6 +94,14 @@ export const PACK_SPARQL_OPTIONAL_VARS = [
   'hintEn',
   'hintRu',
   'continent',
+  'population',
+  'populationYear',
+  'nativeNames',
+  'founded',
+  'netWorth',
+  'netWorthDate',
+  'homeTeams',
+  'capacity',
 ] as const;
 
 // Строка кэша Wikidata после нормализации скриптом выгрузки: все значения — строки,
@@ -162,6 +179,8 @@ export const PackOverrideSchema = z
     continent: z.string().min(1).optional(),
     // Разрешить точке лежать вне маски суши 1:110m (крошечные острова)
     allowOcean: z.boolean().optional(),
+    // Факты того же типа заменяют факты из Wikidata; остальные сохраняются
+    facts: z.array(TargetFactSchema).optional(),
     // Почему правка сделана — обязательно пишите человеку-читателю
     note: z.string().optional(),
   })
@@ -183,6 +202,7 @@ export const PackAddTargetSchema = z
     qid: QidSchema.optional(),
     sitelinks: z.number().int().nonnegative().optional(),
     allowOcean: z.boolean().optional(),
+    facts: z.array(TargetFactSchema).optional(),
     // Откуда взяты данные (ссылка/источник с открытой лицензией) — обязательно
     source: z.string().min(3),
   })
@@ -339,6 +359,106 @@ function roundCoord(value: number): number {
   return Number(value.toFixed(6));
 }
 
+// «en¦ru|en¦ru» → список двуязычных названий. Без русского берём английское, иначе карточка не соберётся.
+function parseBilingualList(raw: string | undefined): LocalizedText[] {
+  if (!raw?.trim()) return [];
+  const items: LocalizedText[] = [];
+  const seen = new Set<string>();
+  for (const part of raw.split('|')) {
+    const [enRaw, ruRaw] = part.split('¦');
+    const en = (enRaw ?? '').trim();
+    if (!en || seen.has(en.toLowerCase())) continue;
+    seen.add(en.toLowerCase());
+    const ru = (ruRaw ?? '').trim() || en;
+    items.push({ en, ru });
+  }
+  return items;
+}
+
+// Сборные, резерв, академии и женские команды в карточке стадиона только шумят (D34).
+function isSecondaryHomeTeam(team: LocalizedText): boolean {
+  const blob = `${team.en} ${team.ru ?? ''}`;
+  if (/national|сборн/i.test(blob)) return true;
+  if (/\b(?:II|III|IV)\b/.test(team.en)) return true;
+  if (/\sB$/i.test(team.en)) return true;
+  if (/development squad|academy|reserves?/i.test(team.en)) return true;
+  if (/\bW\.?\s*F\.?\s*C\.?\b|women/i.test(team.en)) return true;
+  return false;
+}
+
+// Один клуб иногда записан дважды (AEP Paphos / Pafos FC) — оставляем первую запись с тем же ru/en.
+function dedupeHomeTeams(teams: LocalizedText[]): LocalizedText[] {
+  const seen = new Set<string>();
+  const out: LocalizedText[] = [];
+  for (const team of teams) {
+    const keys = [team.en.toLowerCase(), (team.ru ?? team.en).toLowerCase()];
+    if (keys.some((k) => seen.has(k))) continue;
+    for (const k of keys) seen.add(k);
+    out.push(team);
+  }
+  return out;
+}
+
+function parsePositive(raw: string | undefined): number | null {
+  if (!raw) return null;
+  const n = Number.parseFloat(raw);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+/** Факты из строки кэша Wikidata. Страна добавляется отдельно из уже собранной цели. */
+export function factsFromRow(row: WikidataRow): TargetFact[] {
+  const facts: TargetFact[] = [];
+  const population = parsePositive(row.population);
+  if (population) {
+    const year = row.populationYear ? Number.parseInt(row.populationYear, 10) : Number.NaN;
+    facts.push(
+      Number.isFinite(year) && year >= 1000 && year <= 2100
+        ? { type: 'population', value: Math.round(population), year }
+        : { type: 'population', value: Math.round(population) },
+    );
+  }
+  if (row.nativeNames?.trim()) {
+    const seen = new Set<string>();
+    for (const part of row.nativeNames.split('|')) {
+      const at = part.lastIndexOf('@');
+      const value = (at >= 0 ? part.slice(0, at) : part).trim();
+      const lang = at >= 0 ? part.slice(at + 1).trim() : '';
+      if (!value || seen.has(value)) continue;
+      seen.add(value);
+      facts.push(lang ? { type: 'nativeName', value, lang } : { type: 'nativeName', value });
+    }
+  }
+  const founded = parseBilingualList(row.founded);
+  if (founded.length > 0) facts.push({ type: 'founded', value: founded });
+  const usd = parsePositive(row.netWorth);
+  if (usd) {
+    const date = row.netWorthDate?.slice(0, 10);
+    facts.push(
+      date && /^\d{4}-\d{2}-\d{2}$/.test(date)
+        ? { type: 'netWorth', usd, date }
+        : { type: 'netWorth', usd },
+    );
+  }
+  const homeTeams = dedupeHomeTeams(parseBilingualList(row.homeTeams).filter((team) => !isSecondaryHomeTeam(team)));
+  if (homeTeams.length > 0) facts.push({ type: 'homeTeams', value: homeTeams });
+  const capacity = parsePositive(row.capacity);
+  if (capacity) facts.push({ type: 'capacity', value: Math.round(capacity) });
+  return facts;
+}
+
+function withCountryFact(facts: TargetFact[], countryName: LocalizedText): TargetFact[] {
+  if (!countryName.en.trim()) return facts;
+  const rest = facts.filter((f) => f.type !== 'country');
+  return [{ type: 'country', value: countryName }, ...rest];
+}
+
+function mergeFacts(base: TargetFact[] | undefined, patch: TargetFact[] | undefined): TargetFact[] {
+  const current = base ?? [];
+  if (!patch || patch.length === 0) return current;
+  const replaced = new Set(patch.map((f) => f.type));
+  return [...current.filter((f) => !replaced.has(f.type)), ...patch];
+}
+
 /**
  * Компиляция пака: строки кэша Wikidata → цели. Порядок:
  * 1) строки исключённых QID отбрасываются; 2) строки с одинаковым id и тем же QID — дубли, берётся первая;
@@ -417,6 +537,12 @@ export function compilePack(pack: PackConfig, rows: readonly WikidataRow[]): Com
     } else {
       warnings.push(`${qid}: no ?sitelinks, tier defaults to 3`);
     }
+    const facts = factsFromRow(row).filter((fact) => {
+      if (fact.type !== 'nativeName') return true;
+      // Английское «местное» имя, совпадающее с названием вопроса, карточку не обогащает
+      return fact.value !== target.name.en && fact.value !== target.name.ru;
+    });
+    if (facts.length > 0) target.facts = facts;
     byId.set(id, target);
   });
 
@@ -453,6 +579,7 @@ export function compilePack(pack: PackConfig, rows: readonly WikidataRow[]): Com
       if (ov.point) t.point = { lat: roundCoord(ov.point.lat), lon: roundCoord(ov.point.lon) };
       if (ov.countryCode) t.countryCode = ov.countryCode;
       if (ov.continent) t.continent = ov.continent;
+      if (ov.facts) t.facts = mergeFacts(t.facts, ov.facts);
       if (ov.allowOcean) allowOcean.add(t.id);
     }
   }
@@ -476,12 +603,17 @@ export function compilePack(pack: PackConfig, rows: readonly WikidataRow[]): Com
     if (add.continent) target.continent = add.continent;
     if (add.qid) target.qid = add.qid;
     if (add.sitelinks !== undefined) target.sitelinks = add.sitelinks;
+    if (add.facts) target.facts = add.facts;
     if (add.allowOcean) allowOcean.add(add.id);
     byId.set(add.id, target);
   }
 
   if (pack.allowOcean) {
     for (const id of byId.keys()) allowOcean.add(id);
+  }
+
+  for (const t of byId.values()) {
+    t.facts = withCountryFact(t.facts ?? [], t.countryName);
   }
 
   const targets = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));

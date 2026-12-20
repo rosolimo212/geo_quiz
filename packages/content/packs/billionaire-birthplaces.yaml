@@ -66,7 +66,7 @@ source:
   type: wikidata-sparql
   snapshot: 100 богатейших живых людей по последней долларовой оценке состояния в Wikidata на дату выгрузки (fetchedAt в кэше)
   query: |
-    SELECT ?item ?nameEn ?nameRu ?coord ?countryCode ?countryEn ?countryRu ?sitelinks ?placeEn ?placeRu ?hintEn ?hintRu ?netWorth ?netWorthDate ?birthplace
+    SELECT ?item ?nameEn ?nameRu ?coord ?countryCode ?countryEn ?countryRu ?sitelinks ?placeEn ?placeRu ?hintEn ?hintRu ?netWorth ?netWorthDate ?birthplace ?founded
     WITH {
       SELECT ?item (MAX(?amount) AS ?netWorth) (SAMPLE(?latest) AS ?netWorthDate) WHERE {
         {
@@ -214,6 +214,16 @@ source:
       }
       BIND(COALESCE(?hintEnL, ?hintMul) AS ?hintEn)
       BIND(COALESCE(?hintRuL, ?hintMul, ?hintEnL) AS ?hintRu)
+      # Организации, которые основал человек (P112). Берём только с ≥ 5 статьями Википедии, чтобы не тащить мелочь
+      OPTIONAL {
+        SELECT ?item (GROUP_CONCAT(DISTINCT CONCAT(?fe, "¦", COALESCE(?fr, ?fe)); separator="|") AS ?founded) WHERE {
+          ?org wdt:P112 ?item .
+          ?org wikibase:sitelinks ?os .
+          FILTER(?os >= 5)
+          ?org rdfs:label ?fe . FILTER(LANG(?fe) = "en")
+          OPTIONAL { ?org rdfs:label ?fr . FILTER(LANG(?fr) = "ru") }
+        } GROUP BY ?item
+      }
     }
 
 # Сложность по числу статей Википедии о человеке: >= 44 — tier 1 (режим easy), >= 20 — tier 2, иначе tier 3

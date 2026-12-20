@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { type PackConfig, type WikidataCache, buildPackQuery } from '@geo/shared';
+import { type PackConfig, type WikidataCache, type WikidataRow, buildPackQuery } from '@geo/shared';
 import {
   CONTENT_ROOT,
   WIKIDATA_CACHE_DIR,
@@ -65,11 +65,60 @@ async function runSparql(query: string): Promise<Array<Record<string, { type: st
   throw new Error(`Wikidata query failed after ${MAX_ATTEMPTS} attempts: ${String(lastError)}`);
 }
 
+// Население столиц отдельным лёгким запросом: в общем запросе пака Wikidata отвечает ошибкой.
+async function enrichCapitalPopulation(rows: WikidataRow[]): Promise<void> {
+  const qids = [...new Set(rows.map((r) => r.item).filter((id): id is string => Boolean(id)))];
+  const values = qids.map((id) => `wd:${id}`).join(' ');
+  console.log(`[fetch:wikidata] capitals: population for ${qids.length} cities…`);
+  // Сначала пробуем население вместе с годом оценки; если Wikidata не успевает — только число.
+  const withYear = `SELECT ?item (MAX(?pop) AS ?population) (MAX(?year) AS ?populationYear) WHERE {
+    VALUES ?item { ${values} }
+    ?item p:P1082 ?stmt .
+    ?stmt psv:P1082 ?val .
+    ?val wikibase:quantityAmount ?pop .
+    OPTIONAL { ?stmt pq:P585 ?date . BIND(YEAR(?date) AS ?year) }
+    FILTER NOT EXISTS { ?stmt wikibase:rank wikibase:DeprecatedRank }
+  } GROUP BY ?item`;
+  const popOnly = `SELECT ?item (MAX(?pop) AS ?population) WHERE { VALUES ?item { ${values} } ?item wdt:P1082 ?pop . } GROUP BY ?item`;
+  let extra: WikidataRow[];
+  try {
+    extra = normalizeBindings(await runSparql(withYear));
+  } catch (err) {
+    console.warn(`[fetch:wikidata] capitals: population+year failed (${String(err)}), retrying population only`);
+    extra = normalizeBindings(await runSparql(popOnly));
+  }
+  const byItem = new Map(extra.map((r) => [r.item, r]));
+  let filled = 0;
+  for (const row of rows) {
+    const found = row.item ? byItem.get(row.item) : undefined;
+    if (found?.population) {
+      row.population = found.population;
+      if (found.populationYear) row.populationYear = found.populationYear;
+      filled += 1;
+    }
+  }
+  // У нового объекта «Managua (city)» населения нет — берём у основного объекта Манагуа (Q3274).
+  const managua = rows.find((r) => r.item === 'Q131546626' && !r.population);
+  if (managua) {
+    const fallback = normalizeBindings(
+      await runSparql('SELECT (MAX(?pop) AS ?population) WHERE { wd:Q3274 wdt:P1082 ?pop }'),
+    );
+    if (fallback[0]?.population) {
+      managua.population = fallback[0].population;
+      filled += 1;
+    }
+  }
+  console.log(`[fetch:wikidata] capitals: population filled for ${filled} row(s)`);
+}
+
 async function fetchPack(pack: PackConfig): Promise<void> {
   const query = buildPackQuery(pack);
   console.log(`[fetch:wikidata] ${pack.id}: querying Wikidata…`);
   const bindings = await runSparql(query);
   const rows = normalizeBindings(bindings);
+  if (pack.id === 'capitals') {
+    await enrichCapitalPopulation(rows);
+  }
   const cache: WikidataCache = {
     packId: pack.id,
     fetchedAt: new Date().toISOString(),

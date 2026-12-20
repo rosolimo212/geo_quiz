@@ -1,10 +1,13 @@
-// Игровой экран (GameScreen): компактный HUD 44px + карта региона раунда во весь остаток экрана.
+// Игровой экран (GameScreen): компактный HUD (высота от короткой стороны экрана, D32) +
+// карта региона раунда во весь остаток экрана.
 // В HUD — текст задания темы (plan.task), вопрос и подсказка. После клика по карте (или таймаута)
 // показывает центральное окошко с правильным ответом, расстоянием, оценкой (D18) и очками.
 
 import type { I18nDictionary } from '@geo/content';
 import {
   evaluateQuestionGrade,
+  formatFactDate,
+  formatFactValue,
   localize,
   scoreQuestion,
   type Answer,
@@ -225,7 +228,7 @@ export function GameScreen({
 
   return (
     <div data-testid="screen-game" className="game-screen">
-      <header className="game-hud">
+      <header data-testid="game-hud" className="game-hud">
         <div className="game-hud-left">
           <span data-testid="game-progress" className="game-progress-badge">
             {progressText}
@@ -281,7 +284,7 @@ export function GameScreen({
         </div>
       </header>
 
-      <div className="game-map-stage">
+      <div data-testid="game-map-stage" className="game-map-stage">
         <WorldMap
           style={settings.mapStyle}
           region={plan.region}
@@ -289,6 +292,7 @@ export function GameScreen({
           markers={markers}
           interactive={answeredResult === null}
           onMapTap={handleMapTap}
+          isGameMap
         />
 
         {answeredResult !== null && questionGrade !== null && (
@@ -326,6 +330,26 @@ export function GameScreen({
                 </strong>
               </div>
             </div>
+
+            {answeredResult.facts && answeredResult.facts.length > 0 && (
+              <dl data-testid="feedback-facts" className="feedback-facts">
+                {answeredResult.facts.map((fact, index) => (
+                  <div key={`${fact.type}-${index}`} className="feedback-fact">
+                    <dt>{dict.facts[fact.type]}</dt>
+                    <dd>
+                      {formatFactValue(fact, settings.locale)}
+                      {fact.type === 'netWorth' && fact.date ? (
+                        <span className="feedback-fact-source">
+                          {formatText(dict.facts.netWorthSource, {
+                            date: formatFactDate(fact.date, settings.locale),
+                          })}
+                        </span>
+                      ) : null}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
 
             <button
               type="button"

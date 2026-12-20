@@ -25,6 +25,16 @@ export type TargetTier = 1 | 2 | 3;
 // Регион карты: рамка, в которую вписывается проекция (см. regions.ts)
 export type MapRegionId = 'world' | 'europe' | 'uefa';
 
+// Типизированный факт об объекте (D34). Текст для игрока собирает UI по языку, не хранится готовым.
+export type TargetFact =
+  | { type: 'country'; value: LocalizedText }
+  | { type: 'population'; value: number; year?: number }
+  | { type: 'nativeName'; value: string; lang?: string }
+  | { type: 'founded'; value: LocalizedText[] }
+  | { type: 'netWorth'; usd: number; date?: string }
+  | { type: 'homeTeams'; value: LocalizedText[] }
+  | { type: 'capacity'; value: number };
+
 export interface Target {
   id: string;
   kind: TargetKind;
@@ -41,6 +51,7 @@ export interface Target {
   // Wikidata QID (D25) и число языковых статей Википедии — прокси известности
   qid?: string;
   sitelinks?: number;
+  facts?: TargetFact[];
 }
 
 export interface ScoringParams {
@@ -84,6 +95,7 @@ export interface Question {
   prompt: LocalizedText;
   hint?: LocalizedText;
   place?: LocalizedText;
+  facts?: TargetFact[];
   point: GeoPoint;
   timeLimitMs: number;
 }
@@ -112,6 +124,7 @@ export interface QuestionResult {
   prompt: LocalizedText;
   hint?: LocalizedText;
   place?: LocalizedText;
+  facts?: TargetFact[];
   targetPoint: GeoPoint;
   tap: GeoPoint | null;
   elapsedMs: number;

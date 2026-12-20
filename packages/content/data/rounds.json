@@ -78,12 +78,12 @@
       "ru": "Стадионы топ-клубов Европы 2025/26"
     },
     "description": {
-      "en": "The 36 clubs of the league phase of the main European club competition, season 2025/26. Find the stadium where each club played its home matches",
-      "ru": "36 клубов общего этапа главного клубного турнира Европы сезона 2025/26. Найдите стадион, на котором клуб проводил домашние матчи"
+      "en": "Home stadiums of the 36 clubs from the league phase of the main European club competition, season 2025/26. Find the stadium on the map",
+      "ru": "Домашние стадионы 36 клубов общего этапа главного клубного турнира Европы сезона 2025/26. Найдите стадион на карте"
     },
     "task": {
-      "en": "Find the club's home stadium",
-      "ru": "Найдите домашний стадион клуба"
+      "en": "Find the stadium",
+      "ru": "Найдите стадион"
     },
     "region": "uefa",
     "difficulty": "normal",

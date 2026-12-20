@@ -18,7 +18,21 @@
     },
     "qid": "Q1863",
     "continent": "Europe",
-    "sitelinks": 194
+    "sitelinks": 194,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Andorra",
+          "ru": "Андорра"
+        }
+      },
+      {
+        "type": "population",
+        "value": 24042,
+        "year": 2023
+      }
+    ]
   },
   {
     "id": "cap-ae",
@@ -39,7 +53,26 @@
     },
     "qid": "Q1519",
     "continent": "Asia",
-    "sitelinks": 189
+    "sitelinks": 189,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United Arab Emirates",
+          "ru": "Объединённые Арабские Эмираты"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1570000,
+        "year": 2023
+      },
+      {
+        "type": "nativeName",
+        "value": "ابوظبي",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-af",
@@ -60,7 +93,26 @@
     },
     "qid": "Q5838",
     "continent": "Asia",
-    "sitelinks": 227
+    "sitelinks": 227,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Afghanistan",
+          "ru": "Афганистан"
+        }
+      },
+      {
+        "type": "population",
+        "value": 5333284,
+        "year": 2025
+      },
+      {
+        "type": "nativeName",
+        "value": "کابل",
+        "lang": "fa"
+      }
+    ]
   },
   {
     "id": "cap-ag",
@@ -81,7 +133,26 @@
     },
     "qid": "Q36262",
     "continent": "North America",
-    "sitelinks": 137
+    "sitelinks": 137,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Antigua and Barbuda",
+          "ru": "Антигуа и Барбуда"
+        }
+      },
+      {
+        "type": "population",
+        "value": 24451,
+        "year": 2025
+      },
+      {
+        "type": "nativeName",
+        "value": "Sen Jaan",
+        "lang": "aig"
+      }
+    ]
   },
   {
     "id": "cap-al",
@@ -102,7 +173,31 @@
     },
     "qid": "Q19689",
     "continent": "Europe",
-    "sitelinks": 280
+    "sitelinks": 280,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Albania",
+          "ru": "Албания"
+        }
+      },
+      {
+        "type": "population",
+        "value": 418495,
+        "year": 2023
+      },
+      {
+        "type": "nativeName",
+        "value": "Tiranë",
+        "lang": "sq"
+      },
+      {
+        "type": "nativeName",
+        "value": "Tirona",
+        "lang": "aln"
+      }
+    ]
   },
   {
     "id": "cap-am",
@@ -123,7 +218,26 @@
     },
     "qid": "Q1953",
     "continent": "Europe",
-    "sitelinks": 214
+    "sitelinks": 214,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Armenia",
+          "ru": "Армения"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1106300,
+        "year": 2024
+      },
+      {
+        "type": "nativeName",
+        "value": "Երևան",
+        "lang": "hy"
+      }
+    ]
   },
   {
     "id": "cap-ao",
@@ -144,7 +258,21 @@
     },
     "qid": "Q3897",
     "continent": "Africa",
-    "sitelinks": 187
+    "sitelinks": 187,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Angola",
+          "ru": "Ангола"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2584000,
+        "year": 2018
+      }
+    ]
   },
   {
     "id": "cap-ar",
@@ -165,7 +293,26 @@
     },
     "qid": "Q1486",
     "continent": "South America",
-    "sitelinks": 276
+    "sitelinks": 276,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Argentina",
+          "ru": "Аргентина"
+        }
+      },
+      {
+        "type": "population",
+        "value": 3121707,
+        "year": 2022
+      },
+      {
+        "type": "nativeName",
+        "value": "Ciudad Autónoma de Buenos Aires",
+        "lang": "es"
+      }
+    ]
   },
   {
     "id": "cap-at",
@@ -186,7 +333,26 @@
     },
     "qid": "Q1741",
     "continent": "Europe",
-    "sitelinks": 296
+    "sitelinks": 296,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Austria",
+          "ru": "Австрия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2083630,
+        "year": 2025
+      },
+      {
+        "type": "nativeName",
+        "value": "Wien",
+        "lang": "de-at"
+      }
+    ]
   },
   {
     "id": "cap-au",
@@ -207,7 +373,21 @@
     },
     "qid": "Q3114",
     "continent": "Oceania",
-    "sitelinks": 213
+    "sitelinks": 213,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Australia",
+          "ru": "Австралия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 473855,
+        "year": 2024
+      }
+    ]
   },
   {
     "id": "cap-az",
@@ -228,7 +408,26 @@
     },
     "qid": "Q9248",
     "continent": "Europe",
-    "sitelinks": 250
+    "sitelinks": 250,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Azerbaijan",
+          "ru": "Азербайджан"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2300500,
+        "year": 2021
+      },
+      {
+        "type": "nativeName",
+        "value": "Bakı",
+        "lang": "az"
+      }
+    ]
   },
   {
     "id": "cap-ba",
@@ -249,7 +448,26 @@
     },
     "qid": "Q11194",
     "continent": "Europe",
-    "sitelinks": 218
+    "sitelinks": 218,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Bosnia and Herzegovina",
+          "ru": "Босния и Герцеговина"
+        }
+      },
+      {
+        "type": "population",
+        "value": 350000,
+        "year": 2013
+      },
+      {
+        "type": "nativeName",
+        "value": "Сарајево",
+        "lang": "sr"
+      }
+    ]
   },
   {
     "id": "cap-bb",
@@ -270,7 +488,21 @@
     },
     "qid": "Q36168",
     "continent": "North America",
-    "sitelinks": 146
+    "sitelinks": 146,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Barbados",
+          "ru": "Барбадос"
+        }
+      },
+      {
+        "type": "population",
+        "value": 110000,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-bd",
@@ -291,7 +523,31 @@
     },
     "qid": "Q1354",
     "continent": "Asia",
-    "sitelinks": 225
+    "sitelinks": 225,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Bangladesh",
+          "ru": "Бангладеш"
+        }
+      },
+      {
+        "type": "population",
+        "value": 16800000,
+        "year": 2017
+      },
+      {
+        "type": "nativeName",
+        "value": "ঢাকা",
+        "lang": "bn"
+      },
+      {
+        "type": "nativeName",
+        "value": "ڈھاکہ",
+        "lang": "ur"
+      }
+    ]
   },
   {
     "id": "cap-be",
@@ -312,7 +568,36 @@
     },
     "qid": "Q239",
     "continent": "Europe",
-    "sitelinks": 241
+    "sitelinks": 241,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Belgium",
+          "ru": "Бельгия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 195546,
+        "year": 2024
+      },
+      {
+        "type": "nativeName",
+        "value": "Brussel",
+        "lang": "nl"
+      },
+      {
+        "type": "nativeName",
+        "value": "Bruxelles",
+        "lang": "fr"
+      },
+      {
+        "type": "nativeName",
+        "value": "Brussele",
+        "lang": "wa"
+      }
+    ]
   },
   {
     "id": "cap-bf",
@@ -333,7 +618,21 @@
     },
     "qid": "Q3777",
     "continent": "Africa",
-    "sitelinks": 171
+    "sitelinks": 171,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Burkina Faso",
+          "ru": "Буркина-Фасо"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2453496,
+        "year": 2019
+      }
+    ]
   },
   {
     "id": "cap-bg",
@@ -354,7 +653,21 @@
     },
     "qid": "Q472",
     "continent": "Europe",
-    "sitelinks": 228
+    "sitelinks": 228,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Bulgaria",
+          "ru": "Болгария"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1242568,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-bh",
@@ -375,7 +688,21 @@
     },
     "qid": "Q3882",
     "continent": "Asia",
-    "sitelinks": 170
+    "sitelinks": 170,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Bahrain",
+          "ru": "Бахрейн"
+        }
+      },
+      {
+        "type": "population",
+        "value": 297502,
+        "year": 2012
+      }
+    ]
   },
   {
     "id": "cap-bi",
@@ -396,7 +723,21 @@
     },
     "qid": "Q167551",
     "continent": "Africa",
-    "sitelinks": 98
+    "sitelinks": 98,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Burundi",
+          "ru": "Бурунди"
+        }
+      },
+      {
+        "type": "population",
+        "value": 135467,
+        "year": 2020
+      }
+    ]
   },
   {
     "id": "cap-bj",
@@ -417,7 +758,21 @@
     },
     "qid": "Q3799",
     "continent": "Africa",
-    "sitelinks": 160
+    "sitelinks": 160,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Benin",
+          "ru": "Бенин"
+        }
+      },
+      {
+        "type": "population",
+        "value": 267191,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-bn",
@@ -438,7 +793,21 @@
     },
     "qid": "Q9279",
     "continent": "Asia",
-    "sitelinks": 165
+    "sitelinks": 165,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Brunei",
+          "ru": "Бруней"
+        }
+      },
+      {
+        "type": "population",
+        "value": 50000,
+        "year": 2015
+      }
+    ]
   },
   {
     "id": "cap-bo",
@@ -459,7 +828,31 @@
     },
     "qid": "Q2907",
     "continent": "South America",
-    "sitelinks": 152
+    "sitelinks": 152,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Bolivia",
+          "ru": "Боливия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 360544,
+        "year": 2021
+      },
+      {
+        "type": "nativeName",
+        "value": "Sukri",
+        "lang": "ay"
+      },
+      {
+        "type": "nativeName",
+        "value": "Chuqichaka",
+        "lang": "qu"
+      }
+    ]
   },
   {
     "id": "cap-br",
@@ -480,7 +873,21 @@
     },
     "qid": "Q2844",
     "continent": "South America",
-    "sitelinks": 226
+    "sitelinks": 226,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Brazil",
+          "ru": "Бразилия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 3094325,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-bs",
@@ -501,7 +908,21 @@
     },
     "qid": "Q2467",
     "continent": "North America",
-    "sitelinks": 143
+    "sitelinks": 143,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "The Bahamas",
+          "ru": "Багамские Острова"
+        }
+      },
+      {
+        "type": "population",
+        "value": 274400,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-bt",
@@ -522,7 +943,26 @@
     },
     "qid": "Q9270",
     "continent": "Asia",
-    "sitelinks": 170
+    "sitelinks": 170,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Bhutan",
+          "ru": "Бутан"
+        }
+      },
+      {
+        "type": "population",
+        "value": 114551,
+        "year": 2017
+      },
+      {
+        "type": "nativeName",
+        "value": "ཐིམ་ཕུ",
+        "lang": "dz"
+      }
+    ]
   },
   {
     "id": "cap-bw",
@@ -543,7 +983,21 @@
     },
     "qid": "Q3919",
     "continent": "Africa",
-    "sitelinks": 164
+    "sitelinks": 164,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Botswana",
+          "ru": "Ботсвана"
+        }
+      },
+      {
+        "type": "population",
+        "value": 246325,
+        "year": 2022
+      }
+    ]
   },
   {
     "id": "cap-by",
@@ -564,7 +1018,26 @@
     },
     "qid": "Q2280",
     "continent": "Europe",
-    "sitelinks": 232
+    "sitelinks": 232,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Belarus",
+          "ru": "Беларусь"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2020600,
+        "year": 2026
+      },
+      {
+        "type": "nativeName",
+        "value": "Мінск",
+        "lang": "be"
+      }
+    ]
   },
   {
     "id": "cap-bz",
@@ -585,7 +1058,21 @@
     },
     "qid": "Q3043",
     "continent": "North America",
-    "sitelinks": 147
+    "sitelinks": 147,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Belize",
+          "ru": "Белиз"
+        }
+      },
+      {
+        "type": "population",
+        "value": 20754,
+        "year": 2022
+      }
+    ]
   },
   {
     "id": "cap-ca",
@@ -606,7 +1093,21 @@
     },
     "qid": "Q1930",
     "continent": "North America",
-    "sitelinks": 235
+    "sitelinks": 235,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Canada",
+          "ru": "Канада"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1017449,
+        "year": 2021
+      }
+    ]
   },
   {
     "id": "cap-cd",
@@ -627,7 +1128,21 @@
     },
     "qid": "Q3838",
     "continent": "Africa",
-    "sitelinks": 209
+    "sitelinks": 209,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Democratic Republic of the Congo",
+          "ru": "Демократическая Республика Конго"
+        }
+      },
+      {
+        "type": "population",
+        "value": 14565700,
+        "year": 2020
+      }
+    ]
   },
   {
     "id": "cap-cf",
@@ -648,7 +1163,26 @@
     },
     "qid": "Q3832",
     "continent": "Africa",
-    "sitelinks": 159
+    "sitelinks": 159,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Central African Republic",
+          "ru": "Центральноафриканская Республика"
+        }
+      },
+      {
+        "type": "population",
+        "value": 889231,
+        "year": 2020
+      },
+      {
+        "type": "nativeName",
+        "value": "Kötä gbätä tî Bangî",
+        "lang": "sg"
+      }
+    ]
   },
   {
     "id": "cap-cg",
@@ -669,7 +1203,21 @@
     },
     "qid": "Q3844",
     "continent": "Africa",
-    "sitelinks": 173
+    "sitelinks": 173,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Republic of the Congo",
+          "ru": "Республика Конго"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2145783,
+        "year": 2023
+      }
+    ]
   },
   {
     "id": "cap-ch",
@@ -690,7 +1238,31 @@
     },
     "qid": "Q70",
     "continent": "Europe",
-    "sitelinks": 207
+    "sitelinks": 207,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Switzerland",
+          "ru": "Швейцария"
+        }
+      },
+      {
+        "type": "population",
+        "value": 201800,
+        "year": 2025
+      },
+      {
+        "type": "nativeName",
+        "value": "Berna",
+        "lang": "it"
+      },
+      {
+        "type": "nativeName",
+        "value": "Berne",
+        "lang": "fr"
+      }
+    ]
   },
   {
     "id": "cap-ci",
@@ -711,7 +1283,21 @@
     },
     "qid": "Q3768",
     "continent": "Africa",
-    "sitelinks": 156
+    "sitelinks": 156,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Ivory Coast",
+          "ru": "Кот-д’Ивуар"
+        }
+      },
+      {
+        "type": "population",
+        "value": 340234,
+        "year": 2021
+      }
+    ]
   },
   {
     "id": "cap-cl",
@@ -732,7 +1318,26 @@
     },
     "qid": "Q2887",
     "continent": "South America",
-    "sitelinks": 276
+    "sitelinks": 276,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Chile",
+          "ru": "Чили"
+        }
+      },
+      {
+        "type": "population",
+        "value": 6257516,
+        "year": 2017
+      },
+      {
+        "type": "nativeName",
+        "value": "Santiago de Chile",
+        "lang": "es"
+      }
+    ]
   },
   {
     "id": "cap-cm",
@@ -753,7 +1358,21 @@
     },
     "qid": "Q3808",
     "continent": "Africa",
-    "sitelinks": 166
+    "sitelinks": 166,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Cameroon",
+          "ru": "Камерун"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2440462,
+        "year": 2012
+      }
+    ]
   },
   {
     "id": "cap-cn",
@@ -774,7 +1393,26 @@
     },
     "qid": "Q956",
     "continent": "Asia",
-    "sitelinks": 307
+    "sitelinks": 307,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "China",
+          "ru": "Китай"
+        }
+      },
+      {
+        "type": "population",
+        "value": 21893095,
+        "year": 2020
+      },
+      {
+        "type": "nativeName",
+        "value": "北京市",
+        "lang": "zh-cn"
+      }
+    ]
   },
   {
     "id": "cap-co",
@@ -795,7 +1433,21 @@
     },
     "qid": "Q2841",
     "continent": "South America",
-    "sitelinks": 285
+    "sitelinks": 285,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Colombia",
+          "ru": "Колумбия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 8034649,
+        "year": 2024
+      }
+    ]
   },
   {
     "id": "cap-cr",
@@ -816,7 +1468,21 @@
     },
     "qid": "Q3070",
     "continent": "North America",
-    "sitelinks": 151
+    "sitelinks": 151,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Costa Rica",
+          "ru": "Коста-Рика"
+        }
+      },
+      {
+        "type": "population",
+        "value": 342188,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-cu",
@@ -837,7 +1503,26 @@
     },
     "qid": "Q1563",
     "continent": "North America",
-    "sitelinks": 199
+    "sitelinks": 199,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Cuba",
+          "ru": "Куба"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2492618,
+        "year": 2022
+      },
+      {
+        "type": "nativeName",
+        "value": "La Habana",
+        "lang": "es"
+      }
+    ]
   },
   {
     "id": "cap-cv",
@@ -858,7 +1543,21 @@
     },
     "qid": "Q3751",
     "continent": "Africa",
-    "sitelinks": 158
+    "sitelinks": 158,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Cape Verde",
+          "ru": "Кабо-Верде"
+        }
+      },
+      {
+        "type": "population",
+        "value": 159050,
+        "year": 2017
+      }
+    ]
   },
   {
     "id": "cap-cy",
@@ -879,7 +1578,31 @@
     },
     "qid": "Q3856",
     "continent": "Europe",
-    "sitelinks": 204
+    "sitelinks": 204,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Cyprus",
+          "ru": "Кипр"
+        }
+      },
+      {
+        "type": "population",
+        "value": 330000,
+        "year": 2021
+      },
+      {
+        "type": "nativeName",
+        "value": "Lefkoşa",
+        "lang": "tr"
+      },
+      {
+        "type": "nativeName",
+        "value": "Λευκωσία",
+        "lang": "el"
+      }
+    ]
   },
   {
     "id": "cap-cz",
@@ -900,7 +1623,26 @@
     },
     "qid": "Q1085",
     "continent": "Europe",
-    "sitelinks": 271
+    "sitelinks": 271,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Czech Republic",
+          "ru": "Чехия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1397880,
+        "year": 2025
+      },
+      {
+        "type": "nativeName",
+        "value": "Praha",
+        "lang": "cs"
+      }
+    ]
   },
   {
     "id": "cap-de",
@@ -921,7 +1663,21 @@
     },
     "qid": "Q64",
     "continent": "Europe",
-    "sitelinks": 334
+    "sitelinks": 334,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 4332834,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-dj",
@@ -942,7 +1698,31 @@
     },
     "qid": "Q3604",
     "continent": "Africa",
-    "sitelinks": 150
+    "sitelinks": 150,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Djibouti",
+          "ru": "Джибути"
+        }
+      },
+      {
+        "type": "population",
+        "value": 647000,
+        "year": 2018
+      },
+      {
+        "type": "nativeName",
+        "value": "جيبوتي",
+        "lang": "ar"
+      },
+      {
+        "type": "nativeName",
+        "value": "Ville de Djibouti",
+        "lang": "fr"
+      }
+    ]
   },
   {
     "id": "cap-dk",
@@ -963,7 +1743,26 @@
     },
     "qid": "Q1748",
     "continent": "Europe",
-    "sitelinks": 246
+    "sitelinks": 246,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Denmark",
+          "ru": "Дания"
+        }
+      },
+      {
+        "type": "population",
+        "value": 768105,
+        "year": 2025
+      },
+      {
+        "type": "nativeName",
+        "value": "København",
+        "lang": "da"
+      }
+    ]
   },
   {
     "id": "cap-dm",
@@ -984,7 +1783,26 @@
     },
     "qid": "Q36281",
     "continent": "North America",
-    "sitelinks": 126
+    "sitelinks": 126,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Dominica",
+          "ru": "Доминика"
+        }
+      },
+      {
+        "type": "population",
+        "value": 16571,
+        "year": 2025
+      },
+      {
+        "type": "nativeName",
+        "value": "Wozo",
+        "lang": "lou"
+      }
+    ]
   },
   {
     "id": "cap-do",
@@ -1005,7 +1823,26 @@
     },
     "qid": "Q34820",
     "continent": "North America",
-    "sitelinks": 153
+    "sitelinks": 153,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Dominican Republic",
+          "ru": "Доминиканская Республика"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2201941,
+        "year": 2025
+      },
+      {
+        "type": "nativeName",
+        "value": "Santo Domingo de Guzmán",
+        "lang": "es"
+      }
+    ]
   },
   {
     "id": "cap-dz",
@@ -1026,7 +1863,41 @@
     },
     "qid": "Q3561",
     "continent": "Africa",
-    "sitelinks": 217
+    "sitelinks": 217,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Algeria",
+          "ru": "Алжир"
+        }
+      },
+      {
+        "type": "population",
+        "value": 3415811,
+        "year": 2011
+      },
+      {
+        "type": "nativeName",
+        "value": "Alger",
+        "lang": "fr"
+      },
+      {
+        "type": "nativeName",
+        "value": "الجزائر",
+        "lang": "ar"
+      },
+      {
+        "type": "nativeName",
+        "value": "Lezzayer",
+        "lang": "kab"
+      },
+      {
+        "type": "nativeName",
+        "value": "Dzayer",
+        "lang": "arq"
+      }
+    ]
   },
   {
     "id": "cap-ec",
@@ -1047,7 +1918,21 @@
     },
     "qid": "Q2900",
     "continent": "South America",
-    "sitelinks": 181
+    "sitelinks": 181,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Ecuador",
+          "ru": "Эквадор"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2011388,
+        "year": 2022
+      }
+    ]
   },
   {
     "id": "cap-ee",
@@ -1068,7 +1953,21 @@
     },
     "qid": "Q1770",
     "continent": "Europe",
-    "sitelinks": 231
+    "sitelinks": 231,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Estonia",
+          "ru": "Эстония"
+        }
+      },
+      {
+        "type": "population",
+        "value": 478000,
+        "year": 2024
+      }
+    ]
   },
   {
     "id": "cap-eg",
@@ -1089,7 +1988,26 @@
     },
     "qid": "Q85",
     "continent": "Africa",
-    "sitelinks": 262
+    "sitelinks": 262,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Egypt",
+          "ru": "Египет"
+        }
+      },
+      {
+        "type": "population",
+        "value": 10248385,
+        "year": 2023
+      },
+      {
+        "type": "nativeName",
+        "value": "القاهرة",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-er",
@@ -1110,7 +2028,26 @@
     },
     "qid": "Q3642",
     "continent": "Africa",
-    "sitelinks": 167
+    "sitelinks": 167,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Eritrea",
+          "ru": "Эритрея"
+        }
+      },
+      {
+        "type": "population",
+        "value": 963000,
+        "year": 2020
+      },
+      {
+        "type": "nativeName",
+        "value": "ኣስመራ",
+        "lang": "ti"
+      }
+    ]
   },
   {
     "id": "cap-es",
@@ -1131,7 +2068,21 @@
     },
     "qid": "Q2807",
     "continent": "Europe",
-    "sitelinks": 307
+    "sitelinks": 307,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Spain",
+          "ru": "Испания"
+        }
+      },
+      {
+        "type": "population",
+        "value": 3506730,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-et",
@@ -1152,7 +2103,36 @@
     },
     "qid": "Q3624",
     "continent": "Africa",
-    "sitelinks": 200
+    "sitelinks": 200,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Ethiopia",
+          "ru": "Эфиопия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 5704000,
+        "year": 2024
+      },
+      {
+        "type": "nativeName",
+        "value": "አዲስ አበባ",
+        "lang": "am"
+      },
+      {
+        "type": "nativeName",
+        "value": "Finfinne",
+        "lang": "om"
+      },
+      {
+        "type": "nativeName",
+        "value": "Tungga",
+        "lang": "wal"
+      }
+    ]
   },
   {
     "id": "cap-fi",
@@ -1173,7 +2153,26 @@
     },
     "qid": "Q1757",
     "continent": "Europe",
-    "sitelinks": 293
+    "sitelinks": 293,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Finland",
+          "ru": "Финляндия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 694392,
+        "year": 2025
+      },
+      {
+        "type": "nativeName",
+        "value": "Helsingfors",
+        "lang": "sv"
+      }
+    ]
   },
   {
     "id": "cap-fj",
@@ -1194,7 +2193,26 @@
     },
     "qid": "Q38807",
     "continent": "Oceania",
-    "sitelinks": 142
+    "sitelinks": 142,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Fiji",
+          "ru": "Фиджи"
+        }
+      },
+      {
+        "type": "population",
+        "value": 88271,
+        "year": 2009
+      },
+      {
+        "type": "nativeName",
+        "value": "सुवा",
+        "lang": "hif"
+      }
+    ]
   },
   {
     "id": "cap-fm",
@@ -1215,7 +2233,20 @@
     },
     "qid": "Q42751",
     "continent": "Oceania",
-    "sitelinks": 121
+    "sitelinks": 121,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Federated States of Micronesia",
+          "ru": "Федеративные Штаты Микронезии"
+        }
+      },
+      {
+        "type": "population",
+        "value": 6227
+      }
+    ]
   },
   {
     "id": "cap-fr",
@@ -1236,7 +2267,21 @@
     },
     "qid": "Q90",
     "continent": "Europe",
-    "sitelinks": 367
+    "sitelinks": 367,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2243739,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-ga",
@@ -1257,7 +2302,21 @@
     },
     "qid": "Q3825",
     "continent": "Africa",
-    "sitelinks": 162
+    "sitelinks": 162,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Gabon",
+          "ru": "Габон"
+        }
+      },
+      {
+        "type": "population",
+        "value": 899000,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-gb",
@@ -1278,7 +2337,21 @@
     },
     "qid": "Q84",
     "continent": "Europe",
-    "sitelinks": 357
+    "sitelinks": 357,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United Kingdom",
+          "ru": "Великобритания"
+        }
+      },
+      {
+        "type": "population",
+        "value": 8908081,
+        "year": 2021
+      }
+    ]
   },
   {
     "id": "cap-gd",
@@ -1299,7 +2372,21 @@
     },
     "qid": "Q41547",
     "continent": "North America",
-    "sitelinks": 130
+    "sitelinks": 130,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Grenada",
+          "ru": "Гренада"
+        }
+      },
+      {
+        "type": "population",
+        "value": 33734,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-ge",
@@ -1320,7 +2407,26 @@
     },
     "qid": "Q994",
     "continent": "Europe",
-    "sitelinks": 229
+    "sitelinks": 229,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Georgia",
+          "ru": "Грузия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1400000,
+        "year": 2024
+      },
+      {
+        "type": "nativeName",
+        "value": "თბილისი",
+        "lang": "ka"
+      }
+    ]
   },
   {
     "id": "cap-gh",
@@ -1341,7 +2447,21 @@
     },
     "qid": "Q3761",
     "continent": "Africa",
-    "sitelinks": 202
+    "sitelinks": 202,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Ghana",
+          "ru": "Гана"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2291352,
+        "year": 2021
+      }
+    ]
   },
   {
     "id": "cap-gm",
@@ -1362,7 +2482,21 @@
     },
     "qid": "Q3726",
     "continent": "Africa",
-    "sitelinks": 165
+    "sitelinks": 165,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "The Gambia",
+          "ru": "Гамбия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 44188,
+        "year": 2013
+      }
+    ]
   },
   {
     "id": "cap-gn",
@@ -1383,7 +2517,36 @@
     },
     "qid": "Q3733",
     "continent": "Africa",
-    "sitelinks": 164
+    "sitelinks": 164,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Guinea",
+          "ru": "Гвинея"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2160000,
+        "year": 2014
+      },
+      {
+        "type": "nativeName",
+        "value": "ߞߐߣߊߞߙߌ߫",
+        "lang": "nqo"
+      },
+      {
+        "type": "nativeName",
+        "value": "Kɔnakiri",
+        "lang": "sus"
+      },
+      {
+        "type": "nativeName",
+        "value": "𞤑𞤮𞤲𞤢𞥄𞤳𞤭𞤪𞤭",
+        "lang": "ff"
+      }
+    ]
   },
   {
     "id": "cap-gq",
@@ -1404,7 +2567,21 @@
     },
     "qid": "Q1140136",
     "continent": "Africa",
-    "sitelinks": 68
+    "sitelinks": 68,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Equatorial Guinea",
+          "ru": "Экваториальная Гвинея"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2000,
+        "year": 2022
+      }
+    ]
   },
   {
     "id": "cap-gr",
@@ -1425,7 +2602,26 @@
     },
     "qid": "Q1524",
     "continent": "Europe",
-    "sitelinks": 289
+    "sitelinks": 289,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Greece",
+          "ru": "Греция"
+        }
+      },
+      {
+        "type": "population",
+        "value": 816556,
+        "year": 2021
+      },
+      {
+        "type": "nativeName",
+        "value": "Αθήνα",
+        "lang": "el"
+      }
+    ]
   },
   {
     "id": "cap-gt",
@@ -1446,7 +2642,26 @@
     },
     "qid": "Q1555",
     "continent": "North America",
-    "sitelinks": 156
+    "sitelinks": 156,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Guatemala",
+          "ru": "Гватемала"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1213651,
+        "year": 2025
+      },
+      {
+        "type": "nativeName",
+        "value": "Ciudad de Guatemala",
+        "lang": "es"
+      }
+    ]
   },
   {
     "id": "cap-gw",
@@ -1467,7 +2682,21 @@
     },
     "qid": "Q3739",
     "continent": "Africa",
-    "sitelinks": 170
+    "sitelinks": 170,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Guinea-Bissau",
+          "ru": "Гвинея-Бисау"
+        }
+      },
+      {
+        "type": "population",
+        "value": 492004,
+        "year": 2015
+      }
+    ]
   },
   {
     "id": "cap-gy",
@@ -1488,7 +2717,21 @@
     },
     "qid": "Q10717",
     "continent": "South America",
-    "sitelinks": 147
+    "sitelinks": 147,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Guyana",
+          "ru": "Гайана"
+        }
+      },
+      {
+        "type": "population",
+        "value": 235017,
+        "year": 2024
+      }
+    ]
   },
   {
     "id": "cap-hn",
@@ -1509,7 +2752,21 @@
     },
     "qid": "Q3238",
     "continent": "North America",
-    "sitelinks": 159
+    "sitelinks": 159,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Honduras",
+          "ru": "Гондурас"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1199136,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-hr",
@@ -1530,7 +2787,21 @@
     },
     "qid": "Q1435",
     "continent": "Europe",
-    "sitelinks": 218
+    "sitelinks": 218,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Croatia",
+          "ru": "Хорватия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 809268,
+        "year": 2021
+      }
+    ]
   },
   {
     "id": "cap-ht",
@@ -1551,7 +2822,26 @@
     },
     "qid": "Q34261",
     "continent": "North America",
-    "sitelinks": 158
+    "sitelinks": 158,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Haiti",
+          "ru": "Гаити"
+        }
+      },
+      {
+        "type": "population",
+        "value": 987310,
+        "year": 2015
+      },
+      {
+        "type": "nativeName",
+        "value": "Pòtoprens",
+        "lang": "ht"
+      }
+    ]
   },
   {
     "id": "cap-hu",
@@ -1572,7 +2862,21 @@
     },
     "qid": "Q1781",
     "continent": "Europe",
-    "sitelinks": 260
+    "sitelinks": 260,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Hungary",
+          "ru": "Венгрия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1757618,
+        "year": 2026
+      }
+    ]
   },
   {
     "id": "cap-id",
@@ -1593,7 +2897,21 @@
     },
     "qid": "Q3630",
     "continent": "Asia",
-    "sitelinks": 252
+    "sitelinks": 252,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Indonesia",
+          "ru": "Индонезия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 11135191,
+        "year": 2024
+      }
+    ]
   },
   {
     "id": "cap-ie",
@@ -1614,7 +2932,26 @@
     },
     "qid": "Q1761",
     "continent": "Europe",
-    "sitelinks": 239
+    "sitelinks": 239,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Ireland",
+          "ru": "Ирландия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 592713,
+        "year": 2022
+      },
+      {
+        "type": "nativeName",
+        "value": "Baile Átha Cliath",
+        "lang": "ga"
+      }
+    ]
   },
   {
     "id": "cap-il",
@@ -1635,7 +2972,31 @@
     },
     "qid": "Q1218",
     "continent": "Asia",
-    "sitelinks": 300
+    "sitelinks": 300,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Israel",
+          "ru": "Израиль"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1050151,
+        "year": 2024
+      },
+      {
+        "type": "nativeName",
+        "value": "ירושלים",
+        "lang": "he"
+      },
+      {
+        "type": "nativeName",
+        "value": "القدس",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-in",
@@ -1656,7 +3017,36 @@
     },
     "qid": "Q987",
     "continent": "Asia",
-    "sitelinks": 223
+    "sitelinks": 223,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "India",
+          "ru": "Индия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 249998,
+        "year": 2011
+      },
+      {
+        "type": "nativeName",
+        "value": "ਨਵੀਂ ਦਿੱਲੀ",
+        "lang": "pa"
+      },
+      {
+        "type": "nativeName",
+        "value": "नई दिल्ली",
+        "lang": "hi"
+      },
+      {
+        "type": "nativeName",
+        "value": "نئی دہلی",
+        "lang": "ur"
+      }
+    ]
   },
   {
     "id": "cap-iq",
@@ -1677,7 +3067,26 @@
     },
     "qid": "Q1530",
     "continent": "Asia",
-    "sitelinks": 252
+    "sitelinks": 252,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Iraq",
+          "ru": "Ирак"
+        }
+      },
+      {
+        "type": "population",
+        "value": 8126755,
+        "year": 2018
+      },
+      {
+        "type": "nativeName",
+        "value": "بغداد",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-ir",
@@ -1698,7 +3107,26 @@
     },
     "qid": "Q3616",
     "continent": "Asia",
-    "sitelinks": 242
+    "sitelinks": 242,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Iran",
+          "ru": "Иран"
+        }
+      },
+      {
+        "type": "population",
+        "value": 8846782,
+        "year": 2016
+      },
+      {
+        "type": "nativeName",
+        "value": "تهران",
+        "lang": "fa"
+      }
+    ]
   },
   {
     "id": "cap-is",
@@ -1719,7 +3147,21 @@
     },
     "qid": "Q1764",
     "continent": "Europe",
-    "sitelinks": 218
+    "sitelinks": 218,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Iceland",
+          "ru": "Исландия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 138772,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-it",
@@ -1740,7 +3182,26 @@
     },
     "qid": "Q220",
     "continent": "Europe",
-    "sitelinks": 344
+    "sitelinks": 344,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2873494,
+        "year": 2026
+      },
+      {
+        "type": "nativeName",
+        "value": "Roma",
+        "lang": "it"
+      }
+    ]
   },
   {
     "id": "cap-jm",
@@ -1761,7 +3222,21 @@
     },
     "qid": "Q34692",
     "continent": "North America",
-    "sitelinks": 160
+    "sitelinks": 160,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Jamaica",
+          "ru": "Ямайка"
+        }
+      },
+      {
+        "type": "population",
+        "value": 937700,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-jo",
@@ -1782,7 +3257,26 @@
     },
     "qid": "Q3805",
     "continent": "Asia",
-    "sitelinks": 195
+    "sitelinks": 195,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Jordan",
+          "ru": "Иордания"
+        }
+      },
+      {
+        "type": "population",
+        "value": 4007526,
+        "year": 2015
+      },
+      {
+        "type": "nativeName",
+        "value": "عَمَّان",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-jp",
@@ -1803,7 +3297,36 @@
     },
     "qid": "Q1490",
     "continent": "Asia",
-    "sitelinks": 305
+    "sitelinks": 305,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Japan",
+          "ru": "Япония"
+        }
+      },
+      {
+        "type": "population",
+        "value": 14264798,
+        "year": 2022
+      },
+      {
+        "type": "nativeName",
+        "value": "東京都",
+        "lang": "ja"
+      },
+      {
+        "type": "nativeName",
+        "value": "とうきょうと",
+        "lang": "ja"
+      },
+      {
+        "type": "nativeName",
+        "value": "Tōkyō-to",
+        "lang": "ja"
+      }
+    ]
   },
   {
     "id": "cap-ke",
@@ -1824,7 +3347,21 @@
     },
     "qid": "Q3870",
     "continent": "Africa",
-    "sitelinks": 239
+    "sitelinks": 239,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Kenya",
+          "ru": "Кения"
+        }
+      },
+      {
+        "type": "population",
+        "value": 5545000,
+        "year": 2016
+      }
+    ]
   },
   {
     "id": "cap-kg",
@@ -1845,7 +3382,21 @@
     },
     "qid": "Q9361",
     "continent": "Asia",
-    "sitelinks": 188
+    "sitelinks": 188,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Kyrgyzstan",
+          "ru": "Кыргызстан"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1191000,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-kh",
@@ -1866,7 +3417,26 @@
     },
     "qid": "Q1850",
     "continent": "Asia",
-    "sitelinks": 182
+    "sitelinks": 182,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Cambodia",
+          "ru": "Камбоджа"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2129371,
+        "year": 2019
+      },
+      {
+        "type": "nativeName",
+        "value": "ភ្នំពេញ",
+        "lang": "km"
+      }
+    ]
   },
   {
     "id": "cap-ki",
@@ -1887,7 +3457,21 @@
     },
     "qid": "Q131233",
     "continent": "Oceania",
-    "sitelinks": 100
+    "sitelinks": 100,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Kiribati",
+          "ru": "Кирибати"
+        }
+      },
+      {
+        "type": "population",
+        "value": 63439,
+        "year": 2020
+      }
+    ]
   },
   {
     "id": "cap-km",
@@ -1908,7 +3492,21 @@
     },
     "qid": "Q3901",
     "continent": "Africa",
-    "sitelinks": 145
+    "sitelinks": 145,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Comoros",
+          "ru": "Коморы"
+        }
+      },
+      {
+        "type": "population",
+        "value": 85400,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-kn",
@@ -1929,7 +3527,21 @@
     },
     "qid": "Q41295",
     "continent": "North America",
-    "sitelinks": 124
+    "sitelinks": 124,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Saint Kitts and Nevis",
+          "ru": "Сент-Китс и Невис"
+        }
+      },
+      {
+        "type": "population",
+        "value": 13220,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-kp",
@@ -1950,7 +3562,26 @@
     },
     "qid": "Q18808",
     "continent": "Asia",
-    "sitelinks": 202
+    "sitelinks": 202,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "North Korea",
+          "ru": "Северная Корея"
+        }
+      },
+      {
+        "type": "population",
+        "value": 4138187,
+        "year": 2015
+      },
+      {
+        "type": "nativeName",
+        "value": "평양직할시",
+        "lang": "ko-kp"
+      }
+    ]
   },
   {
     "id": "cap-kr",
@@ -1971,7 +3602,26 @@
     },
     "qid": "Q8684",
     "continent": "Asia",
-    "sitelinks": 260
+    "sitelinks": 260,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "South Korea",
+          "ru": "Южная Корея"
+        }
+      },
+      {
+        "type": "population",
+        "value": 10627790,
+        "year": 2020
+      },
+      {
+        "type": "nativeName",
+        "value": "서울",
+        "lang": "ko"
+      }
+    ]
   },
   {
     "id": "cap-kw",
@@ -1992,7 +3642,26 @@
     },
     "qid": "Q35178",
     "continent": "Asia",
-    "sitelinks": 169
+    "sitelinks": 169,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Kuwait",
+          "ru": "Кувейт"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2989000,
+        "year": 2018
+      },
+      {
+        "type": "nativeName",
+        "value": "الكويت",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-kz",
@@ -2013,7 +3682,21 @@
     },
     "qid": "Q1520",
     "continent": "Asia",
-    "sitelinks": 220
+    "sitelinks": 220,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Kazakhstan",
+          "ru": "Казахстан"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1239744,
+        "year": 2022
+      }
+    ]
   },
   {
     "id": "cap-la",
@@ -2034,7 +3717,26 @@
     },
     "qid": "Q9326",
     "continent": "Asia",
-    "sitelinks": 175
+    "sitelinks": 175,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Laos",
+          "ru": "Лаос"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1003004,
+        "year": 2023
+      },
+      {
+        "type": "nativeName",
+        "value": "ວຽງຈັນ",
+        "lang": "lo"
+      }
+    ]
   },
   {
     "id": "cap-lb",
@@ -2055,7 +3757,26 @@
     },
     "qid": "Q3820",
     "continent": "Asia",
-    "sitelinks": 214
+    "sitelinks": 214,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Lebanon",
+          "ru": "Ливан"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2421354,
+        "year": 2023
+      },
+      {
+        "type": "nativeName",
+        "value": "بيروت",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-lc",
@@ -2076,7 +3797,21 @@
     },
     "qid": "Q41699",
     "continent": "North America",
-    "sitelinks": 133
+    "sitelinks": 133,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Saint Lucia",
+          "ru": "Сент-Люсия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 70000,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-li",
@@ -2097,7 +3832,21 @@
     },
     "qid": "Q1844",
     "continent": "Europe",
-    "sitelinks": 188
+    "sitelinks": 188,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Liechtenstein",
+          "ru": "Лихтенштейн"
+        }
+      },
+      {
+        "type": "population",
+        "value": 5668,
+        "year": 2019
+      }
+    ]
   },
   {
     "id": "cap-lk",
@@ -2118,7 +3867,26 @@
     },
     "qid": "Q41963",
     "continent": "Asia",
-    "sitelinks": 127
+    "sitelinks": 127,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Sri Lanka",
+          "ru": "Шри-Ланка"
+        }
+      },
+      {
+        "type": "population",
+        "value": 115826,
+        "year": 2025
+      },
+      {
+        "type": "nativeName",
+        "value": "ශ්රී ජයවර්ධනපුර කෝට්ටේ",
+        "lang": "si"
+      }
+    ]
   },
   {
     "id": "cap-lr",
@@ -2139,7 +3907,21 @@
     },
     "qid": "Q3748",
     "continent": "Africa",
-    "sitelinks": 164
+    "sitelinks": 164,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Liberia",
+          "ru": "Либерия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1761032,
+        "year": 2022
+      }
+    ]
   },
   {
     "id": "cap-ls",
@@ -2160,7 +3942,21 @@
     },
     "qid": "Q3909",
     "continent": "Africa",
-    "sitelinks": 154
+    "sitelinks": 154,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Lesotho",
+          "ru": "Лесото"
+        }
+      },
+      {
+        "type": "population",
+        "value": 343541,
+        "year": 2016
+      }
+    ]
   },
   {
     "id": "cap-lt",
@@ -2181,7 +3977,21 @@
     },
     "qid": "Q216",
     "continent": "Europe",
-    "sitelinks": 230
+    "sitelinks": 230,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Lithuania",
+          "ru": "Литва"
+        }
+      },
+      {
+        "type": "population",
+        "value": 644600,
+        "year": 2026
+      }
+    ]
   },
   {
     "id": "cap-lu",
@@ -2202,7 +4012,21 @@
     },
     "qid": "Q1842",
     "continent": "Europe",
-    "sitelinks": 176
+    "sitelinks": 176,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Luxembourg",
+          "ru": "Люксембург"
+        }
+      },
+      {
+        "type": "population",
+        "value": 137678,
+        "year": 2026
+      }
+    ]
   },
   {
     "id": "cap-lv",
@@ -2223,7 +4047,26 @@
     },
     "qid": "Q1773",
     "continent": "Europe",
-    "sitelinks": 226
+    "sitelinks": 226,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Latvia",
+          "ru": "Латвия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 701977,
+        "year": 2026
+      },
+      {
+        "type": "nativeName",
+        "value": "Rīga",
+        "lang": "lv"
+      }
+    ]
   },
   {
     "id": "cap-ly",
@@ -2244,7 +4087,26 @@
     },
     "qid": "Q3579",
     "continent": "Africa",
-    "sitelinks": 189
+    "sitelinks": 189,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Libya",
+          "ru": "Ливия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1780000,
+        "year": 2022
+      },
+      {
+        "type": "nativeName",
+        "value": "طرابلس",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-ma",
@@ -2265,7 +4127,21 @@
     },
     "qid": "Q3551",
     "continent": "Africa",
-    "sitelinks": 191
+    "sitelinks": 191,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Morocco",
+          "ru": "Марокко"
+        }
+      },
+      {
+        "type": "population",
+        "value": 621480,
+        "year": 2024
+      }
+    ]
   },
   {
     "id": "cap-mc",
@@ -2286,7 +4162,41 @@
     },
     "qid": "Q235",
     "continent": "Europe",
-    "sitelinks": 321
+    "sitelinks": 321,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Monaco",
+          "ru": "Монако"
+        }
+      },
+      {
+        "type": "population",
+        "value": 39150,
+        "year": 2025
+      },
+      {
+        "type": "nativeName",
+        "value": "Principauté de Monaco",
+        "lang": "fr"
+      },
+      {
+        "type": "nativeName",
+        "value": "Prinçipato de Mónego",
+        "lang": "lij"
+      },
+      {
+        "type": "nativeName",
+        "value": "Prinçipatu de Mu̍negu",
+        "lang": "lij-mc"
+      },
+      {
+        "type": "nativeName",
+        "value": "Principat de Mónegue",
+        "lang": "oc"
+      }
+    ]
   },
   {
     "id": "cap-md",
@@ -2307,7 +4217,21 @@
     },
     "qid": "Q21197",
     "continent": "Europe",
-    "sitelinks": 195
+    "sitelinks": 195,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Moldova",
+          "ru": "Молдова"
+        }
+      },
+      {
+        "type": "population",
+        "value": 685900,
+        "year": 2024
+      }
+    ]
   },
   {
     "id": "cap-me",
@@ -2328,7 +4252,21 @@
     },
     "qid": "Q23564",
     "continent": "Europe",
-    "sitelinks": 192
+    "sitelinks": 192,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Montenegro",
+          "ru": "Черногория"
+        }
+      },
+      {
+        "type": "population",
+        "value": 163000,
+        "year": 2011
+      }
+    ]
   },
   {
     "id": "cap-mg",
@@ -2349,7 +4287,26 @@
     },
     "qid": "Q3915",
     "continent": "Africa",
-    "sitelinks": 165
+    "sitelinks": 165,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Madagascar",
+          "ru": "Мадагаскар"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2610000,
+        "year": 2018
+      },
+      {
+        "type": "nativeName",
+        "value": "Tananarive",
+        "lang": "fr"
+      }
+    ]
   },
   {
     "id": "cap-mh",
@@ -2370,7 +4327,21 @@
     },
     "qid": "Q12919",
     "continent": "Oceania",
-    "sitelinks": 124
+    "sitelinks": 124,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Marshall Islands",
+          "ru": "Маршалловы Острова"
+        }
+      },
+      {
+        "type": "population",
+        "value": 30000,
+        "year": 2008
+      }
+    ]
   },
   {
     "id": "cap-mk",
@@ -2391,7 +4362,31 @@
     },
     "qid": "Q384",
     "continent": "Europe",
-    "sitelinks": 197
+    "sitelinks": 197,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "North Macedonia",
+          "ru": "Северная Македония"
+        }
+      },
+      {
+        "type": "population",
+        "value": 509900,
+        "year": 2021
+      },
+      {
+        "type": "nativeName",
+        "value": "Скопје",
+        "lang": "mk"
+      },
+      {
+        "type": "nativeName",
+        "value": "mak. Скопје alb. Shkup",
+        "lang": "az"
+      }
+    ]
   },
   {
     "id": "cap-ml",
@@ -2412,7 +4407,31 @@
     },
     "qid": "Q3703",
     "continent": "Africa",
-    "sitelinks": 177
+    "sitelinks": 177,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Mali",
+          "ru": "Мали"
+        }
+      },
+      {
+        "type": "population",
+        "value": 4227569,
+        "year": 2023
+      },
+      {
+        "type": "nativeName",
+        "value": "ߓߡߊ߬ߞߐ߬",
+        "lang": "bm"
+      },
+      {
+        "type": "nativeName",
+        "value": "𞤄𞤢𞤥𞤢𞤳𞤮",
+        "lang": "ff"
+      }
+    ]
   },
   {
     "id": "cap-mm",
@@ -2433,7 +4452,26 @@
     },
     "qid": "Q37400",
     "continent": "Asia",
-    "sitelinks": 158
+    "sitelinks": 158,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Myanmar",
+          "ru": "Мьянма"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1160242,
+        "year": 2014
+      },
+      {
+        "type": "nativeName",
+        "value": "နေပြည်တော်",
+        "lang": "my"
+      }
+    ]
   },
   {
     "id": "cap-mn",
@@ -2454,7 +4492,31 @@
     },
     "qid": "Q23430",
     "continent": "Asia",
-    "sitelinks": 191
+    "sitelinks": 191,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Mongolia",
+          "ru": "Монголия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1515593,
+        "year": 2019
+      },
+      {
+        "type": "nativeName",
+        "value": "Улаанбаатар",
+        "lang": "mn"
+      },
+      {
+        "type": "nativeName",
+        "value": "ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ",
+        "lang": "mn"
+      }
+    ]
   },
   {
     "id": "cap-mr",
@@ -2475,7 +4537,41 @@
     },
     "qid": "Q3688",
     "continent": "Africa",
-    "sitelinks": 157
+    "sitelinks": 157,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Mauritania",
+          "ru": "Мавритания"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1446761,
+        "year": 2023
+      },
+      {
+        "type": "nativeName",
+        "value": "Nuwasooto",
+        "lang": "snk"
+      },
+      {
+        "type": "nativeName",
+        "value": "Nuwaaksoot",
+        "lang": "wo"
+      },
+      {
+        "type": "nativeName",
+        "value": "Nuwaasoot",
+        "lang": "fuf"
+      },
+      {
+        "type": "nativeName",
+        "value": "نواكشوط",
+        "lang": "mey"
+      }
+    ]
   },
   {
     "id": "cap-mt",
@@ -2496,7 +4592,26 @@
     },
     "qid": "Q23800",
     "continent": "Europe",
-    "sitelinks": 181
+    "sitelinks": 181,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Malta",
+          "ru": "Мальта"
+        }
+      },
+      {
+        "type": "population",
+        "value": 6444,
+        "year": 2021
+      },
+      {
+        "type": "nativeName",
+        "value": "Belt Valletta",
+        "lang": "mt"
+      }
+    ]
   },
   {
     "id": "cap-mu",
@@ -2517,7 +4632,21 @@
     },
     "qid": "Q3929",
     "continent": "Africa",
-    "sitelinks": 155
+    "sitelinks": 155,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Mauritius",
+          "ru": "Маврикий"
+        }
+      },
+      {
+        "type": "population",
+        "value": 149194,
+        "year": 2012
+      }
+    ]
   },
   {
     "id": "cap-mv",
@@ -2538,7 +4667,26 @@
     },
     "qid": "Q9347",
     "continent": "Asia",
-    "sitelinks": 155
+    "sitelinks": 155,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Maldives",
+          "ru": "Мальдивы"
+        }
+      },
+      {
+        "type": "population",
+        "value": 252768,
+        "year": 2021
+      },
+      {
+        "type": "nativeName",
+        "value": "މާލެ",
+        "lang": "dv"
+      }
+    ]
   },
   {
     "id": "cap-mw",
@@ -2559,7 +4707,21 @@
     },
     "qid": "Q3876",
     "continent": "Africa",
-    "sitelinks": 157
+    "sitelinks": 157,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Malawi",
+          "ru": "Малави"
+        }
+      },
+      {
+        "type": "population",
+        "value": 989318,
+        "year": 2018
+      }
+    ]
   },
   {
     "id": "cap-mx",
@@ -2580,7 +4742,26 @@
     },
     "qid": "Q1489",
     "continent": "North America",
-    "sitelinks": 260
+    "sitelinks": 260,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Mexico",
+          "ru": "Мексика"
+        }
+      },
+      {
+        "type": "population",
+        "value": 9209944,
+        "year": 2020
+      },
+      {
+        "type": "nativeName",
+        "value": "Ciudad de México",
+        "lang": "es"
+      }
+    ]
   },
   {
     "id": "cap-my",
@@ -2601,7 +4782,21 @@
     },
     "qid": "Q1865",
     "continent": "Asia",
-    "sitelinks": 214
+    "sitelinks": 214,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Malaysia",
+          "ru": "Малайзия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 9000280,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-mz",
@@ -2622,7 +4817,21 @@
     },
     "qid": "Q3889",
     "continent": "Africa",
-    "sitelinks": 166
+    "sitelinks": 166,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Mozambique",
+          "ru": "Мозамбик"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1191613,
+        "year": 2023
+      }
+    ]
   },
   {
     "id": "cap-na",
@@ -2643,7 +4852,36 @@
     },
     "qid": "Q3935",
     "continent": "Africa",
-    "sitelinks": 174
+    "sitelinks": 174,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Namibia",
+          "ru": "Намибия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 486169,
+        "year": 2023
+      },
+      {
+        "type": "nativeName",
+        "value": "Windhuk",
+        "lang": "de"
+      },
+      {
+        "type": "nativeName",
+        "value": "Otjomuise",
+        "lang": "hz"
+      },
+      {
+        "type": "nativeName",
+        "value": "ǀAi-ǁGams",
+        "lang": "naq"
+      }
+    ]
   },
   {
     "id": "cap-ne",
@@ -2664,7 +4902,36 @@
     },
     "qid": "Q3674",
     "continent": "Africa",
-    "sitelinks": 164
+    "sitelinks": 164,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Niger",
+          "ru": "Нигер"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1496260,
+        "year": 2024
+      },
+      {
+        "type": "nativeName",
+        "value": "Yamai",
+        "lang": "ha"
+      },
+      {
+        "type": "nativeName",
+        "value": "ⵏⵉⴰⵎⵢ",
+        "lang": "mis"
+      },
+      {
+        "type": "nativeName",
+        "value": "Ɲamay",
+        "lang": "dje"
+      }
+    ]
   },
   {
     "id": "cap-ng",
@@ -2685,7 +4952,21 @@
     },
     "qid": "Q3787",
     "continent": "Africa",
-    "sitelinks": 201
+    "sitelinks": 201,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Nigeria",
+          "ru": "Нигерия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1693400,
+        "year": 2022
+      }
+    ]
   },
   {
     "id": "cap-ni",
@@ -2706,7 +4987,20 @@
     },
     "qid": "Q131546626",
     "continent": "North America",
-    "sitelinks": 1
+    "sitelinks": 1,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Nicaragua",
+          "ru": "Никарагуа"
+        }
+      },
+      {
+        "type": "population",
+        "value": 937489
+      }
+    ]
   },
   {
     "id": "cap-nl",
@@ -2727,7 +5021,21 @@
     },
     "qid": "Q727",
     "continent": "Europe",
-    "sitelinks": 286
+    "sitelinks": 286,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Netherlands",
+          "ru": "Нидерланды"
+        }
+      },
+      {
+        "type": "population",
+        "value": 921468,
+        "year": 2023
+      }
+    ]
   },
   {
     "id": "cap-no",
@@ -2748,7 +5056,21 @@
     },
     "qid": "Q585",
     "continent": "Europe",
-    "sitelinks": 245
+    "sitelinks": 245,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Norway",
+          "ru": "Норвегия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 717710,
+        "year": 2024
+      }
+    ]
   },
   {
     "id": "cap-np",
@@ -2769,7 +5091,31 @@
     },
     "qid": "Q3037",
     "continent": "Asia",
-    "sitelinks": 199
+    "sitelinks": 199,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Nepal",
+          "ru": "Непал"
+        }
+      },
+      {
+        "type": "population",
+        "value": 845767,
+        "year": 2021
+      },
+      {
+        "type": "nativeName",
+        "value": "काठमांडौ",
+        "lang": "hi"
+      },
+      {
+        "type": "nativeName",
+        "value": "𑐫𑐾𑑃 𑐡𑐾𑐫𑑂 / येँ देय्",
+        "lang": "new"
+      }
+    ]
   },
   {
     "id": "cap-nr",
@@ -2790,7 +5136,26 @@
     },
     "qid": "Q31026",
     "continent": "Oceania",
-    "sitelinks": 116
+    "sitelinks": 116,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Nauru",
+          "ru": "Науру"
+        }
+      },
+      {
+        "type": "population",
+        "value": 747,
+        "year": 2011
+      },
+      {
+        "type": "nativeName",
+        "value": "Yaren",
+        "lang": "na"
+      }
+    ]
   },
   {
     "id": "cap-nz",
@@ -2811,7 +5176,26 @@
     },
     "qid": "Q23661",
     "continent": "Oceania",
-    "sitelinks": 187
+    "sitelinks": 187,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "New Zealand",
+          "ru": "Новая Зеландия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 216200,
+        "year": 2023
+      },
+      {
+        "type": "nativeName",
+        "value": "Te Whanga-nui-a-Tara",
+        "lang": "mi"
+      }
+    ]
   },
   {
     "id": "cap-om",
@@ -2832,7 +5216,26 @@
     },
     "qid": "Q3826",
     "continent": "Asia",
-    "sitelinks": 159
+    "sitelinks": 159,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Oman",
+          "ru": "Оман"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1421409,
+        "year": 2019
+      },
+      {
+        "type": "nativeName",
+        "value": "مسقط",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-pa",
@@ -2853,7 +5256,26 @@
     },
     "qid": "Q3306",
     "continent": "North America",
-    "sitelinks": 160
+    "sitelinks": 160,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Panama",
+          "ru": "Панама"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1540000,
+        "year": 2026
+      },
+      {
+        "type": "nativeName",
+        "value": "Panamá",
+        "lang": "es"
+      }
+    ]
   },
   {
     "id": "cap-pe",
@@ -2874,7 +5296,21 @@
     },
     "qid": "Q2868",
     "continent": "South America",
-    "sitelinks": 220
+    "sitelinks": 220,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Peru",
+          "ru": "Перу"
+        }
+      },
+      {
+        "type": "population",
+        "value": 9943800,
+        "year": 2022
+      }
+    ]
   },
   {
     "id": "cap-pg",
@@ -2895,7 +5331,26 @@
     },
     "qid": "Q36526",
     "continent": "Oceania",
-    "sitelinks": 155
+    "sitelinks": 155,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Papua New Guinea",
+          "ru": "Папуа — Новая Гвинея"
+        }
+      },
+      {
+        "type": "population",
+        "value": 364125,
+        "year": 2012
+      },
+      {
+        "type": "nativeName",
+        "value": "Pot Mosbi",
+        "lang": "tpi"
+      }
+    ]
   },
   {
     "id": "cap-ph",
@@ -2916,7 +5371,31 @@
     },
     "qid": "Q1461",
     "continent": "Asia",
-    "sitelinks": 210
+    "sitelinks": 210,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Philippines",
+          "ru": "Филиппины"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1902590,
+        "year": 2024
+      },
+      {
+        "type": "nativeName",
+        "value": "City of Manila",
+        "lang": "en"
+      },
+      {
+        "type": "nativeName",
+        "value": "Lungsod ng Maynila",
+        "lang": "tl"
+      }
+    ]
   },
   {
     "id": "cap-pk",
@@ -2937,7 +5416,26 @@
     },
     "qid": "Q1362",
     "continent": "Asia",
-    "sitelinks": 197
+    "sitelinks": 197,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Pakistan",
+          "ru": "Пакистан"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1365000,
+        "year": 2017
+      },
+      {
+        "type": "nativeName",
+        "value": "اسلام آباد",
+        "lang": "ur"
+      }
+    ]
   },
   {
     "id": "cap-pl",
@@ -2958,7 +5456,26 @@
     },
     "qid": "Q270",
     "continent": "Europe",
-    "sitelinks": 289
+    "sitelinks": 289,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Poland",
+          "ru": "Польша"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1862402,
+        "year": 2024
+      },
+      {
+        "type": "nativeName",
+        "value": "Warszawa",
+        "lang": "pl"
+      }
+    ]
   },
   {
     "id": "cap-ps",
@@ -2979,7 +5496,31 @@
     },
     "qid": "Q158119",
     "continent": "Asia",
-    "sitelinks": 130
+    "sitelinks": 130,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Palestine",
+          "ru": "Палестина"
+        }
+      },
+      {
+        "type": "population",
+        "value": 43880,
+        "year": 2024
+      },
+      {
+        "type": "nativeName",
+        "value": "רמאללה",
+        "lang": "he"
+      },
+      {
+        "type": "nativeName",
+        "value": "رام الله",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-pt",
@@ -3000,7 +5541,26 @@
     },
     "qid": "Q597",
     "continent": "Europe",
-    "sitelinks": 267
+    "sitelinks": 267,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Portugal",
+          "ru": "Португалия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 545796,
+        "year": 2021
+      },
+      {
+        "type": "nativeName",
+        "value": "Lisboa",
+        "lang": "pt"
+      }
+    ]
   },
   {
     "id": "cap-pw",
@@ -3021,7 +5581,16 @@
     },
     "qid": "Q515229",
     "continent": "Oceania",
-    "sitelinks": 89
+    "sitelinks": 89,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Palau",
+          "ru": "Палау"
+        }
+      }
+    ]
   },
   {
     "id": "cap-py",
@@ -3042,7 +5611,26 @@
     },
     "qid": "Q2933",
     "continent": "South America",
-    "sitelinks": 177
+    "sitelinks": 177,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Paraguay",
+          "ru": "Парагвай"
+        }
+      },
+      {
+        "type": "population",
+        "value": 462241,
+        "year": 2022
+      },
+      {
+        "type": "nativeName",
+        "value": "Nuestra Señora Santa María de la Asunción",
+        "lang": "es"
+      }
+    ]
   },
   {
     "id": "cap-qa",
@@ -3063,7 +5651,26 @@
     },
     "qid": "Q3861",
     "continent": "Asia",
-    "sitelinks": 189
+    "sitelinks": 189,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Qatar",
+          "ru": "Катар"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1312947,
+        "year": 2020
+      },
+      {
+        "type": "nativeName",
+        "value": "الدوحة",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-ro",
@@ -3084,7 +5691,26 @@
     },
     "qid": "Q19660",
     "continent": "Europe",
-    "sitelinks": 238
+    "sitelinks": 238,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Romania",
+          "ru": "Румыния"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2067000,
+        "year": 2021
+      },
+      {
+        "type": "nativeName",
+        "value": "București",
+        "lang": "ro"
+      }
+    ]
   },
   {
     "id": "cap-rs",
@@ -3105,7 +5731,31 @@
     },
     "qid": "Q3711",
     "continent": "Europe",
-    "sitelinks": 230
+    "sitelinks": 230,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Serbia",
+          "ru": "Сербия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1378682,
+        "year": 2022
+      },
+      {
+        "type": "nativeName",
+        "value": "Београд",
+        "lang": "sr-cyrl"
+      },
+      {
+        "type": "nativeName",
+        "value": "Beograd",
+        "lang": "sr-latn"
+      }
+    ]
   },
   {
     "id": "cap-ru",
@@ -3126,7 +5776,21 @@
     },
     "qid": "Q649",
     "continent": "Europe",
-    "sitelinks": 339
+    "sitelinks": 339,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 13274285,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-rw",
@@ -3147,7 +5811,21 @@
     },
     "qid": "Q3859",
     "continent": "Africa",
-    "sitelinks": 165
+    "sitelinks": 165,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Rwanda",
+          "ru": "Руанда"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1745555,
+        "year": 2022
+      }
+    ]
   },
   {
     "id": "cap-sa",
@@ -3168,7 +5846,26 @@
     },
     "qid": "Q3692",
     "continent": "Asia",
-    "sitelinks": 197
+    "sitelinks": 197,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Saudi Arabia",
+          "ru": "Саудовская Аравия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 7676655,
+        "year": 2022
+      },
+      {
+        "type": "nativeName",
+        "value": "الرياض",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-sb",
@@ -3189,7 +5886,21 @@
     },
     "qid": "Q40921",
     "continent": "Oceania",
-    "sitelinks": 130
+    "sitelinks": 130,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Solomon Islands",
+          "ru": "Соломоновы Острова"
+        }
+      },
+      {
+        "type": "population",
+        "value": 92344,
+        "year": 2017
+      }
+    ]
   },
   {
     "id": "cap-sc",
@@ -3210,7 +5921,21 @@
     },
     "qid": "Q3940",
     "continent": "Africa",
-    "sitelinks": 147
+    "sitelinks": 147,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Seychelles",
+          "ru": "Сейшельские Острова"
+        }
+      },
+      {
+        "type": "population",
+        "value": 26450,
+        "year": 2014
+      }
+    ]
   },
   {
     "id": "cap-sd",
@@ -3231,7 +5956,26 @@
     },
     "qid": "Q1963",
     "continent": "Africa",
-    "sitelinks": 186
+    "sitelinks": 186,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Sudan",
+          "ru": "Судан"
+        }
+      },
+      {
+        "type": "population",
+        "value": 6527500,
+        "year": 2018
+      },
+      {
+        "type": "nativeName",
+        "value": "الخرطوم",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-se",
@@ -3252,7 +5996,21 @@
     },
     "qid": "Q1754",
     "continent": "Europe",
-    "sitelinks": 279
+    "sitelinks": 279,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Sweden",
+          "ru": "Швеция"
+        }
+      },
+      {
+        "type": "population",
+        "value": 984748,
+        "year": 2022
+      }
+    ]
   },
   {
     "id": "cap-sg",
@@ -3273,7 +6031,41 @@
     },
     "qid": "Q334",
     "continent": "Asia",
-    "sitelinks": 333
+    "sitelinks": 333,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Singapore",
+          "ru": "Сингапур"
+        }
+      },
+      {
+        "type": "population",
+        "value": 5888926,
+        "year": 2021
+      },
+      {
+        "type": "nativeName",
+        "value": "Republic of Singapore",
+        "lang": "en"
+      },
+      {
+        "type": "nativeName",
+        "value": "Republik Singapura",
+        "lang": "ms"
+      },
+      {
+        "type": "nativeName",
+        "value": "சிங்கப்பூர் குடியரசு",
+        "lang": "ta"
+      },
+      {
+        "type": "nativeName",
+        "value": "新加坡共和国",
+        "lang": "zh"
+      }
+    ]
   },
   {
     "id": "cap-si",
@@ -3294,7 +6086,21 @@
     },
     "qid": "Q437",
     "continent": "Europe",
-    "sitelinks": 206
+    "sitelinks": 206,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Slovenia",
+          "ru": "Словения"
+        }
+      },
+      {
+        "type": "population",
+        "value": 286745,
+        "year": 2022
+      }
+    ]
   },
   {
     "id": "cap-sk",
@@ -3315,7 +6121,21 @@
     },
     "qid": "Q1780",
     "continent": "Europe",
-    "sitelinks": 226
+    "sitelinks": 226,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Slovakia",
+          "ru": "Словакия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 480902,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-sl",
@@ -3336,7 +6156,21 @@
     },
     "qid": "Q3780",
     "continent": "Africa",
-    "sitelinks": 157
+    "sitelinks": 157,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Sierra Leone",
+          "ru": "Сьерра-Леоне"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1055964,
+        "year": 2015
+      }
+    ]
   },
   {
     "id": "cap-sm",
@@ -3357,7 +6191,26 @@
     },
     "qid": "Q1848",
     "continent": "Europe",
-    "sitelinks": 143
+    "sitelinks": 143,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "San Marino",
+          "ru": "Сан-Марино"
+        }
+      },
+      {
+        "type": "population",
+        "value": 4429,
+        "year": 2020
+      },
+      {
+        "type": "nativeName",
+        "value": "Città di San Marino",
+        "lang": "it"
+      }
+    ]
   },
   {
     "id": "cap-sn",
@@ -3378,7 +6231,31 @@
     },
     "qid": "Q3718",
     "continent": "Africa",
-    "sitelinks": 177
+    "sitelinks": 177,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Senegal",
+          "ru": "Сенегал"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1438725,
+        "year": 2021
+      },
+      {
+        "type": "nativeName",
+        "value": "Ville de Dakar",
+        "lang": "fr"
+      },
+      {
+        "type": "nativeName",
+        "value": "Ndakaaru",
+        "lang": "wo"
+      }
+    ]
   },
   {
     "id": "cap-so",
@@ -3399,7 +6276,26 @@
     },
     "qid": "Q2449",
     "continent": "Africa",
-    "sitelinks": 172
+    "sitelinks": 172,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Somalia",
+          "ru": "Сомали"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2330708,
+        "year": 2019
+      },
+      {
+        "type": "nativeName",
+        "value": "مقديشو",
+        "lang": "so"
+      }
+    ]
   },
   {
     "id": "cap-sr",
@@ -3420,7 +6316,21 @@
     },
     "qid": "Q3001",
     "continent": "South America",
-    "sitelinks": 161
+    "sitelinks": 161,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Suriname",
+          "ru": "Суринам"
+        }
+      },
+      {
+        "type": "population",
+        "value": 242946,
+        "year": 2019
+      }
+    ]
   },
   {
     "id": "cap-ss",
@@ -3441,7 +6351,21 @@
     },
     "qid": "Q1947",
     "continent": "Africa",
-    "sitelinks": 153
+    "sitelinks": 153,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "South Sudan",
+          "ru": "Южный Судан"
+        }
+      },
+      {
+        "type": "population",
+        "value": 525953,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-st",
@@ -3462,7 +6386,21 @@
     },
     "qid": "Q3932",
     "continent": "Africa",
-    "sitelinks": 141
+    "sitelinks": 141,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "São Tomé and Príncipe",
+          "ru": "Сан-Томе и Принсипи"
+        }
+      },
+      {
+        "type": "population",
+        "value": 71868,
+        "year": 2015
+      }
+    ]
   },
   {
     "id": "cap-sv",
@@ -3483,7 +6421,21 @@
     },
     "qid": "Q3110",
     "continent": "North America",
-    "sitelinks": 151
+    "sitelinks": 151,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "El Salvador",
+          "ru": "Сальвадор"
+        }
+      },
+      {
+        "type": "population",
+        "value": 415346,
+        "year": 2024
+      }
+    ]
   },
   {
     "id": "cap-sy",
@@ -3504,7 +6456,26 @@
     },
     "qid": "Q3766",
     "continent": "Asia",
-    "sitelinks": 243
+    "sitelinks": 243,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Syria",
+          "ru": "Сирия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2685360,
+        "year": 2024
+      },
+      {
+        "type": "nativeName",
+        "value": "دمشق",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-sz",
@@ -3525,7 +6496,21 @@
     },
     "qid": "Q3904",
     "continent": "Africa",
-    "sitelinks": 144
+    "sitelinks": 144,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Eswatini",
+          "ru": "Эсватини"
+        }
+      },
+      {
+        "type": "population",
+        "value": 76218,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-td",
@@ -3546,7 +6531,31 @@
     },
     "qid": "Q3659",
     "continent": "Africa",
-    "sitelinks": 166
+    "sitelinks": 166,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Chad",
+          "ru": "Чад"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1092066,
+        "year": 2012
+      },
+      {
+        "type": "nativeName",
+        "value": "N’Djaména",
+        "lang": "fr"
+      },
+      {
+        "type": "nativeName",
+        "value": "انجمينا",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-tg",
@@ -3567,7 +6576,21 @@
     },
     "qid": "Q3792",
     "continent": "Africa",
-    "sitelinks": 165
+    "sitelinks": 165,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Togo",
+          "ru": "Того"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2188376,
+        "year": 2023
+      }
+    ]
   },
   {
     "id": "cap-th",
@@ -3588,7 +6611,26 @@
     },
     "qid": "Q1861",
     "continent": "Asia",
-    "sitelinks": 265
+    "sitelinks": 265,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Thailand",
+          "ru": "Таиланд"
+        }
+      },
+      {
+        "type": "population",
+        "value": 8280925,
+        "year": 2018
+      },
+      {
+        "type": "nativeName",
+        "value": "กรุงเทพมหานคร",
+        "lang": "th"
+      }
+    ]
   },
   {
     "id": "cap-tj",
@@ -3609,7 +6651,26 @@
     },
     "qid": "Q9365",
     "continent": "Asia",
-    "sitelinks": 179
+    "sitelinks": 179,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Tajikistan",
+          "ru": "Таджикистан"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1201800,
+        "year": 2022
+      },
+      {
+        "type": "nativeName",
+        "value": "دوشنبه",
+        "lang": "fa"
+      }
+    ]
   },
   {
     "id": "cap-tl",
@@ -3630,7 +6691,26 @@
     },
     "qid": "Q9310",
     "continent": "Asia",
-    "sitelinks": 160
+    "sitelinks": 160,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Timor-Leste",
+          "ru": "Восточный Тимор"
+        }
+      },
+      {
+        "type": "population",
+        "value": 222323,
+        "year": 2015
+      },
+      {
+        "type": "nativeName",
+        "value": "Díli",
+        "lang": "pt"
+      }
+    ]
   },
   {
     "id": "cap-tm",
@@ -3651,7 +6731,26 @@
     },
     "qid": "Q23438",
     "continent": "Asia",
-    "sitelinks": 189
+    "sitelinks": 189,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Turkmenistan",
+          "ru": "Туркменистан"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1030063,
+        "year": 2022
+      },
+      {
+        "type": "nativeName",
+        "value": "Aşgabat",
+        "lang": "tk"
+      }
+    ]
   },
   {
     "id": "cap-tn",
@@ -3672,7 +6771,26 @@
     },
     "qid": "Q3572",
     "continent": "Africa",
-    "sitelinks": 184
+    "sitelinks": 184,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Tunisia",
+          "ru": "Тунис"
+        }
+      },
+      {
+        "type": "population",
+        "value": 693486,
+        "year": 2022
+      },
+      {
+        "type": "nativeName",
+        "value": "تونس",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-to",
@@ -3693,7 +6811,21 @@
     },
     "qid": "Q38834",
     "continent": "Oceania",
-    "sitelinks": 126
+    "sitelinks": 126,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Tonga",
+          "ru": "Тонга"
+        }
+      },
+      {
+        "type": "population",
+        "value": 24571,
+        "year": 2016
+      }
+    ]
   },
   {
     "id": "cap-tr",
@@ -3714,7 +6846,21 @@
     },
     "qid": "Q3640",
     "continent": "Europe",
-    "sitelinks": 245
+    "sitelinks": 245,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Turkey",
+          "ru": "Турция"
+        }
+      },
+      {
+        "type": "population",
+        "value": 5803482,
+        "year": 2023
+      }
+    ]
   },
   {
     "id": "cap-tt",
@@ -3735,7 +6881,21 @@
     },
     "qid": "Q39178",
     "continent": "North America",
-    "sitelinks": 140
+    "sitelinks": 140,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Trinidad and Tobago",
+          "ru": "Тринидад и Тобаго"
+        }
+      },
+      {
+        "type": "population",
+        "value": 49031,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-tv",
@@ -3756,7 +6916,21 @@
     },
     "qid": "Q34126",
     "continent": "Oceania",
-    "sitelinks": 125
+    "sitelinks": 125,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Tuvalu",
+          "ru": "Тувалу"
+        }
+      },
+      {
+        "type": "population",
+        "value": 6025,
+        "year": 2012
+      }
+    ]
   },
   {
     "id": "cap-tz",
@@ -3777,7 +6951,21 @@
     },
     "qid": "Q3866",
     "continent": "Africa",
-    "sitelinks": 159
+    "sitelinks": 159,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Tanzania",
+          "ru": "Танзания"
+        }
+      },
+      {
+        "type": "population",
+        "value": 213636,
+        "year": 2020
+      }
+    ]
   },
   {
     "id": "cap-ua",
@@ -3798,7 +6986,26 @@
     },
     "qid": "Q1899",
     "continent": "Europe",
-    "sitelinks": 277
+    "sitelinks": 277,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Ukraine",
+          "ru": "Украина"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2967360,
+        "year": 2022
+      },
+      {
+        "type": "nativeName",
+        "value": "Київ",
+        "lang": "uk"
+      }
+    ]
   },
   {
     "id": "cap-ug",
@@ -3819,7 +7026,21 @@
     },
     "qid": "Q3894",
     "continent": "Africa",
-    "sitelinks": 184
+    "sitelinks": 184,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Uganda",
+          "ru": "Уганда"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1797722,
+        "year": 2024
+      }
+    ]
   },
   {
     "id": "cap-us",
@@ -3840,7 +7061,26 @@
     },
     "qid": "Q61",
     "continent": "North America",
-    "sitelinks": 299
+    "sitelinks": 299,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      },
+      {
+        "type": "population",
+        "value": 802178,
+        "year": 2020
+      },
+      {
+        "type": "nativeName",
+        "value": "Washington",
+        "lang": "en"
+      }
+    ]
   },
   {
     "id": "cap-uy",
@@ -3861,7 +7101,26 @@
     },
     "qid": "Q1335",
     "continent": "South America",
-    "sitelinks": 206
+    "sitelinks": 206,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Uruguay",
+          "ru": "Уругвай"
+        }
+      },
+      {
+        "type": "population",
+        "value": 1344839,
+        "year": 2023
+      },
+      {
+        "type": "nativeName",
+        "value": "San Felipe y Santiago de Montevideo",
+        "lang": "es"
+      }
+    ]
   },
   {
     "id": "cap-uz",
@@ -3882,7 +7141,31 @@
     },
     "qid": "Q269",
     "continent": "Asia",
-    "sitelinks": 195
+    "sitelinks": 195,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Uzbekistan",
+          "ru": "Узбекистан"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2956384,
+        "year": 2023
+      },
+      {
+        "type": "nativeName",
+        "value": "Тошкент",
+        "lang": "uz-cyrl"
+      },
+      {
+        "type": "nativeName",
+        "value": "Toshkent",
+        "lang": "uz-latn"
+      }
+    ]
   },
   {
     "id": "cap-va",
@@ -3903,7 +7186,26 @@
     },
     "qid": "Q237",
     "continent": "Europe",
-    "sitelinks": 345
+    "sitelinks": 345,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Vatican City",
+          "ru": "Ватикан"
+        }
+      },
+      {
+        "type": "population",
+        "value": 949,
+        "year": 2024
+      },
+      {
+        "type": "nativeName",
+        "value": "Civitas Vaticana",
+        "lang": "la"
+      }
+    ]
   },
   {
     "id": "cap-vc",
@@ -3924,7 +7226,21 @@
     },
     "qid": "Q41474",
     "continent": "North America",
-    "sitelinks": 120
+    "sitelinks": 120,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Saint Vincent and the Grenadines",
+          "ru": "Сент-Винсент и Гренадины"
+        }
+      },
+      {
+        "type": "population",
+        "value": 24518,
+        "year": 2025
+      }
+    ]
   },
   {
     "id": "cap-ve",
@@ -3945,7 +7261,21 @@
     },
     "qid": "Q1533",
     "continent": "South America",
-    "sitelinks": 216
+    "sitelinks": 216,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Venezuela",
+          "ru": "Венесуэла"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2245744,
+        "year": 2017
+      }
+    ]
   },
   {
     "id": "cap-vn",
@@ -3966,7 +7296,26 @@
     },
     "qid": "Q1858",
     "continent": "Asia",
-    "sitelinks": 203
+    "sitelinks": 203,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Vietnam",
+          "ru": "Вьетнам"
+        }
+      },
+      {
+        "type": "population",
+        "value": 8717600,
+        "year": 2024
+      },
+      {
+        "type": "nativeName",
+        "value": "Hà Nội",
+        "lang": "vi"
+      }
+    ]
   },
   {
     "id": "cap-vu",
@@ -3987,7 +7336,21 @@
     },
     "qid": "Q37806",
     "continent": "Oceania",
-    "sitelinks": 137
+    "sitelinks": 137,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Vanuatu",
+          "ru": "Вануату"
+        }
+      },
+      {
+        "type": "population",
+        "value": 51437,
+        "year": 2020
+      }
+    ]
   },
   {
     "id": "cap-ws",
@@ -4008,7 +7371,21 @@
     },
     "qid": "Q36260",
     "continent": "Oceania",
-    "sitelinks": 143
+    "sitelinks": 143,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Samoa",
+          "ru": "Самоа"
+        }
+      },
+      {
+        "type": "population",
+        "value": 37708,
+        "year": 2006
+      }
+    ]
   },
   {
     "id": "cap-ye",
@@ -4029,7 +7406,26 @@
     },
     "qid": "Q2471",
     "continent": "Asia",
-    "sitelinks": 173
+    "sitelinks": 173,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Yemen",
+          "ru": "Йемен"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2957000,
+        "year": 2015
+      },
+      {
+        "type": "nativeName",
+        "value": "صنعاء",
+        "lang": "ar"
+      }
+    ]
   },
   {
     "id": "cap-za",
@@ -4050,7 +7446,21 @@
     },
     "qid": "Q3926",
     "continent": "Africa",
-    "sitelinks": 194
+    "sitelinks": 194,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "South Africa",
+          "ru": "ЮАР"
+        }
+      },
+      {
+        "type": "population",
+        "value": 741651,
+        "year": 2011
+      }
+    ]
   },
   {
     "id": "cap-zm",
@@ -4071,7 +7481,21 @@
     },
     "qid": "Q3881",
     "continent": "Africa",
-    "sitelinks": 166
+    "sitelinks": 166,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Zambia",
+          "ru": "Замбия"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2467563,
+        "year": 2022
+      }
+    ]
   },
   {
     "id": "cap-zw",
@@ -4092,6 +7516,20 @@
     },
     "qid": "Q3921",
     "continent": "Africa",
-    "sitelinks": 175
+    "sitelinks": 175,
+    "facts": [
+      {
+        "type": "country",
+        "value": {
+          "en": "Zimbabwe",
+          "ru": "Зимбабве"
+        }
+      },
+      {
+        "type": "population",
+        "value": 2150000,
+        "year": 2012
+      }
+    ]
   }
 ]
