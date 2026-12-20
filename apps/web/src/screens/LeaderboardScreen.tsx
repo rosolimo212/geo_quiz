@@ -17,6 +17,7 @@ import { localGameClient } from '../services/local-game-client.js';
 export interface LeaderboardScreenProps {
   dict: I18nDictionary;
   locale?: Locale;
+  playerId: string;
   onBackToMenu: () => void;
 }
 
@@ -37,6 +38,7 @@ function getThemeLabel(configId: string, locale: Locale): string {
 export function LeaderboardScreen({
   dict,
   locale = 'en',
+  playerId,
   onBackToMenu,
 }: LeaderboardScreenProps) {
   const [themeFilter, setThemeFilter] = useState<ThemeFilter>('all');
@@ -155,10 +157,21 @@ export function LeaderboardScreen({
             <tbody>
               {entries.map((entry, idx) => {
                 const pct = computeScorePercentage(entry.total, entry.maxPossible);
+                const isSelf = entry.playerId === playerId;
                 return (
-                  <tr key={entry.id} data-testid={`lb-row-${idx}`}>
+                  <tr
+                    key={entry.id}
+                    data-testid={`lb-row-${idx}`}
+                    className={isSelf ? 'is-self' : undefined}
+                    data-self={isSelf ? 'true' : undefined}
+                  >
                     <td style={{ fontWeight: 700 }}>{idx + 1}</td>
-                    <td>{entry.nickname}</td>
+                    <td>
+                      {entry.nickname}
+                      {isSelf ? (
+                        <span className="leaderboard-you-badge">{dict.leaderboard.youBadge}</span>
+                      ) : null}
+                    </td>
                     <td>{getThemeLabel(entry.configId, locale)}</td>
                     <td>{getDifficultyLabel(dict, entry.difficulty)}</td>
                     <td

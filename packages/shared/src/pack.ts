@@ -273,6 +273,8 @@ export const PackConfigSchema = z
     allowOcean: z.boolean().default(false),
     // false — в вопросе нет страны, если у цели нет своей подсказки (стадионы, D38)
     countryHint: z.boolean().default(true),
+    // false — в вопросе нет подсказки вообще: ни города, ни страны (достопримечательности, D45)
+    placeHint: z.boolean().default(true),
     // Откуда берутся факты
     source: PackSourceSchema,
     // Как строится id цели: prefix + qid (q649) или prefix + countryCode (ru).
@@ -708,7 +710,9 @@ export function compilePack(pack: PackConfig, rows: readonly WikidataRow[]): Com
     let facts = withCountryFact(t.facts ?? [], t.countryName);
     if (t.kind === 'landmark') facts = sanitizeLandmarkFacts(facts);
     t.facts = orderFacts(facts);
-    if (pack.countryHint === false) {
+    if (pack.placeHint === false) {
+      delete t.hint;
+    } else if (pack.countryHint === false) {
       const hint = stripCountryFromHint(t.hint, t.countryName);
       if (hint) t.hint = hint;
       else delete t.hint;
@@ -765,6 +769,7 @@ export function compilePack(pack: PackConfig, rows: readonly WikidataRow[]): Com
     order: pack.round.order,
     scoring: pack.scoring,
     countryHint: pack.countryHint,
+    placeHint: pack.placeHint,
   };
   if (pack.round.pauseBetweenQuestionsMs !== undefined) {
     config.pauseBetweenQuestionsMs = pack.round.pauseBetweenQuestionsMs;

@@ -60,6 +60,8 @@ describe('GeoDarts Web App — экраны, настройки, раунд и �
     expect(screen.getByText('GeoDarts')).toBeTruthy();
     expect(screen.getByTestId('btn-quick-play').textContent).toBe('Quick Play');
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    expect(screen.getByTestId('menu-greeting').textContent).toContain(loadSettings().nickname);
+    expect(screen.getByTestId('menu-change-name')).toBeTruthy();
 
     // Проверка глобального хука инвариантов на старте
     expect(window.__geo).toBeDefined();
@@ -68,6 +70,7 @@ describe('GeoDarts Web App — экраны, настройки, раунд и �
     // Переключаем язык EN → RU
     fireEvent.click(screen.getByTestId('lang-toggle'));
     expect(screen.getByTestId('btn-quick-play').textContent).toBe('Быстрая игра');
+    expect(screen.getByTestId('menu-greeting').textContent).toMatch(/^Привет,/);
     expect(loadSettings().locale).toBe('ru');
     expect(document.documentElement.lang).toBe('ru');
 
@@ -221,6 +224,21 @@ describe('GeoDarts Web App — экраны, настройки, раунд и �
     });
 
     expect(window.__geo!.invariants()).toEqual({ ok: true, violations: [] });
+
+    // Строка текущего игрока в таблице лидеров выделена (D46)
+    const selfRows = screen.getByTestId('leaderboard-table').querySelectorAll('tr.is-self');
+    expect(selfRows.length).toBeGreaterThan(0);
+  });
+
+  it('меняет имя с главной страницы и показывает новое приветствие (D47)', () => {
+    render(<App />);
+    fireEvent.click(screen.getByTestId('lang-toggle'));
+    fireEvent.click(screen.getByTestId('menu-change-name'));
+    const input = screen.getByTestId('menu-nickname-input') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: 'Капибара' } });
+    fireEvent.click(screen.getByTestId('menu-nickname-save'));
+    expect(loadSettings().nickname).toBe('Капибара');
+    expect(screen.getByTestId('menu-greeting').textContent).toBe('Привет, Капибара');
   });
 
   it('позволяет выбрать сложность на экране ChooseTheme и открыть PvP-заглушку', async () => {

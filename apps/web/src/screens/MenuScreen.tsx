@@ -1,14 +1,18 @@
 // Главный экран меню (MenuScreen).
 // Все пользовательские строки берутся из словаря i18n (D8).
+// Приветствие и смена имени — D47.
 
 import type { I18nDictionary } from '@geo/content';
 import type { UserSettings } from '@geo/shared';
+import { useEffect, useState } from 'react';
+import { formatText } from '../i18n-format.js';
 
 export interface MenuScreenProps {
   dict: I18nDictionary;
   settings: UserSettings;
   onToggleLocale: () => void;
   onToggleTheme: () => void;
+  onChangeNickname: (nickname: string) => void;
   onQuickPlay: () => void;
   onChooseTheme: () => void;
   onOpenLeaderboard: () => void;
@@ -21,6 +25,7 @@ export function MenuScreen({
   settings,
   onToggleLocale,
   onToggleTheme,
+  onChangeNickname,
   onQuickPlay,
   onChooseTheme,
   onOpenLeaderboard,
@@ -31,11 +36,66 @@ export function MenuScreen({
     settings.locale === 'ru' ? dict.settings.languageRu : dict.settings.languageEn;
   const currentThemeLabel =
     settings.theme === 'dark' ? dict.settings.themeDark : dict.settings.themeLight;
+  const [editingName, setEditingName] = useState(false);
+  const [nicknameDraft, setNicknameDraft] = useState(settings.nickname);
+
+  useEffect(() => {
+    setNicknameDraft(settings.nickname);
+  }, [settings.nickname]);
+
+  const greeting = formatText(dict.menu.hello, { name: settings.nickname });
+
+  const saveNickname = () => {
+    onChangeNickname(nicknameDraft);
+    setEditingName(false);
+  };
 
   return (
     <main data-testid="screen-menu" className="screen-container menu-screen">
       <header className="top-bar">
-        <div className="game-progress-badge">{settings.nickname}</div>
+        <div className="menu-identity">
+          {editingName ? (
+            <form
+              className="menu-name-form"
+              onSubmit={(event) => {
+                event.preventDefault();
+                saveNickname();
+              }}
+            >
+              <input
+                data-testid="menu-nickname-input"
+                type="text"
+                className="settings-input menu-nickname-input"
+                value={nicknameDraft}
+                placeholder={dict.settings.nicknamePlaceholder}
+                maxLength={32}
+                autoFocus
+                onChange={(event) => setNicknameDraft(event.target.value)}
+              />
+              <button
+                type="submit"
+                data-testid="menu-nickname-save"
+                className="btn btn-sm btn-primary"
+              >
+                {dict.menu.saveName}
+              </button>
+            </form>
+          ) : (
+            <>
+              <div data-testid="menu-greeting" className="menu-greeting">
+                {greeting}
+              </div>
+              <button
+                type="button"
+                data-testid="menu-change-name"
+                className="btn btn-sm"
+                onClick={() => setEditingName(true)}
+              >
+                {dict.menu.changeName}
+              </button>
+            </>
+          )}
+        </div>
         <div className="top-bar-actions">
           <button
             type="button"

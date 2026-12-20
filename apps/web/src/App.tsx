@@ -182,6 +182,7 @@ export function App() {
           settings={settings}
           onToggleLocale={handleToggleLocale}
           onToggleTheme={handleToggleTheme}
+          onChangeNickname={(nickname) => handleUpdateSettings({ nickname })}
           onQuickPlay={handleQuickPlay}
           onChooseTheme={() => setScreen('choose-theme')}
           onOpenLeaderboard={() => setScreen('leaderboard')}
@@ -234,6 +235,7 @@ export function App() {
         <LeaderboardScreen
           dict={dict}
           locale={settings.locale}
+          playerId={settings.playerId}
           onBackToMenu={() => setScreen('menu')}
         />
       )}

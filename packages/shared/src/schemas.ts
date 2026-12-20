@@ -116,6 +116,7 @@ export const RoundConfigSchema = z.object({
   order: z.enum(['random', 'fixed']),
   scoring: ScoringParamsSchema,
   countryHint: z.boolean().optional(),
+  placeHint: z.boolean().optional(),
 });
 
 export const AnswerSchema = z.object({

@@ -5,6 +5,9 @@
     "tagline": "Tap where it is on a borderless map — closer and faster scores more"
   },
   "menu": {
+    "hello": "Hello, {name}",
+    "changeName": "Change name",
+    "saveName": "Save",
     "quickPlay": "Quick Play",
     "chooseTheme": "Choose Theme",
     "leaderboard": "Leaderboard",
@@ -114,6 +117,7 @@
     "colDate": "Date",
     "localBadge": "Local",
     "emptyState": "No results yet. Play your first round to appear on the leaderboard!",
+    "youBadge": "You",
     "backToMenu": "Main Menu"
   },
   "settings": {

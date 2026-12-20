@@ -252,30 +252,21 @@ describe('Паки: без товарных знаков в названиях �
 describe('Пак europe-landmarks: правда о достопримечательностях', () => {
   const targets = getPackTargets('europe-landmarks');
 
-  it('около 100 объектов, в вопросе нет страны: город или без подсказки (D40)', () => {
+  it('около 100 объектов, в вопросе нет ни города, ни страны (D45)', () => {
     expect(targets.length).toBeGreaterThanOrEqual(60);
     expect(targets.length).toBeLessThanOrEqual(100);
-    const plan = createRoundPlan(getRoundConfig('europe-landmarks'), targets, 'landmark-no-country');
+    const plan = createRoundPlan(getRoundConfig('europe-landmarks'), targets, 'landmark-no-place');
     for (const t of targets) {
-      if (t.hint) {
-        expect(t.hint.en, t.id).not.toBe(t.countryName.en);
-        expect(t.hint.en.toLowerCase(), t.id).not.toContain(t.countryName.en.toLowerCase());
-        if (t.hint.ru && t.countryName.ru) {
-          expect(t.hint.ru.toLowerCase(), t.id).not.toContain(t.countryName.ru.toLowerCase());
-        }
-      }
+      expect(t.hint, t.id).toBeUndefined();
       const countryFact = t.facts?.find((f) => f.type === 'country');
       expect(countryFact, t.id).toBeDefined();
     }
     for (const q of plan.questions) {
-      const target = targets.find((t) => t.id === q.targetId)!;
-      if (q.hint) {
-        expect(q.hint.en.toLowerCase(), q.targetId).not.toContain(target.countryName.en.toLowerCase());
-      }
+      expect(q.hint, q.targetId).toBeUndefined();
     }
-    expect(findTarget('europe-landmarks', 'lm-q12506')?.hint?.en).toBe('Istanbul');
+    expect(findTarget('europe-landmarks', 'lm-q12506')?.hint).toBeUndefined();
     expect(findTarget('europe-landmarks', 'lm-q39671')?.hint).toBeUndefined();
-    expect(findTarget('europe-landmarks', 'lm-q131013')?.hint?.en).toBe('Athens');
+    expect(findTarget('europe-landmarks', 'lm-q131013')?.hint).toBeUndefined();
   });
 
   it('точечные проверки координат и названий', () => {
@@ -286,7 +277,7 @@ describe('Пак europe-landmarks: правда о достопримечате�
     expect(expectNear('europe-landmarks', 'lm-q10285', 41.89, 12.492, 1).name.en).toBe('Colosseum');
     expect(expectNear('europe-landmarks', 'lm-q48435', 41.404, 2.174, 1).name.en).toBe('Sagrada Família');
     expect(expectNear('europe-landmarks', 'lm-q131013', 37.972, 23.726, 1).countryCode).toBe('GR');
-    expect(expectNear('europe-landmarks', 'lm-q12506', 41.008, 28.98, 1).hint?.en).toBe('Istanbul');
+    expect(expectNear('europe-landmarks', 'lm-q12506', 41.008, 28.98, 1).hint).toBeUndefined();
     expect(expectNear('europe-landmarks', 'lm-q41225', 51.5, -0.125, 1).countryCode).toBe('GB');
     expect(expectNear('europe-landmarks', 'lm-q133274', 55.752, 37.618, 1).countryCode).toBe('RU');
     expect(expectNear('europe-landmarks', 'lm-q39671', 51.179, -1.826, 1).hint).toBeUndefined();

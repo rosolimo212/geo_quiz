@@ -12,14 +12,15 @@ description:
   en: Find 100 famous European landmarks — towers, cathedrals, castles, ancient ruins and mountains — on a borderless map of Europe
   ru: Найдите 100 знаменитых достопримечательностей Европы — башни, соборы, замки, древние руины и горы — на карте Европы без границ
 
-# Текст задания над вопросом; в вопросе нет страны (D40): город, если он известен
+# Текст задания над вопросом; в вопросе нет ни города, ни страны (D45)
 task:
   en: Find the landmark
   ru: Найдите достопримечательность
 
 kind: landmark
-# Не показывать страну в вопросе: иначе снова викторина «найди страну»
+# Не показывать страну и город в вопросе: иначе игра слишком облегчается (D45)
 countryHint: false
+placeHint: false
 region: europe
 difficulty: normal
 

@@ -34,6 +34,7 @@
       "minTimeFactor": 0.5
     },
     "countryHint": true,
+    "placeHint": true,
     "pauseBetweenQuestionsMs": 1800
   },
   {
@@ -71,6 +72,7 @@
       "minTimeFactor": 0.5
     },
     "countryHint": true,
+    "placeHint": true,
     "pauseBetweenQuestionsMs": 1800
   },
   {
@@ -108,6 +110,7 @@
       "minTimeFactor": 0.5
     },
     "countryHint": false,
+    "placeHint": true,
     "pauseBetweenQuestionsMs": 1800
   },
   {
@@ -145,6 +148,7 @@
       "minTimeFactor": 0.5
     },
     "countryHint": false,
+    "placeHint": false,
     "pauseBetweenQuestionsMs": 1800
   }
 ]

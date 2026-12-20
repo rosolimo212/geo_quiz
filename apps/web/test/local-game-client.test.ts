@@ -9,17 +9,29 @@ import {
   EVENTS_STORAGE_KEY,
   LEADERBOARD_STORAGE_KEY,
   loadSettings,
+  PLAYER_COOKIE_NAME,
   resetAllLocalData,
   detectDefaultLocale,
   saveSettings,
   SETTINGS_STORAGE_KEY,
 } from '../src/services/settings-store.js';
+
+function clearPlayerCookie(): void {
+  document.cookie = `${PLAYER_COOKIE_NAME}=; Max-Age=0; Path=/`;
+}
+
+function readPlayerCookie(): string {
+  const prefix = `${PLAYER_COOKIE_NAME}=`;
+  const found = document.cookie.split('; ').find((part) => part.startsWith(prefix));
+  return found ? decodeURIComponent(found.slice(prefix.length)) : '';
+}
 import { LocalGameClient, defaultTargetsFor } from '../src/services/local-game-client.js';
 import { pickQuickPlayConfig } from '../src/App.js';
 
 describe('settings-store & LocalGameClient', () => {
   beforeEach(() => {
     localStorage.clear();
+    clearPlayerCookie();
   });
 
   afterEach(() => {
@@ -398,6 +410,19 @@ describe('settings-store & LocalGameClient', () => {
       );
       const migrated = loadSettings();
       expect(migrated.nickname).not.toBe('Player');
+    });
+
+    it('пишет playerId и ник в долгоживущую cookie и восстанавливает их, если localStorage очищен (D47)', () => {
+      const first = loadSettings();
+      saveSettings({ nickname: 'CookieHero' });
+      const cookie = readPlayerCookie();
+      expect(cookie).toContain(first.playerId);
+      expect(cookie).toContain('CookieHero');
+
+      localStorage.removeItem(SETTINGS_STORAGE_KEY);
+      const restored = loadSettings();
+      expect(restored.playerId).toBe(first.playerId);
+      expect(restored.nickname).toBe('CookieHero');
     });
 
     it('в каждом режиме 3 шуточных результата исполнителей в диапазоне 30–50% от максимума', async () => {

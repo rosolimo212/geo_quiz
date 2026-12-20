@@ -1,4 +1,5 @@
-// Хранилище пользовательских настроек в localStorage (D10, D12, D14).
+// Хранилище пользовательских настроек в localStorage (D10, D12, D14)
+// и долгоживущей cookie идентичности игрока (D47).
 // Устойчиво к битому JSON и невалидным полям.
 
 import type {
@@ -14,6 +15,9 @@ export const SETTINGS_STORAGE_KEY = 'geo_quiz_settings_v1';
 export const ACTIVE_ROUNDS_STORAGE_KEY = 'geo_quiz_active_rounds_v1';
 export const LEADERBOARD_STORAGE_KEY = 'geo_quiz_leaderboard_v1';
 export const EVENTS_STORAGE_KEY = 'geo_quiz_events_v1';
+export const PLAYER_COOKIE_NAME = 'geodarts_player';
+// Chrome ограничивает срок cookie 400 днями; при каждом визите срок обновляется.
+export const PLAYER_COOKIE_MAX_AGE_SEC = 400 * 24 * 60 * 60;
 
 const VALID_LOCALES: readonly Locale[] = ['ru', 'en'];
 const VALID_THEMES: readonly ThemeMode[] = ['dark', 'light'];
@@ -169,27 +173,82 @@ function writeSettingsToStorage(settings: UserSettings): void {
   }
 }
 
+interface PlayerCookie {
+  playerId: string;
+  nickname: string;
+}
+
+function readPlayerCookie(): PlayerCookie | null {
+  try {
+    if (typeof document === 'undefined') return null;
+    const prefix = `${PLAYER_COOKIE_NAME}=`;
+    const found = document.cookie.split('; ').find((part) => part.startsWith(prefix));
+    if (!found) return null;
+    const parsed: unknown = JSON.parse(decodeURIComponent(found.slice(prefix.length)));
+    if (!parsed || typeof parsed !== 'object') return null;
+    const obj = parsed as Record<string, unknown>;
+    const playerId = typeof obj.playerId === 'string' ? obj.playerId.trim() : '';
+    const nickname = typeof obj.nickname === 'string' ? obj.nickname.trim() : '';
+    if (!playerId) return null;
+    return { playerId, nickname };
+  } catch {
+    return null;
+  }
+}
+
+function writePlayerCookie(settings: UserSettings): void {
+  try {
+    if (typeof document === 'undefined') return;
+    const payload = encodeURIComponent(
+      JSON.stringify({ playerId: settings.playerId, nickname: settings.nickname }),
+    );
+    const secure =
+      typeof location !== 'undefined' && location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `${PLAYER_COOKIE_NAME}=${payload}; Max-Age=${PLAYER_COOKIE_MAX_AGE_SEC}; Path=/; SameSite=Lax${secure}`;
+  } catch {
+    // Cookie может быть запрещена браузером
+  }
+}
+
+function persistSettings(settings: UserSettings): void {
+  writeSettingsToStorage(settings);
+  writePlayerCookie(settings);
+}
+
+function mergeCookieIdentity(raw: unknown): unknown {
+  const cookie = readPlayerCookie();
+  if (!cookie) return raw;
+  const obj = raw && typeof raw === 'object' ? { ...(raw as Record<string, unknown>) } : {};
+  const storedId = typeof obj.playerId === 'string' ? obj.playerId.trim() : '';
+  const storedNick = typeof obj.nickname === 'string' ? obj.nickname.trim() : '';
+  if (!storedId) obj.playerId = cookie.playerId;
+  if (isPlaceholderNickname(storedNick) && cookie.nickname) obj.nickname = cookie.nickname;
+  return obj;
+}
+
 export function loadSettings(): UserSettings {
   const storage = getStorage();
   if (!storage) {
-    return sanitizeSettings({});
+    const defaults = sanitizeSettings(mergeCookieIdentity({}));
+    persistSettings(defaults);
+    return defaults;
   }
 
   try {
     const raw = storage.getItem(SETTINGS_STORAGE_KEY);
     if (!raw) {
-      const defaults = sanitizeSettings({});
-      writeSettingsToStorage(defaults);
+      const defaults = sanitizeSettings(mergeCookieIdentity({}));
+      persistSettings(defaults);
       return defaults;
     }
 
     const parsed: unknown = JSON.parse(raw);
-    const sanitized = sanitizeSettings(parsed);
-    writeSettingsToStorage(sanitized);
+    const sanitized = sanitizeSettings(mergeCookieIdentity(parsed));
+    persistSettings(sanitized);
     return sanitized;
   } catch {
-    const defaults = sanitizeSettings({});
-    writeSettingsToStorage(defaults);
+    const defaults = sanitizeSettings(mergeCookieIdentity({}));
+    persistSettings(defaults);
     return defaults;
   }
 }
@@ -204,19 +263,27 @@ export function saveSettings(patch: Partial<UserSettings>): UserSettings {
       : current.mapStyle,
   };
   const next = sanitizeSettings(merged, current.playerId);
-  writeSettingsToStorage(next);
+  persistSettings(next);
   return next;
 }
 
 export function resetAllLocalData(): void {
   const storage = getStorage();
-  if (!storage) return;
+  if (storage) {
+    try {
+      storage.removeItem(SETTINGS_STORAGE_KEY);
+      storage.removeItem(ACTIVE_ROUNDS_STORAGE_KEY);
+      storage.removeItem(LEADERBOARD_STORAGE_KEY);
+      storage.removeItem(EVENTS_STORAGE_KEY);
+    } catch {
+      // Игнорируем ошибки очистки
+    }
+  }
   try {
-    storage.removeItem(SETTINGS_STORAGE_KEY);
-    storage.removeItem(ACTIVE_ROUNDS_STORAGE_KEY);
-    storage.removeItem(LEADERBOARD_STORAGE_KEY);
-    storage.removeItem(EVENTS_STORAGE_KEY);
+    if (typeof document !== 'undefined') {
+      document.cookie = `${PLAYER_COOKIE_NAME}=; Max-Age=0; Path=/`;
+    }
   } catch {
-    // Игнорируем ошибки очистки
+    // Игнорируем ошибки очистки cookie
   }
 }

@@ -15,6 +15,9 @@ import type {
 } from './types.js';
 
 function questionHint(target: Target, config: RoundConfig): LocalizedText | undefined {
+  if (config.placeHint === false) {
+    return undefined;
+  }
   if (config.countryHint === false) {
     return stripCountryFromHint(target.hint, target.countryName);
   }

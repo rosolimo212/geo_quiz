@@ -224,6 +224,36 @@ body {
   justify-content: space-between;
 }
 
+.menu-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.menu-greeting {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-name-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.menu-nickname-input {
+  width: min(180px, 42vw);
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
 .menu-hero {
   text-align: center;
   padding: 4px 0;
@@ -1007,6 +1037,22 @@ body {
 .leaderboard-table th {
   color: var(--text-secondary);
   font-weight: 600;
+}
+
+.leaderboard-table tr.is-self td {
+  background-color: color-mix(in srgb, var(--accent-primary) 18%, transparent);
+  font-weight: 600;
+}
+
+.leaderboard-you-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--bg-primary);
+  background-color: var(--accent-primary);
 }
 
 /* Экран настроек */

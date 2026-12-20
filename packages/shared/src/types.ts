@@ -92,6 +92,8 @@ export interface RoundConfig {
   scoring: ScoringParams;
   // false — не подставлять страну, если у цели нет своей подсказки (стадионы, D38)
   countryHint?: boolean;
+  // false — в вопросе нет подсказки: ни города, ни страны (достопримечательности, D45)
+  placeHint?: boolean;
 }
 
 export interface Question {

@@ -167,6 +167,17 @@ describe('compilePack', () => {
     expect(compiled.targets.find((t) => t.qid === 'Q10285')?.hint).toBeUndefined();
   });
 
+  it('при placeHint: false подсказки города и страны убираются целиком (D45)', () => {
+    const withHints = rows.map((r, i) => ({
+      ...r,
+      hintEn: i === 0 ? 'Paris, France' : 'Rome',
+      hintRu: i === 0 ? 'Париж, Франция' : 'Рим',
+    }));
+    const compiled = compilePack(makePack({ countryHint: false, placeHint: false }), withHints);
+    expect(compiled.targets.every((t) => t.hint === undefined)).toBe(true);
+    expect(compiled.config.placeHint).toBe(false);
+  });
+
   it('устаревшие overrides/exclude дают предупреждение, а не ошибку', () => {
     const { warnings } = compilePack(
       makePack({ overrides: { Q999: { tier: 1 } }, exclude: [{ qid: 'Q998', reason: 'нет такого' }] }),
