@@ -2,7 +2,7 @@
 // Тесты клиентского хранилища настроек и LocalGameClient (D10, D12, D14, D17).
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { capitals } from '@geo/content';
+import { capitals, roundConfigs } from '@geo/content';
 import type { Answer, RoundConfig, Target } from '@geo/shared';
 import {
   ACTIVE_ROUNDS_STORAGE_KEY,
@@ -429,7 +429,7 @@ describe('settings-store & LocalGameClient', () => {
       const client = new LocalGameClient();
       const board = await client.leaderboard({ limit: 100 });
       const jokes = board.filter((e) => e.playerId.startsWith('seed-performer-'));
-      expect(jokes.length).toBe(4 * 3 * 3);
+      expect(jokes.length).toBe(roundConfigs.length * 3 * 3);
 
       const names = new Set(jokes.map((e) => e.nickname));
       expect(names.has('Elvis Presley')).toBe(true);
@@ -444,7 +444,7 @@ describe('settings-store & LocalGameClient', () => {
         expect(pct).toBeGreaterThanOrEqual(30);
         expect(pct).toBeLessThanOrEqual(50);
       }
-      expect(modes.size).toBe(12);
+      expect(modes.size).toBe(roundConfigs.length * 3);
       expect([...modes.values()].every((n) => n === 3)).toBe(true);
     });
   });

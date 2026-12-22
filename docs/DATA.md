@@ -1,7 +1,7 @@
 # Данные и контент (`@geo/content`)
 
 Пакет `packages/content` готовит, проверяет и экспортирует все игровые данные: цели уровней («паков»),
-геометрию карты мира (только суша, без границ), конфиги раундов и словари интерфейса.
+геометрию карт (суша и озёра, без границ), конфиги раундов и словари интерфейса.
 Как создать или поправить уровень — [`LEVELS.md`](LEVELS.md).
 
 ## 1. Поток данных
@@ -12,11 +12,13 @@ packs/<id>.yaml + sources/wikidata/<id>.json ──(npm run build:content, бе�
     data/packs/<id>.json      цели пака (Target[])
     data/rounds.json          RoundConfig[] всех паков (с task и region)
     src/packs.generated.ts    статические импорты целей для браузера (создаётся сборкой)
-world-atlas/land-110m.json ──(build:content)──► data/land-110m.json (строго objects.land)
+npm run fetch:maps (нужна сеть) ──► sources/natural-earth/ne_{50,10}m_lakes.geojson   (кэш, коммитится)
+world-atlas/land-50m.json + lakes 50m ──(build:content)──► data/land-50m.json, data/lakes-50m.json
+world-atlas/land-10m.json + lakes 10m ──(обрезка по региону)──► data/maps/{europe,uefa,uk,usa,russia}.json
 ```
 
 - Игра **никогда** не ходит в Wikidata (D25): только в сгенерированные файлы `data/`.
-- Все файлы `data/`, `sources/wikidata/` и `src/packs.generated.ts` лежат в репозитории, чтобы игра и тесты
+- Все файлы `data/`, `sources/wikidata/`, `sources/natural-earth/` и `src/packs.generated.ts` лежат в репозитории, чтобы игра и тесты
   запускались без сети и без кодогенерации.
 - Сборка падает с понятным сообщением, если YAML невалиден, кэша нет или кэш сделан для другого запроса
   (по хэшу `queryHash`).
@@ -26,7 +28,9 @@ world-atlas/land-110m.json ──(build:content)──► data/land-110m.json (�
 | Данные | Источник | Лицензия |
 |--------|----------|----------|
 | Факты о целях (названия EN/RU, координаты, страна, sitelinks) | [Wikidata](https://www.wikidata.org) через SPARQL | CC0 |
-| Береговая линия | Natural Earth 1:110m через npm `world-atlas` (`land-110m.json`) | Public Domain / ISC |
+| Береговая линия мира | Natural Earth 1:50m через npm `world-atlas` (`land-50m.json`) | Public Domain / ISC |
+| Береговая линия регионов | Natural Earth 1:10m через npm `world-atlas`, обрезка по рамке | Public Domain / ISC |
+| Озёра | Natural Earth 1:50m и 1:10m (`sources/natural-earth/`) | Public Domain |
 | Ручные цели (`add` в паке) | указывается в поле `source` каждой записи | только CC0 / public domain |
 
 Скрипт выгрузки представляется сервису как `GeoDarts/0.1 (https://geodarts.kotelok.space; content pipeline)`
@@ -72,6 +76,7 @@ Kaggle `raw/concap.csv` (D15) и файлы `un_members.yaml` / `overrides.yaml`
 | `europe-landmarks` | europe | 100 | 32 / 35 / 33 | 1000 / 30 / 1200 / 60 | 2026-12-20 |
 | `club-stadiums` | uefa | 36 | 16 / 12 / 8 | 1000 / 35 / 1500 / 70 | 2026-12-20 (сезон 2025/26) |
 | `billionaire-birthplaces` | world | 99 | 24 / 30 / 45 | 1000 / 150 / 5000 / 300 | 2026-12-20 |
+| `historical-battles` | world | 87 | 38 / 30 / 19 | 1000 / 150 / 5000 / 300 | 2026-12-21 |
 
 Везде 12 вопросов по 7 с, `minTimeFactor: 0.5`. Обоснование радиусов — комментарии в YAML пака
 (на телефоне карта Европы ≈ 10–12 км на пиксель против ≈ 50 км у карты мира).
@@ -125,11 +130,26 @@ Kaggle `raw/concap.csv` (D15) и файлы `un_members.yaml` / `overrides.yaml`
 - Карточка фактов (D34): что основал(а) (P112, организации с ≥ 5 статьями Википедии) и оценочное состояние
   с датой и пометкой «по данным Wikidata».
 
-## 4. Геометрия карты мира (`data/land-110m.json`)
+## 3e. Пак «Исторические битвы» (`packs/historical-battles.yaml`)
 
-Береговая линия берётся из пакета `world-atlas` (`land-110m.json`, Natural Earth 1:110m).
-При сборке копируется **строго только** `objects.land` — никаких слоёв стран (`countries`) или границ
-(ограничение №1 из `AGENTS.md`). Тест проверяет это при каждом прогоне.
+- 87 знаменитых битв от Марафона до 1945 года, карта мира. Вопрос — название и год (год в подсказке);
+  страны и места в вопросе нет (D55). id — `battle-<QID>`.
+- Дата берётся из Wikidata (P585 или P580–P582); годы до н. э. переводятся из астрономической записи.
+  Квебек — битва на равнине Авраама 1759 года (`Q311726`), не осада 1775-го.
+- Карточка (D56): стороны, полководцы и победитель задаются в `overrides`, потому что Wikidata часто
+  неполна, списки участников слишком длинные, а роль победителя иногда ошибочна. Ютландия, Сомма и
+  Коралловое море помечены как битвы без явного победителя.
+- Морские сражения — `allowOcean`. Кампании без одной точки (битва за Британию) в список не входят.
+  Крым не включён.
+
+## 4. Геометрия карт (D52–D54)
+
+Мир: `data/land-50m.json` (только `objects.land`) и `data/lakes-50m.json` (только `objects.lakes`).
+Регионы `europe`, `uefa`, `uk`, `usa`, `russia`: `data/maps/<region>.json` с объектами `land` и `lakes`,
+обрезанными по рамке региона с запасом. Слоёв стран и границ нет (ограничение №1 из `AGENTS.md`).
+Тест проверяет состав объектов при каждом прогоне.
+
+Рамка `russia` пересекает 180-й меридиан. Рамка `uk` включает Ирландию. Рамка `usa` — 48 штатов.
 
 ## 5. API пакета для игры (`@geo/content`)
 
@@ -141,13 +161,14 @@ packIds: string[]
 getPackTargets(configId: string): Target[]        // бросает ошибку для неизвестного id
 findTarget(configId: string, targetId: string): Target | undefined
 capitals: Target[]                                // = getPackTargets('capitals'), для совместимости
-land110m, i18n, getDictionary(locale)
+land50m, lakes50m, loadRegionMapTopology(region), i18n, getDictionary(locale)
 ```
 
 ## 6. Команды
 
 ```bash
 npm run fetch:wikidata -- capitals   # обновить кэш одного пака (нужна сеть); без аргумента — все паки
+npm run fetch:maps                   # обновить кэш озёр Natural Earth (нужна сеть)
 npm run build:content                # пересобрать data/ без сети
 npx vitest run packages              # тесты схем, компилятора и «правды» данных
 ```

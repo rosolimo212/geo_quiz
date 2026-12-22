@@ -1,0 +1,1425 @@
+# Пак «Исторические битвы» (D24, D25, D55). Как редактировать — docs/LEVELS.md.
+# После правки source/query: `npm run fetch:wikidata -- historical-battles`, затем `npm run build:content`.
+# После правки остальных полей достаточно `npm run build:content`.
+
+# Короткое имя уровня (= имя файла). Не менять: по нему хранится лидерборд.
+id: historical-battles
+
+title:
+  en: Historical Battles
+  ru: Исторические битвы
+description:
+  en: Find famous battles — from Marathon and Kalka to Waterloo and Stalingrad — on a borderless world map
+  ru: Найдите знаменитые битвы — от Марафона и Калки до Ватерлоо и Сталинграда — на карте мира без границ
+
+# Текст задания над вопросом; год битвы — в подсказке, страны в вопросе нет (D55)
+task:
+  en: Find the battle
+  ru: Найдите битву
+
+kind: battle
+# Год нужен, чтобы отличить одноимённые сражения; страну в вопросе не показываем
+countryHint: false
+region: world
+difficulty: normal
+
+round:
+  questionCount: 12
+  timeLimitMs: 7000
+  pauseBetweenQuestionsMs: 1800
+  order: random
+
+# Карта мира и точечные цели — как у столиц
+scoring:
+  maxPoints: 1000
+  perfectRadiusKm: 150
+  zeroRadiusKm: 5000
+  k: 300
+  minTimeFactor: 0.5
+
+# Большинство точек на суше; морские битвы — allowOcean в overrides
+allowOcean: false
+
+# id цели = "battle-" + QID строчными (battle-q48314). Не менять — сломается лидерборд.
+ids:
+  prefix: battle-
+  from: qid
+
+# Источник: курируемый список знаменитых битв от античности до 1945 года.
+# Страна — современное государство места сражения (не держава эпохи).
+# Кампании без одной точки (Битва за Британию, Французская кампания) не берём.
+# Крым не включён (спорный суверенитет), как в паке достопримечательностей.
+# Дата, стороны, полководцы и победитель добираются отдельными запросами при выгрузке.
+source:
+  type: wikidata-sparql
+  snapshot: Курируемый список знаменитых битв, факты — Wikidata на дату выгрузки (fetchedAt в кэше)
+  query: |
+    SELECT ?item ?nameEn ?nameRu ?coord ?countryCode ?countryEn ?countryRu ?sitelinks WHERE {
+      VALUES (?item ?countryCode) {
+        (wd:Q31900 "GR") # Battle of Marathon, 490 BC
+        (wd:Q131969 "GR") # Battle of Thermopylae, 480 BC
+        (wd:Q178850 "GR") # Battle of Salamis, 480 BC
+        (wd:Q204636 "GR") # Battle of Plataea, 479 BC
+        (wd:Q201526 "TR") # Battle of Issus, 333 BC
+        (wd:Q179670 "IQ") # Battle of Gaugamela, 331 BC
+        (wd:Q179591 "IT") # Battle of Cannae, 216 BC
+        (wd:Q200056 "TN") # Battle of Zama, 202 BC
+        (wd:Q160387 "GR") # Battle of Actium, 31 BC
+        (wd:Q87779 "DE") # Battle of the Teutoburg Forest, 9
+        (wd:Q192473 "TR") # Battle of Adrianople, 378
+        (wd:Q173077 "FR") # Battle of Tours, 732
+        (wd:Q83224 "GB") # Battle of Hastings, 1066
+        (wd:Q200032 "TR") # Battle of Manzikert, 1071
+        (wd:Q233568 "IL") # Battle of Hattin, 1187
+        (wd:Q219697 "ES") # Battle of Las Navas de Tolosa, 1212
+        (wd:Q830626 "FR") # Battle of Bouvines, 1214
+        (wd:Q570204 "UA") # Battle of the Kalka River, 1223
+        (wd:Q244356 "IL") # Battle of Ain Jalut, 1260
+        (wd:Q222520 "GB") # Battle of Bannockburn, 1314
+        (wd:Q27759 "FR") # Battle of Crécy, 1346
+        (wd:Q210354 "RU") # Battle of Kulikovo, 1380
+        (wd:Q179288 "XK") # Battle of Kosovo, 1389
+        (wd:Q33570 "PL") # Battle of Grunwald, 1410
+        (wd:Q188495 "FR") # Battle of Agincourt, 1415
+        (wd:Q392213 "FR") # Siege of Orléans, 1428–1429
+        (wd:Q160077 "TR") # Fall of Constantinople, 1453
+        (wd:Q63468 "IT") # Battle of Pavia, 1525
+        (wd:Q178510 "HU") # Battle of Mohács, 1526
+        (wd:Q165425 "GR") # Battle of Lepanto, 1571
+        (wd:Q234188 "JP") # Battle of Sekigahara, 1600
+        (wd:Q4373 "CZ") # Battle of White Mountain, 1620
+        (wd:Q728480 "FR") # Battle of Rocroi, 1643
+        (wd:Q949724 "GB") # Battle of Naseby, 1645
+        (wd:Q200855 "AT") # Battle of Vienna, 1683
+        (wd:Q155726 "EE") # Battle of Narva, 1700
+        (wd:Q154635 "DE") # Battle of Blenheim, 1704
+        (wd:Q152486 "UA") # Battle of Poltava, 1709
+        (wd:Q569953 "BE") # Battle of Fontenoy, 1745
+        (wd:Q203233 "IN") # Battle of Plassey, 1757
+        (wd:Q311726 "CA") # Battle of the Plains of Abraham / Quebec, 1759
+        (wd:Q846674 "US") # Battles of Saratoga, 1777
+        (wd:Q459447 "US") # Siege of Yorktown, 1781
+        (wd:Q243979 "EG") # Battle of the Nile, 1798
+        (wd:Q134114 "CZ") # Battle of Austerlitz, 1805
+        (wd:Q171416 "ES") # Battle of Trafalgar, 1805
+        (wd:Q154426 "DE") # Battle of Jena–Auerstedt, 1806
+        (wd:Q184320 "RU") # Battle of Borodino, 1812
+        (wd:Q151005 "DE") # Battle of Leipzig, 1813
+        (wd:Q48314 "BE") # Battle of Waterloo, 1815
+        (wd:Q934157 "PE") # Battle of Ayacucho, 1824
+        (wd:Q238440 "GR") # Battle of Navarino, 1827
+        (wd:Q1808450 "MX") # Battle of Buena Vista, 1847
+        (wd:Q324916 "IT") # Battle of Solferino, 1859
+        (wd:Q719252 "US") # Battle of Antietam, 1862
+        (wd:Q33132 "US") # Battle of Gettysburg, 1863
+        (wd:Q154942 "CZ") # Battle of Königgrätz, 1866
+        (wd:Q156681 "FR") # Battle of Sedan, 1870
+        (wd:Q205422 "US") # Battle of the Little Bighorn, 1876
+        (wd:Q747589 "ZA") # Battle of Isandlwana, 1879
+        (wd:Q302519 "ET") # Battle of Adwa, 1896
+        (wd:Q1137302 "SD") # Battle of Omdurman, 1898
+        (wd:Q208127 "JP") # Battle of Tsushima, 1905
+        (wd:Q190712 "FR") # First Battle of the Marne, 1914
+        (wd:Q153858 "PL") # Battle of Tannenberg, 1914
+        (wd:Q164983 "TR") # Gallipoli Campaign, 1915–1916
+        (wd:Q130847 "FR") # Battle of Verdun, 1916
+        (wd:Q156554 "DK") # Battle of Jutland, 1916
+        (wd:Q132568 "FR") # Battle of the Somme, 1916
+        (wd:Q242644 "SI") # Battle of Caporetto, 1917
+        (wd:Q911448 "FR") # Battle of Amiens, 1918
+        (wd:Q821283 "PL") # Battle of Warsaw, 1920
+        (wd:Q188925 "MN") # Battles of Khalkhin Gol, 1939
+        (wd:Q151290 "RU") # Battle of Moscow, 1941–1942
+        (wd:Q151860 "RU") # Siege of Leningrad, 1941–1944
+        (wd:Q52418 "US") # Attack on Pearl Harbor, 1941
+        (wd:Q173034 "US") # Battle of Midway, 1942
+        (wd:Q207165 "AU") # Battle of the Coral Sea, 1942
+        (wd:Q217145 "SB") # Guadalcanal campaign, 1942–1943
+        (wd:Q38789 "RU") # Battle of Stalingrad, 1942–1943
+        (wd:Q153376 "EG") # Second Battle of El Alamein, 1942
+        (wd:Q130861 "RU") # Battle of Kursk, 1943
+        (wd:Q16470 "FR") # Normandy landings, 1944
+        (wd:Q151018 "BE") # Battle of the Bulge, 1944–1945
+        (wd:Q180182 "JP") # Battle of Iwo Jima, 1945
+        (wd:Q154182 "DE") # Battle of Berlin, 1945
+        (wd:Q192660 "JP") # Battle of Okinawa, 1945
+      }
+      ?item wdt:P625 ?coord ;
+            wikibase:sitelinks ?sitelinks .
+      ?country wdt:P297 ?countryCode .
+      OPTIONAL { ?item rdfs:label ?nameEn . FILTER(LANG(?nameEn) = "en") }
+      OPTIONAL { ?item rdfs:label ?nameRu . FILTER(LANG(?nameRu) = "ru") }
+      OPTIONAL { ?country rdfs:label ?countryEn . FILTER(LANG(?countryEn) = "en") }
+      OPTIONAL { ?country rdfs:label ?countryRu . FILTER(LANG(?countryRu) = "ru") }
+    }
+
+# Пороги sitelinks подкрутим после первой сборки, чтобы в tier 1 и в tiers 2–3 было не меньше 12 целей
+tiers:
+  by: sitelinks
+  tier1Min: 60
+  tier2Min: 45
+
+overrides:
+  Q31900:
+    name: { ru: "Битва при Марафоне" }
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Athens", ru: "Афины" }
+          - { en: "Plataea", ru: "Платеи" }
+          - { en: "Achaemenid Empire", ru: "Держава Ахеменидов" }
+      - type: commanders
+        value:
+          - { en: "Miltiades", ru: "Мильтиад" }
+          - { en: "Datis", ru: "Датис" }
+      - type: victor
+        value:
+          - { en: "Athens", ru: "Афины" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q131969:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Greek city-states", ru: "Греческие полисы" }
+          - { en: "Achaemenid Empire", ru: "Держава Ахеменидов" }
+      - type: commanders
+        value:
+          - { en: "Leonidas I", ru: "Леонид I" }
+          - { en: "Xerxes I", ru: "Ксеркс I" }
+      - type: victor
+        value:
+          - { en: "Achaemenid Empire", ru: "Держава Ахеменидов" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q178850:
+    name: { ru: "Битва при Саламине" }
+    allowOcean: true
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Greek city-states", ru: "Греческие полисы" }
+          - { en: "Achaemenid Empire", ru: "Держава Ахеменидов" }
+      - type: commanders
+        value:
+          - { en: "Themistocles", ru: "Фемистокл" }
+          - { en: "Xerxes I", ru: "Ксеркс I" }
+      - type: victor
+        value:
+          - { en: "Greek city-states", ru: "Греческие полисы" }
+    note: "морская точка; карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q204636:
+    name: { ru: "Битва при Платеях" }
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Greek city-states", ru: "Греческие полисы" }
+          - { en: "Achaemenid Empire", ru: "Держава Ахеменидов" }
+      - type: commanders
+        value:
+          - { en: "Pausanias", ru: "Павсаний" }
+          - { en: "Mardonius", ru: "Мардоний" }
+      - type: victor
+        value:
+          - { en: "Greek city-states", ru: "Греческие полисы" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q201526:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Macedonia", ru: "Македония" }
+          - { en: "Achaemenid Empire", ru: "Держава Ахеменидов" }
+      - type: commanders
+        value:
+          - { en: "Alexander the Great", ru: "Александр Македонский" }
+          - { en: "Darius III", ru: "Дарий III" }
+      - type: victor
+        value:
+          - { en: "Macedonia", ru: "Македония" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q179670:
+    name: { ru: "Битва при Гавгамелах" }
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Macedonia", ru: "Македония" }
+          - { en: "Achaemenid Empire", ru: "Держава Ахеменидов" }
+      - type: commanders
+        value:
+          - { en: "Alexander the Great", ru: "Александр Македонский" }
+          - { en: "Darius III", ru: "Дарий III" }
+      - type: victor
+        value:
+          - { en: "Macedonia", ru: "Македония" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q179591:
+    name: { ru: "Битва при Каннах" }
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Carthage", ru: "Карфаген" }
+          - { en: "Rome", ru: "Рим" }
+      - type: commanders
+        value:
+          - { en: "Hannibal", ru: "Ганнибал" }
+          - { en: "Gaius Terentius Varro", ru: "Гай Теренций Варрон" }
+      - type: victor
+        value:
+          - { en: "Carthage", ru: "Карфаген" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q200056:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Rome", ru: "Рим" }
+          - { en: "Carthage", ru: "Карфаген" }
+      - type: commanders
+        value:
+          - { en: "Scipio Africanus", ru: "Сципион Африканский" }
+          - { en: "Hannibal", ru: "Ганнибал" }
+      - type: victor
+        value:
+          - { en: "Rome", ru: "Рим" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q160387:
+    allowOcean: true
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Octavian", ru: "Октавиан" }
+          - { en: "Mark Antony and Cleopatra", ru: "Марк Антоний и Клеопатра" }
+      - type: commanders
+        value:
+          - { en: "Marcus Vipsanius Agrippa", ru: "Марк Випсаний Агриппа" }
+          - { en: "Mark Antony", ru: "Марк Антоний" }
+      - type: victor
+        value:
+          - { en: "Octavian", ru: "Октавиан" }
+    note: "морская точка; карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q87779:
+    name: { ru: "Битва в Тевтобургском лесу" }
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Germanic tribes", ru: "Германские племена" }
+          - { en: "Roman Empire", ru: "Римская империя" }
+      - type: commanders
+        value:
+          - { en: "Arminius", ru: "Арминий" }
+          - { en: "Publius Quinctilius Varus", ru: "Публий Квинтилий Вар" }
+      - type: victor
+        value:
+          - { en: "Germanic tribes", ru: "Германские племена" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q192473:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Goths", ru: "Готы" }
+          - { en: "Roman Empire", ru: "Римская империя" }
+      - type: commanders
+        value:
+          - { en: "Fritigern", ru: "Фритигерн" }
+          - { en: "Valens", ru: "Валент" }
+      - type: victor
+        value:
+          - { en: "Goths", ru: "Готы" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q173077:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Franks", ru: "Франки" }
+          - { en: "Umayyad Caliphate", ru: "Омейядский халифат" }
+      - type: commanders
+        value:
+          - { en: "Charles Martel", ru: "Карл Мартелл" }
+          - { en: "Abd al-Rahman al-Ghafiqi", ru: "Абд ар-Рахман ибн Абдаллах" }
+      - type: victor
+        value:
+          - { en: "Franks", ru: "Франки" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q83224:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Normandy", ru: "Нормандия" }
+          - { en: "England", ru: "Англия" }
+      - type: commanders
+        value:
+          - { en: "William the Conqueror", ru: "Вильгельм Завоеватель" }
+          - { en: "Harold Godwinson", ru: "Гарольд Годвинсон" }
+      - type: victor
+        value:
+          - { en: "Normandy", ru: "Нормандия" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q200032:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Seljuk Empire", ru: "Государство Сельджукидов" }
+          - { en: "Byzantine Empire", ru: "Византия" }
+      - type: commanders
+        value:
+          - { en: "Alp Arslan", ru: "Алп-Арслан" }
+          - { en: "Romanos IV Diogenes", ru: "Роман IV Диоген" }
+      - type: victor
+        value:
+          - { en: "Seljuk Empire", ru: "Государство Сельджукидов" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q233568:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Ayyubid Sultanate", ru: "Айюбидский султанат" }
+          - { en: "Kingdom of Jerusalem", ru: "Иерусалимское королевство" }
+      - type: commanders
+        value:
+          - { en: "Saladin", ru: "Салах ад-Дин" }
+          - { en: "Guy of Lusignan", ru: "Ги де Лузиньян" }
+      - type: victor
+        value:
+          - { en: "Ayyubid Sultanate", ru: "Айюбидский султанат" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q219697:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Castile, Aragon and Navarre", ru: "Кастилия, Арагон и Наварра" }
+          - { en: "Almohad Caliphate", ru: "Альмохадский халифат" }
+      - type: commanders
+        value:
+          - { en: "Alfonso VIII of Castile", ru: "Альфонсо VIII" }
+          - { en: "Muhammad al-Nasir", ru: "Мухаммад ан-Насир" }
+      - type: victor
+        value:
+          - { en: "Castile, Aragon and Navarre", ru: "Кастилия, Арагон и Наварра" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q830626:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "France", ru: "Франция" }
+          - { en: "Holy Roman Empire and allies", ru: "Священная Римская империя и союзники" }
+      - type: commanders
+        value:
+          - { en: "Philip II of France", ru: "Филипп II Август" }
+          - { en: "Otto IV", ru: "Оттон IV" }
+      - type: victor
+        value:
+          - { en: "France", ru: "Франция" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q570204:
+    name: { ru: "Битва на реке Калке" }
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Mongol Empire", ru: "Монгольская империя" }
+          - { en: "Rus' principalities and Cumans", ru: "Русские княжества и половцы" }
+      - type: commanders
+        value:
+          - { en: "Jebe", ru: "Джэбэ" }
+          - { en: "Subutai", ru: "Субэдэй" }
+          - { en: "Mstislav the Bold", ru: "Мстислав Удатный" }
+      - type: victor
+        value:
+          - { en: "Mongol Empire", ru: "Монгольская империя" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q244356:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Mamluk Sultanate", ru: "Мамлюкский султанат" }
+          - { en: "Mongol Empire", ru: "Монгольская империя" }
+      - type: commanders
+        value:
+          - { en: "Qutuz", ru: "Кутуз" }
+          - { en: "Baibars", ru: "Бейбарс" }
+          - { en: "Kitbuqa", ru: "Китбука" }
+      - type: victor
+        value:
+          - { en: "Mamluk Sultanate", ru: "Мамлюкский султанат" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q222520:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Scotland", ru: "Шотландия" }
+          - { en: "England", ru: "Англия" }
+      - type: commanders
+        value:
+          - { en: "Robert the Bruce", ru: "Роберт Брюс" }
+          - { en: "Edward II of England", ru: "Эдуард II" }
+      - type: victor
+        value:
+          - { en: "Scotland", ru: "Шотландия" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q27759:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "England", ru: "Англия" }
+          - { en: "France", ru: "Франция" }
+      - type: commanders
+        value:
+          - { en: "Edward III of England", ru: "Эдуард III" }
+          - { en: "Philip VI of France", ru: "Филипп VI" }
+      - type: victor
+        value:
+          - { en: "England", ru: "Англия" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q210354:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Grand Principality of Moscow", ru: "Великое княжество Московское" }
+          - { en: "Golden Horde", ru: "Золотая Орда" }
+      - type: commanders
+        value:
+          - { en: "Dmitry Donskoy", ru: "Дмитрий Донской" }
+          - { en: "Mamai", ru: "Мамай" }
+      - type: victor
+        value:
+          - { en: "Grand Principality of Moscow", ru: "Великое княжество Московское" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q179288:
+    countryName: { en: "Kosovo", ru: "Косово" }
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Serbian lords", ru: "Сербские князья" }
+          - { en: "Ottoman Empire", ru: "Османская империя" }
+      - type: commanders
+        value:
+          - { en: "Lazar of Serbia", ru: "Лазарь Хребелянович" }
+          - { en: "Murad I", ru: "Мурад I" }
+      - type: victor
+        value:
+          - { en: "Ottoman Empire", ru: "Османская империя" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q33570:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Poland and Lithuania", ru: "Польша и Литва" }
+          - { en: "Teutonic Order", ru: "Тевтонский орден" }
+      - type: commanders
+        value:
+          - { en: "Władysław II Jagiełło", ru: "Ягайло" }
+          - { en: "Vytautas", ru: "Витовт" }
+          - { en: "Ulrich von Jungingen", ru: "Ульрих фон Юнгинген" }
+      - type: victor
+        value:
+          - { en: "Poland and Lithuania", ru: "Польша и Литва" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q188495:
+    name: { ru: "Битва при Азенкуре" }
+    facts:
+      - type: belligerents
+        value:
+          - { en: "England", ru: "Англия" }
+          - { en: "France", ru: "Франция" }
+      - type: commanders
+        value:
+          - { en: "Henry V of England", ru: "Генрих V" }
+          - { en: "Charles d'Albret", ru: "Карл д’Альбре" }
+      - type: victor
+        value:
+          - { en: "England", ru: "Англия" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q392213:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "France", ru: "Франция" }
+          - { en: "England", ru: "Англия" }
+      - type: commanders
+        value:
+          - { en: "Joan of Arc", ru: "Жанна д’Арк" }
+          - { en: "John Talbot", ru: "Джон Толбот" }
+      - type: victor
+        value:
+          - { en: "France", ru: "Франция" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q160077:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Ottoman Empire", ru: "Османская империя" }
+          - { en: "Byzantine Empire", ru: "Византия" }
+      - type: commanders
+        value:
+          - { en: "Mehmed II", ru: "Мехмед II" }
+          - { en: "Constantine XI", ru: "Константин XI" }
+      - type: victor
+        value:
+          - { en: "Ottoman Empire", ru: "Османская империя" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q63468:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Empire of Charles V", ru: "Империя Карла V" }
+          - { en: "France", ru: "Франция" }
+      - type: commanders
+        value:
+          - { en: "Charles de Lannoy", ru: "Шарль де Ланнуа" }
+          - { en: "Francis I of France", ru: "Франциск I" }
+      - type: victor
+        value:
+          - { en: "Empire of Charles V", ru: "Империя Карла V" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q178510:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Ottoman Empire", ru: "Османская империя" }
+          - { en: "Hungary", ru: "Венгрия" }
+      - type: commanders
+        value:
+          - { en: "Suleiman the Magnificent", ru: "Сулейман I" }
+          - { en: "Louis II of Hungary", ru: "Лайош II" }
+      - type: victor
+        value:
+          - { en: "Ottoman Empire", ru: "Османская империя" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q165425:
+    allowOcean: true
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Holy League", ru: "Священная лига" }
+          - { en: "Ottoman Empire", ru: "Османская империя" }
+      - type: commanders
+        value:
+          - { en: "John of Austria", ru: "Хуан Австрийский" }
+          - { en: "Müezzinzade Ali Pasha", ru: "Муэдзинзаде Али-паша" }
+      - type: victor
+        value:
+          - { en: "Holy League", ru: "Священная лига" }
+    note: "морская точка; карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q234188:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Eastern Army", ru: "Восточная армия" }
+          - { en: "Western Army", ru: "Западная армия" }
+      - type: commanders
+        value:
+          - { en: "Tokugawa Ieyasu", ru: "Токугава Иэясу" }
+          - { en: "Ishida Mitsunari", ru: "Исида Мицунари" }
+      - type: victor
+        value:
+          - { en: "Eastern Army", ru: "Восточная армия" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q4373:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Habsburg monarchy", ru: "Габсбурги" }
+          - { en: "Bohemian estates", ru: "Чешские сословия" }
+      - type: commanders
+        value:
+          - { en: "Johann Tserclaes, Count of Tilly", ru: "Иоганн Церклас Тилли" }
+          - { en: "Christian of Anhalt", ru: "Кристиан Ангальтский" }
+      - type: victor
+        value:
+          - { en: "Habsburg monarchy", ru: "Габсбурги" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q728480:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "France", ru: "Франция" }
+          - { en: "Spain", ru: "Испания" }
+      - type: commanders
+        value:
+          - { en: "Louis, Grand Condé", ru: "Людовик II де Бурбон-Конде" }
+          - { en: "Francisco de Melo", ru: "Франсиско де Мело" }
+      - type: victor
+        value:
+          - { en: "France", ru: "Франция" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q949724:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Parliamentarians", ru: "Парламентарии" }
+          - { en: "Royalists", ru: "Роялисты" }
+      - type: commanders
+        value:
+          - { en: "Thomas Fairfax", ru: "Томас Ферфакс" }
+          - { en: "Oliver Cromwell", ru: "Оливер Кромвель" }
+          - { en: "Prince Rupert", ru: "Принц Руперт" }
+      - type: victor
+        value:
+          - { en: "Parliamentarians", ru: "Парламентарии" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q200855:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Holy League", ru: "Священная лига" }
+          - { en: "Ottoman Empire", ru: "Османская империя" }
+      - type: commanders
+        value:
+          - { en: "John III Sobieski", ru: "Ян III Собеский" }
+          - { en: "Kara Mustafa Pasha", ru: "Кара Мустафа-паша" }
+      - type: victor
+        value:
+          - { en: "Holy League", ru: "Священная лига" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q155726:
+    name: { ru: "Битва при Нарве" }
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Sweden", ru: "Швеция" }
+          - { en: "Russia", ru: "Россия" }
+      - type: commanders
+        value:
+          - { en: "Charles XII of Sweden", ru: "Карл XII" }
+          - { en: "Peter the Great", ru: "Пётр I" }
+      - type: victor
+        value:
+          - { en: "Sweden", ru: "Швеция" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q154635:
+    name: { ru: "Битва при Бленхейме" }
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Grand Alliance", ru: "Великий союз" }
+          - { en: "France and Bavaria", ru: "Франция и Бавария" }
+      - type: commanders
+        value:
+          - { en: "Duke of Marlborough", ru: "Герцог Мальборо" }
+          - { en: "Eugene of Savoy", ru: "Евгений Савойский" }
+          - { en: "Camille de Tallard", ru: "Камиль де Таллар" }
+      - type: victor
+        value:
+          - { en: "Grand Alliance", ru: "Великий союз" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q152486:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Russia", ru: "Россия" }
+          - { en: "Sweden", ru: "Швеция" }
+      - type: commanders
+        value:
+          - { en: "Peter the Great", ru: "Пётр I" }
+          - { en: "Charles XII of Sweden", ru: "Карл XII" }
+      - type: victor
+        value:
+          - { en: "Russia", ru: "Россия" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q569953:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "France", ru: "Франция" }
+          - { en: "Britain and allies", ru: "Великобритания и союзники" }
+      - type: commanders
+        value:
+          - { en: "Maurice de Saxe", ru: "Мориц Саксонский" }
+          - { en: "Duke of Cumberland", ru: "Герцог Камберленд" }
+      - type: victor
+        value:
+          - { en: "France", ru: "Франция" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q203233:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "British East India Company", ru: "Британская Ост-Индская компания" }
+          - { en: "Bengal", ru: "Бенгалия" }
+      - type: commanders
+        value:
+          - { en: "Robert Clive", ru: "Роберт Клайв" }
+          - { en: "Siraj ud-Daulah", ru: "Сирадж уд-Даула" }
+      - type: victor
+        value:
+          - { en: "British East India Company", ru: "Британская Ост-Индская компания" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q311726:
+    name: { en: "Battle of Quebec", ru: "Битва при Квебеке" }
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Great Britain", ru: "Великобритания" }
+          - { en: "France", ru: "Франция" }
+      - type: commanders
+        value:
+          - { en: "James Wolfe", ru: "Джеймс Вольф" }
+          - { en: "Louis-Joseph de Montcalm", ru: "Луи-Жозеф де Монкальм" }
+      - type: victor
+        value:
+          - { en: "Great Britain", ru: "Великобритания" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна; битва 1759 года, не осада 1775"
+  Q846674:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "United States", ru: "США" }
+          - { en: "Great Britain", ru: "Великобритания" }
+      - type: commanders
+        value:
+          - { en: "Horatio Gates", ru: "Горацио Гейтс" }
+          - { en: "John Burgoyne", ru: "Джон Бургойн" }
+      - type: victor
+        value:
+          - { en: "United States", ru: "США" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q459447:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "United States and France", ru: "США и Франция" }
+          - { en: "Great Britain", ru: "Великобритания" }
+      - type: commanders
+        value:
+          - { en: "George Washington", ru: "Джордж Вашингтон" }
+          - { en: "Comte de Rochambeau", ru: "Граф де Рошамбо" }
+          - { en: "Charles Cornwallis", ru: "Чарльз Корнуоллис" }
+      - type: victor
+        value:
+          - { en: "United States and France", ru: "США и Франция" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q243979:
+    allowOcean: true
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Great Britain", ru: "Великобритания" }
+          - { en: "France", ru: "Франция" }
+      - type: commanders
+        value:
+          - { en: "Horatio Nelson", ru: "Горацио Нельсон" }
+          - { en: "François-Paul Brueys", ru: "Франсуа-Поль Брюэс" }
+      - type: victor
+        value:
+          - { en: "Great Britain", ru: "Великобритания" }
+    note: "морская точка; карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q134114:
+    name: { ru: "Битва под Аустерлицем" }
+    facts:
+      - type: belligerents
+        value:
+          - { en: "French Empire", ru: "Французская империя" }
+          - { en: "Russia and Austria", ru: "Россия и Австрия" }
+      - type: commanders
+        value:
+          - { en: "Napoleon", ru: "Наполеон I" }
+          - { en: "Mikhail Kutuzov", ru: "Михаил Кутузов" }
+      - type: victor
+        value:
+          - { en: "French Empire", ru: "Французская империя" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна; победитель в Wikidata — «колонии Франции»"
+  Q171416:
+    allowOcean: true
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Great Britain", ru: "Великобритания" }
+          - { en: "France and Spain", ru: "Франция и Испания" }
+      - type: commanders
+        value:
+          - { en: "Horatio Nelson", ru: "Горацио Нельсон" }
+          - { en: "Pierre-Charles Villeneuve", ru: "Пьер-Шарль де Вильнёв" }
+      - type: victor
+        value:
+          - { en: "Great Britain", ru: "Великобритания" }
+    note: "морская точка; карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q154426:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "French Empire", ru: "Французская империя" }
+          - { en: "Prussia", ru: "Пруссия" }
+      - type: commanders
+        value:
+          - { en: "Napoleon", ru: "Наполеон I" }
+          - { en: "Louis-Nicolas Davout", ru: "Луи Никола Даву" }
+          - { en: "Duke of Brunswick", ru: "Герцог Брауншвейгский" }
+      - type: victor
+        value:
+          - { en: "French Empire", ru: "Французская империя" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q184320:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "French Empire", ru: "Французская империя" }
+          - { en: "Russia", ru: "Россия" }
+      - type: commanders
+        value:
+          - { en: "Napoleon", ru: "Наполеон I" }
+          - { en: "Mikhail Kutuzov", ru: "Михаил Кутузов" }
+      - type: victor
+        value:
+          - { en: "French Empire", ru: "Французская империя" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна; французская тактическая победа"
+  Q151005:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Sixth Coalition", ru: "Шестая коалиция" }
+          - { en: "French Empire", ru: "Французская империя" }
+      - type: commanders
+        value:
+          - { en: "Karl Philipp, Prince of Schwarzenberg", ru: "Карл Шварценберг" }
+          - { en: "Napoleon", ru: "Наполеон I" }
+      - type: victor
+        value:
+          - { en: "Sixth Coalition", ru: "Шестая коалиция" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q48314:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "French Empire", ru: "Французская империя" }
+          - { en: "Britain, Prussia and allies", ru: "Великобритания, Пруссия и союзники" }
+      - type: commanders
+        value:
+          - { en: "Napoleon", ru: "Наполеон I" }
+          - { en: "Duke of Wellington", ru: "Герцог Веллингтон" }
+          - { en: "Gebhard Leberecht von Blücher", ru: "Гебхард Блюхер" }
+      - type: victor
+        value:
+          - { en: "Britain, Prussia and allies", ru: "Великобритания, Пруссия и союзники" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q934157:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Patriot army", ru: "Патриоты" }
+          - { en: "Royalists", ru: "Роялисты" }
+      - type: commanders
+        value:
+          - { en: "Antonio José de Sucre", ru: "Антонио Хосе де Сукре" }
+          - { en: "José de la Serna", ru: "Хосе де ла Серна" }
+      - type: victor
+        value:
+          - { en: "Patriot army", ru: "Патриоты" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q238440:
+    allowOcean: true
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Britain, France and Russia", ru: "Великобритания, Франция и Россия" }
+          - { en: "Ottoman Empire and Egypt", ru: "Османская империя и Египет" }
+      - type: commanders
+        value:
+          - { en: "Edward Codrington", ru: "Эдвард Кодрингтон" }
+          - { en: "Ibrahim Pasha", ru: "Ибрагим-паша" }
+      - type: victor
+        value:
+          - { en: "Britain, France and Russia", ru: "Великобритания, Франция и Россия" }
+    note: "морская точка; карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q1808450:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "United States", ru: "США" }
+          - { en: "Mexico", ru: "Мексика" }
+      - type: commanders
+        value:
+          - { en: "Zachary Taylor", ru: "Закари Тейлор" }
+          - { en: "Antonio López de Santa Anna", ru: "Антонио Лопес де Санта-Анна" }
+      - type: victor
+        value:
+          - { en: "United States", ru: "США" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q324916:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "France and Sardinia", ru: "Франция и Сардиния" }
+          - { en: "Austria", ru: "Австрия" }
+      - type: commanders
+        value:
+          - { en: "Napoleon III", ru: "Наполеон III" }
+          - { en: "Franz Joseph I", ru: "Франц Иосиф I" }
+      - type: victor
+        value:
+          - { en: "France and Sardinia", ru: "Франция и Сардиния" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q719252:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Union", ru: "Союз" }
+          - { en: "Confederacy", ru: "Конфедерация" }
+      - type: commanders
+        value:
+          - { en: "George B. McClellan", ru: "Джордж Макклеллан" }
+          - { en: "Robert E. Lee", ru: "Роберт Ли" }
+      - type: victor
+        value:
+          - { en: "Union", ru: "Союз" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q33132:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "United States", ru: "США" }
+          - { en: "Confederate States", ru: "Конфедеративные Штаты" }
+      - type: commanders
+        value:
+          - { en: "George Meade", ru: "Джордж Мид" }
+          - { en: "Robert E. Lee", ru: "Роберт Ли" }
+      - type: victor
+        value:
+          - { en: "United States", ru: "США" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q154942:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Prussia", ru: "Пруссия" }
+          - { en: "Austria", ru: "Австрия" }
+      - type: commanders
+        value:
+          - { en: "Helmuth von Moltke", ru: "Хельмут фон Мольтке" }
+          - { en: "Ludwig von Benedek", ru: "Людвиг фон Бенедек" }
+      - type: victor
+        value:
+          - { en: "Prussia", ru: "Пруссия" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q156681:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Prussia", ru: "Пруссия" }
+          - { en: "France", ru: "Франция" }
+      - type: commanders
+        value:
+          - { en: "Helmuth von Moltke", ru: "Хельмут фон Мольтке" }
+          - { en: "Napoleon III", ru: "Наполеон III" }
+      - type: victor
+        value:
+          - { en: "Prussia", ru: "Пруссия" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q205422:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Lakota, Cheyenne and Arapaho", ru: "Лакота, шайенны и арапахо" }
+          - { en: "United States", ru: "США" }
+      - type: commanders
+        value:
+          - { en: "Sitting Bull", ru: "Сидящий Бык" }
+          - { en: "Crazy Horse", ru: "Неистовый Конь" }
+          - { en: "George Armstrong Custer", ru: "Джордж Армстронг Кастер" }
+      - type: victor
+        value:
+          - { en: "Lakota, Cheyenne and Arapaho", ru: "Лакота, шайенны и арапахо" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q747589:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Zulu Kingdom", ru: "Королевство зулусов" }
+          - { en: "United Kingdom", ru: "Великобритания" }
+      - type: commanders
+        value:
+          - { en: "Ntshingwayo Khoza", ru: "Нтшингуэйо" }
+          - { en: "Lord Chelmsford", ru: "Лорд Челмсфорд" }
+      - type: victor
+        value:
+          - { en: "Zulu Kingdom", ru: "Королевство зулусов" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q302519:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Ethiopia", ru: "Эфиопия" }
+          - { en: "Italy", ru: "Италия" }
+      - type: commanders
+        value:
+          - { en: "Menelik II", ru: "Менелик II" }
+          - { en: "Oreste Baratieri", ru: "Оресте Баратьери" }
+      - type: victor
+        value:
+          - { en: "Ethiopia", ru: "Эфиопия" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q1137302:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "United Kingdom", ru: "Великобритания" }
+          - { en: "Mahdist Sudan", ru: "Махдистский Судан" }
+      - type: commanders
+        value:
+          - { en: "Herbert Kitchener", ru: "Герберт Китченер" }
+          - { en: "Abdallahi ibn Muhammad", ru: "Абдаллах ибн Мухаммад" }
+      - type: victor
+        value:
+          - { en: "United Kingdom", ru: "Великобритания" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q208127:
+    allowOcean: true
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Japan", ru: "Япония" }
+          - { en: "Russia", ru: "Россия" }
+      - type: commanders
+        value:
+          - { en: "Tōgō Heihachirō", ru: "Того Хэйхатиро" }
+          - { en: "Zinovy Rozhestvensky", ru: "Зиновий Рожественский" }
+      - type: victor
+        value:
+          - { en: "Japan", ru: "Япония" }
+    note: "морская точка; карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q190712:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "France and Britain", ru: "Франция и Великобритания" }
+          - { en: "Germany", ru: "Германия" }
+      - type: commanders
+        value:
+          - { en: "Joseph Joffre", ru: "Жозеф Жоффр" }
+          - { en: "Helmuth von Moltke the Younger", ru: "Хельмут фон Мольтке-младший" }
+      - type: victor
+        value:
+          - { en: "France and Britain", ru: "Франция и Великобритания" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q153858:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Germany", ru: "Германия" }
+          - { en: "Russia", ru: "Россия" }
+      - type: commanders
+        value:
+          - { en: "Paul von Hindenburg", ru: "Пауль фон Гинденбург" }
+          - { en: "Alexander Samsonov", ru: "Александр Самсонов" }
+      - type: victor
+        value:
+          - { en: "Germany", ru: "Германия" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q164983:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Ottoman Empire", ru: "Османская империя" }
+          - { en: "Britain and France", ru: "Великобритания и Франция" }
+      - type: commanders
+        value:
+          - { en: "Otto Liman von Sanders", ru: "Отто Лиман фон Сандерс" }
+          - { en: "Ian Hamilton", ru: "Ян Гамильтон" }
+      - type: victor
+        value:
+          - { en: "Ottoman Empire", ru: "Османская империя" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q130847:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "France", ru: "Франция" }
+          - { en: "Germany", ru: "Германия" }
+      - type: commanders
+        value:
+          - { en: "Philippe Pétain", ru: "Филипп Петен" }
+          - { en: "Erich von Falkenhayn", ru: "Эрих фон Фалькенхайн" }
+      - type: victor
+        value:
+          - { en: "France", ru: "Франция" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q156554:
+    allowOcean: true
+    facts:
+      - type: belligerents
+        value:
+          - { en: "United Kingdom", ru: "Великобритания" }
+          - { en: "Germany", ru: "Германия" }
+      - type: commanders
+        value:
+          - { en: "John Jellicoe", ru: "Джон Джеллико" }
+          - { en: "Reinhard Scheer", ru: "Рейнхард Шеер" }
+      - type: victor
+        indecisive: true
+        value: []
+    note: "морская точка; карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q132568:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Britain and France", ru: "Великобритания и Франция" }
+          - { en: "Germany", ru: "Германия" }
+      - type: commanders
+        value:
+          - { en: "Douglas Haig", ru: "Дуглас Хейг" }
+          - { en: "Ferdinand Foch", ru: "Фердинанд Фош" }
+      - type: victor
+        indecisive: true
+        value: []
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q242644:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Austria-Hungary and Germany", ru: "Австро-Венгрия и Германия" }
+          - { en: "Italy", ru: "Италия" }
+      - type: commanders
+        value:
+          - { en: "Otto von Below", ru: "Отто фон Белов" }
+          - { en: "Luigi Cadorna", ru: "Луиджи Кадорна" }
+      - type: victor
+        value:
+          - { en: "Austria-Hungary and Germany", ru: "Австро-Венгрия и Германия" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q911448:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Allies", ru: "Союзники" }
+          - { en: "Germany", ru: "Германия" }
+      - type: commanders
+        value:
+          - { en: "Douglas Haig", ru: "Дуглас Хейг" }
+          - { en: "Erich Ludendorff", ru: "Эрих Людендорф" }
+      - type: victor
+        value:
+          - { en: "Allies", ru: "Союзники" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q821283:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Poland", ru: "Польша" }
+          - { en: "Soviet Russia", ru: "Советская Россия" }
+      - type: commanders
+        value:
+          - { en: "Józef Piłsudski", ru: "Юзеф Пилсудский" }
+          - { en: "Mikhail Tukhachevsky", ru: "Михаил Тухачевский" }
+      - type: victor
+        value:
+          - { en: "Poland", ru: "Польша" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q188925:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Soviet Union and Mongolia", ru: "СССР и Монголия" }
+          - { en: "Japan", ru: "Япония" }
+      - type: commanders
+        value:
+          - { en: "Georgy Zhukov", ru: "Георгий Жуков" }
+          - { en: "Michitarō Komatsubara", ru: "Мититаро Комацубара" }
+      - type: victor
+        value:
+          - { en: "Soviet Union and Mongolia", ru: "СССР и Монголия" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q151290:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Soviet Union", ru: "СССР" }
+          - { en: "Germany", ru: "Германия" }
+      - type: commanders
+        value:
+          - { en: "Georgy Zhukov", ru: "Георгий Жуков" }
+          - { en: "Fedor von Bock", ru: "Фёдор фон Бок" }
+      - type: victor
+        value:
+          - { en: "Soviet Union", ru: "СССР" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q151860:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Soviet Union", ru: "СССР" }
+          - { en: "Germany", ru: "Германия" }
+      - type: commanders
+        value:
+          - { en: "Georgy Zhukov", ru: "Георгий Жуков" }
+          - { en: "Wilhelm Ritter von Leeb", ru: "Вильгельм фон Лееб" }
+      - type: victor
+        value:
+          - { en: "Soviet Union", ru: "СССР" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q52418:
+    name: { ru: "Нападение на Перл-Харбор" }
+    allowOcean: true
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Japan", ru: "Япония" }
+          - { en: "United States", ru: "США" }
+      - type: commanders
+        value:
+          - { en: "Isoroku Yamamoto", ru: "Исороку Ямамото" }
+          - { en: "Chūichi Nagumo", ru: "Тюити Нагумо" }
+          - { en: "Husband E. Kimmel", ru: "Хасбенд Киммел" }
+      - type: victor
+        value:
+          - { en: "Japan", ru: "Япония" }
+    note: "морская точка; карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q173034:
+    allowOcean: true
+    facts:
+      - type: belligerents
+        value:
+          - { en: "United States", ru: "США" }
+          - { en: "Japan", ru: "Япония" }
+      - type: commanders
+        value:
+          - { en: "Chester W. Nimitz", ru: "Честер Нимиц" }
+          - { en: "Raymond A. Spruance", ru: "Рэймонд Спрюэнс" }
+          - { en: "Isoroku Yamamoto", ru: "Исороку Ямамото" }
+      - type: victor
+        value:
+          - { en: "United States", ru: "США" }
+    note: "морская точка; карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q207165:
+    allowOcean: true
+    facts:
+      - type: belligerents
+        value:
+          - { en: "United States and Australia", ru: "США и Австралия" }
+          - { en: "Japan", ru: "Япония" }
+      - type: commanders
+        value:
+          - { en: "Frank Jack Fletcher", ru: "Фрэнк Флетчер" }
+          - { en: "Shigeyoshi Inoue", ru: "Сигэёси Иноуэ" }
+      - type: victor
+        indecisive: true
+        value: []
+    note: "морская точка; карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q217145:
+    allowOcean: true
+    facts:
+      - type: belligerents
+        value:
+          - { en: "United States", ru: "США" }
+          - { en: "Japan", ru: "Япония" }
+      - type: commanders
+        value:
+          - { en: "Alexander Vandegrift", ru: "Александер Вандегрифт" }
+          - { en: "Harukichi Hyakutake", ru: "Харукити Хякутакэ" }
+      - type: victor
+        value:
+          - { en: "United States", ru: "США" }
+    note: "морская точка; карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q38789:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Soviet Union", ru: "СССР" }
+          - { en: "Germany and allies", ru: "Германия и союзники" }
+      - type: commanders
+        value:
+          - { en: "Georgy Zhukov", ru: "Георгий Жуков" }
+          - { en: "Vasily Chuikov", ru: "Василий Чуйков" }
+          - { en: "Friedrich Paulus", ru: "Фридрих Паулюс" }
+      - type: victor
+        value:
+          - { en: "Soviet Union", ru: "СССР" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q153376:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "United Kingdom", ru: "Великобритания" }
+          - { en: "Germany and Italy", ru: "Германия и Италия" }
+      - type: commanders
+        value:
+          - { en: "Bernard Montgomery", ru: "Бернард Монтгомери" }
+          - { en: "Erwin Rommel", ru: "Эрвин Роммель" }
+      - type: victor
+        value:
+          - { en: "United Kingdom", ru: "Великобритания" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q130861:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Soviet Union", ru: "СССР" }
+          - { en: "Germany", ru: "Германия" }
+      - type: commanders
+        value:
+          - { en: "Georgy Zhukov", ru: "Георгий Жуков" }
+          - { en: "Konstantin Rokossovsky", ru: "Константин Рокоссовский" }
+          - { en: "Erich von Manstein", ru: "Эрих фон Манштейн" }
+      - type: victor
+        value:
+          - { en: "Soviet Union", ru: "СССР" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q16470:
+    name: { ru: "Высадка в Нормандии" }
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Allies", ru: "Союзники" }
+          - { en: "Germany", ru: "Германия" }
+      - type: commanders
+        value:
+          - { en: "Dwight D. Eisenhower", ru: "Дуайт Эйзенхауэр" }
+          - { en: "Bernard Montgomery", ru: "Бернард Монтгомери" }
+          - { en: "Erwin Rommel", ru: "Эрвин Роммель" }
+      - type: victor
+        value:
+          - { en: "Allies", ru: "Союзники" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q151018:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "United States and Britain", ru: "США и Великобритания" }
+          - { en: "Germany", ru: "Германия" }
+      - type: commanders
+        value:
+          - { en: "Dwight D. Eisenhower", ru: "Дуайт Эйзенхауэр" }
+          - { en: "Walter Model", ru: "Вальтер Модель" }
+      - type: victor
+        value:
+          - { en: "United States and Britain", ru: "США и Великобритания" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q180182:
+    name: { ru: "Битва за Иводзиму" }
+    allowOcean: true
+    facts:
+      - type: belligerents
+        value:
+          - { en: "United States", ru: "США" }
+          - { en: "Japan", ru: "Япония" }
+      - type: commanders
+        value:
+          - { en: "Holland Smith", ru: "Холланд Смит" }
+          - { en: "Tadamichi Kuribayashi", ru: "Тадамити Курибаяси" }
+      - type: victor
+        value:
+          - { en: "United States", ru: "США" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна; остров Иводзима слишком мал для маски суши 50m"
+  Q154182:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "Soviet Union", ru: "СССР" }
+          - { en: "Germany", ru: "Германия" }
+      - type: commanders
+        value:
+          - { en: "Georgy Zhukov", ru: "Георгий Жуков" }
+          - { en: "Ivan Konev", ru: "Иван Конев" }
+          - { en: "Helmuth Weidling", ru: "Хельмут Вейдлинг" }
+      - type: victor
+        value:
+          - { en: "Soviet Union", ru: "СССР" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна"
+  Q192660:
+    facts:
+      - type: belligerents
+        value:
+          - { en: "United States", ru: "США" }
+          - { en: "Japan", ru: "Япония" }
+      - type: commanders
+        value:
+          - { en: "Simon Bolivar Buckner Jr.", ru: "Саймон Боливар Бакнер" }
+          - { en: "Mitsuru Ushijima", ru: "Мицуру Усидзима" }
+      - type: victor
+        value:
+          - { en: "United States", ru: "США" }
+    note: "карточка: стороны, полководцы и исход — общеизвестные факты, Wikidata часто неполна; в Wikidata среди сторон оказался вымышленный персонаж"

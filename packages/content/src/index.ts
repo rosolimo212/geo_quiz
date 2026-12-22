@@ -1,8 +1,9 @@
 // Браузерно- и серверно-совместимая точка входа пакета @geo/content.
-// Экспортирует цели паков (D24), TopoJSON суши без границ, конфиги раундов и словари i18n.
+// Экспортирует цели паков (D24), TopoJSON суши и озёр без границ, конфиги раундов и словари i18n.
 
-import type { Locale, RoundConfig, Target } from '@geo/shared';
-import land110mJson from '../data/land-110m.json';
+import type { Locale, MapRegionId, RoundConfig, Target } from '@geo/shared';
+import land50mJson from '../data/land-50m.json';
+import lakes50mJson from '../data/lakes-50m.json';
 import roundsJson from '../data/rounds.json';
 import enJson from '../i18n/en.json';
 import ruJson from '../i18n/ru.json';
@@ -21,9 +22,52 @@ export interface LandTopology {
   };
 }
 
+export interface LakesTopology {
+  type: 'Topology';
+  objects: {
+    lakes: Record<string, unknown>;
+  };
+  arcs: number[][][];
+  bbox?: number[];
+  transform?: {
+    scale: [number, number];
+    translate: [number, number];
+  };
+}
+
+export interface RegionMapTopology {
+  type: 'Topology';
+  objects: {
+    land: Record<string, unknown>;
+    lakes: Record<string, unknown>;
+  };
+  arcs: number[][][];
+  bbox?: number[];
+  transform?: {
+    scale: [number, number];
+    translate: [number, number];
+  };
+}
+
 export type I18nDictionary = typeof ruJson;
 
-export const land110m: LandTopology = land110mJson as unknown as LandTopology;
+export const land50m: LandTopology = land50mJson as unknown as LandTopology;
+export const lakes50m: LakesTopology = lakes50mJson as unknown as LakesTopology;
+
+const REGION_MAP_LOADERS: Record<Exclude<MapRegionId, 'world'>, () => Promise<unknown>> = {
+  europe: () => import('../data/maps/europe.json'),
+  uefa: () => import('../data/maps/uefa.json'),
+  uk: () => import('../data/maps/uk.json'),
+  usa: () => import('../data/maps/usa.json'),
+  russia: () => import('../data/maps/russia.json'),
+};
+
+export async function loadRegionMapTopology(
+  region: Exclude<MapRegionId, 'world'>,
+): Promise<RegionMapTopology> {
+  const loaded = (await REGION_MAP_LOADERS[region]()) as { default: RegionMapTopology };
+  return loaded.default;
+}
 
 export const roundConfigs: RoundConfig[] = roundsJson as RoundConfig[];
 

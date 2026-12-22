@@ -1,5 +1,5 @@
 # /etc/systemd/system/geodarts-api.service
-# API GeoDarts (этап C). До появления apps/api этот unit НЕ устанавливать.
+# API GeoDarts. Перед установкой нужны схема Postgres и /etc/geodarts.env (docs/DEPLOY.md).
 #
 # Установка:
 #   cp deploy/geodarts-api.service /etc/systemd/system/

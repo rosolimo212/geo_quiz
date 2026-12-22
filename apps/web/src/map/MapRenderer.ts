@@ -1,11 +1,18 @@
 // Императивный рендерер карты (мир или регион, D26) поверх SVG + d3-geo.
-// Жёсткий инвариант (ограничение №1): рендерит ТОЛЬКО береговую линию суши (objects.land),
+// Жёсткий инвариант (ограничение №1): рендерит только сушу и озёра,
 // никаких государственных границ или слоёв стран.
 // Стратегия «expand» (D32): SVG всегда размером с контейнер (ResizeObserver), viewBox — в реальных
 // CSS px, проекция вписывается в этот прямоугольник заново при каждом изменении размера.
 
-import { land110m } from '@geo/content';
-import { getMapRegion, type GeoPoint, type MapRegionId, type MapStyle, type Px } from '@geo/shared';
+import {
+  getMapRegion,
+  regionCrossesAntimeridian,
+  type GeoPoint,
+  type MapRegionId,
+  type MapStyle,
+  type Px,
+} from '@geo/shared';
+import { WORLD_MAP_GEOMETRY, type MapGeometry } from './geometry.js';
 import {
   geoCircle,
   geoGraticule,
@@ -13,8 +20,6 @@ import {
   geoPath,
   type GeoPermissibleObjects,
 } from 'd3-geo';
-import { feature } from 'topojson-client';
-import type { Topology } from 'topojson-specification';
 import { getMapPalette } from './palettes.js';
 import { createMapProjection, type MapProjectionAdapter } from './projections.js';
 
@@ -44,11 +49,8 @@ export function measureMapContainer(container: HTMLElement, fallback: MapSize): 
   return { width: roundPx(w), height: roundPx(h) };
 }
 
-// Извлекаем геометрию суши один раз при инициализации модуля (без границ государств!)
-export const LAND_FEATURE: GeoPermissibleObjects = feature(
-  land110m as unknown as Topology,
-  land110m.objects.land as unknown as Topology['objects'][string],
-) as unknown as GeoPermissibleObjects;
+// Суша мира 50m без границ государств (D52). Регионы передают свою геометрию в options.
+export const LAND_FEATURE: GeoPermissibleObjects = WORLD_MAP_GEOMETRY.land;
 
 const WORLD_GRATICULE_GEOMETRY: GeoPermissibleObjects = geoGraticule10();
 const SPHERE_GEOMETRY: GeoPermissibleObjects = { type: 'Sphere' };
@@ -66,8 +68,13 @@ function kmToDegrees(km: number): number {
 
 function buildGraticule(regionId: MapRegionId): GeoPermissibleObjects {
   if (regionId === 'world') return WORLD_GRATICULE_GEOMETRY;
-  const { west, south, east, north } = getMapRegion(regionId).bounds;
+  const { bounds } = getMapRegion(regionId);
+  const { west, south, east, north } = bounds;
   const m = REGION_GRATICULE_MARGIN_DEG;
+  // geoGraticule не умеет рамку через 180° — рисуем сетку целиком, проекция обрежет экран
+  if (regionCrossesAntimeridian(bounds)) {
+    return geoGraticule().step([REGION_GRATICULE_STEP_DEG, REGION_GRATICULE_STEP_DEG])();
+  }
   return geoGraticule()
     .extent([
       [Math.max(-180, west - m), Math.max(-85, south - m)],
@@ -96,6 +103,7 @@ export interface MapRenderOptions {
   height?: number;
   markers?: MapMarker;
   region?: MapRegionId;
+  geometry?: MapGeometry;
   // Радиус кольца «идеального попадания» вокруг цели (из параметров очков раунда)
   perfectRadiusKm?: number;
   onTap?: (geo: GeoPoint, px: Px) => void;
@@ -108,6 +116,7 @@ export interface MapRendererInstance {
   toClient(geo: GeoPoint): Px | null;
   getSize(): MapSize;
   setMarkers(markers: MapMarker): void;
+  setGeometry(geometry: MapGeometry): void;
   updateStyle(style: MapStyle): void;
   destroy(): void;
 }
@@ -130,6 +139,7 @@ export const MapRenderer = {
     options: MapRenderOptions = {},
   ): MapRendererInstance {
     const region: MapRegionId = options.region ?? 'world';
+    let geometry: MapGeometry = options.geometry ?? WORLD_MAP_GEOMETRY;
     const fallbackSize: MapSize = {
       width: options.width ?? DEFAULT_MAP_WIDTH,
       height: options.height ?? DEFAULT_MAP_HEIGHT,
@@ -192,6 +202,12 @@ export const MapRenderer = {
       'stroke-linejoin': 'round',
     });
 
+    const lakesPath = createSvgElement('path', {
+      'data-layer': 'lakes',
+      'stroke-width': 0.6,
+      'stroke-linejoin': 'round',
+    });
+
     const markersGroup = createSvgElement('g', {
       'data-layer': 'markers',
     });
@@ -199,6 +215,7 @@ export const MapRenderer = {
     svg.appendChild(spherePath);
     svg.appendChild(graticulePath);
     svg.appendChild(landPath);
+    svg.appendChild(lakesPath);
     svg.appendChild(markersGroup);
     container.appendChild(svg);
 
@@ -213,9 +230,13 @@ export const MapRenderer = {
       graticulePath.setAttribute('d', pathGen(graticuleGeometry) ?? '');
       graticulePath.setAttribute('stroke', palette.graticuleStroke);
 
-      landPath.setAttribute('d', pathGen(LAND_FEATURE) ?? '');
+      landPath.setAttribute('d', pathGen(geometry.land) ?? '');
       landPath.setAttribute('fill', palette.landFill);
       landPath.setAttribute('stroke', palette.landStroke);
+
+      lakesPath.setAttribute('d', pathGen(geometry.lakes) ?? '');
+      lakesPath.setAttribute('fill', palette.oceanFill);
+      lakesPath.setAttribute('stroke', palette.landStroke);
     }
 
     function renderSinglePair(
@@ -476,6 +497,11 @@ export const MapRenderer = {
       },
       setMarkers(markers: MapMarker): void {
         currentMarkers = { ...markers };
+        renderMarkers();
+      },
+      setGeometry(next: MapGeometry): void {
+        geometry = next;
+        renderPathsAndColors();
         renderMarkers();
       },
       updateStyle(nextStyle: MapStyle): void {

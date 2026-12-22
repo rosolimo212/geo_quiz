@@ -143,7 +143,9 @@ describe('GeoDarts Web App — экраны, настройки, раунд и �
     expect(screen.getByTestId('game-Progress'.toLowerCase()).textContent).toContain('12');
     expect(screen.getByTestId('game-prompt').textContent?.length).toBeGreaterThan(1);
     expect(screen.getByTestId('game-task').textContent?.length).toBeGreaterThan(3);
-    expect(screen.getByTestId('world-map-svg')).toBeTruthy();
+    await waitFor(() => {
+      expect(screen.getByTestId('world-map-svg')).toBeTruthy();
+    });
 
     // Быстрая игра выбрала одну из играбельных тем; карта нарисована в регионе этой темы
     const configId = window.__geo!.getState().configId!;
@@ -386,6 +388,68 @@ describe('Региональный раунд (D26) и универсальны�
     expect(window.__geo!.invariants()).toEqual({ ok: true, violations: [] });
   });
 
+  it('историческая битва: в вопросе год, в карточке дата, стороны, полководцы и победитель', async () => {
+    const battlePlan: RoundPlan = {
+      roundId: 'round-test-battle',
+      seed: 'seed',
+      configId: 'historical-battles',
+      title: { en: 'Historical Battles', ru: 'Исторические битвы' },
+      task: { en: 'Find the battle', ru: 'Найдите битву' },
+      region: 'world',
+      difficulty: 'normal',
+      scoring: { maxPoints: 1000, perfectRadiusKm: 150, zeroRadiusKm: 5000, k: 300, minTimeFactor: 0.5 },
+      questions: [
+        {
+          index: 0,
+          targetId: 'battle-q570204',
+          prompt: { en: 'Battle of the Kalka River', ru: 'Битва на реке Калке' },
+          hint: { en: '1223', ru: '1223' },
+          point: { lat: 47.25, lon: 37.5 },
+          timeLimitMs: 7000,
+          facts: [
+            { type: 'battleDate', year: 1223, month: 5, day: 31 },
+            {
+              type: 'belligerents',
+              value: [
+                { en: 'Mongol Empire', ru: 'Монгольская империя' },
+                { en: "Rus' principalities and Cumans", ru: 'Русские княжества и половцы' },
+              ],
+            },
+            {
+              type: 'commanders',
+              value: [
+                { en: 'Jebe', ru: 'Джэбэ' },
+                { en: 'Subutai', ru: 'Субэдэй' },
+              ],
+            },
+            { type: 'victor', value: [{ en: 'Mongol Empire', ru: 'Монгольская империя' }] },
+          ],
+        },
+      ],
+    };
+    render(
+      <GameScreen
+        dict={getDictionary('ru')}
+        settings={{ ...loadSettings(), locale: 'ru' }}
+        plan={battlePlan}
+        onFinishRound={() => {}}
+        onQuitToMenu={() => {}}
+      />,
+    );
+    expect(screen.getByTestId('game-task').textContent).toBe('Найдите битву');
+    expect(screen.getByTestId('game-prompt').textContent).toBe('Битва на реке Калке');
+    expect(screen.getByTestId('game-hint').textContent).toBe('1223');
+    const svg = screen.getByTestId('world-map-svg');
+    mockSvgRect(svg);
+    fireEvent.click(svg, { clientX: 400, clientY: 200 });
+    await waitFor(() => screen.getByTestId('question-feedback'));
+    const facts = screen.getByTestId('feedback-facts').textContent ?? '';
+    expect(facts).toMatch(/1223/);
+    expect(facts).toContain('Монгольская империя');
+    expect(facts).toContain('Субэдэй');
+    expect(facts).toContain('Победитель');
+  });
+
   it('инвариант: цель вне рамки региона карты — нарушение', () => {
     const outside: RoundPlan = {
       ...plan,
@@ -405,7 +469,7 @@ describe('Региональный раунд (D26) и универсальны�
     expect(inv.violations.join(' ')).toMatch(/outside map region "europe"/);
   });
 
-  it('ResultScreen: обзорная карта в регионе раунда и колонка правильного ответа', () => {
+  it('ResultScreen: обзорная карта в регионе раунда и колонка правильного ответа', async () => {
     const result = scoreRound(plan, [
       { questionIndex: 0, tap: { lat: 52.52, lon: 13.4 }, elapsedMs: 2000 },
       { questionIndex: 1, tap: null, elapsedMs: 7000 },
@@ -423,7 +487,11 @@ describe('Региональный раунд (D26) и универсальны�
         onBackToMenu={() => {}}
       />,
     );
-    const svg = screen.getByTestId('result-summary-map').querySelector('svg')!;
+    const svg = await waitFor(() => {
+      const node = screen.getByTestId('result-summary-map').querySelector('svg');
+      expect(node).toBeTruthy();
+      return node!;
+    });
     expect(svg.getAttribute('data-region')).toBe('europe');
     expect(screen.getByTestId('result-answer-0').textContent).toBe('Hamburg');
     expect(screen.getByTestId('result-answer-1').textContent).toBe('Lisbon');

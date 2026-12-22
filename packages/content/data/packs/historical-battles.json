@@ -1,0 +1,6577 @@
+[
+  {
+    "id": "battle-q1137302",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Omdurman",
+      "ru": "Сражение при Омдурмане"
+    },
+    "point": {
+      "lat": 15.751945,
+      "lon": 32.520132
+    },
+    "tier": 3,
+    "countryCode": "SD",
+    "countryName": {
+      "en": "Sudan",
+      "ru": "Судан"
+    },
+    "qid": "Q1137302",
+    "hint": {
+      "en": "1898",
+      "ru": "1898"
+    },
+    "sitelinks": 30,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1898,
+        "month": 9,
+        "day": 2
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "United Kingdom",
+            "ru": "Великобритания"
+          },
+          {
+            "en": "Mahdist Sudan",
+            "ru": "Махдистский Судан"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Herbert Kitchener",
+            "ru": "Герберт Китченер"
+          },
+          {
+            "en": "Abdallahi ibn Muhammad",
+            "ru": "Абдаллах ибн Мухаммад"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "United Kingdom",
+            "ru": "Великобритания"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Sudan",
+          "ru": "Судан"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q130847",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Verdun",
+      "ru": "Битва при Вердене"
+    },
+    "point": {
+      "lat": 49.208056,
+      "lon": 5.421944
+    },
+    "tier": 1,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q130847",
+    "hint": {
+      "en": "1916",
+      "ru": "1916"
+    },
+    "sitelinks": 71,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1916,
+        "month": 2,
+        "day": 21,
+        "endYear": 1916,
+        "endMonth": 12,
+        "endDay": 18
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "France",
+            "ru": "Франция"
+          },
+          {
+            "en": "Germany",
+            "ru": "Германия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Philippe Pétain",
+            "ru": "Филипп Петен"
+          },
+          {
+            "en": "Erich von Falkenhayn",
+            "ru": "Эрих фон Фалькенхайн"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "France",
+            "ru": "Франция"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q130861",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Kursk",
+      "ru": "Курская битва"
+    },
+    "point": {
+      "lat": 51.7,
+      "lon": 36.1
+    },
+    "tier": 1,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q130861",
+    "hint": {
+      "en": "1943",
+      "ru": "1943"
+    },
+    "sitelinks": 74,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1943,
+        "endYear": 1943,
+        "endMonth": 8,
+        "endDay": 23
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Soviet Union",
+            "ru": "СССР"
+          },
+          {
+            "en": "Germany",
+            "ru": "Германия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Georgy Zhukov",
+            "ru": "Георгий Жуков"
+          },
+          {
+            "en": "Konstantin Rokossovsky",
+            "ru": "Константин Рокоссовский"
+          },
+          {
+            "en": "Erich von Manstein",
+            "ru": "Эрих фон Манштейн"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Soviet Union",
+            "ru": "СССР"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q131969",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Thermopylae",
+      "ru": "Фермопильское сражение"
+    },
+    "point": {
+      "lat": 38.795833,
+      "lon": 22.536944
+    },
+    "tier": 1,
+    "countryCode": "GR",
+    "countryName": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "qid": "Q131969",
+    "hint": {
+      "en": "480 BC",
+      "ru": "480 до н. э."
+    },
+    "sitelinks": 83,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": -480,
+        "month": 7
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Greek city-states",
+            "ru": "Греческие полисы"
+          },
+          {
+            "en": "Achaemenid Empire",
+            "ru": "Держава Ахеменидов"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Leonidas I",
+            "ru": "Леонид I"
+          },
+          {
+            "en": "Xerxes I",
+            "ru": "Ксеркс I"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Achaemenid Empire",
+            "ru": "Держава Ахеменидов"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Greece",
+          "ru": "Греция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q132568",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of the Somme",
+      "ru": "Битва на Сомме"
+    },
+    "point": {
+      "lat": 50.015556,
+      "lon": 2.6975
+    },
+    "tier": 1,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q132568",
+    "hint": {
+      "en": "1916",
+      "ru": "1916"
+    },
+    "sitelinks": 70,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1916,
+        "month": 7,
+        "day": 1,
+        "endYear": 1916,
+        "endMonth": 11,
+        "endDay": 17
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Britain and France",
+            "ru": "Великобритания и Франция"
+          },
+          {
+            "en": "Germany",
+            "ru": "Германия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Douglas Haig",
+            "ru": "Дуглас Хейг"
+          },
+          {
+            "en": "Ferdinand Foch",
+            "ru": "Фердинанд Фош"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [],
+        "indecisive": true
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q134114",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Austerlitz",
+      "ru": "Битва под Аустерлицем"
+    },
+    "point": {
+      "lat": 49.128056,
+      "lon": 16.7625
+    },
+    "tier": 1,
+    "countryCode": "CZ",
+    "countryName": {
+      "en": "Czech Republic",
+      "ru": "Чехия"
+    },
+    "qid": "Q134114",
+    "hint": {
+      "en": "1805",
+      "ru": "1805"
+    },
+    "sitelinks": 75,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1805,
+        "month": 12,
+        "day": 2
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "French Empire",
+            "ru": "Французская империя"
+          },
+          {
+            "en": "Russia and Austria",
+            "ru": "Россия и Австрия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Napoleon",
+            "ru": "Наполеон I"
+          },
+          {
+            "en": "Mikhail Kutuzov",
+            "ru": "Михаил Кутузов"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "French Empire",
+            "ru": "Французская империя"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Czech Republic",
+          "ru": "Чехия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q151005",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Leipzig",
+      "ru": "Битва народов"
+    },
+    "point": {
+      "lat": 51.312222,
+      "lon": 12.413333
+    },
+    "tier": 1,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q151005",
+    "hint": {
+      "en": "1813",
+      "ru": "1813"
+    },
+    "sitelinks": 65,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1813,
+        "month": 10,
+        "day": 16,
+        "endYear": 1813,
+        "endMonth": 10,
+        "endDay": 19
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Sixth Coalition",
+            "ru": "Шестая коалиция"
+          },
+          {
+            "en": "French Empire",
+            "ru": "Французская империя"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Karl Philipp, Prince of Schwarzenberg",
+            "ru": "Карл Шварценберг"
+          },
+          {
+            "en": "Napoleon",
+            "ru": "Наполеон I"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Sixth Coalition",
+            "ru": "Шестая коалиция"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q151018",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of the Bulge",
+      "ru": "Арденнская операция"
+    },
+    "point": {
+      "lat": 50.6243,
+      "lon": 6.13724
+    },
+    "tier": 1,
+    "countryCode": "BE",
+    "countryName": {
+      "en": "Belgium",
+      "ru": "Бельгия"
+    },
+    "qid": "Q151018",
+    "hint": {
+      "en": "1944–1945",
+      "ru": "1944–1945"
+    },
+    "sitelinks": 64,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1944,
+        "month": 12,
+        "day": 16,
+        "endYear": 1945,
+        "endMonth": 1,
+        "endDay": 25
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "United States and Britain",
+            "ru": "США и Великобритания"
+          },
+          {
+            "en": "Germany",
+            "ru": "Германия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Dwight D. Eisenhower",
+            "ru": "Дуайт Эйзенхауэр"
+          },
+          {
+            "en": "Walter Model",
+            "ru": "Вальтер Модель"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "United States and Britain",
+            "ru": "США и Великобритания"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Belgium",
+          "ru": "Бельгия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q151290",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Moscow",
+      "ru": "Битва за Москву"
+    },
+    "point": {
+      "lat": 55.752222,
+      "lon": 37.632222
+    },
+    "tier": 1,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q151290",
+    "hint": {
+      "en": "1941–1942",
+      "ru": "1941–1942"
+    },
+    "sitelinks": 65,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1941,
+        "endYear": 1942,
+        "endMonth": 4,
+        "endDay": 20
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Soviet Union",
+            "ru": "СССР"
+          },
+          {
+            "en": "Germany",
+            "ru": "Германия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Georgy Zhukov",
+            "ru": "Георгий Жуков"
+          },
+          {
+            "en": "Fedor von Bock",
+            "ru": "Фёдор фон Бок"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Soviet Union",
+            "ru": "СССР"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q151860",
+    "kind": "battle",
+    "name": {
+      "en": "Siege of Leningrad",
+      "ru": "Блокада Ленинграда"
+    },
+    "point": {
+      "lat": 59.930278,
+      "lon": 30.319167
+    },
+    "tier": 1,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q151860",
+    "hint": {
+      "en": "1941–1944",
+      "ru": "1941–1944"
+    },
+    "sitelinks": 73,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1941,
+        "month": 9,
+        "day": 8,
+        "endYear": 1944,
+        "endMonth": 1,
+        "endDay": 27
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Soviet Union",
+            "ru": "СССР"
+          },
+          {
+            "en": "Germany",
+            "ru": "Германия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Georgy Zhukov",
+            "ru": "Георгий Жуков"
+          },
+          {
+            "en": "Wilhelm Ritter von Leeb",
+            "ru": "Вильгельм фон Лееб"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Soviet Union",
+            "ru": "СССР"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q152486",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Poltava",
+      "ru": "Полтавская битва"
+    },
+    "point": {
+      "lat": 49.631389,
+      "lon": 34.552778
+    },
+    "tier": 1,
+    "countryCode": "UA",
+    "countryName": {
+      "en": "Ukraine",
+      "ru": "Украина"
+    },
+    "qid": "Q152486",
+    "hint": {
+      "en": "1709",
+      "ru": "1709"
+    },
+    "sitelinks": 62,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1709,
+        "month": 7,
+        "day": 8
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Russia",
+            "ru": "Россия"
+          },
+          {
+            "en": "Sweden",
+            "ru": "Швеция"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Peter the Great",
+            "ru": "Пётр I"
+          },
+          {
+            "en": "Charles XII of Sweden",
+            "ru": "Карл XII"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Russia",
+            "ru": "Россия"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Ukraine",
+          "ru": "Украина"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q153376",
+    "kind": "battle",
+    "name": {
+      "en": "Second Battle of El Alamein",
+      "ru": "Второе сражение при Эль-Аламейне"
+    },
+    "point": {
+      "lat": 30.841389,
+      "lon": 28.943056
+    },
+    "tier": 2,
+    "countryCode": "EG",
+    "countryName": {
+      "en": "Egypt",
+      "ru": "Египет"
+    },
+    "qid": "Q153376",
+    "hint": {
+      "en": "1942",
+      "ru": "1942"
+    },
+    "sitelinks": 47,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1942,
+        "month": 10,
+        "day": 23,
+        "endYear": 1942,
+        "endMonth": 11,
+        "endDay": 11
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "United Kingdom",
+            "ru": "Великобритания"
+          },
+          {
+            "en": "Germany and Italy",
+            "ru": "Германия и Италия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Bernard Montgomery",
+            "ru": "Бернард Монтгомери"
+          },
+          {
+            "en": "Erwin Rommel",
+            "ru": "Эрвин Роммель"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "United Kingdom",
+            "ru": "Великобритания"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Egypt",
+          "ru": "Египет"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q153858",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Tannenberg",
+      "ru": "Битва при Танненберге"
+    },
+    "point": {
+      "lat": 53.75,
+      "lon": 20.5
+    },
+    "tier": 2,
+    "countryCode": "PL",
+    "countryName": {
+      "en": "Poland",
+      "ru": "Польша"
+    },
+    "qid": "Q153858",
+    "hint": {
+      "en": "1914",
+      "ru": "1914"
+    },
+    "sitelinks": 51,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1914,
+        "month": 8,
+        "day": 23,
+        "endYear": 1914,
+        "endMonth": 8,
+        "endDay": 30
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Germany",
+            "ru": "Германия"
+          },
+          {
+            "en": "Russia",
+            "ru": "Россия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Paul von Hindenburg",
+            "ru": "Пауль фон Гинденбург"
+          },
+          {
+            "en": "Alexander Samsonov",
+            "ru": "Александр Самсонов"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Germany",
+            "ru": "Германия"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Poland",
+          "ru": "Польша"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q154182",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Berlin",
+      "ru": "Берлинская наступательная операция"
+    },
+    "point": {
+      "lat": 52.518611,
+      "lon": 13.376111
+    },
+    "tier": 1,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q154182",
+    "hint": {
+      "en": "1945",
+      "ru": "1945"
+    },
+    "sitelinks": 74,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1945,
+        "month": 4,
+        "day": 16,
+        "endYear": 1945,
+        "endMonth": 5,
+        "endDay": 2
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Soviet Union",
+            "ru": "СССР"
+          },
+          {
+            "en": "Germany",
+            "ru": "Германия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Georgy Zhukov",
+            "ru": "Георгий Жуков"
+          },
+          {
+            "en": "Ivan Konev",
+            "ru": "Иван Конев"
+          },
+          {
+            "en": "Helmuth Weidling",
+            "ru": "Хельмут Вейдлинг"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Soviet Union",
+            "ru": "СССР"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q154426",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Jena–Auerstedt",
+      "ru": "Битва при Йене и Ауэрштедте"
+    },
+    "point": {
+      "lat": 50.95,
+      "lon": 11.575
+    },
+    "tier": 2,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q154426",
+    "hint": {
+      "en": "1806",
+      "ru": "1806"
+    },
+    "sitelinks": 49,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1806,
+        "month": 10,
+        "day": 14
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "French Empire",
+            "ru": "Французская империя"
+          },
+          {
+            "en": "Prussia",
+            "ru": "Пруссия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Napoleon",
+            "ru": "Наполеон I"
+          },
+          {
+            "en": "Louis-Nicolas Davout",
+            "ru": "Луи Никола Даву"
+          },
+          {
+            "en": "Duke of Brunswick",
+            "ru": "Герцог Брауншвейгский"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "French Empire",
+            "ru": "Французская империя"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q154635",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Blenheim",
+      "ru": "Битва при Бленхейме"
+    },
+    "point": {
+      "lat": 48.645,
+      "lon": 10.6
+    },
+    "tier": 3,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q154635",
+    "hint": {
+      "en": "1704",
+      "ru": "1704"
+    },
+    "sitelinks": 41,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1704,
+        "month": 8,
+        "day": 13
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Grand Alliance",
+            "ru": "Великий союз"
+          },
+          {
+            "en": "France and Bavaria",
+            "ru": "Франция и Бавария"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Duke of Marlborough",
+            "ru": "Герцог Мальборо"
+          },
+          {
+            "en": "Eugene of Savoy",
+            "ru": "Евгений Савойский"
+          },
+          {
+            "en": "Camille de Tallard",
+            "ru": "Камиль де Таллар"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Grand Alliance",
+            "ru": "Великий союз"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q154942",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Königgrätz",
+      "ru": "Битва при Садовой"
+    },
+    "point": {
+      "lat": 50.21,
+      "lon": 15.83
+    },
+    "tier": 3,
+    "countryCode": "CZ",
+    "countryName": {
+      "en": "Czech Republic",
+      "ru": "Чехия"
+    },
+    "qid": "Q154942",
+    "hint": {
+      "en": "1866",
+      "ru": "1866"
+    },
+    "sitelinks": 40,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1866,
+        "month": 7,
+        "day": 3
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Prussia",
+            "ru": "Пруссия"
+          },
+          {
+            "en": "Austria",
+            "ru": "Австрия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Helmuth von Moltke",
+            "ru": "Хельмут фон Мольтке"
+          },
+          {
+            "en": "Ludwig von Benedek",
+            "ru": "Людвиг фон Бенедек"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Prussia",
+            "ru": "Пруссия"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Czech Republic",
+          "ru": "Чехия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q155726",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Narva",
+      "ru": "Битва при Нарве"
+    },
+    "point": {
+      "lat": 59.375,
+      "lon": 28.18
+    },
+    "tier": 3,
+    "countryCode": "EE",
+    "countryName": {
+      "en": "Estonia",
+      "ru": "Эстония"
+    },
+    "qid": "Q155726",
+    "hint": {
+      "en": "1700",
+      "ru": "1700"
+    },
+    "sitelinks": 42,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1700,
+        "month": 11,
+        "day": 30
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Sweden",
+            "ru": "Швеция"
+          },
+          {
+            "en": "Russia",
+            "ru": "Россия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Charles XII of Sweden",
+            "ru": "Карл XII"
+          },
+          {
+            "en": "Peter the Great",
+            "ru": "Пётр I"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Sweden",
+            "ru": "Швеция"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Estonia",
+          "ru": "Эстония"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q156554",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Jutland",
+      "ru": "Ютландское сражение"
+    },
+    "point": {
+      "lat": 56.7,
+      "lon": 5.9
+    },
+    "tier": 2,
+    "countryCode": "DK",
+    "countryName": {
+      "en": "Denmark",
+      "ru": "Дания"
+    },
+    "qid": "Q156554",
+    "hint": {
+      "en": "1916",
+      "ru": "1916"
+    },
+    "sitelinks": 57,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1916,
+        "month": 5,
+        "day": 31,
+        "endYear": 1916,
+        "endMonth": 6,
+        "endDay": 1
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "United Kingdom",
+            "ru": "Великобритания"
+          },
+          {
+            "en": "Germany",
+            "ru": "Германия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "John Jellicoe",
+            "ru": "Джон Джеллико"
+          },
+          {
+            "en": "Reinhard Scheer",
+            "ru": "Рейнхард Шеер"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [],
+        "indecisive": true
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Denmark",
+          "ru": "Дания"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q156681",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Sedan",
+      "ru": "Битва при Седане"
+    },
+    "point": {
+      "lat": 49.698611,
+      "lon": 4.945556
+    },
+    "tier": 2,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q156681",
+    "hint": {
+      "en": "1870",
+      "ru": "1870"
+    },
+    "sitelinks": 49,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1870,
+        "month": 9,
+        "day": 1,
+        "endYear": 1870,
+        "endMonth": 9,
+        "endDay": 2
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Prussia",
+            "ru": "Пруссия"
+          },
+          {
+            "en": "France",
+            "ru": "Франция"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Helmuth von Moltke",
+            "ru": "Хельмут фон Мольтке"
+          },
+          {
+            "en": "Napoleon III",
+            "ru": "Наполеон III"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Prussia",
+            "ru": "Пруссия"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q160077",
+    "kind": "battle",
+    "name": {
+      "en": "Fall of Constantinople",
+      "ru": "Падение Константинополя"
+    },
+    "point": {
+      "lat": 41.03,
+      "lon": 28.935
+    },
+    "tier": 1,
+    "countryCode": "TR",
+    "countryName": {
+      "en": "Turkey",
+      "ru": "Турция"
+    },
+    "qid": "Q160077",
+    "hint": {
+      "en": "1453",
+      "ru": "1453"
+    },
+    "sitelinks": 81,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1453,
+        "month": 4,
+        "day": 15,
+        "endYear": 1453,
+        "endMonth": 5,
+        "endDay": 29
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Ottoman Empire",
+            "ru": "Османская империя"
+          },
+          {
+            "en": "Byzantine Empire",
+            "ru": "Византия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Mehmed II",
+            "ru": "Мехмед II"
+          },
+          {
+            "en": "Constantine XI",
+            "ru": "Константин XI"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Ottoman Empire",
+            "ru": "Османская империя"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Turkey",
+          "ru": "Турция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q160387",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Actium",
+      "ru": "Сражение при Акциуме"
+    },
+    "point": {
+      "lat": 38.925,
+      "lon": 20.725
+    },
+    "tier": 1,
+    "countryCode": "GR",
+    "countryName": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "qid": "Q160387",
+    "hint": {
+      "en": "31 BC",
+      "ru": "31 до н. э."
+    },
+    "sitelinks": 65,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": -31,
+        "month": 8,
+        "day": 31
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Octavian",
+            "ru": "Октавиан"
+          },
+          {
+            "en": "Mark Antony and Cleopatra",
+            "ru": "Марк Антоний и Клеопатра"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Marcus Vipsanius Agrippa",
+            "ru": "Марк Випсаний Агриппа"
+          },
+          {
+            "en": "Mark Antony",
+            "ru": "Марк Антоний"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Octavian",
+            "ru": "Октавиан"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Greece",
+          "ru": "Греция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q16470",
+    "kind": "battle",
+    "name": {
+      "en": "Normandy landings",
+      "ru": "Высадка в Нормандии"
+    },
+    "point": {
+      "lat": 49.34,
+      "lon": -0.6
+    },
+    "tier": 1,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q16470",
+    "hint": {
+      "en": "1944",
+      "ru": "1944"
+    },
+    "sitelinks": 74,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1944,
+        "month": 6,
+        "day": 6,
+        "endYear": 1944,
+        "endMonth": 8,
+        "endDay": 29
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Allies",
+            "ru": "Союзники"
+          },
+          {
+            "en": "Germany",
+            "ru": "Германия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Dwight D. Eisenhower",
+            "ru": "Дуайт Эйзенхауэр"
+          },
+          {
+            "en": "Bernard Montgomery",
+            "ru": "Бернард Монтгомери"
+          },
+          {
+            "en": "Erwin Rommel",
+            "ru": "Эрвин Роммель"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Allies",
+            "ru": "Союзники"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q164983",
+    "kind": "battle",
+    "name": {
+      "en": "Gallipoli Campaign",
+      "ru": "Дарданелльская операция"
+    },
+    "point": {
+      "lat": 40.2375,
+      "lon": 26.2775
+    },
+    "tier": 1,
+    "countryCode": "TR",
+    "countryName": {
+      "en": "Turkey",
+      "ru": "Турция"
+    },
+    "qid": "Q164983",
+    "hint": {
+      "en": "1915–1916",
+      "ru": "1915–1916"
+    },
+    "sitelinks": 76,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1915,
+        "month": 4,
+        "day": 25,
+        "endYear": 1916,
+        "endMonth": 1,
+        "endDay": 9
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Ottoman Empire",
+            "ru": "Османская империя"
+          },
+          {
+            "en": "Britain and France",
+            "ru": "Великобритания и Франция"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Otto Liman von Sanders",
+            "ru": "Отто Лиман фон Сандерс"
+          },
+          {
+            "en": "Ian Hamilton",
+            "ru": "Ян Гамильтон"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Ottoman Empire",
+            "ru": "Османская империя"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Turkey",
+          "ru": "Турция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q165425",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Lepanto",
+      "ru": "Битва при Лепанто"
+    },
+    "point": {
+      "lat": 38.2,
+      "lon": 21.3
+    },
+    "tier": 1,
+    "countryCode": "GR",
+    "countryName": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "qid": "Q165425",
+    "hint": {
+      "en": "1571",
+      "ru": "1571"
+    },
+    "sitelinks": 72,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1571,
+        "month": 10,
+        "day": 17
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Holy League",
+            "ru": "Священная лига"
+          },
+          {
+            "en": "Ottoman Empire",
+            "ru": "Османская империя"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "John of Austria",
+            "ru": "Хуан Австрийский"
+          },
+          {
+            "en": "Müezzinzade Ali Pasha",
+            "ru": "Муэдзинзаде Али-паша"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Holy League",
+            "ru": "Священная лига"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Greece",
+          "ru": "Греция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q171416",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Trafalgar",
+      "ru": "Трафальгарское сражение"
+    },
+    "point": {
+      "lat": 36.25,
+      "lon": -6.2
+    },
+    "tier": 1,
+    "countryCode": "ES",
+    "countryName": {
+      "en": "Spain",
+      "ru": "Испания"
+    },
+    "qid": "Q171416",
+    "hint": {
+      "en": "1805",
+      "ru": "1805"
+    },
+    "sitelinks": 78,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1805,
+        "month": 10,
+        "day": 21
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Great Britain",
+            "ru": "Великобритания"
+          },
+          {
+            "en": "France and Spain",
+            "ru": "Франция и Испания"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Horatio Nelson",
+            "ru": "Горацио Нельсон"
+          },
+          {
+            "en": "Pierre-Charles Villeneuve",
+            "ru": "Пьер-Шарль де Вильнёв"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Great Britain",
+            "ru": "Великобритания"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Spain",
+          "ru": "Испания"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q173034",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Midway",
+      "ru": "Битва за Мидуэй"
+    },
+    "point": {
+      "lat": 30,
+      "lon": -178
+    },
+    "tier": 1,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q173034",
+    "hint": {
+      "en": "1942",
+      "ru": "1942"
+    },
+    "sitelinks": 67,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1942,
+        "month": 6,
+        "day": 4,
+        "endYear": 1942,
+        "endMonth": 6,
+        "endDay": 7
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "United States",
+            "ru": "США"
+          },
+          {
+            "en": "Japan",
+            "ru": "Япония"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Chester W. Nimitz",
+            "ru": "Честер Нимиц"
+          },
+          {
+            "en": "Raymond A. Spruance",
+            "ru": "Рэймонд Спрюэнс"
+          },
+          {
+            "en": "Isoroku Yamamoto",
+            "ru": "Исороку Ямамото"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "United States",
+            "ru": "США"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q173077",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Tours",
+      "ru": "Битва при Пуатье"
+    },
+    "point": {
+      "lat": 46.987611,
+      "lon": 0.534389
+    },
+    "tier": 1,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q173077",
+    "hint": {
+      "en": "732",
+      "ru": "732"
+    },
+    "sitelinks": 69,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 732,
+        "month": 10,
+        "day": 14
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Franks",
+            "ru": "Франки"
+          },
+          {
+            "en": "Umayyad Caliphate",
+            "ru": "Омейядский халифат"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Charles Martel",
+            "ru": "Карл Мартелл"
+          },
+          {
+            "en": "Abd al-Rahman al-Ghafiqi",
+            "ru": "Абд ар-Рахман ибн Абдаллах"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Franks",
+            "ru": "Франки"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q178510",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Mohács",
+      "ru": "Битва при Мохаче"
+    },
+    "point": {
+      "lat": 45.941389,
+      "lon": 18.647222
+    },
+    "tier": 1,
+    "countryCode": "HU",
+    "countryName": {
+      "en": "Hungary",
+      "ru": "Венгрия"
+    },
+    "qid": "Q178510",
+    "hint": {
+      "en": "1526",
+      "ru": "1526"
+    },
+    "sitelinks": 68,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1526,
+        "month": 8,
+        "day": 29
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Ottoman Empire",
+            "ru": "Османская империя"
+          },
+          {
+            "en": "Hungary",
+            "ru": "Венгрия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Suleiman the Magnificent",
+            "ru": "Сулейман I"
+          },
+          {
+            "en": "Louis II of Hungary",
+            "ru": "Лайош II"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Ottoman Empire",
+            "ru": "Османская империя"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Hungary",
+          "ru": "Венгрия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q178850",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Salamis",
+      "ru": "Битва при Саламине"
+    },
+    "point": {
+      "lat": 37.951389,
+      "lon": 23.566667
+    },
+    "tier": 1,
+    "countryCode": "GR",
+    "countryName": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "qid": "Q178850",
+    "hint": {
+      "en": "480 BC",
+      "ru": "480 до н. э."
+    },
+    "sitelinks": 67,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": -480,
+        "month": 9,
+        "day": 22
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Greek city-states",
+            "ru": "Греческие полисы"
+          },
+          {
+            "en": "Achaemenid Empire",
+            "ru": "Держава Ахеменидов"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Themistocles",
+            "ru": "Фемистокл"
+          },
+          {
+            "en": "Xerxes I",
+            "ru": "Ксеркс I"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Greek city-states",
+            "ru": "Греческие полисы"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Greece",
+          "ru": "Греция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q179288",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Kosovo",
+      "ru": "Косовская битва"
+    },
+    "point": {
+      "lat": 42.63,
+      "lon": 21.12
+    },
+    "tier": 1,
+    "countryCode": "XK",
+    "countryName": {
+      "en": "Kosovo",
+      "ru": "Косово"
+    },
+    "qid": "Q179288",
+    "hint": {
+      "en": "1389",
+      "ru": "1389"
+    },
+    "sitelinks": 61,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1389,
+        "month": 7,
+        "day": 6
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Serbian lords",
+            "ru": "Сербские князья"
+          },
+          {
+            "en": "Ottoman Empire",
+            "ru": "Османская империя"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Lazar of Serbia",
+            "ru": "Лазарь Хребелянович"
+          },
+          {
+            "en": "Murad I",
+            "ru": "Мурад I"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Ottoman Empire",
+            "ru": "Османская империя"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Kosovo",
+          "ru": "Косово"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q179591",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Cannae",
+      "ru": "Битва при Каннах"
+    },
+    "point": {
+      "lat": 41.306389,
+      "lon": 16.1325
+    },
+    "tier": 1,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q179591",
+    "hint": {
+      "en": "216 BC",
+      "ru": "216 до н. э."
+    },
+    "sitelinks": 68,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": -216,
+        "month": 7,
+        "day": 29
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Carthage",
+            "ru": "Карфаген"
+          },
+          {
+            "en": "Rome",
+            "ru": "Рим"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Hannibal",
+            "ru": "Ганнибал"
+          },
+          {
+            "en": "Gaius Terentius Varro",
+            "ru": "Гай Теренций Варрон"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Carthage",
+            "ru": "Карфаген"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q179670",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Gaugamela",
+      "ru": "Битва при Гавгамелах"
+    },
+    "point": {
+      "lat": 36.36,
+      "lon": 43.25
+    },
+    "tier": 1,
+    "countryCode": "IQ",
+    "countryName": {
+      "en": "Iraq",
+      "ru": "Ирак"
+    },
+    "qid": "Q179670",
+    "hint": {
+      "en": "331 BC",
+      "ru": "331 до н. э."
+    },
+    "sitelinks": 64,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": -331,
+        "month": 9,
+        "day": 26
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Macedonia",
+            "ru": "Македония"
+          },
+          {
+            "en": "Achaemenid Empire",
+            "ru": "Держава Ахеменидов"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Alexander the Great",
+            "ru": "Александр Македонский"
+          },
+          {
+            "en": "Darius III",
+            "ru": "Дарий III"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Macedonia",
+            "ru": "Македония"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Iraq",
+          "ru": "Ирак"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q180182",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Iwo Jima",
+      "ru": "Битва за Иводзиму"
+    },
+    "point": {
+      "lat": 24.78,
+      "lon": 141.32
+    },
+    "tier": 1,
+    "countryCode": "JP",
+    "countryName": {
+      "en": "Japan",
+      "ru": "Япония"
+    },
+    "qid": "Q180182",
+    "hint": {
+      "en": "1945",
+      "ru": "1945"
+    },
+    "sitelinks": 65,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1945,
+        "month": 2,
+        "day": 8,
+        "endYear": 1945,
+        "endMonth": 3,
+        "endDay": 26
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "United States",
+            "ru": "США"
+          },
+          {
+            "en": "Japan",
+            "ru": "Япония"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Holland Smith",
+            "ru": "Холланд Смит"
+          },
+          {
+            "en": "Tadamichi Kuribayashi",
+            "ru": "Тадамити Курибаяси"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "United States",
+            "ru": "США"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Japan",
+          "ru": "Япония"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q1808450",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Buena Vista",
+      "ru": "Битва при Буэна-Висте"
+    },
+    "point": {
+      "lat": 25.336958,
+      "lon": -101.046439
+    },
+    "tier": 3,
+    "countryCode": "MX",
+    "countryName": {
+      "en": "Mexico",
+      "ru": "Мексика"
+    },
+    "qid": "Q1808450",
+    "hint": {
+      "en": "1847",
+      "ru": "1847"
+    },
+    "sitelinks": 14,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1847,
+        "endYear": 1847,
+        "endMonth": 2,
+        "endDay": 23
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "United States",
+            "ru": "США"
+          },
+          {
+            "en": "Mexico",
+            "ru": "Мексика"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Zachary Taylor",
+            "ru": "Закари Тейлор"
+          },
+          {
+            "en": "Antonio López de Santa Anna",
+            "ru": "Антонио Лопес де Санта-Анна"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "United States",
+            "ru": "США"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Mexico",
+          "ru": "Мексика"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q184320",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Borodino",
+      "ru": "Бородинское сражение"
+    },
+    "point": {
+      "lat": 55.516667,
+      "lon": 35.816667
+    },
+    "tier": 1,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q184320",
+    "hint": {
+      "en": "1812",
+      "ru": "1812"
+    },
+    "sitelinks": 64,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1812,
+        "month": 9,
+        "day": 7
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "French Empire",
+            "ru": "Французская империя"
+          },
+          {
+            "en": "Russia",
+            "ru": "Россия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Napoleon",
+            "ru": "Наполеон I"
+          },
+          {
+            "en": "Mikhail Kutuzov",
+            "ru": "Михаил Кутузов"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "French Empire",
+            "ru": "Французская империя"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q188495",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Agincourt",
+      "ru": "Битва при Азенкуре"
+    },
+    "point": {
+      "lat": 50.463333,
+      "lon": 2.141389
+    },
+    "tier": 1,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q188495",
+    "hint": {
+      "en": "1415",
+      "ru": "1415"
+    },
+    "sitelinks": 62,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1415,
+        "month": 11,
+        "day": 3
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "England",
+            "ru": "Англия"
+          },
+          {
+            "en": "France",
+            "ru": "Франция"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Henry V of England",
+            "ru": "Генрих V"
+          },
+          {
+            "en": "Charles d'Albret",
+            "ru": "Карл д’Альбре"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "England",
+            "ru": "Англия"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q188925",
+    "kind": "battle",
+    "name": {
+      "en": "Battles of Khalkhin Gol",
+      "ru": "Бои на Халхин-Голе"
+    },
+    "point": {
+      "lat": 47.730278,
+      "lon": 118.59
+    },
+    "tier": 2,
+    "countryCode": "MN",
+    "countryName": {
+      "en": "Mongolia",
+      "ru": "Монголия"
+    },
+    "qid": "Q188925",
+    "hint": {
+      "en": "1939",
+      "ru": "1939"
+    },
+    "sitelinks": 49,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1939,
+        "month": 5,
+        "day": 11,
+        "endYear": 1939,
+        "endMonth": 9,
+        "endDay": 16
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Soviet Union and Mongolia",
+            "ru": "СССР и Монголия"
+          },
+          {
+            "en": "Japan",
+            "ru": "Япония"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Georgy Zhukov",
+            "ru": "Георгий Жуков"
+          },
+          {
+            "en": "Michitarō Komatsubara",
+            "ru": "Мититаро Комацубара"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Soviet Union and Mongolia",
+            "ru": "СССР и Монголия"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Mongolia",
+          "ru": "Монголия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q190712",
+    "kind": "battle",
+    "name": {
+      "en": "First Battle of the Marne",
+      "ru": "Битва на Марне"
+    },
+    "point": {
+      "lat": 49.016667,
+      "lon": 3.383333
+    },
+    "tier": 2,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q190712",
+    "hint": {
+      "en": "1914",
+      "ru": "1914"
+    },
+    "sitelinks": 59,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1914,
+        "month": 9,
+        "day": 8,
+        "endYear": 1914,
+        "endMonth": 9,
+        "endDay": 12
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "France and Britain",
+            "ru": "Франция и Великобритания"
+          },
+          {
+            "en": "Germany",
+            "ru": "Германия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Joseph Joffre",
+            "ru": "Жозеф Жоффр"
+          },
+          {
+            "en": "Helmuth von Moltke the Younger",
+            "ru": "Хельмут фон Мольтке-младший"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "France and Britain",
+            "ru": "Франция и Великобритания"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q192473",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Adrianople",
+      "ru": "Адрианопольская битва"
+    },
+    "point": {
+      "lat": 41.8,
+      "lon": 26.6
+    },
+    "tier": 2,
+    "countryCode": "TR",
+    "countryName": {
+      "en": "Turkey",
+      "ru": "Турция"
+    },
+    "qid": "Q192473",
+    "hint": {
+      "en": "378",
+      "ru": "378"
+    },
+    "sitelinks": 52,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 378,
+        "month": 8,
+        "day": 10
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Goths",
+            "ru": "Готы"
+          },
+          {
+            "en": "Roman Empire",
+            "ru": "Римская империя"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Fritigern",
+            "ru": "Фритигерн"
+          },
+          {
+            "en": "Valens",
+            "ru": "Валент"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Goths",
+            "ru": "Готы"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Turkey",
+          "ru": "Турция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q192660",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Okinawa",
+      "ru": "Битва за Окинаву"
+    },
+    "point": {
+      "lat": 26.5,
+      "lon": 128
+    },
+    "tier": 1,
+    "countryCode": "JP",
+    "countryName": {
+      "en": "Japan",
+      "ru": "Япония"
+    },
+    "qid": "Q192660",
+    "hint": {
+      "en": "1945",
+      "ru": "1945"
+    },
+    "sitelinks": 60,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1945,
+        "endYear": 1945,
+        "endMonth": 6,
+        "endDay": 23
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "United States",
+            "ru": "США"
+          },
+          {
+            "en": "Japan",
+            "ru": "Япония"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Simon Bolivar Buckner Jr.",
+            "ru": "Саймон Боливар Бакнер"
+          },
+          {
+            "en": "Mitsuru Ushijima",
+            "ru": "Мицуру Усидзима"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "United States",
+            "ru": "США"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Japan",
+          "ru": "Япония"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q200032",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Manzikert",
+      "ru": "Битва при Манцикерте"
+    },
+    "point": {
+      "lat": 39.1,
+      "lon": 42.59
+    },
+    "tier": 1,
+    "countryCode": "TR",
+    "countryName": {
+      "en": "Turkey",
+      "ru": "Турция"
+    },
+    "qid": "Q200032",
+    "hint": {
+      "en": "1071",
+      "ru": "1071"
+    },
+    "sitelinks": 65,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1071,
+        "month": 9,
+        "day": 1
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Seljuk Empire",
+            "ru": "Государство Сельджукидов"
+          },
+          {
+            "en": "Byzantine Empire",
+            "ru": "Византия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Alp Arslan",
+            "ru": "Алп-Арслан"
+          },
+          {
+            "en": "Romanos IV Diogenes",
+            "ru": "Роман IV Диоген"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Seljuk Empire",
+            "ru": "Государство Сельджукидов"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Turkey",
+          "ru": "Турция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q200056",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Zama",
+      "ru": "Битва при Заме"
+    },
+    "point": {
+      "lat": 36.298889,
+      "lon": 9.449167
+    },
+    "tier": 2,
+    "countryCode": "TN",
+    "countryName": {
+      "en": "Tunisia",
+      "ru": "Тунис"
+    },
+    "qid": "Q200056",
+    "hint": {
+      "en": "202 BC",
+      "ru": "202 до н. э."
+    },
+    "sitelinks": 57,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": -202,
+        "month": 10,
+        "day": 15
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Rome",
+            "ru": "Рим"
+          },
+          {
+            "en": "Carthage",
+            "ru": "Карфаген"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Scipio Africanus",
+            "ru": "Сципион Африканский"
+          },
+          {
+            "en": "Hannibal",
+            "ru": "Ганнибал"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Rome",
+            "ru": "Рим"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Tunisia",
+          "ru": "Тунис"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q200855",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Vienna",
+      "ru": "Венская битва"
+    },
+    "point": {
+      "lat": 48.235,
+      "lon": 16.335
+    },
+    "tier": 1,
+    "countryCode": "AT",
+    "countryName": {
+      "en": "Austria",
+      "ru": "Австрия"
+    },
+    "qid": "Q200855",
+    "hint": {
+      "en": "1683",
+      "ru": "1683"
+    },
+    "sitelinks": 65,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1683,
+        "month": 9,
+        "day": 12
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Holy League",
+            "ru": "Священная лига"
+          },
+          {
+            "en": "Ottoman Empire",
+            "ru": "Османская империя"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "John III Sobieski",
+            "ru": "Ян III Собеский"
+          },
+          {
+            "en": "Kara Mustafa Pasha",
+            "ru": "Кара Мустафа-паша"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Holy League",
+            "ru": "Священная лига"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Austria",
+          "ru": "Австрия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q201526",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Issus",
+      "ru": "Битва при Иссе"
+    },
+    "point": {
+      "lat": 36.837894,
+      "lon": 36.211109
+    },
+    "tier": 2,
+    "countryCode": "TR",
+    "countryName": {
+      "en": "Turkey",
+      "ru": "Турция"
+    },
+    "qid": "Q201526",
+    "hint": {
+      "en": "333 BC",
+      "ru": "333 до н. э."
+    },
+    "sitelinks": 54,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": -333,
+        "month": 10,
+        "day": 31
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Macedonia",
+            "ru": "Македония"
+          },
+          {
+            "en": "Achaemenid Empire",
+            "ru": "Держава Ахеменидов"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Alexander the Great",
+            "ru": "Александр Македонский"
+          },
+          {
+            "en": "Darius III",
+            "ru": "Дарий III"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Macedonia",
+            "ru": "Македония"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Turkey",
+          "ru": "Турция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q203233",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Plassey",
+      "ru": "Битва при Плесси"
+    },
+    "point": {
+      "lat": 23.8,
+      "lon": 88.25
+    },
+    "tier": 2,
+    "countryCode": "IN",
+    "countryName": {
+      "en": "India",
+      "ru": "Индия"
+    },
+    "qid": "Q203233",
+    "hint": {
+      "en": "1757",
+      "ru": "1757"
+    },
+    "sitelinks": 58,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1757,
+        "month": 6,
+        "day": 23
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "British East India Company",
+            "ru": "Британская Ост-Индская компания"
+          },
+          {
+            "en": "Bengal",
+            "ru": "Бенгалия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Robert Clive",
+            "ru": "Роберт Клайв"
+          },
+          {
+            "en": "Siraj ud-Daulah",
+            "ru": "Сирадж уд-Даула"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "British East India Company",
+            "ru": "Британская Ост-Индская компания"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "India",
+          "ru": "Индия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q204636",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Plataea",
+      "ru": "Битва при Платеях"
+    },
+    "point": {
+      "lat": 38.24,
+      "lon": 23.318
+    },
+    "tier": 2,
+    "countryCode": "GR",
+    "countryName": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "qid": "Q204636",
+    "hint": {
+      "en": "479 BC",
+      "ru": "479 до н. э."
+    },
+    "sitelinks": 53,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": -479,
+        "month": 8,
+        "day": 22
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Greek city-states",
+            "ru": "Греческие полисы"
+          },
+          {
+            "en": "Achaemenid Empire",
+            "ru": "Держава Ахеменидов"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Pausanias",
+            "ru": "Павсаний"
+          },
+          {
+            "en": "Mardonius",
+            "ru": "Мардоний"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Greek city-states",
+            "ru": "Греческие полисы"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Greece",
+          "ru": "Греция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q205422",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of the Little Bighorn",
+      "ru": "Битва при Литл-Бигхорне"
+    },
+    "point": {
+      "lat": 45.565,
+      "lon": -107.428889
+    },
+    "tier": 2,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q205422",
+    "hint": {
+      "en": "1876",
+      "ru": "1876"
+    },
+    "sitelinks": 50,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1876,
+        "month": 6,
+        "day": 25
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Lakota, Cheyenne and Arapaho",
+            "ru": "Лакота, шайенны и арапахо"
+          },
+          {
+            "en": "United States",
+            "ru": "США"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Sitting Bull",
+            "ru": "Сидящий Бык"
+          },
+          {
+            "en": "Crazy Horse",
+            "ru": "Неистовый Конь"
+          },
+          {
+            "en": "George Armstrong Custer",
+            "ru": "Джордж Армстронг Кастер"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Lakota, Cheyenne and Arapaho",
+            "ru": "Лакота, шайенны и арапахо"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q207165",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of the Coral Sea",
+      "ru": "Сражение в Коралловом море"
+    },
+    "point": {
+      "lat": -16.266667,
+      "lon": 162.333333
+    },
+    "tier": 2,
+    "countryCode": "AU",
+    "countryName": {
+      "en": "Australia",
+      "ru": "Австралия"
+    },
+    "qid": "Q207165",
+    "hint": {
+      "en": "1942",
+      "ru": "1942"
+    },
+    "sitelinks": 49,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1942,
+        "month": 5,
+        "day": 4,
+        "endYear": 1942,
+        "endMonth": 5,
+        "endDay": 8
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "United States and Australia",
+            "ru": "США и Австралия"
+          },
+          {
+            "en": "Japan",
+            "ru": "Япония"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Frank Jack Fletcher",
+            "ru": "Фрэнк Флетчер"
+          },
+          {
+            "en": "Shigeyoshi Inoue",
+            "ru": "Сигэёси Иноуэ"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [],
+        "indecisive": true
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Australia",
+          "ru": "Австралия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q208127",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Tsushima",
+      "ru": "Цусимское сражение"
+    },
+    "point": {
+      "lat": 34.45,
+      "lon": 130.15
+    },
+    "tier": 2,
+    "countryCode": "JP",
+    "countryName": {
+      "en": "Japan",
+      "ru": "Япония"
+    },
+    "qid": "Q208127",
+    "hint": {
+      "en": "1905",
+      "ru": "1905"
+    },
+    "sitelinks": 53,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1905,
+        "month": 5,
+        "day": 28
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Japan",
+            "ru": "Япония"
+          },
+          {
+            "en": "Russia",
+            "ru": "Россия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Tōgō Heihachirō",
+            "ru": "Того Хэйхатиро"
+          },
+          {
+            "en": "Zinovy Rozhestvensky",
+            "ru": "Зиновий Рожественский"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Japan",
+            "ru": "Япония"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Japan",
+          "ru": "Япония"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q210354",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Kulikovo",
+      "ru": "Куликовская битва"
+    },
+    "point": {
+      "lat": 53.607778,
+      "lon": 38.671389
+    },
+    "tier": 2,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q210354",
+    "hint": {
+      "en": "1380",
+      "ru": "1380"
+    },
+    "sitelinks": 53,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1380,
+        "month": 9,
+        "day": 16
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Grand Principality of Moscow",
+            "ru": "Великое княжество Московское"
+          },
+          {
+            "en": "Golden Horde",
+            "ru": "Золотая Орда"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Dmitry Donskoy",
+            "ru": "Дмитрий Донской"
+          },
+          {
+            "en": "Mamai",
+            "ru": "Мамай"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Grand Principality of Moscow",
+            "ru": "Великое княжество Московское"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q217145",
+    "kind": "battle",
+    "name": {
+      "en": "Guadalcanal campaign",
+      "ru": "Битва за Гуадалканал"
+    },
+    "point": {
+      "lat": -9.416667,
+      "lon": 160
+    },
+    "tier": 2,
+    "countryCode": "SB",
+    "countryName": {
+      "en": "Solomon Islands",
+      "ru": "Соломоновы Острова"
+    },
+    "qid": "Q217145",
+    "hint": {
+      "en": "1942–1943",
+      "ru": "1942–1943"
+    },
+    "sitelinks": 46,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1942,
+        "month": 8,
+        "day": 7,
+        "endYear": 1943,
+        "endMonth": 2,
+        "endDay": 9
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "United States",
+            "ru": "США"
+          },
+          {
+            "en": "Japan",
+            "ru": "Япония"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Alexander Vandegrift",
+            "ru": "Александер Вандегрифт"
+          },
+          {
+            "en": "Harukichi Hyakutake",
+            "ru": "Харукити Хякутакэ"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "United States",
+            "ru": "США"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Solomon Islands",
+          "ru": "Соломоновы Острова"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q219697",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Las Navas de Tolosa",
+      "ru": "Битва при Лас-Навас-де-Толоса"
+    },
+    "point": {
+      "lat": 38.343,
+      "lon": -3.549028
+    },
+    "tier": 2,
+    "countryCode": "ES",
+    "countryName": {
+      "en": "Spain",
+      "ru": "Испания"
+    },
+    "qid": "Q219697",
+    "hint": {
+      "en": "1212",
+      "ru": "1212"
+    },
+    "sitelinks": 47,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1212,
+        "month": 7,
+        "day": 23
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Castile, Aragon and Navarre",
+            "ru": "Кастилия, Арагон и Наварра"
+          },
+          {
+            "en": "Almohad Caliphate",
+            "ru": "Альмохадский халифат"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Alfonso VIII of Castile",
+            "ru": "Альфонсо VIII"
+          },
+          {
+            "en": "Muhammad al-Nasir",
+            "ru": "Мухаммад ан-Насир"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Castile, Aragon and Navarre",
+            "ru": "Кастилия, Арагон и Наварра"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Spain",
+          "ru": "Испания"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q222520",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Bannockburn",
+      "ru": "Битва при Бэннокберне"
+    },
+    "point": {
+      "lat": 56.093333,
+      "lon": -3.937778
+    },
+    "tier": 2,
+    "countryCode": "GB",
+    "countryName": {
+      "en": "United Kingdom",
+      "ru": "Великобритания"
+    },
+    "qid": "Q222520",
+    "hint": {
+      "en": "1314",
+      "ru": "1314"
+    },
+    "sitelinks": 51,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1314,
+        "month": 7,
+        "day": 1,
+        "endYear": 1314,
+        "endMonth": 7,
+        "endDay": 2
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Scotland",
+            "ru": "Шотландия"
+          },
+          {
+            "en": "England",
+            "ru": "Англия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Robert the Bruce",
+            "ru": "Роберт Брюс"
+          },
+          {
+            "en": "Edward II of England",
+            "ru": "Эдуард II"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Scotland",
+            "ru": "Шотландия"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "United Kingdom",
+          "ru": "Великобритания"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q233568",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Hattin",
+      "ru": "Битва при Хаттине"
+    },
+    "point": {
+      "lat": 32.798306,
+      "lon": 35.459556
+    },
+    "tier": 1,
+    "countryCode": "IL",
+    "countryName": {
+      "en": "Israel",
+      "ru": "Израиль"
+    },
+    "qid": "Q233568",
+    "hint": {
+      "en": "1187",
+      "ru": "1187"
+    },
+    "sitelinks": 62,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1187,
+        "month": 7,
+        "day": 10,
+        "endYear": 1187,
+        "endMonth": 7,
+        "endDay": 11
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Ayyubid Sultanate",
+            "ru": "Айюбидский султанат"
+          },
+          {
+            "en": "Kingdom of Jerusalem",
+            "ru": "Иерусалимское королевство"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Saladin",
+            "ru": "Салах ад-Дин"
+          },
+          {
+            "en": "Guy of Lusignan",
+            "ru": "Ги де Лузиньян"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Ayyubid Sultanate",
+            "ru": "Айюбидский султанат"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Israel",
+          "ru": "Израиль"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q234188",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Sekigahara",
+      "ru": "Битва при Сэкигахаре"
+    },
+    "point": {
+      "lat": 35.3705,
+      "lon": 136.4616
+    },
+    "tier": 2,
+    "countryCode": "JP",
+    "countryName": {
+      "en": "Japan",
+      "ru": "Япония"
+    },
+    "qid": "Q234188",
+    "hint": {
+      "en": "1600",
+      "ru": "1600"
+    },
+    "sitelinks": 47,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1600,
+        "month": 10,
+        "day": 21
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Eastern Army",
+            "ru": "Восточная армия"
+          },
+          {
+            "en": "Western Army",
+            "ru": "Западная армия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Tokugawa Ieyasu",
+            "ru": "Токугава Иэясу"
+          },
+          {
+            "en": "Ishida Mitsunari",
+            "ru": "Исида Мицунари"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Eastern Army",
+            "ru": "Восточная армия"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Japan",
+          "ru": "Япония"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q238440",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Navarino",
+      "ru": "Наваринское сражение"
+    },
+    "point": {
+      "lat": 36.935833,
+      "lon": 21.687778
+    },
+    "tier": 3,
+    "countryCode": "GR",
+    "countryName": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "qid": "Q238440",
+    "hint": {
+      "en": "1827",
+      "ru": "1827"
+    },
+    "sitelinks": 43,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1827,
+        "month": 10,
+        "day": 20
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Britain, France and Russia",
+            "ru": "Великобритания, Франция и Россия"
+          },
+          {
+            "en": "Ottoman Empire and Egypt",
+            "ru": "Османская империя и Египет"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Edward Codrington",
+            "ru": "Эдвард Кодрингтон"
+          },
+          {
+            "en": "Ibrahim Pasha",
+            "ru": "Ибрагим-паша"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Britain, France and Russia",
+            "ru": "Великобритания, Франция и Россия"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Greece",
+          "ru": "Греция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q242644",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Caporetto",
+      "ru": "Битва при Капоретто"
+    },
+    "point": {
+      "lat": 46.214444,
+      "lon": 13.6425
+    },
+    "tier": 2,
+    "countryCode": "SI",
+    "countryName": {
+      "en": "Slovenia",
+      "ru": "Словения"
+    },
+    "qid": "Q242644",
+    "hint": {
+      "en": "1917",
+      "ru": "1917"
+    },
+    "sitelinks": 47,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1917,
+        "month": 10,
+        "day": 24,
+        "endYear": 1917,
+        "endMonth": 11,
+        "endDay": 19
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Austria-Hungary and Germany",
+            "ru": "Австро-Венгрия и Германия"
+          },
+          {
+            "en": "Italy",
+            "ru": "Италия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Otto von Below",
+            "ru": "Отто фон Белов"
+          },
+          {
+            "en": "Luigi Cadorna",
+            "ru": "Луиджи Кадорна"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Austria-Hungary and Germany",
+            "ru": "Австро-Венгрия и Германия"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Slovenia",
+          "ru": "Словения"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q243979",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of the Nile",
+      "ru": "Битва при Абукире"
+    },
+    "point": {
+      "lat": 31.333333,
+      "lon": 30.116667
+    },
+    "tier": 2,
+    "countryCode": "EG",
+    "countryName": {
+      "en": "Egypt",
+      "ru": "Египет"
+    },
+    "qid": "Q243979",
+    "hint": {
+      "en": "1798",
+      "ru": "1798"
+    },
+    "sitelinks": 47,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1798,
+        "month": 8,
+        "day": 1
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Great Britain",
+            "ru": "Великобритания"
+          },
+          {
+            "en": "France",
+            "ru": "Франция"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Horatio Nelson",
+            "ru": "Горацио Нельсон"
+          },
+          {
+            "en": "François-Paul Brueys",
+            "ru": "Франсуа-Поль Брюэс"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Great Britain",
+            "ru": "Великобритания"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Egypt",
+          "ru": "Египет"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q244356",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Ain Jalut",
+      "ru": "Битва при Айн-Джалуте"
+    },
+    "point": {
+      "lat": 32.55,
+      "lon": 35.357
+    },
+    "tier": 2,
+    "countryCode": "IL",
+    "countryName": {
+      "en": "Israel",
+      "ru": "Израиль"
+    },
+    "qid": "Q244356",
+    "hint": {
+      "en": "1260",
+      "ru": "1260"
+    },
+    "sitelinks": 52,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1260,
+        "month": 9,
+        "day": 10
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Mamluk Sultanate",
+            "ru": "Мамлюкский султанат"
+          },
+          {
+            "en": "Mongol Empire",
+            "ru": "Монгольская империя"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Qutuz",
+            "ru": "Кутуз"
+          },
+          {
+            "en": "Baibars",
+            "ru": "Бейбарс"
+          },
+          {
+            "en": "Kitbuqa",
+            "ru": "Китбука"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Mamluk Sultanate",
+            "ru": "Мамлюкский султанат"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Israel",
+          "ru": "Израиль"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q27759",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Crécy",
+      "ru": "Битва при Креси"
+    },
+    "point": {
+      "lat": 50.256389,
+      "lon": 1.887778
+    },
+    "tier": 2,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q27759",
+    "hint": {
+      "en": "1346",
+      "ru": "1346"
+    },
+    "sitelinks": 51,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1346,
+        "month": 9,
+        "day": 3
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "England",
+            "ru": "Англия"
+          },
+          {
+            "en": "France",
+            "ru": "Франция"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Edward III of England",
+            "ru": "Эдуард III"
+          },
+          {
+            "en": "Philip VI of France",
+            "ru": "Филипп VI"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "England",
+            "ru": "Англия"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q302519",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Adwa",
+      "ru": "Сражение при Адуа"
+    },
+    "point": {
+      "lat": 14.018889,
+      "lon": 38.973333
+    },
+    "tier": 2,
+    "countryCode": "ET",
+    "countryName": {
+      "en": "Ethiopia",
+      "ru": "Эфиопия"
+    },
+    "qid": "Q302519",
+    "hint": {
+      "en": "1896",
+      "ru": "1896"
+    },
+    "sitelinks": 45,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1896,
+        "month": 3,
+        "day": 1
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Ethiopia",
+            "ru": "Эфиопия"
+          },
+          {
+            "en": "Italy",
+            "ru": "Италия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Menelik II",
+            "ru": "Менелик II"
+          },
+          {
+            "en": "Oreste Baratieri",
+            "ru": "Оресте Баратьери"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Ethiopia",
+            "ru": "Эфиопия"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Ethiopia",
+          "ru": "Эфиопия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q311726",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Quebec",
+      "ru": "Битва при Квебеке"
+    },
+    "point": {
+      "lat": 46.801667,
+      "lon": -71.22
+    },
+    "tier": 3,
+    "countryCode": "CA",
+    "countryName": {
+      "en": "Canada",
+      "ru": "Канада"
+    },
+    "qid": "Q311726",
+    "hint": {
+      "en": "1759",
+      "ru": "1759"
+    },
+    "sitelinks": 31,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1759,
+        "month": 9,
+        "day": 13
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Great Britain",
+            "ru": "Великобритания"
+          },
+          {
+            "en": "France",
+            "ru": "Франция"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "James Wolfe",
+            "ru": "Джеймс Вольф"
+          },
+          {
+            "en": "Louis-Joseph de Montcalm",
+            "ru": "Луи-Жозеф де Монкальм"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Great Britain",
+            "ru": "Великобритания"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Canada",
+          "ru": "Канада"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q31900",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Marathon",
+      "ru": "Битва при Марафоне"
+    },
+    "point": {
+      "lat": 38.118056,
+      "lon": 23.978333
+    },
+    "tier": 1,
+    "countryCode": "GR",
+    "countryName": {
+      "en": "Greece",
+      "ru": "Греция"
+    },
+    "qid": "Q31900",
+    "hint": {
+      "en": "490 BC",
+      "ru": "490 до н. э."
+    },
+    "sitelinks": 76,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": -490,
+        "month": 8,
+        "day": 7
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Athens",
+            "ru": "Афины"
+          },
+          {
+            "en": "Plataea",
+            "ru": "Платеи"
+          },
+          {
+            "en": "Achaemenid Empire",
+            "ru": "Держава Ахеменидов"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Miltiades",
+            "ru": "Мильтиад"
+          },
+          {
+            "en": "Datis",
+            "ru": "Датис"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Athens",
+            "ru": "Афины"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Greece",
+          "ru": "Греция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q324916",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Solferino",
+      "ru": "Битва при Сольферино"
+    },
+    "point": {
+      "lat": 45.367222,
+      "lon": 10.566389
+    },
+    "tier": 3,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q324916",
+    "hint": {
+      "en": "1859",
+      "ru": "1859"
+    },
+    "sitelinks": 42,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1859,
+        "month": 6,
+        "day": 24
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "France and Sardinia",
+            "ru": "Франция и Сардиния"
+          },
+          {
+            "en": "Austria",
+            "ru": "Австрия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Napoleon III",
+            "ru": "Наполеон III"
+          },
+          {
+            "en": "Franz Joseph I",
+            "ru": "Франц Иосиф I"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "France and Sardinia",
+            "ru": "Франция и Сардиния"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q33132",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Gettysburg",
+      "ru": "Битва при Геттисберге"
+    },
+    "point": {
+      "lat": 39.811389,
+      "lon": -77.225833
+    },
+    "tier": 2,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q33132",
+    "hint": {
+      "en": "1863",
+      "ru": "1863"
+    },
+    "sitelinks": 58,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1863,
+        "month": 7,
+        "day": 1,
+        "endYear": 1863,
+        "endMonth": 7,
+        "endDay": 3
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "United States",
+            "ru": "США"
+          },
+          {
+            "en": "Confederate States",
+            "ru": "Конфедеративные Штаты"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "George Meade",
+            "ru": "Джордж Мид"
+          },
+          {
+            "en": "Robert E. Lee",
+            "ru": "Роберт Ли"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "United States",
+            "ru": "США"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q33570",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Grunwald",
+      "ru": "Грюнвальдская битва"
+    },
+    "point": {
+      "lat": 53.486111,
+      "lon": 20.124722
+    },
+    "tier": 1,
+    "countryCode": "PL",
+    "countryName": {
+      "en": "Poland",
+      "ru": "Польша"
+    },
+    "qid": "Q33570",
+    "hint": {
+      "en": "1410",
+      "ru": "1410"
+    },
+    "sitelinks": 72,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1410,
+        "month": 7,
+        "day": 24
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Poland and Lithuania",
+            "ru": "Польша и Литва"
+          },
+          {
+            "en": "Teutonic Order",
+            "ru": "Тевтонский орден"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Władysław II Jagiełło",
+            "ru": "Ягайло"
+          },
+          {
+            "en": "Vytautas",
+            "ru": "Витовт"
+          },
+          {
+            "en": "Ulrich von Jungingen",
+            "ru": "Ульрих фон Юнгинген"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Poland and Lithuania",
+            "ru": "Польша и Литва"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Poland",
+          "ru": "Польша"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q38789",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Stalingrad",
+      "ru": "Сталинградская битва"
+    },
+    "point": {
+      "lat": 48.715,
+      "lon": 44.5325
+    },
+    "tier": 1,
+    "countryCode": "RU",
+    "countryName": {
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "qid": "Q38789",
+    "hint": {
+      "en": "1942–1943",
+      "ru": "1942–1943"
+    },
+    "sitelinks": 108,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1942,
+        "month": 8,
+        "day": 23,
+        "endYear": 1943,
+        "endMonth": 2,
+        "endDay": 2
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Soviet Union",
+            "ru": "СССР"
+          },
+          {
+            "en": "Germany and allies",
+            "ru": "Германия и союзники"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Georgy Zhukov",
+            "ru": "Георгий Жуков"
+          },
+          {
+            "en": "Vasily Chuikov",
+            "ru": "Василий Чуйков"
+          },
+          {
+            "en": "Friedrich Paulus",
+            "ru": "Фридрих Паулюс"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Soviet Union",
+            "ru": "СССР"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Russia",
+          "ru": "Россия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q392213",
+    "kind": "battle",
+    "name": {
+      "en": "Siege of Orléans",
+      "ru": "Осада Орлеана"
+    },
+    "point": {
+      "lat": 47.9025,
+      "lon": 1.90889
+    },
+    "tier": 3,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q392213",
+    "hint": {
+      "en": "1428–1429",
+      "ru": "1428–1429"
+    },
+    "sitelinks": 39,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1428,
+        "month": 10,
+        "day": 30,
+        "endYear": 1429,
+        "endMonth": 5,
+        "endDay": 26
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "France",
+            "ru": "Франция"
+          },
+          {
+            "en": "England",
+            "ru": "Англия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Joan of Arc",
+            "ru": "Жанна д’Арк"
+          },
+          {
+            "en": "John Talbot",
+            "ru": "Джон Толбот"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "France",
+            "ru": "Франция"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q4373",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of White Mountain",
+      "ru": "Битва на Белой Горе"
+    },
+    "point": {
+      "lat": 50.078333,
+      "lon": 14.319444
+    },
+    "tier": 2,
+    "countryCode": "CZ",
+    "countryName": {
+      "en": "Czech Republic",
+      "ru": "Чехия"
+    },
+    "qid": "Q4373",
+    "hint": {
+      "en": "1620",
+      "ru": "1620"
+    },
+    "sitelinks": 52,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1620,
+        "month": 11,
+        "day": 8
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Habsburg monarchy",
+            "ru": "Габсбурги"
+          },
+          {
+            "en": "Bohemian estates",
+            "ru": "Чешские сословия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Johann Tserclaes, Count of Tilly",
+            "ru": "Иоганн Церклас Тилли"
+          },
+          {
+            "en": "Christian of Anhalt",
+            "ru": "Кристиан Ангальтский"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Habsburg monarchy",
+            "ru": "Габсбурги"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Czech Republic",
+          "ru": "Чехия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q459447",
+    "kind": "battle",
+    "name": {
+      "en": "Siege of Yorktown",
+      "ru": "Осада Йорктауна"
+    },
+    "point": {
+      "lat": 37.230833,
+      "lon": -76.5025
+    },
+    "tier": 2,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q459447",
+    "hint": {
+      "en": "1781",
+      "ru": "1781"
+    },
+    "sitelinks": 45,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1781,
+        "endYear": 1781,
+        "endMonth": 10,
+        "endDay": 19
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "United States and France",
+            "ru": "США и Франция"
+          },
+          {
+            "en": "Great Britain",
+            "ru": "Великобритания"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "George Washington",
+            "ru": "Джордж Вашингтон"
+          },
+          {
+            "en": "Comte de Rochambeau",
+            "ru": "Граф де Рошамбо"
+          },
+          {
+            "en": "Charles Cornwallis",
+            "ru": "Чарльз Корнуоллис"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "United States and France",
+            "ru": "США и Франция"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q48314",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Waterloo",
+      "ru": "Битва при Ватерлоо"
+    },
+    "point": {
+      "lat": 50.678056,
+      "lon": 4.412222
+    },
+    "tier": 1,
+    "countryCode": "BE",
+    "countryName": {
+      "en": "Belgium",
+      "ru": "Бельгия"
+    },
+    "qid": "Q48314",
+    "hint": {
+      "en": "1815",
+      "ru": "1815"
+    },
+    "sitelinks": 95,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1815,
+        "month": 6,
+        "day": 18
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "French Empire",
+            "ru": "Французская империя"
+          },
+          {
+            "en": "Britain, Prussia and allies",
+            "ru": "Великобритания, Пруссия и союзники"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Napoleon",
+            "ru": "Наполеон I"
+          },
+          {
+            "en": "Duke of Wellington",
+            "ru": "Герцог Веллингтон"
+          },
+          {
+            "en": "Gebhard Leberecht von Blücher",
+            "ru": "Гебхард Блюхер"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Britain, Prussia and allies",
+            "ru": "Великобритания, Пруссия и союзники"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Belgium",
+          "ru": "Бельгия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q52418",
+    "kind": "battle",
+    "name": {
+      "en": "Attack on Pearl Harbor",
+      "ru": "Нападение на Перл-Харбор"
+    },
+    "point": {
+      "lat": 21.365,
+      "lon": -157.95
+    },
+    "tier": 1,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q52418",
+    "hint": {
+      "en": "1941",
+      "ru": "1941"
+    },
+    "sitelinks": 90,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1941,
+        "month": 12,
+        "day": 7
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Japan",
+            "ru": "Япония"
+          },
+          {
+            "en": "United States",
+            "ru": "США"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Isoroku Yamamoto",
+            "ru": "Исороку Ямамото"
+          },
+          {
+            "en": "Chūichi Nagumo",
+            "ru": "Тюити Нагумо"
+          },
+          {
+            "en": "Husband E. Kimmel",
+            "ru": "Хасбенд Киммел"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Japan",
+            "ru": "Япония"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q569953",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Fontenoy",
+      "ru": "Битва при Фонтенуа"
+    },
+    "point": {
+      "lat": 50.5694,
+      "lon": 3.475
+    },
+    "tier": 3,
+    "countryCode": "BE",
+    "countryName": {
+      "en": "Belgium",
+      "ru": "Бельгия"
+    },
+    "qid": "Q569953",
+    "hint": {
+      "en": "1745",
+      "ru": "1745"
+    },
+    "sitelinks": 32,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1745,
+        "month": 5,
+        "day": 11
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "France",
+            "ru": "Франция"
+          },
+          {
+            "en": "Britain and allies",
+            "ru": "Великобритания и союзники"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Maurice de Saxe",
+            "ru": "Мориц Саксонский"
+          },
+          {
+            "en": "Duke of Cumberland",
+            "ru": "Герцог Камберленд"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "France",
+            "ru": "Франция"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Belgium",
+          "ru": "Бельгия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q570204",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of the Kalka River",
+      "ru": "Битва на реке Калке"
+    },
+    "point": {
+      "lat": 47.250789,
+      "lon": 37.495686
+    },
+    "tier": 2,
+    "countryCode": "UA",
+    "countryName": {
+      "en": "Ukraine",
+      "ru": "Украина"
+    },
+    "qid": "Q570204",
+    "hint": {
+      "en": "1223",
+      "ru": "1223"
+    },
+    "sitelinks": 49,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1223,
+        "month": 6,
+        "day": 7
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Mongol Empire",
+            "ru": "Монгольская империя"
+          },
+          {
+            "en": "Rus' principalities and Cumans",
+            "ru": "Русские княжества и половцы"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Jebe",
+            "ru": "Джэбэ"
+          },
+          {
+            "en": "Subutai",
+            "ru": "Субэдэй"
+          },
+          {
+            "en": "Mstislav the Bold",
+            "ru": "Мстислав Удатный"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Mongol Empire",
+            "ru": "Монгольская империя"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Ukraine",
+          "ru": "Украина"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q63468",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Pavia",
+      "ru": "Битва при Павии"
+    },
+    "point": {
+      "lat": 45.1975,
+      "lon": 9.165
+    },
+    "tier": 3,
+    "countryCode": "IT",
+    "countryName": {
+      "en": "Italy",
+      "ru": "Италия"
+    },
+    "qid": "Q63468",
+    "hint": {
+      "en": "1525",
+      "ru": "1525"
+    },
+    "sitelinks": 39,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1525,
+        "month": 3,
+        "day": 6
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Empire of Charles V",
+            "ru": "Империя Карла V"
+          },
+          {
+            "en": "France",
+            "ru": "Франция"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Charles de Lannoy",
+            "ru": "Шарль де Ланнуа"
+          },
+          {
+            "en": "Francis I of France",
+            "ru": "Франциск I"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Empire of Charles V",
+            "ru": "Империя Карла V"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Italy",
+          "ru": "Италия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q719252",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Antietam",
+      "ru": "Сражение при Энтитеме"
+    },
+    "point": {
+      "lat": 39.473333,
+      "lon": -77.744722
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q719252",
+    "hint": {
+      "en": "1862",
+      "ru": "1862"
+    },
+    "sitelinks": 41,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1862,
+        "month": 9,
+        "day": 17
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Union",
+            "ru": "Союз"
+          },
+          {
+            "en": "Confederacy",
+            "ru": "Конфедерация"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "George B. McClellan",
+            "ru": "Джордж Макклеллан"
+          },
+          {
+            "en": "Robert E. Lee",
+            "ru": "Роберт Ли"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Union",
+            "ru": "Союз"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q728480",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Rocroi",
+      "ru": "Битва при Рокруа"
+    },
+    "point": {
+      "lat": 49.919444,
+      "lon": 4.527778
+    },
+    "tier": 3,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q728480",
+    "hint": {
+      "en": "1643",
+      "ru": "1643"
+    },
+    "sitelinks": 34,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1643,
+        "month": 5,
+        "day": 19
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "France",
+            "ru": "Франция"
+          },
+          {
+            "en": "Spain",
+            "ru": "Испания"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Louis, Grand Condé",
+            "ru": "Людовик II де Бурбон-Конде"
+          },
+          {
+            "en": "Francisco de Melo",
+            "ru": "Франсиско де Мело"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "France",
+            "ru": "Франция"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q747589",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Isandlwana",
+      "ru": "Битва при Изандлване"
+    },
+    "point": {
+      "lat": -28.356389,
+      "lon": 30.6525
+    },
+    "tier": 3,
+    "countryCode": "ZA",
+    "countryName": {
+      "en": "South Africa",
+      "ru": "ЮАР"
+    },
+    "qid": "Q747589",
+    "hint": {
+      "en": "1879",
+      "ru": "1879"
+    },
+    "sitelinks": 32,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1879,
+        "month": 1,
+        "day": 22
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Zulu Kingdom",
+            "ru": "Королевство зулусов"
+          },
+          {
+            "en": "United Kingdom",
+            "ru": "Великобритания"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Ntshingwayo Khoza",
+            "ru": "Нтшингуэйо"
+          },
+          {
+            "en": "Lord Chelmsford",
+            "ru": "Лорд Челмсфорд"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Zulu Kingdom",
+            "ru": "Королевство зулусов"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "South Africa",
+          "ru": "ЮАР"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q821283",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Warsaw",
+      "ru": "Варшавская битва"
+    },
+    "point": {
+      "lat": 52.3,
+      "lon": 20.8167
+    },
+    "tier": 2,
+    "countryCode": "PL",
+    "countryName": {
+      "en": "Poland",
+      "ru": "Польша"
+    },
+    "qid": "Q821283",
+    "hint": {
+      "en": "1920",
+      "ru": "1920"
+    },
+    "sitelinks": 47,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1920,
+        "endYear": 1920,
+        "endMonth": 8,
+        "endDay": 25
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Poland",
+            "ru": "Польша"
+          },
+          {
+            "en": "Soviet Russia",
+            "ru": "Советская Россия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Józef Piłsudski",
+            "ru": "Юзеф Пилсудский"
+          },
+          {
+            "en": "Mikhail Tukhachevsky",
+            "ru": "Михаил Тухачевский"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Poland",
+            "ru": "Польша"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Poland",
+          "ru": "Польша"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q830626",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Bouvines",
+      "ru": "Битва при Бувине"
+    },
+    "point": {
+      "lat": 50.58,
+      "lon": 3.225
+    },
+    "tier": 3,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q830626",
+    "hint": {
+      "en": "1214",
+      "ru": "1214"
+    },
+    "sitelinks": 33,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1214,
+        "month": 8,
+        "day": 3
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "France",
+            "ru": "Франция"
+          },
+          {
+            "en": "Holy Roman Empire and allies",
+            "ru": "Священная Римская империя и союзники"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Philip II of France",
+            "ru": "Филипп II Август"
+          },
+          {
+            "en": "Otto IV",
+            "ru": "Оттон IV"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "France",
+            "ru": "Франция"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q83224",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Hastings",
+      "ru": "Битва при Гастингсе"
+    },
+    "point": {
+      "lat": 50.914444,
+      "lon": 0.487778
+    },
+    "tier": 1,
+    "countryCode": "GB",
+    "countryName": {
+      "en": "United Kingdom",
+      "ru": "Великобритания"
+    },
+    "qid": "Q83224",
+    "hint": {
+      "en": "1066",
+      "ru": "1066"
+    },
+    "sitelinks": 81,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1066,
+        "month": 10,
+        "day": 20
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Normandy",
+            "ru": "Нормандия"
+          },
+          {
+            "en": "England",
+            "ru": "Англия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "William the Conqueror",
+            "ru": "Вильгельм Завоеватель"
+          },
+          {
+            "en": "Harold Godwinson",
+            "ru": "Гарольд Годвинсон"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Normandy",
+            "ru": "Нормандия"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "United Kingdom",
+          "ru": "Великобритания"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q846674",
+    "kind": "battle",
+    "name": {
+      "en": "Battles of Saratoga",
+      "ru": "Битва при Саратоге"
+    },
+    "point": {
+      "lat": 42.998889,
+      "lon": -73.6375
+    },
+    "tier": 3,
+    "countryCode": "US",
+    "countryName": {
+      "en": "United States",
+      "ru": "США"
+    },
+    "qid": "Q846674",
+    "hint": {
+      "en": "1777",
+      "ru": "1777"
+    },
+    "sitelinks": 37,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1777,
+        "month": 10,
+        "day": 7,
+        "endYear": 1777,
+        "endMonth": 12,
+        "endDay": 17
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "United States",
+            "ru": "США"
+          },
+          {
+            "en": "Great Britain",
+            "ru": "Великобритания"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Horatio Gates",
+            "ru": "Горацио Гейтс"
+          },
+          {
+            "en": "John Burgoyne",
+            "ru": "Джон Бургойн"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "United States",
+            "ru": "США"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "United States",
+          "ru": "США"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q87779",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of the Teutoburg Forest",
+      "ru": "Битва в Тевтобургском лесу"
+    },
+    "point": {
+      "lat": 52.4075,
+      "lon": 8.125833
+    },
+    "tier": 1,
+    "countryCode": "DE",
+    "countryName": {
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "qid": "Q87779",
+    "hint": {
+      "en": "9",
+      "ru": "9"
+    },
+    "sitelinks": 65,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 9,
+        "month": 9
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Germanic tribes",
+            "ru": "Германские племена"
+          },
+          {
+            "en": "Roman Empire",
+            "ru": "Римская империя"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Arminius",
+            "ru": "Арминий"
+          },
+          {
+            "en": "Publius Quinctilius Varus",
+            "ru": "Публий Квинтилий Вар"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Germanic tribes",
+            "ru": "Германские племена"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Germany",
+          "ru": "Германия"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q911448",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Amiens",
+      "ru": "Амьенская операция"
+    },
+    "point": {
+      "lat": 49.893914,
+      "lon": 2.29425
+    },
+    "tier": 3,
+    "countryCode": "FR",
+    "countryName": {
+      "en": "France",
+      "ru": "Франция"
+    },
+    "qid": "Q911448",
+    "hint": {
+      "en": "1918",
+      "ru": "1918"
+    },
+    "sitelinks": 29,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1918,
+        "month": 8,
+        "day": 8,
+        "endYear": 1918,
+        "endMonth": 8,
+        "endDay": 12
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Allies",
+            "ru": "Союзники"
+          },
+          {
+            "en": "Germany",
+            "ru": "Германия"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Douglas Haig",
+            "ru": "Дуглас Хейг"
+          },
+          {
+            "en": "Erich Ludendorff",
+            "ru": "Эрих Людендорф"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Allies",
+            "ru": "Союзники"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "France",
+          "ru": "Франция"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q934157",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Ayacucho",
+      "ru": "Битва при Аякучо"
+    },
+    "point": {
+      "lat": -13.0425,
+      "lon": -74.131667
+    },
+    "tier": 3,
+    "countryCode": "PE",
+    "countryName": {
+      "en": "Peru",
+      "ru": "Перу"
+    },
+    "qid": "Q934157",
+    "hint": {
+      "en": "1824",
+      "ru": "1824"
+    },
+    "sitelinks": 32,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1824,
+        "month": 12,
+        "day": 9
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Patriot army",
+            "ru": "Патриоты"
+          },
+          {
+            "en": "Royalists",
+            "ru": "Роялисты"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Antonio José de Sucre",
+            "ru": "Антонио Хосе де Сукре"
+          },
+          {
+            "en": "José de la Serna",
+            "ru": "Хосе де ла Серна"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Patriot army",
+            "ru": "Патриоты"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "Peru",
+          "ru": "Перу"
+        }
+      }
+    ]
+  },
+  {
+    "id": "battle-q949724",
+    "kind": "battle",
+    "name": {
+      "en": "Battle of Naseby",
+      "ru": "Сражение при Несби"
+    },
+    "point": {
+      "lat": 52.41561,
+      "lon": -0.99529
+    },
+    "tier": 3,
+    "countryCode": "GB",
+    "countryName": {
+      "en": "United Kingdom",
+      "ru": "Великобритания"
+    },
+    "qid": "Q949724",
+    "hint": {
+      "en": "1645",
+      "ru": "1645"
+    },
+    "sitelinks": 29,
+    "facts": [
+      {
+        "type": "battleDate",
+        "year": 1645,
+        "month": 6,
+        "day": 14
+      },
+      {
+        "type": "belligerents",
+        "value": [
+          {
+            "en": "Parliamentarians",
+            "ru": "Парламентарии"
+          },
+          {
+            "en": "Royalists",
+            "ru": "Роялисты"
+          }
+        ]
+      },
+      {
+        "type": "commanders",
+        "value": [
+          {
+            "en": "Thomas Fairfax",
+            "ru": "Томас Ферфакс"
+          },
+          {
+            "en": "Oliver Cromwell",
+            "ru": "Оливер Кромвель"
+          },
+          {
+            "en": "Prince Rupert",
+            "ru": "Принц Руперт"
+          }
+        ]
+      },
+      {
+        "type": "victor",
+        "value": [
+          {
+            "en": "Parliamentarians",
+            "ru": "Парламентарии"
+          }
+        ]
+      },
+      {
+        "type": "country",
+        "value": {
+          "en": "United Kingdom",
+          "ru": "Великобритания"
+        }
+      }
+    ]
+  }
+]

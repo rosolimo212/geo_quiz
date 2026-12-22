@@ -27,7 +27,8 @@ import {
   getPackTargets,
   getRoundConfig,
   i18n,
-  land110m,
+  lakes50m,
+  land50m,
   packIds,
   packTargets,
   roundConfigs,
@@ -37,7 +38,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const CONTENT_ROOT = path.resolve(__dirname, '..');
 
-// Допуск для прибрежных точек: до ближайшей вершины береговой линии 1:110m не дальше 60 км
+// Допуск для прибрежных точек: до ближайшей вершины береговой линии не дальше 60 км
 const COAST_TOLERANCE_KM = 60;
 
 function flattenKeys(obj: Record<string, unknown>, prefix = ''): Map<string, unknown> {
@@ -55,12 +56,11 @@ function flattenKeys(obj: Record<string, unknown>, prefix = ''): Map<string, unk
   return result;
 }
 
-const landFeature = feature(
-  land110m as unknown as Topology,
-  land110m.objects.land as unknown as Topology['objects'][string],
-);
+function featureFromLand(topo: Topology): ReturnType<typeof feature> {
+  return feature(topo, topo.objects.land as unknown as Topology['objects'][string]);
+}
 
-const landVertices: Array<[number, number]> = (() => {
+function collectVertices(landFeature: unknown): Array<[number, number]> {
   const vertices: Array<[number, number]> = [];
   function collect(geom: unknown): void {
     if (!geom || typeof geom !== 'object') return;
@@ -73,10 +73,25 @@ const landVertices: Array<[number, number]> = (() => {
   }
   collect(landFeature);
   return vertices;
-})();
+}
 
-function landDistanceKm(point: GeoPoint): number {
+const worldLandFeature = featureFromLand(land50m as unknown as Topology);
+const worldLandVertices = collectVertices(worldLandFeature);
+
+const regionLand = new Map<string, { feature: ReturnType<typeof feature>; vertices: Array<[number, number]> }>();
+for (const region of ['europe', 'uefa', 'uk', 'usa', 'russia'] as const) {
+  const topo = JSON.parse(
+    fs.readFileSync(path.join(CONTENT_ROOT, 'data', 'maps', `${region}.json`), 'utf8'),
+  ) as Topology;
+  const landFeature = featureFromLand(topo);
+  regionLand.set(region, { feature: landFeature, vertices: collectVertices(landFeature) });
+}
+
+function landDistanceKm(point: GeoPoint, region: string | undefined): number {
   const lonLat: [number, number] = [point.lon, point.lat];
+  const mask = region && region !== 'world' ? regionLand.get(region) : undefined;
+  const landFeature = mask?.feature ?? worldLandFeature;
+  const landVertices = mask?.vertices ?? worldLandVertices;
   if (geoContains(landFeature as Parameters<typeof geoContains>[0], lonLat)) return 0;
   let minRad = Number.POSITIVE_INFINITY;
   for (const v of landVertices) minRad = Math.min(minRad, geoDistance(lonLat, v));
@@ -149,11 +164,11 @@ describe('Паки (packs/*.yaml) и собранные данные', () => {
       }
     });
 
-    it('точки на суше 1:110m (с допуском у берега), кроме разрешённых allowOcean', () => {
+    it('точки на суше карты региона (с допуском у берега), кроме разрешённых allowOcean', () => {
       for (const t of targets) {
         if (allowOcean.has(t.id)) continue;
-        const km = landDistanceKm(t.point);
-        expect(km, `${t.id} (${t.name.en}) в ${km.toFixed(0)} км от суши 1:110m`).toBeLessThanOrEqual(
+        const km = landDistanceKm(t.point, pack.region);
+        expect(km, `${t.id} (${t.name.en}) в ${km.toFixed(0)} км от суши`).toBeLessThanOrEqual(
           COAST_TOLERANCE_KM,
         );
       }
@@ -459,13 +474,62 @@ describe('Пак billionaire-birthplaces: правда о местах рожд�
   });
 });
 
-describe('Геометрия суши (data/land-110m.json) и инвариант «без границ»', () => {
-  it('в land-110m.json присутствует только objects.land и нет никаких слоёв стран/границ', () => {
-    expect(land110m.type).toBe('Topology');
-    expect(Object.keys(land110m.objects)).toEqual(['land']);
-    expect(landVertices.length).toBeGreaterThan(1000);
+describe('Пак historical-battles: правда об исторических битвах', () => {
+  const targets = getPackTargets('historical-battles');
 
-    // Проверяем исходники пакета @geo/content на отсутствие countries-слоёв и fs в браузерном коде
+  it('вопрос — название и год, без страны; у каждой цели карточка с датой, сторонами, полководцами и победителем', () => {
+    expect(targets.length).toBeGreaterThanOrEqual(24);
+    const plan = createRoundPlan(getRoundConfig('historical-battles'), targets, 'battle-year-hint');
+    for (const q of plan.questions) {
+      expect(q.hint?.en, q.targetId).toMatch(/\d/);
+      expect(q.hint?.en, q.targetId).not.toMatch(/Ukraine|Belgium|France|Russia|Greece/i);
+    }
+    for (const t of targets) {
+      expect(t.id).toBe(`battle-${t.qid!.toLowerCase()}`);
+      expect(t.hint?.en, t.id).toBeTruthy();
+      expect(t.hint?.ru, t.id).toBeTruthy();
+      const types = new Set((t.facts ?? []).map((f) => f.type));
+      expect(types.has('battleDate'), `${t.id}: нет даты`).toBe(true);
+      expect(types.has('belligerents'), `${t.id}: нет сторон`).toBe(true);
+      expect(types.has('commanders'), `${t.id}: нет полководцев`).toBe(true);
+      expect(types.has('victor'), `${t.id}: нет победителя`).toBe(true);
+      const sides = t.facts?.find((f) => f.type === 'belligerents');
+      const commanders = t.facts?.find((f) => f.type === 'commanders');
+      expect(sides && sides.type === 'belligerents' ? sides.value.length : 0, t.id).toBeLessThanOrEqual(4);
+      expect(commanders && commanders.type === 'commanders' ? commanders.value.length : 0, t.id).toBeLessThanOrEqual(4);
+    }
+  });
+
+  it('точечные проверки знаменитых битв', () => {
+    const kalka = expectNear('historical-battles', 'battle-q570204', 47.25, 37.5, 40);
+    expect(kalka.name).toEqual({ en: 'Battle of the Kalka River', ru: 'Битва на реке Калке' });
+    expect(kalka.hint).toEqual({ en: '1223', ru: '1223' });
+    const waterloo = expectNear('historical-battles', 'battle-q48314', 50.68, 4.41, 15);
+    expect(waterloo.name.en).toBe('Battle of Waterloo');
+    expect(waterloo.hint?.en).toBe('1815');
+    const marathon = expectNear('historical-battles', 'battle-q31900', 38.12, 23.98, 20);
+    expect(marathon.hint).toEqual({ en: '490 BC', ru: '490 до н. э.' });
+    const quebec = expectNear('historical-battles', 'battle-q311726', 46.80, -71.22, 15);
+    expect(quebec.hint?.en).toBe('1759');
+    expect(findTarget('historical-battles', 'battle-q1840117')).toBeUndefined();
+    const jutland = findTarget('historical-battles', 'battle-q156554');
+    const victor = jutland?.facts?.find((f) => f.type === 'victor');
+    expect(victor && victor.type === 'victor' ? victor.indecisive : false).toBe(true);
+    const okinawa = findTarget('historical-battles', 'battle-q192660');
+    const sides = okinawa?.facts?.find((f) => f.type === 'belligerents');
+    const sideNames = sides && sides.type === 'belligerents' ? sides.value.map((v) => v.en).join(' ') : '';
+    expect(sideNames).not.toMatch(/Yeager|Eren/i);
+  });
+});
+
+describe('Геометрия карт и инвариант «без границ»', () => {
+  it('мир: land-50m содержит только сушу, lakes-50m — только озёра', () => {
+    expect(land50m.type).toBe('Topology');
+    expect(Object.keys(land50m.objects)).toEqual(['land']);
+    expect(lakes50m.type).toBe('Topology');
+    expect(Object.keys(lakes50m.objects)).toEqual(['lakes']);
+    expect(worldLandVertices.length).toBeGreaterThan(10000);
+
     const indexSource = fs.readFileSync(path.join(CONTENT_ROOT, 'src', 'index.ts'), 'utf8');
     expect(indexSource).not.toMatch(/countries-\d+m/);
     expect(indexSource).not.toMatch(/from\s+['"](?:node:)?fs['"]/);
@@ -473,6 +537,30 @@ describe('Геометрия суши (data/land-110m.json) и инвариан�
       const src = fs.readFileSync(path.join(CONTENT_ROOT, 'scripts', file), 'utf8');
       expect(src, file).not.toMatch(/countries-\d+m/);
     }
+  });
+
+  it('регионы 10m содержат только land и lakes, без слоёв стран', () => {
+    for (const region of ['europe', 'uefa', 'uk', 'usa', 'russia'] as const) {
+      const topo = JSON.parse(
+        fs.readFileSync(path.join(CONTENT_ROOT, 'data', 'maps', `${region}.json`), 'utf8'),
+      ) as Topology;
+      expect(topo.type).toBe('Topology');
+      expect(Object.keys(topo.objects).sort()).toEqual(['lakes', 'land']);
+      expect(regionLand.get(region)!.vertices.length).toBeGreaterThan(500);
+    }
+  });
+
+  it('обрезанная Европа не считает Токио сушей, Великобритания содержит Лондон', () => {
+    expect(geoContains(regionLand.get('europe')!.feature as Parameters<typeof geoContains>[0], [139.65, 35.68])).toBe(
+      false,
+    );
+    expect(geoContains(regionLand.get('uk')!.feature as Parameters<typeof geoContains>[0], [-0.12, 51.5])).toBe(true);
+    expect(geoContains(regionLand.get('russia')!.feature as Parameters<typeof geoContains>[0], [-173.23, 64.42])).toBe(
+      true,
+    );
+    expect(geoContains(regionLand.get('russia')!.feature as Parameters<typeof geoContains>[0], [2.35, 48.85])).toBe(
+      false,
+    );
   });
 });
 

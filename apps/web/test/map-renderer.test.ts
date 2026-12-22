@@ -229,7 +229,7 @@ describe('Региональные карты (D26): europe и uefa', () => {
       const layers = Array.from(svg.querySelectorAll('[data-layer]')).map((el) =>
         el.getAttribute('data-layer'),
       );
-      expect(layers).toEqual(['sphere', 'graticule', 'land', 'markers']);
+      expect(layers).toEqual(['sphere', 'graticule', 'land', 'lakes', 'markers']);
       expect(svg.querySelector('[data-layer="sphere"]')!.getAttribute('d')).toBe(
         'M0,0L800,0L800,400L0,400Z',
       );
@@ -237,6 +237,7 @@ describe('Региональные карты (D26): europe и uefa', () => {
         100,
       );
       expect(svg.querySelector('[data-layer="land"]')!.getAttribute('d')!.length).toBeGreaterThan(1000);
+      expect(svg.querySelector('[data-layer="lakes"]')!.getAttribute('d')!.length).toBeGreaterThan(10);
 
       // Кольцо идеального попадания учитывает радиус из параметров раунда
       instance.setMarkers({ target: { lat: 48.8566, lon: 2.3522 } });
@@ -256,6 +257,61 @@ describe('Региональные карты (D26): europe и uefa', () => {
       };
       expect(widthOf(bigRing)).toBeGreaterThan(widthOf(smallRing) * 4);
       instance2.destroy();
+    });
+  }
+});
+
+describe('Региональные карты (D54): uk, usa, russia', () => {
+  const REGION_POINTS: Record<'uk' | 'usa' | 'russia', Array<{ name: string; geo: GeoPoint }>> = {
+    uk: [
+      { name: 'Лондон', geo: { lat: 51.5074, lon: -0.1278 } },
+      { name: 'Эдинбург', geo: { lat: 55.9533, lon: -3.1883 } },
+      { name: 'Белфаст', geo: { lat: 54.5973, lon: -5.9301 } },
+      { name: 'Дублин', geo: { lat: 53.3498, lon: -6.2603 } },
+    ],
+    usa: [
+      { name: 'Вашингтон', geo: { lat: 38.9072, lon: -77.0369 } },
+      { name: 'Лос-Анджелес', geo: { lat: 34.0522, lon: -118.2437 } },
+      { name: 'Майами', geo: { lat: 25.7617, lon: -80.1918 } },
+      { name: 'Сиэтл', geo: { lat: 47.6062, lon: -122.3321 } },
+    ],
+    russia: [
+      { name: 'Москва', geo: { lat: 55.7558, lon: 37.6173 } },
+      { name: 'Калининград', geo: { lat: 54.7104, lon: 20.4522 } },
+      { name: 'Владивосток', geo: { lat: 43.1155, lon: 131.8855 } },
+      { name: 'Провидения', geo: { lat: 64.4229, lon: -173.226 } },
+    ],
+  };
+
+  for (const region of ['uk', 'usa', 'russia'] as const) {
+    it(`${region}: все точки региона видны на экране и roundtrip toGeo(toPx(p)) ≈ p`, () => {
+      const adapter = createMapProjection('naturalEarth1', 800, 400, 8, region);
+      for (const { name, geo } of REGION_POINTS[region]) {
+        const px = adapter.toPx(geo);
+        expect(px, `${region}: toPx вернул null для ${name}`).not.toBeNull();
+        expect(px!.x, name).toBeGreaterThanOrEqual(0);
+        expect(px!.x, name).toBeLessThanOrEqual(800);
+        expect(px!.y, name).toBeGreaterThanOrEqual(0);
+        expect(px!.y, name).toBeLessThanOrEqual(400);
+
+        const back = adapter.toGeo(px!);
+        expect(back, `${region}: toGeo вернул null для ${name}`).not.toBeNull();
+        expect(Math.abs(back!.lat - geo.lat)).toBeLessThan(0.05);
+        const dLon = Math.abs(back!.lon - geo.lon);
+        expect(Math.min(dLon, 360 - dLon)).toBeLessThan(0.05);
+      }
+    });
+
+    it(`${region}: рамка региона заполняет экран`, () => {
+      const adapter = createMapProjection('naturalEarth1', 800, 400, 8, region);
+      const frame = buildRegionFrame(region);
+      const ys = frame.coordinates.map(([lon, lat]) => adapter.toPx({ lat, lon })!.y);
+      const xs = frame.coordinates.map(([lon, lat]) => adapter.toPx({ lat, lon })!.x);
+      expect(Math.min(...ys)).toBeLessThan(20);
+      expect(Math.max(...ys)).toBeGreaterThan(380);
+      // UK уже по долготе, на landscape рамка уже 400 px — это нормально
+      const minWidth = region === 'uk' ? 240 : 400;
+      expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(minWidth);
     });
   }
 });
@@ -309,7 +365,7 @@ describe('Инвариант «без государственных грани�
     const layers = Array.from(svg!.querySelectorAll('[data-layer]')).map((el) =>
       el.getAttribute('data-layer'),
     );
-    expect(layers).toEqual(['sphere', 'graticule', 'land', 'markers']);
+    expect(layers).toEqual(['sphere', 'graticule', 'land', 'lakes', 'markers']);
 
     // Проверяем, что пути сферы, сетки и суши реально сгенерированы (не пустые)
     const sphereD = svg!.querySelector('[data-layer="sphere"]')?.getAttribute('d') ?? '';

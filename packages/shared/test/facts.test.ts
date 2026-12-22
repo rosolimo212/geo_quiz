@@ -31,6 +31,21 @@ describe('formatFactValue', () => {
       formatFactValue({ type: 'blurb', value: { en: 'triumphal arch in Paris', ru: 'триумфальная арка в Париже' } }, 'ru'),
     ).toBe('триумфальная арка в Париже');
   });
+
+  it('дата битвы, стороны и победитель форматируются по языку, в том числе до н. э.', () => {
+    expect(formatFactValue({ type: 'battleDate', year: 1815, month: 6, day: 18 }, 'en')).toMatch(/18 June 1815/);
+    expect(formatFactValue({ type: 'battleDate', year: 1815, month: 6, day: 18 }, 'ru')).toMatch(/1815/);
+    expect(formatFactValue({ type: 'battleDate', year: -490 }, 'en')).toBe('490 BC');
+    expect(formatFactValue({ type: 'battleDate', year: -490 }, 'ru')).toBe('490 до н. э.');
+    expect(
+      formatFactValue(
+        { type: 'belligerents', value: [{ en: 'Mongol Empire', ru: 'Монгольская империя' }, { en: "Rus' principalities", ru: 'Русские княжества' }] },
+        'ru',
+      ),
+    ).toBe('Монгольская империя, Русские княжества');
+    expect(formatFactValue({ type: 'victor', value: [], indecisive: true }, 'ru')).toBe('Нет явного победителя');
+    expect(formatFactValue({ type: 'victor', value: [], indecisive: true }, 'en')).toBe('No clear winner');
+  });
 });
 
 describe('factsFromRow', () => {
@@ -68,5 +83,39 @@ describe('factsFromRow', () => {
       { type: 'built', year: 1836 },
     ]);
     expect(factsFromRow({})).toEqual([]);
+  });
+
+  it('собирает дату битвы, стороны, полководцев и победителя из кэша', () => {
+    expect(
+      factsFromRow({
+        battleYear: '1223',
+        battleMonth: '5',
+        battleDay: '31',
+        belligerents: 'Mongol Empire¦Монгольская империя|Rus\' principalities¦Русские княжества',
+        commanders: 'Jebe¦Джэбэ|Subutai¦Субэдэй',
+        victor: 'Mongol Empire¦Монгольская империя',
+      }),
+    ).toEqual([
+      { type: 'battleDate', year: 1223, month: 5, day: 31 },
+      {
+        type: 'belligerents',
+        value: [
+          { en: 'Mongol Empire', ru: 'Монгольская империя' },
+          { en: "Rus' principalities", ru: 'Русские княжества' },
+        ],
+      },
+      {
+        type: 'commanders',
+        value: [
+          { en: 'Jebe', ru: 'Джэбэ' },
+          { en: 'Subutai', ru: 'Субэдэй' },
+        ],
+      },
+      { type: 'victor', value: [{ en: 'Mongol Empire', ru: 'Монгольская империя' }] },
+    ]);
+    expect(factsFromRow({ battleYear: '-490', victorNone: '1' })).toEqual([
+      { type: 'battleDate', year: -490 },
+      { type: 'victor', value: [], indecisive: true },
+    ]);
   });
 });

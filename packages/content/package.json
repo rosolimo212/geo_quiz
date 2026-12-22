@@ -7,7 +7,9 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./data/land-110m.json": "./data/land-110m.json",
+    "./data/land-50m.json": "./data/land-50m.json",
+    "./data/lakes-50m.json": "./data/lakes-50m.json",
+    "./data/maps/*": "./data/maps/*",
     "./data/rounds.json": "./data/rounds.json",
     "./i18n/ru.json": "./i18n/ru.json",
     "./i18n/en.json": "./i18n/en.json",
@@ -15,10 +17,14 @@
   },
   "scripts": {
     "build": "tsx scripts/build-content.ts",
-    "fetch:wikidata": "tsx scripts/fetch-wikidata.ts"
+    "fetch:wikidata": "tsx scripts/fetch-wikidata.ts",
+    "fetch:maps": "tsx scripts/fetch-natural-earth.ts"
   },
   "dependencies": {
     "@geo/shared": "*",
+    "d3-geo": "^3.1.1",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
     "world-atlas": "^2.0.2",
     "yaml": "^2.7.0",
     "zod": "^3.24.1"

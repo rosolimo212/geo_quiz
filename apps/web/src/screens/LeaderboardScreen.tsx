@@ -12,7 +12,7 @@ import {
 } from '@geo/shared';
 import { useEffect, useState } from 'react';
 import { formatText } from '../i18n-format.js';
-import { localGameClient } from '../services/local-game-client.js';
+import { gameClient } from '../services/game-client.js';
 
 export interface LeaderboardScreenProps {
   dict: I18nDictionary;
@@ -51,7 +51,7 @@ export function LeaderboardScreen({
       configId: themeFilter === 'all' ? undefined : themeFilter,
       difficulty: difficultyFilter === 'all' ? undefined : difficultyFilter,
     };
-    void localGameClient.leaderboard(filter).then((loaded) => {
+    void gameClient.leaderboard(filter).then((loaded) => {
       if (active) {
         setEntries(loaded);
       }

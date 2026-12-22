@@ -150,5 +150,43 @@
     "countryHint": false,
     "placeHint": false,
     "pauseBetweenQuestionsMs": 1800
+  },
+  {
+    "id": "historical-battles",
+    "title": {
+      "en": "Historical Battles",
+      "ru": "Исторические битвы"
+    },
+    "description": {
+      "en": "Find famous battles — from Marathon and Kalka to Waterloo and Stalingrad — on a borderless world map",
+      "ru": "Найдите знаменитые битвы — от Марафона и Калки до Ватерлоо и Сталинграда — на карте мира без границ"
+    },
+    "task": {
+      "en": "Find the battle",
+      "ru": "Найдите битву"
+    },
+    "region": "world",
+    "difficulty": "normal",
+    "source": {
+      "dataset": "historical-battles",
+      "filter": {
+        "kinds": [
+          "battle"
+        ]
+      }
+    },
+    "questionCount": 12,
+    "timeLimitMs": 7000,
+    "order": "random",
+    "scoring": {
+      "maxPoints": 1000,
+      "perfectRadiusKm": 150,
+      "zeroRadiusKm": 5000,
+      "k": 300,
+      "minTimeFactor": 0.5
+    },
+    "countryHint": false,
+    "placeHint": true,
+    "pauseBetweenQuestionsMs": 1800
   }
 ]

@@ -56,7 +56,54 @@ export function formatFactValue(fact: TargetFact, locale: Locale): string {
       return localize(fact.value, locale);
     case 'built':
       return formatBuiltYear(fact.year, locale);
+    case 'battleDate':
+      return formatBattleDate(fact, locale);
+    case 'belligerents':
+    case 'commanders':
+      return fact.value.map((item) => localize(item, locale)).join(', ');
+    case 'victor':
+      if (fact.indecisive || fact.value.length === 0) {
+        return locale === 'ru' ? 'Нет явного победителя' : 'No clear winner';
+      }
+      return fact.value.map((item) => localize(item, locale)).join(', ');
   }
+}
+
+function formatBattleYear(year: number, locale: Locale): string {
+  if (year < 0) return locale === 'ru' ? `${Math.abs(year)} до н. э.` : `${Math.abs(year)} BC`;
+  return String(year);
+}
+
+function formatBattleDatePart(
+  year: number,
+  month: number | undefined,
+  day: number | undefined,
+  locale: Locale,
+): string {
+  if (!month) return formatBattleYear(year, locale);
+  const absYear = Math.abs(year);
+  // Для дат до н. э. Intl подставляет неверный год — собираем день и месяц отдельно
+  const date = new Date(Date.UTC(year < 0 ? 2000 : year, month - 1, day ?? 1));
+  const dayMonth = new Intl.DateTimeFormat(locale === 'ru' ? 'ru-RU' : 'en-GB', {
+    day: day ? 'numeric' : undefined,
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(date);
+  if (year < 0) {
+    return locale === 'ru' ? `${dayMonth} ${absYear} до н. э.` : `${dayMonth} ${absYear} BC`;
+  }
+  return `${dayMonth} ${year}`;
+}
+
+/** Дата битвы: «18 June 1815», «31 May 1223», «август 216 до н. э.», диапазон через тире. */
+export function formatBattleDate(
+  fact: Extract<TargetFact, { type: 'battleDate' }>,
+  locale: Locale,
+): string {
+  const start = formatBattleDatePart(fact.year, fact.month, fact.day, locale);
+  if (fact.endYear === undefined) return start;
+  const end = formatBattleDatePart(fact.endYear, fact.endMonth, fact.endDay, locale);
+  return start === end ? start : `${start} — ${end}`;
 }
 
 const ROMAN: Array<[number, string]> = [

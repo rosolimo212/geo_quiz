@@ -10,8 +10,8 @@
 | Postgres | PG16 `:5434`, БД `communication`, схема и роль `geodarts` (PG12 на :5432 не трогаем) |
 | Node | 22 LTS (NodeSource) |
 
-Сейчас игра полностью работает в браузере (результаты в localStorage), поэтому для запуска нужны только
-шаги 1–5. Шаги 6–7 (Postgres и API) — когда будет готов этап C; схему можно создать заранее.
+Статика игры — шаги 1–5. Глобальный лидерборд и серверный пересчёт очков — шаги 6–7.
+Если API не запущен, клиент играет локально и в глобальную таблицу результат не пишет.
 
 ---
 
@@ -91,15 +91,22 @@ psql "postgres://geodarts:$PASS@127.0.0.1:5434/communication" -c 'select current
 
 Пароль хранится только в `/etc/geodarts.env` (не в git). Таблицы создадут миграции API на этапе C.
 
-## 7. API (этап C, сейчас не выполнять)
+## 7. API
+
+Сначала должны быть готовы схема и `/etc/geodarts.env` (шаг 6). Миграции таблиц API применяет сам при старте.
 
 ```bash
+cd /root/python/geo_quiz
+npm ci --no-audit --no-fund
+npm run build
 cp deploy/geodarts-api.service /etc/systemd/system/
 systemctl daemon-reload && systemctl enable --now geodarts-api
 systemctl status geodarts-api
 ss -lptn | grep 8504             # → 127.0.0.1:8504
-curl -s https://geodarts.kotelok.space/api/health
+curl -s https://geodarts.kotelok.space/api/health   # → {"ok":true}
 ```
+
+`DATABASE_URL` в `/etc/geodarts.env` должен указывать на PG16 порт **5434**. Без файла окружения сервис не стартует.
 
 ## 8. Обновление
 
@@ -123,7 +130,7 @@ cd /root/python/geo_quiz && bash deploy/update.sh
 | certbot: `NXDOMAIN` / challenge failed | DNS ещё не обновился — подождать, проверить `dig` |
 | 403 / 404 на `/` | Пустой `/var/www/geodarts` — запустить `bash deploy/update.sh` |
 | `ENOENT ... concap.csv` при сборке | Код старше системы паков — дождаться новой версии в git (данные теперь из `sources/wikidata/`) |
-| `/api/...` → 502 | Нормально до этапа C; после — `systemctl status geodarts-api` |
+| `/api/...` → 502 | `systemctl status geodarts-api`, проверить `/etc/geodarts.env` и что собран `apps/api/dist/server.js` |
 | duplicate server_name | Оставить один site-файл для geodarts.kotelok.space |
 | `npm ci` падает на сборке | `node -v` должен быть 22.x |
 | подключение к :5432 | API должен ходить в PG16 **:5434** |

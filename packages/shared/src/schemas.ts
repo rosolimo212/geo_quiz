@@ -23,7 +23,7 @@ export const TargetKindSchema = z.enum([
 
 export const TargetTierSchema = z.union([z.literal(1), z.literal(2), z.literal(3)]);
 
-export const MapRegionIdSchema = z.enum(['world', 'europe', 'uefa']);
+export const MapRegionIdSchema = z.enum(['world', 'europe', 'uefa', 'uk', 'usa', 'russia']);
 
 export const QidSchema = z.string().regex(/^Q[1-9]\d*$/, 'expected Wikidata QID like Q649');
 
@@ -59,6 +59,32 @@ export const TargetFactSchema = z.discriminatedUnion('type', [
     .object({
       type: z.literal('built'),
       year: z.number().int().min(-10000).max(2100).refine((y) => y !== 0, { message: 'year 0 does not exist' }),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('battleDate'),
+      year: z.number().int().min(-10000).max(2100).refine((y) => y !== 0, { message: 'year 0 does not exist' }),
+      month: z.number().int().min(1).max(12).optional(),
+      day: z.number().int().min(1).max(31).optional(),
+      endYear: z
+        .number()
+        .int()
+        .min(-10000)
+        .max(2100)
+        .refine((y) => y !== 0, { message: 'year 0 does not exist' })
+        .optional(),
+      endMonth: z.number().int().min(1).max(12).optional(),
+      endDay: z.number().int().min(1).max(31).optional(),
+    })
+    .strict(),
+  z.object({ type: z.literal('belligerents'), value: z.array(LocalizedTextSchema).min(1) }).strict(),
+  z.object({ type: z.literal('commanders'), value: z.array(LocalizedTextSchema).min(1) }).strict(),
+  z
+    .object({
+      type: z.literal('victor'),
+      value: z.array(LocalizedTextSchema),
+      indecisive: z.boolean().optional(),
     })
     .strict(),
 ]);

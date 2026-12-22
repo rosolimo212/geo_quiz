@@ -413,7 +413,10 @@ body {
 }
 
 .region-badge.region-europe,
-.region-badge.region-uefa {
+.region-badge.region-uefa,
+.region-badge.region-uk,
+.region-badge.region-usa,
+.region-badge.region-russia {
   color: var(--accent-secondary);
 }
 

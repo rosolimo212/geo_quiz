@@ -2,13 +2,13 @@
 // 1. Читает packs/*.yaml и их кэши sources/wikidata/<id>.json, компилирует через compilePack
 //    → data/packs/<id>.json (цели) и data/rounds.json (RoundConfig[] с task и region)
 // 2. Генерирует src/packs.generated.ts — статические импорты целей для браузера
-// 3. Копирует world-atlas/land-110m.json → data/land-110m.json (строго только objects.land, без границ)
+// 3. Собирает карты: мир land+lakes 50m и обрезанные регионы 10m (D52, D53)
 
 import fs from 'node:fs';
-import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { type CompiledPack, type PackConfig, type RoundConfig, compilePack } from '@geo/shared';
+import { buildAllMaps } from './build-maps.js';
 import { CONTENT_ROOT, DATA_DIR, loadAllPacks, readPackCache } from './packs-lib.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -18,33 +18,6 @@ const GENERATED_INDEX = path.join(CONTENT_ROOT, 'src', 'packs.generated.ts');
 export function buildPack(pack: PackConfig): CompiledPack {
   const cache = readPackCache(pack);
   return compilePack(pack, cache.rows);
-}
-
-export function buildLand110m(): Record<string, unknown> {
-  const require = createRequire(import.meta.url);
-  const worldAtlasLandPath = require.resolve('world-atlas/land-110m.json');
-  const rawTopo = JSON.parse(fs.readFileSync(worldAtlasLandPath, 'utf8')) as {
-    type: string;
-    objects?: Record<string, unknown>;
-    arcs: unknown;
-    bbox?: unknown;
-    transform?: unknown;
-  };
-
-  if (!rawTopo.objects || !rawTopo.objects.land) {
-    throw new Error('world-atlas/land-110m.json does not contain objects.land');
-  }
-
-  // Жёсткое ограничение №1: оставляем строго только objects.land, никаких стран и границ
-  return {
-    type: rawTopo.type,
-    objects: {
-      land: rawTopo.objects.land,
-    },
-    arcs: rawTopo.arcs,
-    ...(rawTopo.bbox ? { bbox: rawTopo.bbox } : {}),
-    ...(rawTopo.transform ? { transform: rawTopo.transform } : {}),
-  };
 }
 
 function toIdentifier(packId: string): string {
@@ -101,8 +74,7 @@ function main(): void {
   fs.writeFileSync(path.join(DATA_DIR, 'rounds.json'), `${JSON.stringify(rounds, null, 2)}\n`, 'utf8');
   fs.writeFileSync(GENERATED_INDEX, renderGeneratedIndex(rounds.map((r) => r.id)), 'utf8');
 
-  const land110m = buildLand110m();
-  fs.writeFileSync(path.join(DATA_DIR, 'land-110m.json'), `${JSON.stringify(land110m)}\n`, 'utf8');
+  const maps = buildAllMaps();
 
   const summary = compiled
     .map(({ config, targets }) => {
@@ -110,7 +82,9 @@ function main(): void {
       return `${config.id}: ${targets.length} targets (tiers 1/2/3 = ${tiers})`;
     })
     .join('; ');
-  console.log(`[@geo/content] Built ${compiled.length} pack(s): ${summary}; land-110m.json.`);
+  console.log(
+    `[@geo/content] Built ${compiled.length} pack(s): ${summary}; ${maps.worldLand}, ${maps.worldLakes}, maps/${maps.regions.join(',')}.`,
+  );
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {

@@ -150,16 +150,200 @@ async function enrichLandmarkFacts(rows: WikidataRow[]): Promise<void> {
   console.log(`[fetch:wikidata] europe-landmarks: descriptions filled for ${filled} row(s)`);
 }
 
+// Wikidata хранит годы астрономически: 0 = 1 до н. э., −489 = 490 до н. э.
+function historicalYear(wikidataYear: number): number {
+  return wikidataYear <= 0 ? wikidataYear - 1 : wikidataYear;
+}
+
+function yearHint(year: number, endYear?: number): { en: string; ru: string } {
+  const one = (y: number) =>
+    y < 0 ? { en: `${Math.abs(y)} BC`, ru: `${Math.abs(y)} до н. э.` } : { en: String(y), ru: String(y) };
+  if (endYear !== undefined && endYear !== year) {
+    const start = one(year);
+    const end = one(endYear);
+    return { en: `${start.en}–${end.en}`, ru: `${start.ru}–${end.ru}` };
+  }
+  return one(year);
+}
+
+// Несколько координат одного объекта дают несколько строк SPARQL. Оставляем первую
+// и потом копируем факты на все строки с тем же QID — иначе дата может попасть на дубль.
+function collapseRowsByItem(rows: WikidataRow[]): WikidataRow[] {
+  const seen = new Set<string>();
+  const out: WikidataRow[] = [];
+  for (const row of rows) {
+    const id = row.item;
+    if (id) {
+      if (seen.has(id)) continue;
+      seen.add(id);
+    }
+    out.push(row);
+  }
+  return out;
+}
+
+function rowsByItem(rows: WikidataRow[]): Map<string, WikidataRow[]> {
+  const map = new Map<string, WikidataRow[]>();
+  for (const row of rows) {
+    if (!row.item) continue;
+    const list = map.get(row.item) ?? [];
+    list.push(row);
+    map.set(row.item, list);
+  }
+  return map;
+}
+
+function parseWikidataTime(raw: string | undefined): {
+  year: number;
+  month?: number;
+  day?: number;
+  precision: number;
+} | null {
+  if (!raw) return null;
+  const m = /^([+-]?)(\d{1,6})-(\d{2})-(\d{2})/.exec(raw);
+  if (!m) return null;
+  const sign = m[1] === '-' ? -1 : 1;
+  const wikiYear = sign * Number.parseInt(m[2]!, 10);
+  const month = Number.parseInt(m[3]!, 10);
+  const day = Number.parseInt(m[4]!, 10);
+  return {
+    year: historicalYear(wikiYear),
+    month: month >= 1 ? month : undefined,
+    day: day >= 1 ? day : undefined,
+    precision: 11,
+  };
+}
+
+function bilingualPair(en: string | undefined, ru: string | undefined): string | null {
+  const left = en?.trim();
+  if (!left) return null;
+  const right = ru?.trim() || left;
+  return `${left}¦${right}`;
+}
+
+function mergeListField(row: WikidataRow, key: string, pair: string | null): void {
+  if (!pair) return;
+  const current = row[key]?.trim();
+  if (!current) {
+    row[key] = pair;
+    return;
+  }
+  const seen = new Set(current.split('|').map((p) => p.split('¦')[0]!.toLowerCase()));
+  const en = pair.split('¦')[0]!.toLowerCase();
+  if (seen.has(en)) return;
+  row[key] = `${current}|${pair}`;
+}
+
+// Дата, стороны, полководцы и победитель — отдельными запросами: вместе Wikidata не успевает.
+async function enrichBattleFacts(rows: WikidataRow[]): Promise<void> {
+  const qids = [...new Set(rows.map((r) => r.item).filter((id): id is string => Boolean(id)))];
+  const values = qids.map((id) => `wd:${id}`).join(' ');
+  const byItem = rowsByItem(rows);
+
+  console.log(`[fetch:wikidata] historical-battles: dates for ${qids.length} battles…`);
+  const dateQuery = `SELECT ?item ?when ?whenPrec ?start ?startPrec ?end ?endPrec WHERE {
+    VALUES ?item { ${values} }
+    OPTIONAL {
+      ?item p:P585 ?whenStmt .
+      ?whenStmt psv:P585 ?whenNode .
+      ?whenNode wikibase:timeValue ?when ; wikibase:timePrecision ?whenPrec .
+      FILTER NOT EXISTS { ?whenStmt wikibase:rank wikibase:DeprecatedRank }
+    }
+    OPTIONAL {
+      ?item p:P580 ?startStmt .
+      ?startStmt psv:P580 ?startNode .
+      ?startNode wikibase:timeValue ?start ; wikibase:timePrecision ?startPrec .
+      FILTER NOT EXISTS { ?startStmt wikibase:rank wikibase:DeprecatedRank }
+    }
+    OPTIONAL {
+      ?item p:P582 ?endStmt .
+      ?endStmt psv:P582 ?endNode .
+      ?endNode wikibase:timeValue ?end ; wikibase:timePrecision ?endPrec .
+      FILTER NOT EXISTS { ?endStmt wikibase:rank wikibase:DeprecatedRank }
+    }
+  }`;
+  for (const extra of normalizeBindings(await runSparql(dateQuery))) {
+    const group = extra.item ? byItem.get(extra.item) : undefined;
+    if (!group || group[0]?.battleYear) continue;
+    const point = parseWikidataTime(extra.when);
+    const start = parseWikidataTime(extra.start);
+    const end = parseWikidataTime(extra.end);
+    const begin = point ?? start;
+    if (!begin) continue;
+    const prec = Number.parseInt(extra.whenPrec ?? extra.startPrec ?? '11', 10);
+    const patch: WikidataRow = { battleYear: String(begin.year) };
+    if (prec >= 10 && begin.month) patch.battleMonth = String(begin.month);
+    if (prec >= 11 && begin.day) patch.battleDay = String(begin.day);
+    let endYear: number | undefined;
+    if (end && (!point || end.year !== begin.year || end.month !== begin.month || end.day !== begin.day)) {
+      const endPrec = Number.parseInt(extra.endPrec ?? '11', 10);
+      patch.battleEndYear = String(end.year);
+      endYear = end.year;
+      if (endPrec >= 10 && end.month) patch.battleEndMonth = String(end.month);
+      if (endPrec >= 11 && end.day) patch.battleEndDay = String(end.day);
+    }
+    const hint = yearHint(begin.year, endYear);
+    patch.hintEn = hint.en;
+    patch.hintRu = hint.ru;
+    for (const row of group) Object.assign(row, patch);
+  }
+
+  console.log(`[fetch:wikidata] historical-battles: sides, commanders, victors…`);
+  const peopleQuery = `SELECT ?item ?kind ?en ?ru WHERE {
+    VALUES ?item { ${values} }
+    {
+      ?item p:P710 ?st .
+      ?st ps:P710 ?side .
+      FILTER NOT EXISTS { ?side wdt:P31 wd:Q5 }
+      BIND("side" AS ?kind)
+      OPTIONAL { ?side rdfs:label ?en FILTER(LANG(?en) = "en") }
+      OPTIONAL { ?side rdfs:label ?ru FILTER(LANG(?ru) = "ru") }
+    } UNION {
+      ?item p:P710 ?st .
+      ?st pq:P4791 ?person .
+      BIND("commander" AS ?kind)
+      OPTIONAL { ?person rdfs:label ?en FILTER(LANG(?en) = "en") }
+      OPTIONAL { ?person rdfs:label ?ru FILTER(LANG(?ru) = "ru") }
+    } UNION {
+      ?item p:P710 ?st .
+      ?st ps:P710 ?side .
+      ?st pq:P3831 wd:Q18560095 .
+      BIND("victor" AS ?kind)
+      OPTIONAL { ?side rdfs:label ?en FILTER(LANG(?en) = "en") }
+      OPTIONAL { ?side rdfs:label ?ru FILTER(LANG(?ru) = "ru") }
+    }
+  }`;
+  for (const extra of normalizeBindings(await runSparql(peopleQuery))) {
+    const group = extra.item ? byItem.get(extra.item) : undefined;
+    if (!group) continue;
+    const pair = bilingualPair(extra.en, extra.ru);
+    for (const row of group) {
+      if (extra.kind === 'side') mergeListField(row, 'belligerents', pair);
+      if (extra.kind === 'commander') mergeListField(row, 'commanders', pair);
+      if (extra.kind === 'victor') mergeListField(row, 'victor', pair);
+    }
+  }
+
+  let dated = 0;
+  for (const row of rows) {
+    if (row.battleYear) dated += 1;
+  }
+  console.log(`[fetch:wikidata] historical-battles: dates filled for ${dated} row(s)`);
+}
+
 async function fetchPack(pack: PackConfig): Promise<void> {
   const query = buildPackQuery(pack);
   console.log(`[fetch:wikidata] ${pack.id}: querying Wikidata…`);
   const bindings = await runSparql(query);
-  const rows = normalizeBindings(bindings);
+  const rows = collapseRowsByItem(normalizeBindings(bindings));
   if (pack.id === 'capitals') {
     await enrichCapitalPopulation(rows);
   }
   if (pack.id === 'europe-landmarks') {
     await enrichLandmarkFacts(rows);
+  }
+  if (pack.id === 'historical-battles') {
+    await enrichBattleFacts(rows);
   }
   const cache: WikidataCache = {
     packId: pack.id,

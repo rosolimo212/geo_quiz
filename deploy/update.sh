@@ -16,7 +16,7 @@ mkdir -p "$WEB_ROOT"
 rsync -a --delete apps/web/dist/ "$WEB_ROOT/"
 chmod -R o+rX "$WEB_ROOT"
 
-# API появится на этапе C; пока unit не установлен — пропускаем
+# Если unit API ещё не установлен — пропускаем
 if systemctl cat geodarts-api.service >/dev/null 2>&1; then
   systemctl restart geodarts-api
 fi

@@ -1,8 +1,9 @@
 // React-обёртка вокруг императивного MapRenderer для экрана игры и превью в настройках.
 
 import type { GeoPoint, MapRegionId, MapStyle, Px } from '@geo/shared';
-import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { setActiveGameMap } from '../invariants.js';
+import { loadMapGeometry, WORLD_MAP_GEOMETRY, type MapGeometry } from './geometry.js';
 import { MapRenderer, type MapMarker, type MapRendererInstance } from './MapRenderer.js';
 
 export interface WorldMapHandle {
@@ -38,6 +39,8 @@ export const WorldMap = forwardRef<WorldMapHandle, WorldMapProps>(function World
   const rendererRef = useRef<MapRendererInstance | null>(null);
   const onMapTapRef = useRef<WorldMapProps['onMapTap']>(onMapTap);
   const interactiveRef = useRef<boolean>(interactive);
+  // Пока региональная сетка 10m грузится, рисуем мир 50m в той же рамке — карта не пустая
+  const [geometry, setGeometry] = useState<MapGeometry>(WORLD_MAP_GEOMETRY);
 
   onMapTapRef.current = onMapTap;
   interactiveRef.current = interactive;
@@ -48,6 +51,21 @@ export const WorldMap = forwardRef<WorldMapHandle, WorldMapProps>(function World
     },
   }));
 
+  useEffect(() => {
+    let cancelled = false;
+    if (region === 'world') {
+      setGeometry(WORLD_MAP_GEOMETRY);
+      return;
+    }
+    setGeometry(WORLD_MAP_GEOMETRY);
+    void loadMapGeometry(region).then((loaded) => {
+      if (!cancelled) setGeometry(loaded);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [region]);
+
   // Инициализация SVG-рендерера; при смене региона или радиуса кольца карта пересоздаётся
   useEffect(() => {
     const container = containerRef.current;
@@ -56,6 +74,7 @@ export const WorldMap = forwardRef<WorldMapHandle, WorldMapProps>(function World
     const instance = MapRenderer.render(container, style, {
       markers,
       region,
+      geometry,
       perfectRadiusKm,
       onTap: (geo) => {
         if (interactiveRef.current && onMapTapRef.current) {
@@ -71,9 +90,13 @@ export const WorldMap = forwardRef<WorldMapHandle, WorldMapProps>(function World
       instance.destroy();
       rendererRef.current = null;
     };
-    // Стили и маркеры обновляются отдельными эффектами без пересоздания DOM
+    // Стили, маркеры и геометрия обновляются отдельно без пересоздания DOM
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [region, perfectRadiusKm, isGameMap]);
+
+  useEffect(() => {
+    rendererRef.current?.setGeometry(geometry);
+  }, [geometry]);
 
   // Обновление стиля (проекции и палитры)
   useEffect(() => {

@@ -6,6 +6,7 @@ export default defineConfig({
     alias: {
       '@geo/shared': path.resolve(__dirname, 'packages/shared/src/index.ts'),
       '@geo/content': path.resolve(__dirname, 'packages/content/src/index.ts'),
+      '@geo/api': path.resolve(__dirname, 'apps/api/src'),
     },
   },
   test: {

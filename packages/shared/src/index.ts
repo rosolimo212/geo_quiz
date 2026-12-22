@@ -5,6 +5,7 @@ export * from './i18n.js';
 export * from './scoring.js';
 export * from './round-engine.js';
 export * from './ratings.js';
+export * from './difficulty.js';
 export * from './regions.js';
 export * from './pack.js';
 export * from './facts.js';

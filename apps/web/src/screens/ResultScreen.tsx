@@ -22,7 +22,7 @@ import type { MapMarker } from '../map/MapRenderer.js';
 import { getMapPalette } from '../map/palettes.js';
 import { WorldMap } from '../map/WorldMap.js';
 import { QUESTION_GRADE_TONE, ROUND_GRADE_TONE } from '../grade-colors.js';
-import { localGameClient } from '../services/local-game-client.js';
+import { gameClient } from '../services/game-client.js';
 
 export interface ResultScreenProps {
   dict: I18nDictionary;
@@ -109,7 +109,7 @@ export function ResultScreen({
     }
 
     setCopiedToast(true);
-    void localGameClient.logEvent({
+    void gameClient.logEvent({
       type: 'share_clicked',
       playerId,
       payload: {

@@ -23,7 +23,7 @@ export type TargetKind = 'capital' | 'city' | 'landmark' | 'stadium' | 'birthpla
 export type TargetTier = 1 | 2 | 3;
 
 // Регион карты: рамка, в которую вписывается проекция (см. regions.ts)
-export type MapRegionId = 'world' | 'europe' | 'uefa';
+export type MapRegionId = 'world' | 'europe' | 'uefa' | 'uk' | 'usa' | 'russia';
 
 // Типизированный факт об объекте (D34). Текст для игрока собирает UI по языку, не хранится готовым.
 export type TargetFact =
@@ -36,7 +36,19 @@ export type TargetFact =
   | { type: 'capacity'; value: number }
   | { type: 'blurb'; value: LocalizedText }
   | { type: 'style'; value: LocalizedText }
-  | { type: 'built'; year: number };
+  | { type: 'built'; year: number }
+  | {
+      type: 'battleDate';
+      year: number;
+      month?: number;
+      day?: number;
+      endYear?: number;
+      endMonth?: number;
+      endDay?: number;
+    }
+  | { type: 'belligerents'; value: LocalizedText[] }
+  | { type: 'commanders'; value: LocalizedText[] }
+  | { type: 'victor'; value: LocalizedText[]; indecisive?: boolean };
 
 export interface Target {
   id: string;
@@ -206,7 +218,7 @@ export interface TelemetryEvent {
 
 // Контракт клиента игры (в MVP — LocalGameClient в localStorage; позже — HttpGameClient)
 export interface GameClient {
-  createRound(configId?: string, seed?: string): Promise<RoundPlan>;
+  createRound(configId?: string, seed?: string, difficulty?: Difficulty): Promise<RoundPlan>;
   submitAnswers(roundId: string, answers: Answer[], nickname: string): Promise<RoundResult>;
   leaderboard(filter?: LeaderboardFilter): Promise<LeaderboardEntry[]>;
   logEvent(event: Omit<TelemetryEvent, 'timestamp'>): Promise<void>;

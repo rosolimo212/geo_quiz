@@ -26,7 +26,7 @@ import { MenuScreen } from './screens/MenuScreen.js';
 import { PvpScreen } from './screens/PvpScreen.js';
 import { ResultScreen } from './screens/ResultScreen.js';
 import { SettingsScreen } from './screens/SettingsScreen.js';
-import { localGameClient } from './services/local-game-client.js';
+import { gameClient, localGameClient } from './services/game-client.js';
 import { loadSettings, saveSettings } from './services/settings-store.js';
 import './styles.css';
 
@@ -99,7 +99,7 @@ export function App() {
   const handleUpdateSettings = useCallback((patch: Partial<UserSettings>) => {
     const next = saveSettings(patch);
     setSettings(next);
-    void localGameClient.logEvent({
+    void gameClient.logEvent({
       type: 'settings_changed',
       playerId: next.playerId,
       payload: patch as Record<string, unknown>,
@@ -126,7 +126,7 @@ export function App() {
     async (configId: string, difficulty: Difficulty) => {
       let plan: RoundPlan;
       try {
-        plan = await localGameClient.createRound(configId, undefined, difficulty);
+        plan = await gameClient.createRound(configId, undefined, difficulty);
       } catch {
         // Тема без достаточного числа целей не запускается; игрок остаётся на текущем экране
         return;
@@ -154,7 +154,7 @@ export function App() {
   const handleFinishRound = useCallback(
     async (answers: Answer[]) => {
       if (!activePlan) return;
-      const result = await localGameClient.submitAnswers(
+      const result = await gameClient.submitAnswers(
         activePlan.roundId,
         answers,
         settings.nickname,

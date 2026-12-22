@@ -103,6 +103,10 @@ export const PackOverrideKeySchema = z
  *   ?descEn ?descRu — короткое описание Wikidata (schema:description)
  *   ?styleEn ?styleRu — архитектурный стиль (P149)
  *   ?builtYear — год постройки (P571), может быть отрицательным (до н. э.)
+ *   ?battleYear ?battleMonth ?battleDay — дата битвы (исторический год, до н. э. отрицательный)
+ *   ?battleEndYear ?battleEndMonth ?battleEndDay — дата окончания, если битва длилась дольше дня
+ *   ?belligerents ?commanders ?victor — «en¦ru|en¦ru»
+ *   ?victorNone — «1», если явного победителя нет
  * Страна в карточку добавляется из ?countryEn/?countryRu, отдельная переменная не нужна.
  */
 export const PACK_SPARQL_REQUIRED_VARS = [
@@ -136,6 +140,16 @@ export const PACK_SPARQL_OPTIONAL_VARS = [
   'styleEn',
   'styleRu',
   'builtYear',
+  'battleYear',
+  'battleMonth',
+  'battleDay',
+  'battleEndYear',
+  'battleEndMonth',
+  'battleEndDay',
+  'belligerents',
+  'commanders',
+  'victor',
+  'victorNone',
 ] as const;
 
 // Строка кэша Wikidata после нормализации скриптом выгрузки: все значения — строки,
@@ -254,7 +268,7 @@ export const PackConfigSchema = z
     task: BilingualTextSchema,
     // Что за цели: capital | city | landmark | stadium | birthplace | battle
     kind: TargetKindSchema,
-    // Рамка карты: world | europe | uefa (см. regions.ts)
+    // Рамка карты: world | europe | uefa | uk | usa | russia (см. regions.ts)
     region: MapRegionIdSchema.default('world'),
     // Стартовая сложность темы в меню: easy | normal | hard
     difficulty: DifficultySchema.default('normal'),
@@ -497,7 +511,56 @@ export function factsFromRow(row: WikidataRow): TargetFact[] {
       facts.push({ type: 'built', year });
     }
   }
+  const battleDate = parseBattleDate(row);
+  if (battleDate) facts.push(battleDate);
+  const belligerents = parseBilingualList(row.belligerents);
+  if (belligerents.length > 0) facts.push({ type: 'belligerents', value: belligerents });
+  const commanders = parseBilingualList(row.commanders);
+  if (commanders.length > 0) facts.push({ type: 'commanders', value: commanders });
+  const victors = parseBilingualList(row.victor);
+  if (row.victorNone === '1') {
+    facts.push({ type: 'victor', value: [], indecisive: true });
+  } else if (victors.length > 0) {
+    facts.push({ type: 'victor', value: victors });
+  }
   return facts;
+}
+
+function parseBattleYear(raw: string | undefined): number | null {
+  if (!raw?.trim()) return null;
+  const year = Number.parseInt(raw, 10);
+  return Number.isFinite(year) && year !== 0 && year >= -10000 && year <= 2100 ? year : null;
+}
+
+function parseBattleMonth(raw: string | undefined): number | undefined {
+  if (!raw?.trim()) return undefined;
+  const month = Number.parseInt(raw, 10);
+  return Number.isFinite(month) && month >= 1 && month <= 12 ? month : undefined;
+}
+
+function parseBattleDay(raw: string | undefined): number | undefined {
+  if (!raw?.trim()) return undefined;
+  const day = Number.parseInt(raw, 10);
+  return Number.isFinite(day) && day >= 1 && day <= 31 ? day : undefined;
+}
+
+function parseBattleDate(row: WikidataRow): TargetFact | null {
+  const year = parseBattleYear(row.battleYear);
+  if (year === null) return null;
+  const month = parseBattleMonth(row.battleMonth);
+  const day = month ? parseBattleDay(row.battleDay) : undefined;
+  const endYear = parseBattleYear(row.battleEndYear) ?? undefined;
+  const endMonth = endYear ? parseBattleMonth(row.battleEndMonth) : undefined;
+  const endDay = endMonth ? parseBattleDay(row.battleEndDay) : undefined;
+  return {
+    type: 'battleDate',
+    year,
+    ...(month ? { month } : {}),
+    ...(day ? { day } : {}),
+    ...(endYear ? { endYear } : {}),
+    ...(endMonth ? { endMonth } : {}),
+    ...(endDay ? { endDay } : {}),
+  };
 }
 
 function withCountryFact(facts: TargetFact[], countryName: LocalizedText): TargetFact[] {
@@ -508,6 +571,10 @@ function withCountryFact(facts: TargetFact[], countryName: LocalizedText): Targe
 
 const FACT_ORDER: TargetFact['type'][] = [
   'blurb',
+  'battleDate',
+  'belligerents',
+  'commanders',
+  'victor',
   'country',
   'nativeName',
   'population',

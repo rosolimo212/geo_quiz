@@ -4,6 +4,9 @@
 import {
   getMapRegion,
   isValidGeoPoint,
+  lonAtRegionFraction,
+  regionCenterLon,
+  regionLonSpan,
   type GeoPoint,
   type MapRegionId,
   type ProjectionName,
@@ -65,12 +68,13 @@ export interface RegionFrame {
 }
 
 export function buildRegionFrame(regionId: MapRegionId): RegionFrame {
-  const { west, south, east, north } = getMapRegion(regionId).bounds;
+  const { bounds } = getMapRegion(regionId);
+  const { west, south, east, north } = bounds;
   const coordinates: Array<[number, number]> = [];
-  const lonSteps = Math.max(1, Math.ceil((east - west) / REGION_EDGE_STEP_DEG));
+  const lonSteps = Math.max(1, Math.ceil(regionLonSpan(bounds) / REGION_EDGE_STEP_DEG));
   const latSteps = Math.max(1, Math.ceil((north - south) / REGION_EDGE_STEP_DEG));
   for (let i = 0; i <= lonSteps; i++) {
-    const lon = west + ((east - west) * i) / lonSteps;
+    const lon = lonAtRegionFraction(bounds, i / lonSteps);
     coordinates.push([lon, south], [lon, north]);
   }
   for (let j = 1; j < latSteps; j++) {
@@ -86,8 +90,9 @@ export function buildRegionFrame(regionId: MapRegionId): RegionFrame {
 // Проекция из настроек игрока здесь не применяется: псевдоцилиндрические проекции мира
 // заметно растягивают Европу по горизонтали при крупном масштабе.
 function buildRegionProjection(regionId: MapRegionId): GeoProjection {
-  const { west, south, east, north } = getMapRegion(regionId).bounds;
-  const centerLon = (west + east) / 2;
+  const { bounds } = getMapRegion(regionId);
+  const { south, north } = bounds;
+  const centerLon = regionCenterLon(bounds);
   const span = north - south;
   const parallels: [number, number] = [south + span / 6, north - span / 6];
   return geoConicConformal().rotate([-centerLon, 0]).parallels(parallels);

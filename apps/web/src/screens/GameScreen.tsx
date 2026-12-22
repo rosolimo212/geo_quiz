@@ -26,7 +26,7 @@ import {
 import { formatText } from '../i18n-format.js';
 import { updateGeoRuntimeState } from '../invariants.js';
 import { WorldMap, type WorldMapHandle } from '../map/WorldMap.js';
-import { localGameClient } from '../services/local-game-client.js';
+import { gameClient } from '../services/game-client.js';
 
 const TIMER_TICK_MS = 100;
 
@@ -130,7 +130,7 @@ export function GameScreen({
     setRemainingMs(0);
     setAnsweredResult(result);
 
-    void localGameClient.logEvent({
+    void gameClient.logEvent({
       type: 'question_timeout',
       playerId: settings.playerId,
       payload: {
@@ -194,7 +194,7 @@ export function GameScreen({
       setCurrentScore((prev) => prev + result.points);
       setAnsweredResult(result);
 
-      void localGameClient.logEvent({
+      void gameClient.logEvent({
         type: 'question_answered',
         playerId: settings.playerId,
         payload: {

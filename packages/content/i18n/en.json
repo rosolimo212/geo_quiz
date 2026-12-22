@@ -22,7 +22,10 @@
     "regions": {
       "world": "World",
       "europe": "Europe",
-      "uefa": "Wider Europe"
+      "uefa": "Wider Europe",
+      "uk": "United Kingdom",
+      "usa": "United States",
+      "russia": "Russia"
     },
     "notEnoughTargets": "Not enough questions",
     "difficulty": "Difficulty",
@@ -168,6 +171,10 @@
     "capacity": "Capacity",
     "blurb": "About",
     "style": "Style",
-    "built": "Built"
+    "built": "Built",
+    "battleDate": "Date",
+    "belligerents": "Belligerents",
+    "commanders": "Commanders",
+    "victor": "Victor"
   }
 }

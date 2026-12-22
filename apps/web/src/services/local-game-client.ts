@@ -4,8 +4,7 @@
 
 import { packTargets, roundConfigs } from '@geo/content';
 import {
-  DIFFICULTY_TIME_LIMIT_MS,
-  applyDifficultyToScoring,
+  adaptConfigForDifficulty,
   computeScorePercentage,
   createRoundPlan,
   filterTargets,
@@ -59,58 +58,6 @@ function generateId(prefix: string): string {
     return `${prefix}-${crypto.randomUUID()}`;
   }
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-}
-
-function adaptConfigForDifficulty(base: RoundConfig, difficultyOverride?: Difficulty): RoundConfig {
-  const effectiveDifficulty: Difficulty = difficultyOverride ?? base.difficulty;
-  const scaledScoring = applyDifficultyToScoring(base.scoring, effectiveDifficulty);
-  const timeLimitMs = DIFFICULTY_TIME_LIMIT_MS[effectiveDifficulty] ?? base.timeLimitMs;
-  const baseFilter = base.source.filter ? { ...base.source.filter } : {};
-
-  if (effectiveDifficulty === 'easy') {
-    return {
-      ...base,
-      difficulty: 'easy',
-      timeLimitMs,
-      scoring: scaledScoring,
-      source: {
-        ...base.source,
-        filter: {
-          ...baseFilter,
-          tiers: [1],
-        },
-      },
-    };
-  }
-
-  if (effectiveDifficulty === 'hard') {
-    return {
-      ...base,
-      difficulty: 'hard',
-      timeLimitMs,
-      scoring: scaledScoring,
-      source: {
-        ...base.source,
-        filter: {
-          ...baseFilter,
-          tiers: [2, 3],
-        },
-      },
-    };
-  }
-
-  // 'normal' — базовый MVP-режим (все столицы, 7000 мс, 12 вопросов, x1.0 очков)
-  const { tiers: _ignoredTiers, ...restFilter } = baseFilter;
-  return {
-    ...base,
-    difficulty: 'normal',
-    timeLimitMs,
-    scoring: scaledScoring,
-    source: {
-      ...base.source,
-      filter: restFilter,
-    },
-  };
 }
 
 function isValidRoundPlan(raw: unknown): raw is RoundPlan {
@@ -237,6 +184,17 @@ export class LocalGameClient implements GameClient {
     } catch {
       // Битый JSON в хранилище активных раундов игнорируем
     }
+  }
+
+  // Сохраняет план, выданный сервером, чтобы при обрыве API раунд можно было досчитать локально (D49)
+  adoptRound(plan: RoundPlan): void {
+    this.activeRounds.set(plan.roundId, plan);
+    this.persistActiveRounds();
+  }
+
+  // Запись уже посчитанного результата в локальную таблицу (после успешной сдачи на сервер)
+  rememberLeaderboardEntry(entry: LeaderboardEntry): void {
+    this.appendLeaderboardEntry(entry);
   }
 
   private persistActiveRounds(): void {
